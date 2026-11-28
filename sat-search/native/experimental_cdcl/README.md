@@ -92,3 +92,65 @@ drop-in changes. The next useful measurements are per-instance length/LBD and ci
 histograms, followed by held-out selection tests. The proceedings identify themselves as
 non-peer-reviewed solver and benchmark descriptions; treat the reported techniques as leads to
 reproduce, not established guarantees.
+
+
+## C++ exact AIG synthesis frontend
+
+synthesis.cpp adds an in-process SSV encoder on top of the SynSat CNF API.
+It supports complete and partial truth tables, all-used gate chains, colexicographic
+fanin order, operator order, and the adjacent AND/OR no-reapplication clauses.
+Rows are added incrementally: after each SAT model, the frontend evaluates the
+whole care set and adds a violated assignment as a CEGAR counterexample.
+
+The minimum_aig API searches budgets upward from a caller-supplied proved lower
+bound. It detects constants and literals directly at size zero. The optional
+full_no_reapplication clauses are minimum-preserving and belong only in this
+increasing minimum search. Do not use them to answer arbitrary exact-size or
+pinned-prefix questions. The current CLI is deliberately limited to at most six
+inputs because its truth table is passed as a 64-bit hexadecimal value; the C++
+API accepts row vectors through 16 inputs.
+
+Build with the documented Visual Studio CMake path, then invoke:
+
+    .\build\Release\synsat_synth_cli.exe --n 2 --tt 0x6 --start 1 --max 3 --initial-rows 1
+
+Truth-table bit t is the function value at assignment t, where input i is bit i
+of t. For a partial function, pass --care HEX; a set care bit means that row
+must match. --start must be a proved lower bound for every nontrivial function
+in the run. --proof-prefix PATH writes a final CEGAR-expanded DIMACS file and a
+DRUP proof for each UNSAT budget. The checker must receive that final CNF
+because it includes the rows added during refinement.
+
+Run the C++ frontend integration check after building:
+
+    python -B sat-search/native/experimental_cdcl/test_synthesis_frontend.py
+
+It checks the two-input XOR minimum (three AIG gates), independently simulates
+the returned circuit, confirms that CEGAR adds rows beyond its initial sample,
+and RUP-checks both below-minimum proofs. The C++ encoder is computationally
+checked on this finite target; its general soundness remains an open proof
+obligation.
+
+
+
+The CLI accepts --seed for reproducible CEGAR refinement paths. The baseline
+harness exposes this implementation as opt-in tools, leaving the historical
+default tool set unchanged:
+
+    python sat-search/baselines/run_baselines.py file:<targets.jsonl> out.jsonl --tools synsat-ssv,synsat-ssv-full,synsat-ssv-truth-table-ops,hybrid-synsat-ssv,hybrid-synsat-ssv-full --deadline 60 --workers 1
+
+Set SYNSAT_SYNTH_CLI if the built executable is outside the default CMake build
+directory. Set SYNSAT_SYNTH_SEED to select the CEGAR row/counterexample seed.
+
+The experimental `--truth-table-ops` flag represents each normalized gate
+function by its outputs on local rows 1, 2, and 3. Four clauses constrain those
+bits to the same four AIG operators as the default one-hot encoding. It reduces
+structural and row-simulation clauses while preserving the one-hot encoding as
+the default. This encoding follows Percy SSV's operator truth-bit representation,
+with an AIG-specific constraint on the allowed triples ([pinned Percy encoder](https://github.com/whaaswijk/percy/blob/3931696479a01d0065c84b3089b4fce52b7731fc/include/percy/encoders/ssv_encoder.hpp)).
+On the single non-held-out `npn4-0116` development target, seed 11,
+the k=7 UNSAT query used 10,817 clauses and 5.08 seconds versus 18,005 clauses
+and 7.07 seconds for one-hot; both timed out at k=8 under the 10-second cap.
+Treat this as computationally tested evidence on one target, not a general
+performance claim. The matched records are in
+`sat-search/results/synsat_cpp_percy_screen_20261128/`.

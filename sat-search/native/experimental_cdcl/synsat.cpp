@@ -28,6 +28,19 @@ namespace {
 constexpr int kNoConflict = -1;
 constexpr int kInterrupted = -2;
 
+std::uint64_t luby_value(std::uint64_t index) {
+  if (index == 0) throw std::invalid_argument("Luby sequence is one-indexed");
+  while (true) {
+    std::uint64_t size = 1;
+    while (size <= index) {
+      if (size > std::numeric_limits<std::uint64_t>::max() / 2) return 1;
+      size <<= 1;
+    }
+    if (index == size - 1) return size >> 1;
+    index = index - (size >> 1) + 1;
+  }
+}
+
 bool is_true(int value) { return value > 0; }
 
 int abs_literal(int literal) { return literal < 0 ? -literal : literal; }
@@ -200,6 +213,11 @@ void Solver::set_variable_scope(int variable, VariableScope scope) {
 void Solver::set_reduce_policy(ReducePolicy policy) { reduce_policy_ = policy; }
 void Solver::set_reduce_interval(std::uint64_t learned_clause_interval) {
   next_reduce_at_ = std::max<std::uint64_t>(1, learned_clause_interval);
+}
+void Solver::set_restart_policy(RestartPolicy policy) {
+  restart_policy_ = policy;
+  restart_index_ = 1;
+  restart_interval_ = 100;
 }
 void Solver::set_proof_enabled(bool enabled) {
   // Refuse an incomplete log if proof recording starts after prior learning or
@@ -545,7 +563,15 @@ Result Solver::solve(const std::vector<int>& assumptions) {
         cancel_until(assumption_level);
         ++stats_.restarts;
         conflicts_since_restart_ = 0;
-        restart_interval_ += std::max<std::uint64_t>(100, restart_interval_ / 2);
+        if (restart_policy_ == RestartPolicy::Luby) {
+          ++restart_index_;
+          const std::uint64_t factor = luby_value(restart_index_);
+          restart_interval_ = factor > std::numeric_limits<std::uint64_t>::max() / 100
+                                  ? std::numeric_limits<std::uint64_t>::max()
+                                  : 100 * factor;
+        } else {
+          restart_interval_ += std::max<std::uint64_t>(100, restart_interval_ / 2);
+        }
       }
       if ((conflict_limit_ && stats_.conflicts - start_conflicts >= conflict_limit_) ||
           (propagation_limit_ && stats_.propagations - start_propagations >= propagation_limit_)) {

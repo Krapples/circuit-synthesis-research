@@ -9,6 +9,7 @@ namespace synsat {
 
 enum class Result : int { Unknown = 0, Sat = 10, Unsat = 20 };
 enum class ReducePolicy : int { Lbd = 0, Size = 1, Scope = 2 };
+enum class RestartPolicy : int { Geometric = 0, Luby = 1 };
 
 // Variable roles are optional hints supplied by the exact-synthesis encoder.
 // Unknown variables remain ordinary SAT variables and are solved correctly.
@@ -47,6 +48,7 @@ public:
   void set_variable_scope(int variable, VariableScope scope);
   void set_reduce_policy(ReducePolicy policy);
   void set_reduce_interval(std::uint64_t learned_clause_interval);
+  void set_restart_policy(RestartPolicy policy);
   void set_proof_enabled(bool enabled);
   void set_limits(std::uint64_t conflict_limit, std::uint64_t propagation_limit);
 
@@ -100,6 +102,7 @@ private:
   bool proof_enabled_ = false;
   bool last_call_unsat_ = false;
   ReducePolicy reduce_policy_ = ReducePolicy::Lbd;
+  RestartPolicy restart_policy_ = RestartPolicy::Geometric;
   std::uint64_t conflict_limit_ = 0;
   std::uint64_t propagation_limit_ = 0;
   std::atomic<bool> interrupted_{false};
@@ -127,6 +130,7 @@ private:
   std::uint64_t learned_since_reduce_ = 0;
   std::uint64_t next_reduce_at_ = 2000;
   std::uint64_t restart_interval_ = 100;
+  std::uint64_t restart_index_ = 1;
   std::uint64_t conflicts_since_restart_ = 0;
   std::uint64_t reduce_round_ = 0;
   int last_result_ = static_cast<int>(Result::Unknown);

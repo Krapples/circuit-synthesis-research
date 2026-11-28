@@ -91,6 +91,65 @@ def free_not_sat(n, P, N, b, seconds=None):
     return 'SAT', gates, list(lit[out])
 
 
+def run_synsat_ssv(n, tt, care, start, kmax, full_noreapply=False, offset=0):
+    """Call the in-house C++ SSV/CEGAR engine and stream per-budget records to the outer harness."""
+    import subprocess
+    if n > 6:
+        return {'final': 'UNSUPPORTED', 'reason': 'current CLI accepts at most six inputs'}, 0.0
+    args = [SYNSAT_SYNTH_CLI, '--n', str(n), '--tt', hex(tt), '--start', str(start),
+            '--max', str(kmax), '--seed', os.environ.get('SYNSAT_SYNTH_SEED', '0')]
+    full = (1 << (1 << n)) - 1
+    if care != full:
+        args += ['--care', hex(care)]
+    if full_noreapply:
+        args.append('--full-noreapply')
+    t = time.perf_counter()
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, bufsize=1)
+    elapsed = time.perf_counter() - t
+    final = None
+    diagnostics = []
+    for line in proc.stdout:
+        if not line.startswith('{'):
+            diagnostics.append(line.rstrip())
+            continue
+        r = json.loads(line)
+        if 'k' in r:
+            emit(k=r['k'] + offset, status=r['status'], seconds=r['seconds'],
+                 rows=r.get('rows'), variables=r.get('variables'), clauses=r.get('clauses'),
+                 conflicts=r.get('conflicts'), decisions=r.get('decisions'),
+                 propagations=r.get('propagations'), restarts=r.get('restarts'),
+                 learned=r.get('learned'), deleted=r.get('deleted'))
+        elif 'final' in r:
+            final = r
+    proc.wait()
+    elapsed = time.perf_counter() - t
+    if proc.returncode != 0:
+        raise RuntimeError(f'SynSat SSV frontend exited {proc.returncode}: {"; ".join(diagnostics)[-500:]}')
+    if final is None:
+        raise RuntimeError('SynSat SSV frontend produced no final JSON record')
+    if final['final'] == 'UNSAT_WITHIN_RANGE':
+        if not final.get('start', start) <= final.get('max', kmax):
+            final = {'final': 'UNKNOWN', 'reason': 'no gate budgets were checked'}
+        else:
+            final = {'final': 'UNSAT', 'steps': -1}
+    return final, elapsed
+
+
+def run_synsat_standalone(tool, n, tt, care, start, kmax):
+    full_noreapply = tool.endswith('-full')
+    final, synth = run_synsat_ssv(n, tt, care, start, kmax, full_noreapply)
+    if final['final'] == 'SAT':
+        emit(final='SAT', steps=final['steps'], gates=final['gates'], out=final['out'],
+             stage='cpp-ssv-cegar', seconds=round(time.perf_counter() - T0, 6),
+             synth_seconds=round(synth, 6))
+    elif final['final'] == 'UNSAT':
+        emit(final='UNSAT', steps=-1, stage='cpp-ssv-cegar',
+             seconds=round(time.perf_counter() - T0, 6), synth_seconds=round(synth, 6))
+    else:
+        emit(final=final['final'], reason=final.get('reason'),
+             seconds=round(time.perf_counter() - T0, 6), synth_seconds=round(synth, 6))
+
 def run_ours_sat(n, tt, care, start, kmax, offset=0):
     P, N = tt & care, care & ~tt
     for k in range(max(start, 1), kmax + 1):
@@ -137,7 +196,8 @@ def run_hybrid(n, tt, care, start, kmax):
 
 
 # ---------------------------------------------------------------- hybrid-Percy: our preprocessing, Percy on the core
-PERCY = os.path.join(ROOT, 'external', 'percy-build', 'percy_run.exe')
+PERCY = os.environ.get('PERCY_RUN', os.path.join(ROOT, 'external', 'percy-build', 'percy_run.exe'))
+SYNSAT_SYNTH_CLI = os.environ.get('SYNSAT_SYNTH_CLI', os.path.join(HERE, 'native', 'experimental_cdcl', 'build', 'Release', 'synsat_synth_cli.exe'))
 
 
 def core_lower_bound(m, core):
@@ -183,6 +243,63 @@ def run_percy_core(m, core, start, method, solver, offset, extra=()):
             final = r
     return final, time.perf_counter() - t
 
+
+def run_hybrid_synsat(tool, n, tt, care, kmax):
+    """Our module/lower-bound/ladder front-end followed by the in-house C++ SSV engine."""
+    full = (1 << (1 << n)) - 1
+    if care != full:
+        raise SystemExit(f'{tool}: hybrid SSV is for complete functions only')
+    from module_contraction import simplify
+    m, core, tr = simplify(n, tt, True)
+    pre = dict(core_n=m, trace=len(tr))
+    if m <= 1:
+        emit(final='SAT', steps=len(tr), stage='trivial-core',
+             verified_scope='internal', seconds=round(time.perf_counter() - T0, 6), **pre)
+        return
+
+    lb = core_lower_bound(m, core)
+    pre['bound'] = lb
+    from one_sharing_core import solve_core
+    from two_sharing_core import solve as solve2
+    from ordered_quotient_core import solve3, make_completion
+    one = solve_core(m, core, True, False)
+    best = None
+    stage = 'cpp-ssv-cegar'
+    if one is not None:
+        best, stage = one[0], 'one-sharing'
+    elif solve2(m, core, True) is not None:
+        best, stage = m + 1, 'two-sharing'
+    elif solve3(m, core, True, completion=make_completion('phase-first')) is not None:
+        best, stage = m + 2, 'solve3'
+    if best is not None:
+        emit(final='SAT', steps=best + len(tr), stage=stage,
+             verified_scope='internal', seconds=round(time.perf_counter() - T0, 6), **pre)
+        return
+
+    lb = max(lb, m + 3)
+    pre_seconds = time.perf_counter() - T0
+    emit(stage='preprocessed', start=lb, pre_seconds=round(pre_seconds, 6), **pre)
+    if m > 6:
+        emit(final='UNSUPPORTED', reason='current C++ SSV CLI accepts at most six core inputs',
+             seconds=round(time.perf_counter() - T0, 6), **pre)
+        return
+    final, synth = run_synsat_ssv(
+        m, core, (1 << (1 << m)) - 1, lb, kmax - len(tr),
+        full_noreapply=tool.endswith('-full'), offset=len(tr))
+    stage = 'ladder+cpp-ssv-cegar'
+    if final['final'] == 'SAT':
+        emit(final='SAT', steps=final['steps'] + len(tr), stage=stage, core_n=m, trace=len(tr),
+             bound=lb, verified_scope='core', core_tt=hex(core), core_gates=final['gates'],
+             core_out=final['out'], pre_seconds=round(pre_seconds, 6),
+             synth_seconds=round(synth, 6), seconds=round(time.perf_counter() - T0, 6))
+    elif final['final'] == 'UNSAT':
+        emit(final='UNSAT', steps=-1, stage=stage, bound=lb,
+             pre_seconds=round(pre_seconds, 6), synth_seconds=round(synth, 6),
+             seconds=round(time.perf_counter() - T0, 6))
+    else:
+        emit(final=final['final'], reason=final.get('reason'), stage=stage,
+             pre_seconds=round(pre_seconds, 6), synth_seconds=round(synth, 6),
+             seconds=round(time.perf_counter() - T0, 6))
 
 def run_hybrid_percy(tool, n, tt, care, kmax):
     """hpercy-<method>-<solver>: signed modules -> lower bounds -> ladder (one-sharing, two-sharing, solve3) -> Percy.
@@ -248,6 +365,10 @@ if __name__ == '__main__':
              seconds=round(time.perf_counter() - T0, 6))
     elif tool == 'ours-hybrid':
         run_hybrid(n, tt, care, start, kmax)
+    elif tool in ('synsat-ssv', 'synsat-ssv-full'):
+        run_synsat_standalone(tool, n, tt, care, start, kmax)
+    elif tool in ('hybrid-synsat-ssv', 'hybrid-synsat-ssv-full'):
+        run_hybrid_synsat(tool, n, tt, care, kmax)
     elif tool.startswith(('hpercy-', 'mpercy-', 'hpercyr-', 'hpercyc-')):
         run_hybrid_percy(tool, n, tt, care, kmax)
     else:

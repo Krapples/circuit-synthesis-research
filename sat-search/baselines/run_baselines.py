@@ -17,6 +17,7 @@ Tools / configs (see VERSIONS.md for exact commits and flags):
   cirbo-maplechrono, cirbo-cadical195              Cirbo CircuitFinderSat, 8 AND-type gates
   ours-sat                                         phase_budget_cnf free-NOT encoding (u = n + b), maplechrono
   ours-hybrid                                      production ladder + SAT on the core (complete functions only)
+  synsat-ssv[-full][-luby|-size|-scope|-percy-cegar|-truth-table-ops] in-house C++ SSV/CEGAR experiments (opt-in)
 usage: python run_baselines.py <workload> <out.jsonl> [--tools t1,t2,...] [--deadline 60] [--workers 16] [--limit N]
 workloads: npn4 | corpus | file:<path.jsonl with n, tt (hex), optional care (hex), name, family>"""
 import ctypes, ctypes.wintypes, json, os, re, subprocess, sys, time
@@ -26,7 +27,9 @@ HERE = os.path.dirname(BASE)
 ROOT = os.path.dirname(HERE)
 EXT = os.path.join(ROOT, 'external')
 SCRATCH = os.environ.get('BASELINE_SCRATCH', os.path.join(EXT, 'scratch'))  # ABC writes .bool files to cwd
-PERCY = os.path.join(EXT, 'percy-build', 'percy_run.exe')
+PERCY = os.environ.get('PERCY_RUN', os.path.join(EXT, 'percy-build', 'percy_run.exe'))
+SYNSAT_SYNTH_CLI = os.environ.get(
+    'SYNSAT_SYNTH_CLI', os.path.join(HERE, 'native', 'experimental_cdcl', 'build', 'Release', 'synsat_synth_cli.exe'))
 ABC = os.path.join(EXT, 'abc-build', 'abc.exe')
 for d in ('', 'theory', 'experiments'):
     sys.path.insert(0, os.path.join(HERE, d))
@@ -34,7 +37,7 @@ for d in ('', 'theory', 'experiments'):
 ALL_TOOLS = ['percy-std-bsat', 'percy-std-satoko', 'percy-std-bmcg', 'percy-cegar-bsat', 'percy-cegar-satoko',
              'percy-cegar-bmcg', 'abc-two', 'abc-two-g', 'abc-two-onu', 'abc-two-gonu', 'abc-all', 'abc-all-i',
              'cirbo-maplechrono', 'cirbo-cadical195', 'ours-sat', 'ours-hybrid']
-COMPLETE_ONLY = ('abc-', 'ours-hybrid', 'hpercy-', 'mpercy-', 'hpercyr-', 'hpercyc-')
+COMPLETE_ONLY = ('abc-', 'ours-hybrid', 'hybrid-synsat-ssv', 'hpercy-', 'mpercy-', 'hpercyr-', 'hpercyc-')
 # hybrid-Percy (runners.py): our signed modules + lower bounds [+ ladder for hpercy], then percy_run.exe with the same
 # method/solver as the matching standalone percy-<method>-<solver> tool. Not in ALL_TOOLS; select with --tools.
 
@@ -155,6 +158,76 @@ def run_job(arg):
                 g, o = parse_percy_chain(n, r)
                 rec['verified'] = verify(n, tt, care, g, o) and r.get('aig', False)
                 rec['size'] = len(g); rec['status'] = 'OPTIMAL'
+    elif tool == 'synsat-ssv' or tool.startswith('synsat-ssv-'):
+        if n > 6:
+            rec['status'] = 'UNSUPPORTED'
+            rec['error'] = 'current CLI accepts at most six inputs'
+            return rec
+        seed = os.environ.get('SYNSAT_SYNTH_SEED', '0')
+        raw_variant = [part for part in tool[len('synsat-ssv'):].strip('-').split('-') if part]
+        variant = []
+        index = 0
+        while index < len(raw_variant):
+            if raw_variant[index:index + 3] == ['truth', 'table', 'ops']:
+                variant.append('truth-table-ops')
+                index += 3
+            else:
+                variant.append(raw_variant[index])
+                index += 1
+        allowed = {'full', 'luby', 'size', 'scope', 'percy', 'cegar', 'truth-table-ops'}
+        if any(part not in allowed for part in variant) or len(set(variant)) != len(variant):
+            rec['status'] = 'UNSUPPORTED'; rec['error'] = 'unknown or repeated SynSat SSV variant'; return rec
+        reduction = next((part for part in variant if part in ('size', 'scope')), 'lbd')
+        restart = 'luby' if 'luby' in variant else 'geometric'
+        percy_cegar = 'percy' in variant and 'cegar' in variant
+        truth_table_ops = 'truth-table-ops' in variant
+        if ('percy' in variant) != ('cegar' in variant):
+            rec['status'] = 'UNSUPPORTED'; rec['error'] = 'use both percy and cegar for the Percy row policy'; return rec
+        # The C++ CLI parses base-0 integers; an unprefixed leading-zero hex
+        # string such as "0116" would silently be interpreted as octal.
+        cmd = [SYNSAT_SYNTH_CLI, '--n', str(n), '--tt', '0x' + hexstr(n, tt), '--start', str(L),
+               '--max', '64', '--seed', seed, '--reduce', reduction, '--restart', restart]
+        if care != full:
+            cmd += ['--care', '0x' + hexstr(n, care)]
+        if 'full' in variant:
+            cmd.append('--full-noreapply')
+        if percy_cegar:
+            cmd += ['--cegar-order', 'first']
+        if truth_table_ops:
+            cmd.append('--truth-table-ops')
+        out, dt, pk, to = launch(cmd, deadline)
+        peak = pk or 0
+        rec['seed'] = int(seed)
+        rec['configuration'] = {'reduction': reduction, 'restart': restart,
+                                'full_no_reapplication': 'full' in variant,
+                                'cegar_rows': 'first-counterexample' if percy_cegar else 'seeded-random',
+                                'operator_encoding': 'truth-table-bits' if truth_table_ops else 'one-hot'}
+        rec['budget_metrics'] = []
+        for line in out.splitlines():
+            if not line.startswith('{'):
+                continue
+            r = json.loads(line)
+            if 'k' in r:
+                rec['budgets'].append([r['k'], r['status'], r['seconds']])
+                rec['budget_metrics'].append({key: r[key] for key in (
+                    'k', 'status', 'seconds', 'rows', 'variables', 'clauses',
+                    'conflicts', 'decisions', 'propagations', 'restarts', 'learned', 'deleted') if key in r})
+            elif r.get('final') == 'SAT':
+                rec['size'] = r['steps']
+                rec['status'] = 'OPTIMAL'
+                rec['verified'] = verify(n, tt, care, r['gates'], r['out'])
+                rec['stage'] = 'cpp-ssv-cegar'
+                rec['synth_seconds'] = round(dt, 6)
+            elif r.get('final') == 'UNSAT_WITHIN_RANGE':
+                rec['status'] = 'UNSAT'
+                rec['synth_seconds'] = round(dt, 6)
+            elif r.get('final') == 'UNKNOWN':
+                rec['status'] = 'UNKNOWN'
+                rec['error'] = r.get('reason', 'solver returned UNKNOWN')
+        if to:
+            rec['status'] = 'TIMEOUT'
+        if 'Traceback' in out:
+            rec['status'] = 'ERROR'; rec['error'] = out[-600:]
     elif tool.startswith('abc-'):
         flags = {'abc-two': 'twoexact -a', 'abc-two-g': 'twoexact -a -g', 'abc-two-onu': 'twoexact -a -o -n -u',
                  'abc-two-gonu': 'twoexact -a -g -o -n -u', 'abc-all': 'allexact -a -K 2',
@@ -195,6 +268,10 @@ def run_job(arg):
             r = json.loads(line)
             if 'k' in r:
                 rec['budgets'].append([r['k'], r['status'], r['seconds']])
+                if 'conflicts' in r:
+                    rec.setdefault('budget_metrics', []).append({key: r[key] for key in (
+                        'k', 'status', 'seconds', 'rows', 'variables', 'clauses',
+                        'conflicts', 'decisions', 'propagations', 'restarts', 'learned', 'deleted') if key in r})
             elif r.get('stage') == 'preprocessed':
                 rec.update(core_n=r.get('core_n'), trace=r.get('trace'), bound=r.get('bound'), core_start=r.get('start'),
                            pre_seconds=r.get('pre_seconds'))
@@ -202,7 +279,11 @@ def run_job(arg):
                 for key in ('pre_seconds', 'synth_seconds', 'core_n', 'trace', 'bound'):
                     if key in r:
                         rec[key] = r[key]
-                if r['final'] == 'SAT':
+                if r['final'] == 'UNSUPPORTED':
+                    rec['status'] = 'UNSUPPORTED'; rec['error'] = r.get('reason')
+                elif r['final'] == 'UNKNOWN':
+                    rec['status'] = 'UNKNOWN'; rec['error'] = r.get('reason', 'solver returned UNKNOWN')
+                elif r['final'] == 'SAT':
                     rec['size'] = r['steps']; rec['status'] = 'OPTIMAL'; rec['stage'] = r.get('stage')
                     if r.get('gates') is not None:
                         rec['verified'] = verify(n, tt, care, r['gates'], r['out'])
