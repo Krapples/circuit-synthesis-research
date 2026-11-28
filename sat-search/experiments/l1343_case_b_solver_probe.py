@@ -56,10 +56,13 @@ def run_one(solver_name, conflicts, wall_cap, telemetry):
     telemetry.write_text("", encoding="utf-8")
     solver_factory = cs.Solver
     calls = {"count": 0}
+    active_solver = {"value": None}
+    cap_interrupt = {"called": False, "error": None}
     started = time.perf_counter()
 
     def instrumented_solver(*solver_args, **solver_kwargs):
         solver = solver_factory(*solver_args, **solver_kwargs)
+        active_solver["value"] = solver
         original = solver.solve_limited
 
         def measured_solve(*solve_args, **solve_kwargs):
@@ -67,6 +70,16 @@ def run_one(solver_name, conflicts, wall_cap, telemetry):
             index = calls["count"]
             solver.conf_budget(conflicts)
             before = solver.accum_stats() or {}
+            start_row = {
+                "event": "solver_call_start",
+                "call": index,
+                "seconds_since_run_start": round(time.perf_counter() - started, 4),
+                "variables": solver.nof_vars(),
+                "clauses": solver.nof_clauses(),
+                "stats_before": before,
+            }
+            with telemetry.open("a", encoding="utf-8") as trace:
+                trace.write(json.dumps(start_row) + "\n")
             t0 = time.perf_counter()
             answer = original(*solve_args, **solve_kwargs)
             elapsed = time.perf_counter() - t0
@@ -92,6 +105,13 @@ def run_one(solver_name, conflicts, wall_cap, telemetry):
 
     def interrupt_at_wall_cap():
         STOP_PATH.write_text("bounded case-B solver probe wall cap\n", encoding="utf-8")
+        solver = active_solver["value"]
+        if solver is not None:
+            try:
+                solver.interrupt()
+                cap_interrupt["called"] = True
+            except Exception as exc:  # some backends expose but do not implement interrupt()
+                cap_interrupt["error"] = f"{type(exc).__name__}: {exc}"
 
     timer = threading.Timer(wall_cap, interrupt_at_wall_cap)
     timer.daemon = True
@@ -126,6 +146,7 @@ def run_one(solver_name, conflicts, wall_cap, telemetry):
         "wall_seconds": round(elapsed, 4),
         "run_cube_seconds": round(seconds, 4),
         "solve_calls": calls["count"],
+        "direct_interrupt": cap_interrupt,
         "stats": stats,
         "full_function_witness_check": valid,
         "circuit": circuit,
