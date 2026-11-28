@@ -51,6 +51,17 @@ For the comparator, cProfile still puts about 3.03 seconds in the MapleChrono so
 
 The initial run that kept input-automorphism clauses active is retained in the raw logs as a failed approach; do not use its `UNSAT` verdict. The corrected mode explicitly disables that interaction and the verified control returned `SAT`.
 
+## Quick input-symmetry ablation
+
+A follow-up matched pair reran `hypergraph-21`, budget 8, with the region-order rule off. Both SAT witnesses passed the existing full truth-table and gate-count checks. The only changed option was whether to include the target's input-automorphism ordering clauses.
+
+| Configuration | Clauses | Encoding | Solver init | SAT calls | Worker elapsed | Conflicts / decisions / propagations | Result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Default input symmetry | 6,589 | 0.0045 s | 0.0063 s | 0.0092 s | 0.0529 s | 314 / 3,820 / 81,497 | SAT, 8 gates |
+| Input symmetry disabled | 6,569 | 0.0054 s | 0.0056 s | 0.0907 s | 0.1356 s | 3,036 / 41,734 / 747,805 | SAT, 8 gates |
+
+The default clauses added only 20 clauses and reduced solver time by about 9.8 times on this instance. Worker elapsed time includes decomposition, encoding, solver calls, and witness checking, but not process startup. This is one small target and one matched pair, so it does not establish a general speedup. It does support keeping input symmetry enabled by default. The per-stage JSONL records are `profile-hypergraph21-input-symmetry-on.jsonl` and `profile-hypergraph21-input-symmetry-off.jsonl` in `sat-search/logs/l18065/`; the compact metrics are in [quick-hypergraph21-symmetry-ablation.json](quick-hypergraph21-symmetry-ablation.json).
+
 ## Reproduction
 
 From the repository root:

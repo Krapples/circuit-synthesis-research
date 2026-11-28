@@ -1,0 +1,58 @@
+{
+  "schema": "l18065-quick-input-symmetry-ablation/1",
+  "question": "On a previously solved small target, does the existing input-automorphism ordering help SAT search?",
+  "target": "hypergraph-21",
+  "basis": "complete monotone truth table; binary AND/OR gates",
+  "budget": 8,
+  "backend": "lazy local-intersection decomposition",
+  "solver": "MapleChrono",
+  "settings_held_fixed": {
+    "preflight_only": true,
+    "max_excess": 6,
+    "max_cells": 600,
+    "static_coexistence": true,
+    "conflict_request": 10000,
+    "per_call_timer_seconds": 3,
+    "outer_wall_seconds": 15,
+    "canonical_region_order": false
+  },
+  "runs": {
+    "default_input_symmetry": {
+      "input_symmetry_breaking": true,
+      "variables": 2183,
+      "clauses": 6589,
+      "encoding_seconds": 0.004450199892744422,
+      "solver_initialization_seconds": 0.006289799930527806,
+      "solver_seconds": 0.009239200036972761,
+      "worker_elapsed_seconds": 0.05288770003244281,
+      "conflicts": 314,
+      "decisions": 3820,
+      "propagations": 81497,
+      "iterations": 2,
+      "timeout": false,
+      "verdict": "SAT",
+      "checked_gate_count": 8,
+      "profile": "sat-search/logs/l18065/quick-hypergraph21-input-symmetry-on.jsonl"
+    },
+    "input_symmetry_disabled": {
+      "input_symmetry_breaking": false,
+      "variables": 2183,
+      "clauses": 6569,
+      "encoding_seconds": 0.005389099940657616,
+      "solver_initialization_seconds": 0.005649300059303641,
+      "solver_seconds": 0.09067160007543862,
+      "worker_elapsed_seconds": 0.13559059984982014,
+      "conflicts": 3036,
+      "decisions": 41734,
+      "propagations": 747805,
+      "iterations": 2,
+      "timeout": false,
+      "verdict": "SAT",
+      "checked_gate_count": 8,
+      "profile": "sat-search/logs/l18065/quick-hypergraph21-input-symmetry-off.jsonl"
+    }
+  },
+  "interpretation": "This single matched pair found a checked witness in both variants. The default clauses added 20 clauses and reduced solver-call time by about 9.8x; the sample is too small to claim a cross-target speedup.",
+  "lean": "not run",
+  "axiom_audit": "not run"
+}
