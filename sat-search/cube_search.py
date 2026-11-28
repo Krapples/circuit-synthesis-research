@@ -32,6 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STOP = os.environ.get('CUBE_SEARCH_STOP_FILE') or os.path.join(HERE, 'STOP')
 KISSAT_NAMES = getattr(SolverNames, 'kissat404', ())
 MATCHING_INTERFACE_CNF_CUTS = 8
+sys.path.append(os.path.join(HERE, 'native', 'experimental_cdcl'))
+from synsat_adapter import SynSatSolver
 
 
 def build(n, G, colex_from=0, *, require_used=True):
@@ -2300,6 +2302,10 @@ def run_cube(args):
         ctx = _Keep(cached['s'])
     elif rebuild:
         ctx = RebuildSolver(solver_name, clauses)
+    elif solver_name.lower() == 'synsat':
+        solver = SynSatSolver(bootstrap_with=clauses, pool=pool,
+                              reduce_policy=flags.get('synsat_reduce', 'lbd'), n_inputs=n)
+        ctx = _Keep(solver) if reuse else solver
     else:
         solver = Solver(name=solver_name, bootstrap_with=clauses)
         ctx = _Keep(solver) if reuse else solver
@@ -2563,6 +2569,8 @@ def main():
     ap.add_argument('--size', type=int, required=True)
     ap.add_argument('--workers', type=int, default=11)
     ap.add_argument('--solver', default='maplechrono')
+    ap.add_argument('--synsat-reduce', choices=('lbd', 'size', 'scope'), default='lbd',
+                    help='experimental in-house CDCL learned-clause reduction policy (for --solver synsat)')
     ap.add_argument('--log', default=None)
     ap.add_argument('--skip-log', action='append', default=[], help='skip pieces already UNSAT in this log')
     ap.add_argument('--symmetry', action='store_true', help='search only orbit-least pieces under graph automorphisms')
@@ -2824,7 +2832,7 @@ def main():
                                  lostreader=a.lostreader, activecolor=a.activecolor, colorzero=a.colorzero,
                                  isolatedcolor=a.isolatedcolor,
                                  orderedports=a.orderedports, signedregions=a.signedregions, firstgate=a.firstgate, irreducible=a.irreducible,
-                                 portcosts=costs))
+                                 portcosts=costs, synsat_reduce=a.synsat_reduce))
                 for c in cubes]):
             done += 1; times.append(dt)
             kind = ('analytical' if str(stats).startswith('analytical') else 'unchecked_unsat') \
