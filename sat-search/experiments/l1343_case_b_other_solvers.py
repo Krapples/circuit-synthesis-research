@@ -34,15 +34,15 @@ def hashes():
     return {name: hashlib.sha256((SAT_SEARCH / name).read_bytes()).hexdigest() for name in names}
 
 
-def worker_main(solver, conflicts, wall_cap, telemetry, worker_status, worker_result):
+def worker_main(solver, conflicts, wall_cap, telemetry, worker_status, worker_result, extra_fixgates=()):
     worker_status.write_text(json.dumps({"event": "worker_ready", "at": time.time()}), encoding="utf-8")
-    result = probe.run_one(solver, conflicts, wall_cap, telemetry)
+    result = probe.run_one(solver, conflicts, wall_cap, telemetry, extra_fixgates)
     worker_result.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"solver": solver, "status": result["status"], "wall_seconds": result["wall_seconds"]}),
           flush=True)
 
 
-def run_worker(solver, conflicts, wall_cap, grace, outdir, stem):
+def run_worker(solver, conflicts, wall_cap, grace, outdir, stem, extra_fixgates=()):
     telemetry = outdir / f"{stem}_{solver}_telemetry.jsonl"
     worker_status = outdir / f".{stem}_{solver}_worker_status.json"
     worker_result = outdir / f".{stem}_{solver}_worker_result.json"
@@ -53,6 +53,8 @@ def run_worker(solver, conflicts, wall_cap, grace, outdir, stem):
                "--conflicts", str(conflicts), "--wall-cap", str(wall_cap),
                "--telemetry", str(telemetry), "--worker-status", str(worker_status),
                "--worker-result", str(worker_result)]
+    for gate in extra_fixgates:
+        command.extend(("--extra-fixgate", *(str(value) for value in gate)))
     launched = time.perf_counter()
     process = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                text=True, env=os.environ.copy())
@@ -128,12 +130,14 @@ def run_worker(solver, conflicts, wall_cap, grace, outdir, stem):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--solvers", nargs="+", choices=("cadical195", "glucose42"),
+    parser.add_argument("--solvers", nargs="+", choices=("cadical195", "glucose42", "maplechrono", "maplecm"),
                         default=("cadical195", "glucose42"))
     parser.add_argument("--conflicts", type=int, default=100_000)
     parser.add_argument("--wall-cap", type=float, default=15.0)
     parser.add_argument("--external-grace", type=float, default=0.5)
-    parser.add_argument("--worker", choices=("cadical195", "glucose42"))
+    parser.add_argument("--worker", choices=("cadical195", "glucose42", "maplechrono", "maplecm"))
+    parser.add_argument("--extra-fixgate", nargs=4, action="append", type=int, default=[],
+                        metavar=("OFFSET", "OP", "LEFT", "RIGHT"))
     parser.add_argument("--telemetry", type=Path)
     parser.add_argument("--worker-status", type=Path)
     parser.add_argument("--worker-result", type=Path)
@@ -144,13 +148,20 @@ def main():
         if any(path is None for path in required):
             parser.error("worker mode requires telemetry and worker status/result paths")
         worker_main(args.worker, args.conflicts, args.wall_cap, args.telemetry,
-                    args.worker_status, args.worker_result)
+                    args.worker_status, args.worker_result, args.extra_fixgate)
         return
 
     if args.output is None:
         parser.error("--output is required")
     if args.conflicts < 1 or args.wall_cap <= 0 or args.external_grace < 0:
         parser.error("conflict, wall, and grace settings must be nonnegative (conflicts/wall positive)")
+    if args.extra_fixgate:
+        expected = list(range(3, 3 + len(args.extra_fixgate)))
+        if [gate[0] for gate in args.extra_fixgate] != expected:
+            parser.error(f"extra fixgate offsets must continue the case-B prefix as {expected}")
+        for offset, op, left, right in args.extra_fixgate:
+            if op not in (0, 1) or not 0 <= left < right < probe.shard.n + offset:
+                parser.error(f"invalid monotone binary fixgate: {(offset, op, left, right)}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.output.exists():
         parser.error(f"output already exists: {args.output}")
@@ -166,7 +177,9 @@ def main():
             "edges": [list(edge) for edge in probe.shard.EDGES],
             "exact_gate_budget": task[2],
             "basis": "monotone fan-in-two AND/OR",
-            "pinned_prefix": [[1, 6, 9], [1, 7, 10], [1, 1, 4]],
+            "pinned_prefix": [[1, 6, 9], [1, 7, 10], [1, 1, 4],
+                              *[list(gate[1:]) for gate in args.extra_fixgate]],
+            "extra_fixgates_with_offsets": args.extra_fixgate,
             "active_fast_rules": sorted(key for key, value in task[7].items()
                                          if key not in ("fixgates", "colex_from", "portcosts")
                                          and value is not False and value is not None),
@@ -184,7 +197,7 @@ def main():
     }
     for solver in args.solvers:
         result = run_worker(solver, args.conflicts, args.wall_cap, args.external_grace,
-                            args.output.parent, args.output.stem)
+                            args.output.parent, args.output.stem, args.extra_fixgate)
         record["results"].append(result)
         args.output.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"solver": solver, "status": result["status"],

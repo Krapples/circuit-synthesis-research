@@ -1,0 +1,27 @@
+{
+  "schema": "l1343-case-b-deeper-prefix-sat-manifest/1",
+  "question": "Does the unique next-gate continuation that meets the exact ordered budget admit an 18-gate monotone circuit?",
+  "target": {
+    "task": "L-meta-1343",
+    "parent_size": 19,
+    "case": "b",
+    "parent_gate": [1, 1, 4],
+    "only_threshold_open_gate": [1, 6, 7],
+    "full_prefix": [[1, 6, 9], [1, 7, 10], [1, 1, 4], [1, 6, 7]],
+    "extra_fixgate_with_offset": [3, 1, 6, 7],
+    "total_gate_budget": 18,
+    "remaining_gate_budget": 14,
+    "basis": "monotone fan-in-two AND/OR"
+  },
+  "decision": "Run a bounded SAT feasibility probe on the sole ordered-bound survivor after all 168 next-gate candidates were screened and independently checked.",
+  "limits": {
+    "solvers": ["maplechrono", "glucose42"],
+    "conflicts_per_solve_call": 100000,
+    "wall_cap_seconds_per_solver": 15,
+    "external_grace_seconds": 0.5,
+    "parallel_solver_jobs": 1
+  },
+  "command": "python -B sat-search/experiments/l1343_case_b_other_solvers.py --output sat-search/results/l1343_case_b_deeper_prefix/sat.json --solvers maplechrono glucose42 --conflicts 100000 --wall-cap 15 --external-grace 0.5 --extra-fixgate 3 1 6 7",
+  "artifact": "sat-search/results/l1343_case_b_deeper_prefix/sat.json",
+  "interpretation": "WITNESS must pass the existing full-function checker. UNSAT excludes only this fixed prefix. Conflict or wall limits leave the branch open."
+}

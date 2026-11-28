@@ -1,0 +1,32 @@
+{
+  "schema": "l1343-case-b-deeper-prefix-manifest/1",
+  "question": "Which next-gate choices extend the surviving L-meta-1343 case-B prefix within the exact ordered budget?",
+  "target": {
+    "task": "L-meta-1343",
+    "parent_size": 19,
+    "case": "b",
+    "parent_gate": [1, 1, 4],
+    "prefix": [[1, 6, 9], [1, 7, 10], [1, 1, 4]],
+    "input_count": 11,
+    "basis": "monotone fan-in-two AND/OR",
+    "remaining_total_budget": 18,
+    "candidate_prefix_gate_count": 4,
+    "remaining_suffix_budget": 14,
+    "colex_rule": "(right,left) >= (4,1)",
+    "typed_next_gate_candidates": 168
+  },
+  "mode": "threshold",
+  "decision": "Apply the previously checked exact ordered-budget threshold predicate to every next-gate candidate; do not invoke SAT in this batch.",
+  "prior_evidence": {
+    "case_a_threshold": "The related case-A threshold screen covered 208 continuations in 8.72 seconds and excluded 204; no case-B continuation screen was found.",
+    "validation": "The optimized predicate previously passed 3,838 small synthetic comparisons. This first case-B run records the application; the verify mode separately compares each result against cube_search.ordered_prefix_bound."
+  },
+  "limits": {
+    "workers": 8,
+    "total_wall_seconds": 90,
+    "cpu_heavy_batches_at_once": 1
+  },
+  "command": "python -B sat-search/experiments/l1343_case_b_deeper_prefix.py --output sat-search/results/l1343_case_b_deeper_prefix/threshold.jsonl --mode threshold --workers 8 --seconds 90",
+  "artifact": "sat-search/results/l1343_case_b_deeper_prefix/threshold.jsonl",
+  "grade_target": "computationally tested until candidate decisions are checked against the full ordered bound; timeouts remain open"
+}

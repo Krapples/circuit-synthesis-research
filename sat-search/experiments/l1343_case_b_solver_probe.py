@@ -38,18 +38,20 @@ def source_hashes():
     return {name: hashlib.sha256((SAT_SEARCH / name).read_bytes()).hexdigest() for name in names}
 
 
-def case_args(solver_name):
+def case_args(solver_name, extra_fixgates=()):
     matches = [args for case, size, piece, args in shard.tasks_for(PARENT_G)
                if case == CASE and size == PARENT_G and tuple(piece) == PIECE]
     if len(matches) != 1:
         raise RuntimeError(f"expected one registered task for {CASE}:{PIECE}, found {len(matches)}")
     args = matches[0]
     flags = {**args[7], "reuse": False}
+    if extra_fixgates:
+        flags["fixgates"] = [*flags["fixgates"], *(tuple(gate) for gate in extra_fixgates)]
     return (*args[:3], solver_name, *args[4:7], flags)
 
 
-def run_one(solver_name, conflicts, wall_cap, telemetry):
-    args = case_args(solver_name)
+def run_one(solver_name, conflicts, wall_cap, telemetry, extra_fixgates=()):
+    args = case_args(solver_name, extra_fixgates)
     cs._SCACHE.clear()
     STOP_PATH.unlink(missing_ok=True)
     telemetry.parent.mkdir(parents=True, exist_ok=True)
