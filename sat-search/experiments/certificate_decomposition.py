@@ -33,7 +33,8 @@ def _compress(matrix):
     return tuple(zip(*columns))
 
 
-def _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses):
+def _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses,
+                      break_input_symmetry=True):
     owners = [tuple(pool.id() for _ in range(i + 1)) for i, degree in enumerate(readers) for _ in range(degree)]
     groups = (row_wires, col_wires)
     selections = [[tuple(edge for _, edges in wire for edge in edges) for wire in group] for group in groups]
@@ -48,13 +49,14 @@ def _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses
         selections = [[(*selected, *(bool(term & atom) for atom in atoms))
                        for selected, term in zip(axis, terms)] for axis, terms in zip(selections, certificates)]
         minterms = set(certificates[0])
-        for j, bit in enumerate(atoms):
-            for i in range(j):
-                swap = bit | atoms[i]
-                if all(term & swap in (0, swap) or term ^ swap in minterms for term in minterms):
-                    # A primary transposition preserving all minterms preserves the target.
-                    for r, first in enumerate(owners[start + i]):
-                        clauses.extend([-first, -second] for second in owners[start + j][:r])
+        if break_input_symmetry:
+            for j, bit in enumerate(atoms):
+                for i in range(j):
+                    swap = bit | atoms[i]
+                    if all(term & swap in (0, swap) or term ^ swap in minterms for term in minterms):
+                        # A primary transposition preserving all minterms preserves the target.
+                        for r, first in enumerate(owners[start + i]):
+                            clauses.extend([-first, -second] for second in owners[start + j][:r])
 
     for choices in owners:
         clauses.extend(CardEnc.equals(choices, 1, vpool=pool).clauses)
@@ -70,8 +72,10 @@ def _add_visit_implications(owners, selections, groups, clauses):
                     clauses.extend([*guard, -pick, wire[i][0]] for i, pick in enumerate(choices[1:]))
 
 
-def _add_topology(row_wires, col_wires, readers, certificates, pool, clauses):
-    owners, atoms, selections = _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses)
+def _add_topology(row_wires, col_wires, readers, certificates, pool, clauses,
+                  break_input_symmetry=True):
+    owners, atoms, selections = _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses,
+                                                  break_input_symmetry=break_input_symmetry)
     cotree = CographFormula(len(owners), pool, 'terminals', clauses)
     groups = (row_wires, col_wires)
     _add_visit_implications(owners, selections, groups, clauses)
@@ -195,8 +199,10 @@ def _capacity_prefix_clauses(topology, readers, certificates, level, stats, *, l
     return clauses
 
 
-def _add_lazy_topology(row_wires, col_wires, readers, certificates, pool, clauses):
-    owners, atoms, selections = _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses)
+def _add_lazy_topology(row_wires, col_wires, readers, certificates, pool, clauses,
+                       break_input_symmetry=True):
+    owners, atoms, selections = _terminal_domains(row_wires, col_wires, readers, certificates, pool, clauses,
+                                                  break_input_symmetry=break_input_symmetry)
     groups = (row_wires, col_wires)
     _add_visit_implications(owners, selections, groups, clauses)
     memberships = []
@@ -317,6 +323,57 @@ def _add_provider_ancestry(topology, readers, certificates, pool, clauses):
             shared = _bits(a & b)
             for region, (high, low) in enumerate(zip(positive, negative), 1):
                 clauses.append([-high, -low, *(reachable[region, bit] for bit in shared)])
+
+
+def _canonical_region_blocks(readers, singleton_prefix_exclusions):
+    """Return contiguous movable blocks preserving degree and prefix-cut cells."""
+    region_count = len(readers) + 1
+    boundaries = tuple(region_count - fixed.bit_count()
+                       for fixed in singleton_prefix_exclusions)
+    blocks = []
+    current, previous = [], None
+    for region in range(1, region_count):  # Region zero is the fixed output.
+        key = (readers[region - 1], tuple(region < boundary for boundary in boundaries))
+        if current and key != previous:
+            blocks.append(tuple(current))
+            current = []
+        current.append(region)
+        previous = key
+    if current:
+        blocks.append(tuple(current))
+    return tuple(blocks)
+
+
+def _add_canonical_region_order(topology, readers, clauses, singleton_prefix_exclusions=()):
+    """Break topological-order duplicates inside equal-reader-degree blocks.
+
+    Each non-output region must have one unique primary. In evaluation order
+    (higher region index first), a region with a smaller primary label must
+    appear before a larger-labeled region whenever it is already available.
+    The pair clause says a later region was unavailable exactly when one of
+    its providers came from the interval that had not yet been evaluated.
+    Permutations stay inside contiguous blocks of equal reader degree and
+    equal membership in each singleton-prefix region set. Static coexistence
+    and closed-set crossing constraints are invariant under this relabeling.
+    """
+    atoms = topology.atoms
+    primary_owners = topology.owners[-len(atoms):]
+    port_owners = topology.owners[:-len(atoms)]
+    sources = _port_sources(readers)
+    added = 0
+    for block in _canonical_region_blocks(readers, singleton_prefix_exclusions):
+        for earlier in reversed(block):
+            for later in block:
+                if later >= earlier:
+                    continue
+                blocked = [choices[later] for source, choices in zip(sources, port_owners)
+                           if later < source <= earlier]
+                for atom_early, early_choices in zip(atoms, primary_owners):
+                    for atom_late, late_choices in zip(atoms, primary_owners):
+                        if atom_early > atom_late:
+                            clauses.append([-early_choices[earlier], -late_choices[later], *blocked])
+                            added += 1
+    return added
 
 
 def _provider_model_cuts(topology, readers, model, certificates, level):
@@ -446,7 +503,8 @@ def _decode_topology(topology, readers, model):
 def encode_decomposition(matrix, readers, *, prefix=True, regions=False, certificates=None, lazy=False,
                          local_intersection=False, portcertrank=None, portcertoutput=False, provider_level=None,
                          stats=None, static_coexistence=False, singleton_prefix_exclusions=(),
-                         closed_set_cofactors=False, profile=None):
+                         closed_set_cofactors=False, input_symmetry_breaking=True,
+                         canonical_region_order=False, profile=None):
     """Encode one ordered reader-count pattern, without constructing circuit gates.
 
     Singleton prefix exclusions are input masks whose checked cofactor lower
@@ -456,6 +514,9 @@ def encode_decomposition(matrix, readers, *, prefix=True, regions=False, certifi
     pool = IDPool()
     clauses = []
     height, width = len(matrix), len(matrix[0])
+    if canonical_region_order and (not lazy or not local_intersection or not static_coexistence
+                                   or provider_level is not None or portcertrank is not None):
+        raise ValueError('canonical region order requires lazy local intersections and static coexistence without provider or port bounds')
 
     stage_start = perf_counter()
     def memberships(size):
@@ -485,7 +546,9 @@ def encode_decomposition(matrix, readers, *, prefix=True, regions=False, certifi
     topology = None
     stage_start = perf_counter()
     if lazy:
-        topology = _add_lazy_topology(row_wires, col_wires, readers, certificates, pool, clauses)
+        input_symmetry_breaking = input_symmetry_breaking and not canonical_region_order
+        topology = _add_lazy_topology(row_wires, col_wires, readers, certificates, pool, clauses,
+                                      break_input_symmetry=input_symmetry_breaking)
         if static_coexistence or singleton_prefix_exclusions:
             owners = dict(zip(topology.atoms, topology.owners[-len(topology.atoms):]))
             pairs = incompatible_primary_pairs(*map(tuple, certificates))
@@ -511,6 +574,25 @@ def encode_decomposition(matrix, readers, *, prefix=True, regions=False, certifi
                                             topology.owners[:-len(owners)], fixed)
                     if stats is not None:
                         stats['closed_set_clauses'] += len(clauses) - before
+        if canonical_region_order:
+            symmetry_start = perf_counter()
+            primaries = len(topology.atoms)
+            pairs = incompatible_primary_pairs(*map(tuple, certificates))
+            if (primaries == len(readers) + 1
+                    and len(pairs) == primaries * (primaries - 1) // 2):
+                blocks = _canonical_region_blocks(readers, singleton_prefix_exclusions)
+                added = _add_canonical_region_order(topology, readers, clauses,
+                                                    singleton_prefix_exclusions)
+                if stats is not None:
+                    stats['canonical_region_order_clauses'] += added
+                _profile(profile, 'canonical_region_order', seconds=perf_counter() - symmetry_start,
+                         applied=True, clauses_added=added, primary_count=primaries,
+                         reader_degrees=tuple(readers), movable_blocks=blocks,
+                         input_symmetry_breaking=False)
+            else:
+                _profile(profile, 'canonical_region_order', seconds=perf_counter() - symmetry_start,
+                         applied=False, reason='not_one_incompatible_primary_per_region',
+                         primary_count=primaries, regions=len(readers) + 1)
         if provider_level is not None and local_intersection:
             provider_start = perf_counter()
             before = len(clauses)
@@ -527,7 +609,8 @@ def encode_decomposition(matrix, readers, *, prefix=True, regions=False, certifi
             if stats is not None:
                 stats['port_static_clauses'] += len(clauses) - before
     elif regions or certificates is not None:
-        topology = _add_topology(row_wires, col_wires, readers, certificates, pool, clauses)
+        topology = _add_topology(row_wires, col_wires, readers, certificates, pool, clauses,
+                                 break_input_symmetry=input_symmetry_breaking)
     _profile(profile, 'topology_encoding', seconds=perf_counter() - stage_start,
              variables=pool.top, clauses=len(clauses))
     stage_start = perf_counter()
@@ -578,7 +661,8 @@ def decomposition_status(matrix, excess, *, prefix=True, regions=False, max_cell
                          local_intersection=False, portcertrank=None, portcertoutput=False, provider_level=None,
                          provider_capacity=None, affine_completion=None, static_coexistence=False,
                          singleton_prefix_exclusions=(), closed_set_cofactors=False, profile=None,
-                         encode_only=False, solve_seconds=None, solver_name='g4'):
+                         input_symmetry_breaking=True, canonical_region_order=False, encode_only=False,
+                         solve_seconds=None, solver_name='g4'):
     """Return SAT, UNSAT, or UNKNOWN for the relaxation at an at-most excess budget."""
     matrix = tuple(map(tuple, matrix))
     if excess < 0 or any(value < 0 for row in matrix for value in row):
@@ -594,6 +678,10 @@ def decomposition_status(matrix, excess, *, prefix=True, regions=False, max_cell
         raise ValueError('local intersection is available with the lazy backend')
     if (static_coexistence or singleton_prefix_exclusions) and not local_intersection:
         raise ValueError('static region restrictions require local intersections')
+    if canonical_region_order and (not lazy or not local_intersection or not static_coexistence
+                                   or provider_level is not None or provider_capacity is not None
+                                   or portcertrank is not None or affine_completion is not None):
+        raise ValueError('canonical region order requires lazy local intersections and static coexistence without provider, port, or affine bounds')
     if portcertoutput and portcertrank is None:
         raise ValueError('output certificate costs require a port certificate level')
     if portcertrank is not None:
@@ -666,6 +754,8 @@ def decomposition_status(matrix, excess, *, prefix=True, regions=False, max_cell
                                                                 static_coexistence=static_coexistence,
                                                                 singleton_prefix_exclusions=singleton_prefix_exclusions,
                                                                 closed_set_cofactors=closed_set_cofactors,
+                                                                input_symmetry_breaking=input_symmetry_breaking,
+                                                                canonical_region_order=canonical_region_order,
                                                                 profile=profile)
             encoding_seconds = perf_counter() - encoding_start
             stats['encoding_seconds'] += encoding_seconds
