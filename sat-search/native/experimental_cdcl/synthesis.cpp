@@ -161,8 +161,9 @@ private:
     solver_.add_clause(clause);
   }
 
-  void add_at_most_one(const std::vector<int>& variables, int gate) {
-    if (variables.size() <= 1) return;
+  std::vector<int> add_exactly_one(const std::vector<int>& variables, int gate) {
+    add_clause(variables);
+    if (variables.size() <= 1) return {};
     std::vector<int> prefix;
     prefix.reserve(variables.size() - 1);
     for (std::size_t index = 0; index + 1 < variables.size(); ++index) {
@@ -176,17 +177,14 @@ private:
       add_clause({-variables[index], -prefix[index - 1]});
     }
     add_clause({-variables.back(), -prefix.back()});
-  }
-
-  void add_exactly_one(const std::vector<int>& variables, int gate) {
-    add_clause(variables);
-    add_at_most_one(variables, gate);
+    return prefix;
   }
 
   void create_structural_variables() {
     pairs_.resize(static_cast<std::size_t>(budget_));
     operations_.resize(static_cast<std::size_t>(budget_));
     const int operation_variable_count = options_.truth_table_operators ? 3 : 4;
+    std::vector<int> previous_pair_prefix;
 
     for (int gate = 0; gate < budget_; ++gate) {
       const int node = n_ + gate;
@@ -200,7 +198,16 @@ private:
       std::vector<int> pair_variables;
       pair_variables.reserve(pairs.size());
       for (const PairSelector& pair : pairs) pair_variables.push_back(pair.variable);
-      add_exactly_one(pair_variables, gate);
+      auto prefix = add_exactly_one(pair_variables, gate);
+      if (options_.colex_fanins && options_.prefix_colex) {
+        // With exactly one selector, prefix[i] iff the selected rank is <= i.
+        // Each gate appends new pairs to the same colex enumeration. Enforce
+        // previous rank <= current rank at all nontrivial previous thresholds.
+        for (std::size_t i = 0; i < previous_pair_prefix.size(); ++i) {
+          add_clause({-prefix[i], previous_pair_prefix[i]});
+        }
+        previous_pair_prefix = std::move(prefix);
+      }
 
       auto& ops = operations_[static_cast<std::size_t>(gate)];
       for (int op = 0; op < operation_variable_count; ++op) {
@@ -265,17 +272,15 @@ private:
       const auto& current_ops = operations_[static_cast<std::size_t>(gate)];
       const auto& next_ops = operations_[static_cast<std::size_t>(gate + 1)];
 
-      for (const PairSelector& current : current_pairs) {
-        for (const PairSelector& next : next_pairs) {
-          const auto current_key = std::pair<int, int>{current.second, current.first};
-          const auto next_key = std::pair<int, int>{next.second, next.first};
-          if (options_.colex_fanins && next_key < current_key) {
-            add_clause({-current.variable, -next.variable});
+      for (std::size_t rank = 0; rank < current_pairs.size(); ++rank) {
+        const int current = current_pairs[rank].variable;
+        if (options_.colex_fanins && !options_.prefix_colex) {
+          for (std::size_t lower = 0; lower < rank; ++lower) {
+            add_clause({-current, -next_pairs[lower].variable});
           }
-          if (options_.operator_order &&
-              current.first == next.first && current.second == next.second) {
-            add_operator_order(current.variable, next.variable, current_ops, next_ops);
-          }
+        }
+        if (options_.operator_order) {
+          add_operator_order(current, next_pairs[rank].variable, current_ops, next_ops);
         }
       }
     }

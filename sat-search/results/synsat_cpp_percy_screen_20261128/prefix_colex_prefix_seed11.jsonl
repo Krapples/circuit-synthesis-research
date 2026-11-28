@@ -1,0 +1,5 @@
+{"k":3,"status":"UNSAT","seconds":0.0012175,"rows":7,"variables":90,"clauses":811,"conflicts":135,"decisions":290,"propagations":3020,"restarts":1,"learned":134,"deleted":0}
+{"k":4,"status":"UNSAT","seconds":0.0037736,"rows":8,"variables":145,"clauses":1684,"conflicts":433,"decisions":779,"propagations":10179,"restarts":2,"learned":432,"deleted":0}
+{"k":5,"status":"UNSAT","seconds":0.0200123,"rows":11,"variables":226,"clauses":3592,"conflicts":1514,"decisions":2819,"propagations":52261,"restarts":3,"learned":1513,"deleted":0}
+{"k":6,"status":"UNSAT","seconds":0.2272025,"rows":9,"variables":299,"clauses":4769,"conflicts":10977,"decisions":16312,"propagations":451296,"restarts":9,"learned":10976,"deleted":6222}
+{"k":7,"status":"UNSAT","seconds":4.2146624,"rows":13,"variables":428,"clauses":9523,"conflicts":80286,"decisions":110488,"propagations":3943623,"restarts":14,"learned":80285,"deleted":47213}

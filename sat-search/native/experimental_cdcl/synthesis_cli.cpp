@@ -52,7 +52,7 @@ void print_usage() {
   std::cerr
       << "usage: synsat_synth_cli --n N --tt HEX [--care HEX] --start LB --max K "
          "[--no-cegar] [--initial-rows N] [--seed N] [--cegar-order random|first] "
-         "[--truth-table-ops] [--full-noreapply] "
+         "[--truth-table-ops] [--prefix-colex] [--full-noreapply] "
          "[--reduce lbd|size|scope] [--restart geometric|luby] [--proof-prefix PATH]\n"
       << "truth-table bit t is the target value at assignment row t; input i is bit i of t.\n"
       << "--start must be a proved lower bound for nontrivial functions. The search is minimum-only.\n";
@@ -110,6 +110,8 @@ int main(int argc, char** argv) {
         options.cegar = false;
       } else if (arg == "--truth-table-ops") {
         options.truth_table_operators = true;
+      } else if (arg == "--prefix-colex") {
+        options.prefix_colex = true;
       } else if (arg == "--full-noreapply") {
         options.full_no_reapplication = true;
       } else if (arg == "--reduce") {

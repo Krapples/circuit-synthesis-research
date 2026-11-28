@@ -137,7 +137,7 @@ The CLI accepts --seed for reproducible CEGAR refinement paths. The baseline
 harness exposes this implementation as opt-in tools, leaving the historical
 default tool set unchanged:
 
-    python sat-search/baselines/run_baselines.py file:<targets.jsonl> out.jsonl --tools synsat-ssv,synsat-ssv-full,synsat-ssv-truth-table-ops,hybrid-synsat-ssv,hybrid-synsat-ssv-full --deadline 60 --workers 1
+    python sat-search/baselines/run_baselines.py file:<targets.jsonl> out.jsonl --tools synsat-ssv,synsat-ssv-full,synsat-ssv-truth-table-ops,synsat-ssv-truth-table-ops-prefix-colex,hybrid-synsat-ssv,hybrid-synsat-ssv-full --deadline 60 --workers 1
 
 Set SYNSAT_SYNTH_CLI if the built executable is outside the default CMake build
 directory. Set SYNSAT_SYNTH_SEED to select the CEGAR row/counterexample seed.
@@ -153,4 +153,20 @@ the k=7 UNSAT query used 10,817 clauses and 5.08 seconds versus 18,005 clauses
 and 7.07 seconds for one-hot; both timed out at k=8 under the 10-second cap.
 Treat this as computationally tested evidence on one target, not a general
 performance claim. The matched records are in
+`sat-search/results/synsat_cpp_percy_screen_20261128/`.
+
+The opt-in `--prefix-colex` implementation reuses the sequential exactly-one
+prefix variables for fanin-pair selectors. Those bits encode whether the
+selected pair rank is at most each threshold, so each later gate needs one
+implication per earlier threshold to preserve nondecreasing colex rank. This
+replaces the pairwise inversion clauses without adding variables; the existing
+pairwise implementation remains the default. With truth-bit operators on the
+same single `npn4-0116`, seed-11 screen, budget 7 used 9,523 clauses and 4.21
+seconds versus 10,817 clauses and 4.45 seconds for pairwise colex; conflicts
+fell from 85,005 to 80,286, while peak memory increased from about 65.1 MB to
+69.9 MB. The two runs can add different CEGAR row assignments even with equal
+row counts; the fixed-row majority regression separately isolates the clause
+reduction. Both timed out during budget 8. This is computationally tested on one
+non-held-out target; broader runtime and memory effects remain open. The
+matched raw records and metadata are in
 `sat-search/results/synsat_cpp_percy_screen_20261128/`.

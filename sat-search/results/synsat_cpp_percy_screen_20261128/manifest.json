@@ -58,5 +58,28 @@
     "whole_run_peak_working_set_bytes": {"one_hot": 62459904, "truth_table_bits": 60358656},
     "scope_note": "Single non-held-out target; the clause and time reductions are encouraging but do not show the minimum is found sooner or establish a general speedup."
   },
-  "next": "Repeat the operator encoding screen on held-out targets and seeds 23 and 37; retain both encodings as opt-in until the k=8 UNSAT result and broader performance are checked."
+  "prefix_colex_experiment": {
+    "question": "Can pairwise colex ordering clauses be replaced by threshold implications over the existing exactly-one fanin prefixes?",
+    "tool": "synsat-ssv-truth-table-ops-prefix-colex",
+    "flags": ["--truth-table-ops", "--prefix-colex"],
+    "baseline": "same truth-bit operator encoding and pairwise colex clauses; prefix option is the only treatment change",
+    "target": "npn4-0116",
+    "held_out": false,
+    "seed": 11,
+    "cap_seconds_per_process": 10,
+    "results": {
+      "pairwise": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_direct_seed11.jsonl",
+      "prefix": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_prefix_seed11.jsonl",
+      "pairwise_metadata": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_direct_seed11_metadata.json",
+      "prefix_metadata": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_prefix_seed11_metadata.json"
+    },
+    "outcome": "Both encodings prove UNSAT at k=3..7 and time out during k=8; both use 13 CEGAR rows at k=7.",
+    "k7": {
+      "pairwise": {"seconds": 4.4524103, "variables": 428, "clauses": 10817, "conflicts": 85005},
+      "prefix": {"seconds": 4.2146624, "variables": 428, "clauses": 9523, "conflicts": 80286}
+    },
+    "whole_run_peak_working_set_bytes": {"pairwise": 65056768, "prefix": 69922816},
+    "scope_note": "Single non-held-out target and seed. Total clause counts and conflicts fell, but the encodings can follow different CEGAR row sets even when row counts match; the fixed-row majority regression isolates the structural clause reduction. Time difference is small, peak memory increased, and general performance is open."
+  },
+  "next": "Repeat the operator and prefix-colex screens on held-out targets and seeds 23 and 37; retain both encodings as opt-in until budget 8 and broader runtime/memory effects are checked."
 }

@@ -40,6 +40,8 @@ struct AigOptions {
   RestartPolicy restart_policy = RestartPolicy::Geometric;
   // Encode operators by their three nonzero-row truth-table positions.
   bool truth_table_operators = false;
+  // Reuse the sequential fanin selector prefixes to encode colex order.
+  bool prefix_colex = false;
 };
 
 struct AigBudgetResult {

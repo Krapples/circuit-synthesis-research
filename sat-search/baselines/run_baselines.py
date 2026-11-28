@@ -17,7 +17,7 @@ Tools / configs (see VERSIONS.md for exact commits and flags):
   cirbo-maplechrono, cirbo-cadical195              Cirbo CircuitFinderSat, 8 AND-type gates
   ours-sat                                         phase_budget_cnf free-NOT encoding (u = n + b), maplechrono
   ours-hybrid                                      production ladder + SAT on the core (complete functions only)
-  synsat-ssv[-full][-luby|-size|-scope|-percy-cegar|-truth-table-ops] in-house C++ SSV/CEGAR experiments (opt-in)
+  synsat-ssv[-full][-luby|-size|-scope|-percy-cegar|-truth-table-ops|-prefix-colex] in-house C++ SSV/CEGAR experiments (opt-in)
 usage: python run_baselines.py <workload> <out.jsonl> [--tools t1,t2,...] [--deadline 60] [--workers 16] [--limit N]
 workloads: npn4 | corpus | file:<path.jsonl with n, tt (hex), optional care (hex), name, family>"""
 import ctypes, ctypes.wintypes, json, os, re, subprocess, sys, time
@@ -171,16 +171,20 @@ def run_job(arg):
             if raw_variant[index:index + 3] == ['truth', 'table', 'ops']:
                 variant.append('truth-table-ops')
                 index += 3
+            elif raw_variant[index:index + 2] == ['prefix', 'colex']:
+                variant.append('prefix-colex')
+                index += 2
             else:
                 variant.append(raw_variant[index])
                 index += 1
-        allowed = {'full', 'luby', 'size', 'scope', 'percy', 'cegar', 'truth-table-ops'}
+        allowed = {'full', 'luby', 'size', 'scope', 'percy', 'cegar', 'truth-table-ops', 'prefix-colex'}
         if any(part not in allowed for part in variant) or len(set(variant)) != len(variant):
             rec['status'] = 'UNSUPPORTED'; rec['error'] = 'unknown or repeated SynSat SSV variant'; return rec
         reduction = next((part for part in variant if part in ('size', 'scope')), 'lbd')
         restart = 'luby' if 'luby' in variant else 'geometric'
         percy_cegar = 'percy' in variant and 'cegar' in variant
         truth_table_ops = 'truth-table-ops' in variant
+        prefix_colex = 'prefix-colex' in variant
         if ('percy' in variant) != ('cegar' in variant):
             rec['status'] = 'UNSUPPORTED'; rec['error'] = 'use both percy and cegar for the Percy row policy'; return rec
         # The C++ CLI parses base-0 integers; an unprefixed leading-zero hex
@@ -195,13 +199,16 @@ def run_job(arg):
             cmd += ['--cegar-order', 'first']
         if truth_table_ops:
             cmd.append('--truth-table-ops')
+        if prefix_colex:
+            cmd.append('--prefix-colex')
         out, dt, pk, to = launch(cmd, deadline)
         peak = pk or 0
         rec['seed'] = int(seed)
         rec['configuration'] = {'reduction': reduction, 'restart': restart,
                                 'full_no_reapplication': 'full' in variant,
                                 'cegar_rows': 'first-counterexample' if percy_cegar else 'seeded-random',
-                                'operator_encoding': 'truth-table-bits' if truth_table_ops else 'one-hot'}
+                                'operator_encoding': 'truth-table-bits' if truth_table_ops else 'one-hot',
+                                'colex_encoding': 'prefix-thresholds' if prefix_colex else 'pairwise'}
         rec['budget_metrics'] = []
         for line in out.splitlines():
             if not line.startswith('{'):

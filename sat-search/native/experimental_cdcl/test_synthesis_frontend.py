@@ -5,6 +5,7 @@ Build the CLI first, then run:
 """
 
 import json
+from math import comb
 from pathlib import Path
 import subprocess
 import sys
@@ -55,6 +56,36 @@ def check_witness(n, truth, care, final):
         raise AssertionError(f"independent AIG witness check failed: {final}")
 
 
+def check_prefix_colex(cli, temp):
+    # Majority has minimum four. Fix every row so formula size differences
+    # measure only the two alternative colex encodings.
+    args = ("--n", "3", "--tt", "0xe8", "--start", "2", "--max", "4", "--no-cegar")
+    direct = run_cli(cli, *args)
+    compact = run_cli(cli, *args, "--prefix-colex", "--proof-prefix", str(temp / "colex"))
+    if direct[-1].get("steps") != 4 or compact[-1].get("steps") != 4:
+        raise AssertionError(f"wrong majority minimum: {direct[-1]}, {compact[-1]}")
+    check_witness(3, 0xe8, 0xff, compact[-1])
+    for old, new in zip(direct[:-1], compact[:-1], strict=True):
+        if any(old[key] != new[key] for key in ("k", "status", "variables", "rows")):
+            raise AssertionError(f"colex encodings disagree: {old}, {new}")
+        # With m pairs the order clauses shrink from C(m, 2) to m - 1.
+        saved = sum(comb(comb(3 + gate, 2) - 1, 2) for gate in range(new["k"] - 1))
+        if old["clauses"] - new["clauses"] != saved:
+            raise AssertionError(f"wrong colex clause savings: {old}, {new}, expected {saved}")
+        if new["status"] == "UNSAT":
+            variables, clauses = read_dimacs(Path(new["proof_cnf"]))
+            with Path(new["proof_drup"]).open("r", encoding="ascii") as proof:
+                check_proof(variables, clauses, proof)
+
+    # On the x2=0 slice this partial function is two-input XOR.
+    partial = run_cli(cli, "--n", "3", "--tt", "0x96", "--care", "0x0f", "--start", "1",
+                      "--max", "3", "--cegar-order", "first", "--truth-table-ops",
+                      "--prefix-colex")
+    if partial[-1].get("steps") != 3:
+        raise AssertionError(f"wrong partial XOR minimum with prefix colex: {partial}")
+    check_witness(3, 0x96, 0x0f, partial[-1])
+
+
 def main():
     cli = HERE / "build" / "Release" / "synsat_synth_cli.exe"
     if len(sys.argv) == 3 and sys.argv[1] == "--cli":
@@ -63,6 +94,7 @@ def main():
         raise SystemExit(f"missing C++ frontend: {cli}; build the CMake target first")
 
     with tempfile.TemporaryDirectory(prefix="synsat-ssv-cegar-") as temp:
+        check_prefix_colex(cli, Path(temp))
         proof_prefix = Path(temp) / "xor"
         records = run_cli(
             cli,
@@ -216,6 +248,7 @@ def main():
             "luby_restart_checked": True,
             "empty_range_reports_unknown": True,
             "truth_table_operators_checked": True,
+            "prefix_colex_checked": True,
         }, sort_keys=True))
 
 
