@@ -1,0 +1,156 @@
+{
+  "schema": "l1343-case-b-solver-probe/1",
+  "decision": "Compare bounded SAT progress on the previously untouched case-B survivor.",
+  "scope": {
+    "problem": "L-meta-1343 shard 2, size-19 case B",
+    "piece": "b:1-1-4",
+    "input_count": 11,
+    "edges": [
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "exact_gate_budget": 18,
+    "basis": "monotone fan-in-two AND/OR",
+    "pinned_prefix": [
+      [
+        1,
+        6,
+        9
+      ],
+      [
+        1,
+        7,
+        10
+      ],
+      [
+        1,
+        1,
+        4
+      ]
+    ],
+    "active_fast_rules": [
+      "bypass",
+      "colorbounds",
+      "colorbudget",
+      "elim",
+      "elimclosure",
+      "fanoutelim",
+      "identifybounds",
+      "nonot",
+      "notbypass",
+      "pairro",
+      "recclosure",
+      "recdepth",
+      "recursivebounds",
+      "sens",
+      "sharecolor",
+      "signeddom",
+      "units",
+      "usens"
+    ]
+  },
+  "settings": {
+    "conflicts_per_solve_call": 20000,
+    "wall_cap_seconds": 15.0,
+    "parallel_solver_jobs": 1
+  },
+  "sources": {
+    "experiments/l1343_case_b_solver_probe.py": "53bdd79b082bb08519215c8968c6bc6ec2c2613b503649092a45d7e1251a92e7",
+    "l1343_full.py": "03a656e3857f6586b8c8ba1377ee5be1f78f8cd122e72a5b89fb99fe05dd3faa",
+    "cube_search.py": "5225a4ccb37426b7b27ea482141ee59fa89a54b7ae525d5c86f5cb4b2fbc10b9",
+    "rulesets.py": "9133fddaeadfe1cc26b312d4b347873934fa384c4ae393b9dc5959b1ae93c79b"
+  },
+  "results": [
+    {
+      "solver": "maplechrono",
+      "conflicts_per_solve_call": 20000,
+      "wall_cap_seconds": 15.0,
+      "status": "STOPPED",
+      "raw_solver_status": "STOPPED",
+      "wall_seconds": 5.026,
+      "run_cube_seconds": 5.003,
+      "solve_calls": 1,
+      "stats": "solve=4.1s iters=1 vars=20999 clauses=116976 rows=53 conflicts=20000 decisions=1713652 propagations=11966223",
+      "full_function_witness_check": null,
+      "circuit": null,
+      "telemetry": "sat-search\\results\\l1343_case_b_solver_probe\\run_maplechrono_telemetry.jsonl"
+    },
+    {
+      "solver": "maplecm",
+      "conflicts_per_solve_call": 20000,
+      "wall_cap_seconds": 15.0,
+      "status": "TIMEOUT",
+      "raw_solver_status": "STOPPED",
+      "wall_seconds": 15.2831,
+      "run_cube_seconds": 15.2675,
+      "solve_calls": 1,
+      "stats": "solve=15.0s iters=1 vars=20999 clauses=106469 rows=53 conflicts=90620 decisions=164206 propagations=0",
+      "full_function_witness_check": null,
+      "circuit": null,
+      "telemetry": "sat-search\\results\\l1343_case_b_solver_probe\\run_maplecm_telemetry.jsonl"
+    }
+  ],
+  "interpretation": "TIMEOUT, STOPPED, and LATE_RESULT_AFTER_CAP remain open. An UNSAT result is a solver verdict for this exact cube only; a witness is independently checked on all inputs."
+}

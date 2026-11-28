@@ -1,0 +1,1 @@
+{"event": "solver_call", "call": 1, "answer": null, "seconds": 15.0283, "seconds_since_run_start": 15.2668, "variables": 20999, "clauses": 106469, "conflicts": 90620, "decisions": 164206, "propagations": 0}
