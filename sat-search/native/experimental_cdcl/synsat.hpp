@@ -73,6 +73,8 @@ struct Stats {
   std::uint64_t learned_lbd_updates = 0;
   std::uint64_t subsumed_clauses = 0;
   std::uint64_t binary_clauses_simplified = 0;
+  std::uint64_t search_ns = 0;
+  std::uint64_t proof_record_ns = 0;
 };
 
 class Solver {
@@ -99,6 +101,7 @@ public:
   void set_blocking_literals(bool enabled);
   void set_clause_minimization(bool enabled);
   void set_proof_enabled(bool enabled);
+  void set_proof_timing(bool enabled);
   // Enable before adding clauses. An assumption refutation concludes with the
   // clause excluding that assumption tuple, or the empty clause at the root.
   void enable_lrup();
@@ -203,6 +206,7 @@ private:
   int active_clause_count_ = 0;
   bool consistent_ = true;
   bool proof_enabled_ = false;
+  bool proof_timing_ = false;
   bool lrup_enabled_ = false;
   bool last_call_unsat_ = false;
   ReducePolicy reduce_policy_ = ReducePolicy::Lbd;

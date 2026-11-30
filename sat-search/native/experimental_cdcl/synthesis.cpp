@@ -316,6 +316,7 @@ public:
     solver_.set_clause_minimization(options_.clause_minimization);
     if (options_.lrup_proof) solver_.enable_lrup();
     else solver_.set_proof_enabled(options_.produce_proof);
+    solver_.set_proof_timing(options_.proof_timing);
     solver_.set_initial_variable_order(options_.initial_variable_order);
     solver_.set_initial_polarity(options_.initial_polarity);
     if (!options_.cegar && !options_.cegar_replay_rows.empty())
@@ -549,6 +550,8 @@ public:
     result.stats = solver_.stats();
     if ((options_.produce_proof || options_.trace_cegar_cnf) && !defer_certificate_) {
       result.cnf = std::move(clauses_);
+      const auto format_begin = options_.proof_timing ? std::chrono::steady_clock::now()
+                                                     : std::chrono::steady_clock::time_point{};
       if (options_.lrup_proof && result.status == AigStatus::Unsat) {
         std::ostringstream proof;
         solver_.write_lrup(proof);
@@ -557,6 +560,9 @@ public:
       } else if (options_.produce_proof && !options_.lrup_proof) {
         result.drup = solver_.drup_proof();
       }
+      if (options_.proof_timing && options_.produce_proof && result.status == AigStatus::Unsat)
+        result.proof_format_seconds = std::chrono::duration<double>(
+            std::chrono::steady_clock::now() - format_begin).count();
     }
     return result;
   }
@@ -2314,6 +2320,8 @@ void merge_stats(Stats& a,const Stats& b) {
   a.learned_lbd_updates+=b.learned_lbd_updates;
   a.subsumed_clauses+=b.subsumed_clauses;
   a.binary_clauses_simplified+=b.binary_clauses_simplified;
+  a.search_ns+=b.search_ns;
+  a.proof_record_ns+=b.proof_record_ns;
 }
 AigBudgetResult solve_profile(int n,const std::vector<std::uint8_t>& truth,
     const std::vector<std::uint8_t>& care,int k,const AigOptions& options,

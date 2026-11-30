@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <charconv>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -40,6 +41,30 @@ struct Solver::ClauseStructuralMetadata {
 };
 
 namespace {
+
+// A solve timer excludes the time measured by its nested proof-record timers.
+class ElapsedTimer {
+public:
+  explicit ElapsedTimer(std::uint64_t* total, const std::uint64_t* exclude = nullptr)
+      : total_(total), exclude_(exclude), start_(total ? Clock::now() : Clock::time_point{}),
+        initial_exclusion_(exclude ? *exclude : 0) {}
+
+  ~ElapsedTimer() {
+    if (!total_) return;
+    const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(
+        Clock::now() - start_).count();
+    const auto excluded = exclude_ ? *exclude_ - initial_exclusion_ : 0;
+    const auto duration = static_cast<std::uint64_t>(elapsed);
+    if (duration > excluded) *total_ += duration - excluded;
+  }
+
+private:
+  using Clock = std::chrono::steady_clock;
+  std::uint64_t* total_;
+  const std::uint64_t* exclude_;
+  Clock::time_point start_;
+  std::uint64_t initial_exclusion_;
+};
 constexpr int kNoConflict = -1;
 constexpr int kInterrupted = -2;
 
@@ -319,7 +344,10 @@ int Solver::attach_clause(const std::vector<int>& literals, bool learned, int lb
     ++stats_.learned;
     if (clause_size(id) > 2) live_long_learned_.push_back(id);
     ++learned_since_reduce_;
-    if (proof_enabled_) proof_steps_.push_back({copy_clause_literals(id), false});
+    if (proof_enabled_) {
+      const ElapsedTimer timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
+      proof_steps_.push_back({copy_clause_literals(id), false});
+    }
   }
   if (attach_watches && clause_size(id) == 2) {
     const int first = clause_literal(id, 0);
@@ -584,6 +612,8 @@ void Solver::set_proof_enabled(bool enabled) {
   proof_enabled_ = enabled;
 }
 
+void Solver::set_proof_timing(bool enabled) { proof_timing_ = enabled; }
+
 void Solver::enable_lrup() {
   if (input_clause_count_ != 0 || !clauses_.empty() || !native_at_most_one_constraints_.empty() ||
       proof_enabled_)
@@ -594,6 +624,7 @@ void Solver::enable_lrup() {
 Solver::ProofRef Solver::record_lrup(const std::vector<int>& lemma,
                                     const std::vector<int>& falsified, ProofRef conflict,
                                     bool learned) {
+  const ElapsedTimer timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
   lrup_seen_.resize(assignments_.size());
   if (++lrup_stamp_ == 0) {
     std::fill(lrup_seen_.begin(), lrup_seen_.end(), 0);
@@ -641,6 +672,7 @@ Solver::ProofRef Solver::record_lrup(const std::vector<int>& lemma,
 void Solver::record_lrup_conflict(int clause, const std::vector<int>& assumptions) {
   std::vector<int> exclusion = assumptions;
   if (!normalize_clause(exclusion)) {
+    const ElapsedTimer timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
     // The exclusion is tautological. Its negation contradicts itself
     // before any hint is needed.
     exclusion.clear();
@@ -661,12 +693,14 @@ void Solver::record_lrup_conflict(int clause, const std::vector<int>& assumption
   if (core.empty()) {
     consistent_ = false;
   } else if (exclusion != core) {
+    const ElapsedTimer timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
     lrup_steps_.push_back({std::move(exclusion), {proved}, 0});
     ++lrup_additions_;
   }
 }
 
 void Solver::record_lrup_deletion(int clause) {
+  const ElapsedTimer timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
   lrup_steps_.push_back({{}, {}, lrup_refs_[clause]});
 }
 
@@ -1145,6 +1179,7 @@ void Solver::reduce_database() {
     // Log the deletion so a DRUP checker drops the clause too; the checker
     // otherwise propagates over every lemma ever learned.
     if (proof_enabled_) {
+      const ElapsedTimer timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
       proof_steps_.push_back({copy_clause_literals(candidates[i].clause), true});
       ++proof_deletions_;
     }
@@ -1447,11 +1482,14 @@ void Solver::collect_assumption_core_from_clause(int clause) {
 }
 
 Result Solver::solve(const std::vector<int>& assumptions) {
+  const ElapsedTimer search_timing(proof_timing_ ? &stats_.search_ns : nullptr,
+                                  proof_timing_ ? &stats_.proof_record_ns : nullptr);
   for (int literal : assumptions)
     if (literal < -kMaxVariable || literal > kMaxVariable)
       throw std::invalid_argument("assumption exceeds the supported watch index range");
   const Result result = solve_internal(assumptions);
   if (result != Result::Unsat || !proof_enabled_) return result;
+  const ElapsedTimer proof_timing(proof_timing_ ? &stats_.proof_record_ns : nullptr);
   // Log what this UNSAT proves. Every UNSAT path in solve_internal ends in a
   // conflict found by propagating the assumptions over the clauses and the
   // remaining learned clauses, so the negated assumptions

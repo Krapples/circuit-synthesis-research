@@ -104,6 +104,7 @@ struct AigOptions {
   bool produce_proof = false;
   bool lrup_proof = false;  // Requires produce_proof.
   bool retain_cube_lrup = false;  // Keep the checked package for export.
+  bool proof_timing = false;  // Measure hot proof-recording code.
   bool verify_worker_proofs = false;  // Check an UNSAT claim before accepting it from a worker.
   // Optional textual mathematical certificate. Minimum search checks it
   // against the target before relying on its floor.
@@ -199,6 +200,7 @@ struct AigBudgetResult {
   double worker_check_max_seconds = 0.0;  // Largest per-worker sum.
   double cube_coverage_check_seconds = 0.0;
   double cube_assembly_seconds = 0.0;
+  double proof_format_seconds = 0.0;
   std::size_t covered_cubes = 0;
   std::shared_ptr<const CubeLrupCertificate> cube_lrup;
   bool light_attempted = false;

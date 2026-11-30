@@ -106,7 +106,7 @@ void print_usage() {
          "[--preallocate-simulation-vars|--dynamic-simulation-vars] "
          "[--clause-order original|short-first|long-first|lexicographic] "
          "[--initial-variable-order creation|reverse|role] [--initial-polarity positive|negative] "
-         "[--reduce lbd|size|scope|tiered-lbd] [--reduce-interval N] [--reduce-increment N] [--restart geometric|luby|dynamic-lbd] [--proof-prefix PATH | --lrup-prefix PATH] "
+         "[--reduce lbd|size|scope|tiered-lbd] [--reduce-interval N] [--reduce-increment N] [--restart geometric|luby|dynamic-lbd] [--proof-prefix PATH | --lrup-prefix PATH] [--proof-timing] [--check-joined-drup] "
          "[--synthesis-branching]\n"
       << "truth-table bit t is the target value at assignment row t; input i is bit i of t.\n"
       << "--start must be a proved lower bound for nontrivial functions. The search is minimum-only.\n";
@@ -147,6 +147,7 @@ int main(int argc, char** argv) {
     // --auto with proofs: a budget counts as decided only once its certificate checks.
     bool check_proofs = false;
     bool cube_lrup = false;
+    bool check_joined_drup = false;
     std::string trace_cnf_prefix;
     synsat::AigOptions options;
 
@@ -409,6 +410,12 @@ int main(int argc, char** argv) {
       } else if (arg == "--check-proofs") {
         check_proofs = true;
         options.produce_proof = true;
+      } else if (arg == "--check-joined-drup") {
+        check_joined_drup = true;
+        check_proofs = true;
+        options.produce_proof = true;
+      } else if (arg == "--proof-timing") {
+        options.proof_timing = true;
       } else if (arg == "--monotone") {
         options.monotone = true;
       } else {
@@ -476,7 +483,9 @@ int main(int argc, char** argv) {
       options.retain_cube_lrup = options.cube_workers > 0 && !lrup_prefix.empty();
     }
     if (auto_mode && options.produce_proof) check_proofs = true;
-    options.verify_worker_proofs = check_proofs;
+    if (check_joined_drup && (options.lrup_proof || options.cube_workers <= 0 || auto_mode))
+      throw std::invalid_argument("--check-joined-drup requires fixed DRUP cube splitting");
+    options.verify_worker_proofs = check_proofs && !check_joined_drup;
     // A fence run refutes each fenced CNF separately and has no combined proof.
     if (!bound_only && fence_topology && options.produce_proof)
       throw std::invalid_argument("--fence-topology does not produce budget certificates; drop the proof options");
@@ -702,6 +711,11 @@ int main(int argc, char** argv) {
         std::cout << ",\"cube_assembly_seconds\":" << budget.cube_assembly_seconds;
       if (proof_output_seconds > 0.0)
         std::cout << ",\"proof_output_seconds\":" << proof_output_seconds;
+      if (options.proof_timing) {
+        std::cout << ",\"solver_search_sum_seconds\":" << static_cast<double>(budget.stats.search_ns) * 1e-9
+                  << ",\"proof_record_sum_seconds\":" << static_cast<double>(budget.stats.proof_record_ns) * 1e-9
+                  << ",\"proof_format_seconds\":" << budget.proof_format_seconds;
+      }
       if (budget.cube_lrup)
         std::cout << ",\"proof_cube_lrup\":\"" << json_escape(proof_path) << "\"";
       if (!cnf_path.empty()) {
