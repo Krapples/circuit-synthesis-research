@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <limits>
 #include <map>
-#include <set>
 #include <stdexcept>
 
 namespace synsat {
@@ -143,19 +142,54 @@ MultiWitness construct(int inputs, const std::vector<MultiTarget>& targets, Mult
   return best;
 }
 
-int distinct_output_bound(int inputs, const std::vector<MultiTarget>& targets, MultiBasis basis) {
+int output_lower_bound(int inputs, const std::vector<MultiTarget>& targets, MultiBasis basis) {
   const Table full = table_mask(inputs);
+  const bool free_complement = basis == MultiBasis::FreeComplement;
   const auto canonical = [=](Table table) {
-    return basis == MultiBasis::FreeComplement ? std::min(table, table ^ full) : table;
+    return free_complement ? std::min(table, table ^ full) : table;
   };
-  std::set<Table> free{canonical(0), canonical(full)};
-  for (int i = 0; i < inputs; ++i) free.insert(canonical(input_table(inputs, i)));
-  std::set<Table> required;
-  for (const auto& target : targets) {
-    const auto table = canonical(target.truth);
-    if (target.care == full && !free.count(table)) required.insert(table);
+  std::vector<Table> primary;
+  for (int i = 0; i < inputs; ++i) primary.push_back(input_table(inputs, i));
+  std::vector<Table> available{0, full};
+  for (Table table : primary) {
+    available.push_back(table);
+    if (free_complement) available.push_back(table ^ full);
   }
-  return static_cast<int>(required.size());
+  std::map<Table, MultiTarget> complete;
+  std::vector<MultiTarget> partial;
+  int support_bound = 0;
+  for (const auto& target : targets) {
+    int support = 0;
+    for (int i = 0; i < inputs; ++i) {
+      const int stride = 1 << i;
+      const Table differs = target.truth ^ (target.truth >> stride);
+      const Table both_cared = target.care & (target.care >> stride);
+      if (differs & both_cared & ~primary[i]) ++support;
+    }
+    // The rooted output cone has at most one more distinct input than binary
+    // gates, even when edges share subexpressions or pass through unary gates.
+    support_bound = std::max(support_bound, support - 1);
+    if (std::any_of(available.begin(), available.end(), [&](Table table) {
+          return ((table ^ target.truth) & target.care) == 0;
+        })) continue;
+    if (target.care == full) complete.try_emplace(canonical(target.truth), target);
+    else partial.push_back(target);
+  }
+  const auto incompatible = [=](const MultiTarget& a, const MultiTarget& b) {
+    const Table common_care = a.care & b.care;
+    const Table different = (a.truth ^ b.truth) & common_care;
+    return different != 0 && (!free_complement || different != common_care);
+  };
+  // Distinct canonical complete targets are an incompatibility clique.
+  // Add partial targets only when neither phase of any existing clique
+  // member can use the same wire on their overlapping care rows.
+  std::vector<MultiTarget> clique;
+  for (const auto& entry : complete) clique.push_back(entry.second);
+  for (const auto& target : partial)
+    if (std::all_of(clique.begin(), clique.end(), [&](const MultiTarget& existing) {
+          return incompatible(target, existing);
+        })) clique.push_back(target);
+  return std::max(support_bound, static_cast<int>(clique.size()));
 }
 
 class Encoding {
@@ -310,7 +344,7 @@ MultiSynthesisResult synthesize_multi(int inputs, const std::vector<MultiTarget>
   MultiWitness upper = construct(inputs, targets, basis);
   if (!verify_multi(inputs, targets, basis, upper))
     throw std::logic_error("joint constructive witness failed simulation");
-  result.lower_bound = distinct_output_bound(inputs, targets, basis);
+  result.lower_bound = output_lower_bound(inputs, targets, basis);
   for (int budget = result.lower_bound; budget <= max_gates; ++budget) {
     if (static_cast<std::size_t>(budget) == upper.gates.size()) {
       result.status = Result::Sat;
