@@ -1,8 +1,10 @@
 #include "drup_check.hpp"
+#include "synsat.hpp"
 
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
+#include <set>
 #include <stdexcept>
 #include <unordered_map>
 
@@ -228,42 +230,79 @@ std::vector<std::vector<int>> read_dimacs(const std::string& text) {
   return clauses;
 }
 
-DrupCheckResult check_drup(const std::vector<std::vector<int>>& cnf, const std::string& proof) {
-  RupChecker checker;
-  for (const auto& clause : cnf) checker.add(clause);
+namespace {
+
+class DrupReplay {
+public:
+  explicit DrupReplay(const std::vector<std::vector<int>>& cnf) {
+    for (const auto& clause : cnf) checker_.add(clause);
+    result.ok = true;
+  }
+
+  bool step(const std::vector<int>& clause, bool deletion) {
+    if (!result.ok) return false;
+    if (deletion) {
+      if (checker_.remove(clause)) ++result.deletions;
+      return false;
+    }
+    ++result.lemmas;
+    if (!(clause.empty() ? checker_.root_conflict() : checker_.implied(clause))) {
+      result.ok = false;
+      result.failed_lemma = result.lemmas;
+      result.message = clause.empty() ? "empty clause is not RUP" : "lemma is not RUP";
+      return false;
+    }
+    if (clause.empty()) result.refuted = true;
+    else checker_.add(clause);
+    return true;
+  }
+
   DrupCheckResult result;
-  result.ok = true;
+
+private:
+  RupChecker checker_;
+};
+
+}  // namespace
+
+DrupCheckResult check_drup(const std::vector<std::vector<int>>& cnf, const std::string& proof) {
+  DrupReplay replay(cnf);
   try {
     parse_clauses(proof, [&](const std::vector<int>& clause, bool deletion) {
-      if (!result.ok) return;
-      if (deletion) {
-        if (checker.remove(clause)) ++result.deletions;
-        return;
-      }
-      ++result.lemmas;
-      if (clause.empty()) {
-        if (checker.root_conflict()) {
-          result.refuted = true;
-        } else {
-          result.ok = false;
-          result.failed_lemma = result.lemmas;
-          result.message = "empty clause is not RUP";
-        }
-        return;
-      }
-      if (!checker.implied(clause)) {
-        result.ok = false;
-        result.failed_lemma = result.lemmas;
-        result.message = "lemma is not RUP";
-        return;
-      }
-      checker.add(clause);
+      replay.step(clause, deletion);
     });
   } catch (const std::exception& error) {
-    result.ok = false;
-    result.message = error.what();
+    replay.result.ok = false;
+    replay.result.message = error.what();
   }
-  return result;
+  return replay.result;
+}
+
+DrupCheckResult check_drup_steps(const std::vector<std::vector<int>>& cnf,
+                                const std::vector<DrupStep>& steps,
+                                const std::vector<std::vector<int>>& required_clauses) {
+  std::set<std::vector<int>> missing;
+  std::set<std::size_t> required_widths;
+  for (auto clause : required_clauses) {
+    RupChecker::normalize(clause);
+    required_widths.insert(clause.size());
+    missing.insert(std::move(clause));
+  }
+  DrupReplay replay(cnf);
+  for (const auto& step : steps) {
+    if (replay.step(step.literals, step.deletion) && !missing.empty() &&
+        required_widths.count(step.literals.size())) {
+      auto clause = step.literals;
+      RupChecker::normalize(clause);
+      missing.erase(clause);
+    }
+    if (!replay.result.ok) break;
+  }
+  if (replay.result.ok && !replay.result.refuted && !missing.empty()) {
+    replay.result.ok = false;
+    replay.result.message = "proof is missing a required cube exclusion";
+  }
+  return replay.result;
 }
 
 }  // namespace synsat

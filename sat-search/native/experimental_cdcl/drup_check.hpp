@@ -6,6 +6,8 @@
 
 namespace synsat {
 
+struct DrupStep;
+
 // Forward DRUP checker, independent of the solver (it shares no code with
 // synsat.cpp). Every lemma must be RUP with respect to the input clauses and
 // the lemmas before it: assigning its negation and running unit propagation
@@ -27,6 +29,13 @@ struct DrupCheckResult {
 };
 
 DrupCheckResult check_drup(const std::vector<std::vector<int>>& cnf, const std::string& proof);
+
+// Checks a worker's in-memory proof log with duplicate-free additions.
+// Unless it refutes the base CNF, every required clause must appear among
+// its verified additions.
+DrupCheckResult check_drup_steps(const std::vector<std::vector<int>>& cnf,
+                                const std::vector<DrupStep>& steps,
+                                const std::vector<std::vector<int>>& required_clauses);
 
 // Reads a DIMACS CNF ("p cnf" header and "c" comments allowed).
 std::vector<std::vector<int>> read_dimacs(const std::string& text);

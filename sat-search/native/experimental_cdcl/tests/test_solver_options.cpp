@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <iostream>
 #include <limits>
 #include <random>
 #include <sstream>
@@ -26,7 +27,7 @@ static bool same_set(std::vector<int> left, std::vector<int> right) {
   return left == right;
 }
 
-int main() {
+int main() try {
   {
     // Learn after the initial input, then add clauses that simplify against
     // the learned root unit. Input IDs must still match the final CNF order.
@@ -80,6 +81,20 @@ int main() {
             "stale watches must ignore both deleted clauses and an absent key");
   }
   {
+    const std::vector<std::vector<int>> cnf{{1, 2}, {1, -2}};
+    const std::vector<synsat::DrupStep> checked{{{1}, false}};
+    require(synsat::check_drup_steps(cnf, checked, {{1}}).ok,
+            "worker proof must check its cube exclusion");
+    require(!synsat::check_drup_steps(cnf, checked, {{1}, {2}}).ok,
+            "valid lemmas alone must not certify a missing cube");
+    require(!synsat::check_drup_steps(cnf, {{{2}, false}}, {{2}}).ok,
+            "an exclusion must be RUP before it counts");
+    require(!synsat::check_drup_steps(cnf, {{{1}, true}}, {{1}}).ok,
+            "a deletion must not count as a cube exclusion");
+    require(synsat::check_drup_steps({{1}, {-1}}, {{{}, false}}, {{2}}).ok,
+            "a checked empty clause must cover every cube");
+  }
+  {
     Solver solver;
     solver.set_proof_enabled(true);
     bool rejected = false;
@@ -103,6 +118,7 @@ int main() {
       truth[row] = (row ^ (row >> 1) ^ (row >> 2)) & 1;
     synsat::AigOptions options;
     options.produce_proof = true;
+    options.verify_worker_proofs = true;
     options.cegar = false;
     options.cube_workers = 0;
     const auto full = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
@@ -113,6 +129,8 @@ int main() {
     require(merged.status == synsat::AigStatus::Unsat, "cube split must refute XOR3 at five gates");
     require(merged.cnf == full.cnf && merged.variables == full.variables,
             "all-row cube workers should export a single copy of the full CNF");
+    require(merged.worker_certificates_checked == 315,
+            "each fresh cube solver must check its own proof");
     const auto check = synsat::check_drup(merged.cnf, merged.drup);
     require(check.ok && check.refuted, "shared-row cube proof should check");
     options.cegar = true;
@@ -121,8 +139,18 @@ int main() {
     options.clause_insertion_order = synsat::ClauseInsertionOrder::Lexicographic;
     const auto dynamic = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
     require(dynamic.status == synsat::AigStatus::Unsat, "dynamic cube split must refute XOR3");
+    require(dynamic.worker_certificates_checked > 0 &&
+                dynamic.worker_certificates_checked <= options.cube_workers,
+            "each reused solver should check one log for all its exclusions");
     const auto dynamic_check = synsat::check_drup(dynamic.cnf, dynamic.drup);
     require(dynamic_check.ok && dynamic_check.refuted, "dynamic shared-row cube proof should check");
+    options.cube_workers = 0;
+    options.portfolio_workers = 3;
+    options.lrup_proof = true;
+    const auto portfolio = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
+    require(portfolio.status == synsat::AigStatus::Unsat &&
+                portfolio.worker_certificates_checked == 1 && portfolio.proof_check_seconds >= 0.0,
+            "the portfolio's winning proof should be checked before the result is returned");
   }
   {
     Solver solver;
@@ -253,4 +281,7 @@ int main() {
       }
     }
   }
+} catch (const std::exception& error) {
+  std::cerr << error.what() << '\n';
+  return 1;
 }

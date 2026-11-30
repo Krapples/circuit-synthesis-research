@@ -457,6 +457,8 @@ int main(int argc, char** argv) {
         throw std::invalid_argument("--lrup-prefix currently requires a fixed profile without cubes");
       proof_prefix = lrup_prefix;
     }
+    if (auto_mode && options.produce_proof) check_proofs = true;
+    options.verify_worker_proofs = check_proofs;
     // A fence run refutes each fenced CNF separately and has no combined proof.
     if (!bound_only && fence_topology && options.produce_proof)
       throw std::invalid_argument("--fence-topology does not produce budget certificates; drop the proof options");
@@ -529,9 +531,8 @@ int main(int argc, char** argv) {
         proof.close();
         if (!proof) throw std::runtime_error("cannot finish proof output: " + proof_path);
       }
-      bool checked = false;
-      double check_seconds = 0.0;
-      if (check_proofs && budget.status == synsat::AigStatus::Unsat) {
+      double check_seconds = budget.proof_check_seconds;
+      if (check_proofs && budget.status == synsat::AigStatus::Unsat && check_seconds < 0.0) {
         const auto check_begin = std::chrono::steady_clock::now();
         if (options.lrup_proof) {
           std::istringstream proof(budget.lrup);
@@ -549,7 +550,6 @@ int main(int argc, char** argv) {
         }
         check_seconds = std::chrono::duration<double>(
             std::chrono::steady_clock::now() - check_begin).count();
-        checked = true;
       }
 
       if (!trace_cnf_prefix.empty()) {
@@ -642,8 +642,10 @@ int main(int argc, char** argv) {
         std::cout << ",\"cnf_trace_prefix\":\""
                   << json_escape(trace_cnf_prefix + ".k" + std::to_string(budget.budget))
                   << "\"";
-      if (checked)
+      if (check_seconds >= 0.0)
         std::cout << ",\"proof_checked\":true,\"proof_check_seconds\":" << check_seconds;
+      if (budget.worker_certificates_checked > 0)
+        std::cout << ",\"worker_certificates_checked\":" << budget.worker_certificates_checked;
       if (!cnf_path.empty()) {
         std::cout << ",\"proof_cnf\":\"" << json_escape(cnf_path)
                   << (options.lrup_proof ? "\",\"proof_lrat\":\"" : "\",\"proof_drup\":\"")
@@ -661,7 +663,6 @@ int main(int argc, char** argv) {
         throw std::invalid_argument("--auto does not combine with --fence-topology or --trace-cnf");
       // Proof mode checks each DRUP refutation above the certified floor and
       // simulates SAT witnesses on the full table.
-      if (options.produce_proof) check_proofs = true;
       struct Candidate {
         std::string name;
         synsat::AigOptions options;

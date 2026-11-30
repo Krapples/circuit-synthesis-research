@@ -1,6 +1,8 @@
 #include "synthesis.hpp"
 #include "complexity_bounds.hpp"
 #include "constructive.hpp"
+#include "drup_check.hpp"
+#include "lrup_check.hpp"
 #include "math_certificate.hpp"
 
 #include <algorithm>
@@ -1833,6 +1835,25 @@ bool matches_zero_gate(int n, const std::vector<std::uint8_t>& truth,
 
 void merge_stats(Stats& a, const Stats& b);
 
+void verify_portfolio_refutation(AigBudgetResult& result, bool use_lrup) {
+  const auto begin = std::chrono::steady_clock::now();
+  if (use_lrup) {
+    std::istringstream proof(result.lrup);
+    const auto check = check_lrup(result.cnf, proof);
+    if (!check.ok || !check.refuted)
+      throw std::runtime_error("portfolio LRUP proof failed at line " +
+                               std::to_string(check.failed_line) + ": " + check.message);
+  } else {
+    const auto check = check_drup(result.cnf, result.drup);
+    if (!check.ok || !check.refuted)
+      throw std::runtime_error("portfolio DRUP proof failed at lemma " +
+                               std::to_string(check.failed_lemma) + ": " + check.message);
+  }
+  result.worker_certificates_checked = 1;
+  result.proof_check_seconds =
+      std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count();
+}
+
 // Seed portfolio for one budget. Every worker runs the complete, sound search
 // with its own CEGAR row seed, so whichever worker first returns SAT or UNSAT
 // gives a valid verdict; the others are interrupted. Worker 0 keeps the base
@@ -1878,6 +1899,8 @@ AigBudgetResult solve_budget_portfolio(
         }
         Registration registration{mutex, live, &encoding};
         AigBudgetResult result = encoding.run(seed_rows);
+        if (own.verify_worker_proofs && result.status == AigStatus::Unsat)
+          verify_portfolio_refutation(result, own.lrup_proof);
         std::lock_guard<std::mutex> lock(mutex);
         if (result.status != AigStatus::Unknown && winner < 0) {
           winner = worker;
@@ -2081,14 +2104,24 @@ AigBudgetResult solve_budget_cubes(
         // Solver stats are cumulative per encoding: merge the last snapshot
         // once, when the encoding is retired.
         Stats latest{};
+        std::vector<std::vector<int>> required_exclusions;
         const auto retire = [&]() {
           if (!encoding) return;
           CubeCertificatePart part;
           if (own.produce_proof)
             part = encoding->take_certificate();
+          const bool needs_check = !required_exclusions.empty();
+          if (needs_check) {
+            const auto check = check_drup_steps(part.cnf, part.proof, required_exclusions);
+            if (!check.ok)
+              throw std::runtime_error("cube worker DRUP proof failed at lemma " +
+                                       std::to_string(check.failed_lemma) + ": " + check.message);
+            required_exclusions.clear();
+          }
           std::lock_guard<std::mutex> lock(mutex);
           merge_stats(merged.stats, latest);
           latest = Stats{};
+          if (needs_check) ++merged.worker_certificates_checked;
           if (own.produce_proof) certificate_parts.push_back(std::move(part));
         };
         while (true) {
@@ -2113,6 +2146,16 @@ AigBudgetResult solve_budget_cubes(
           encoding->restrict_to_cube(depth, cube);
           AigBudgetResult result = encoding->run(seed_rows);
           latest = result.stats;
+          if (own.verify_worker_proofs && result.status == AigStatus::Unsat) {
+            // Reconstruct the expected exclusion from the scheduler's cube
+            // number, without consulting the encoding's active assumptions.
+            auto& exclusion = required_exclusions.emplace_back();
+            for (const auto& group : selectors) {
+              const int width = static_cast<int>(group.size());
+              exclusion.push_back(-group[static_cast<std::size_t>(cube % width)]);
+              cube /= width;
+            }
+          }
           std::lock_guard<std::mutex> lock(mutex);
           merged.rows_added = std::max(merged.rows_added, result.rows_added);
           merged.rows_reused = std::max(merged.rows_reused, result.rows_reused);
@@ -2158,6 +2201,8 @@ AigBudgetResult solve_budget_internal(
   }
   if (options.lrup_proof && (!options.produce_proof || options.cube_workers > 0))
     throw std::invalid_argument("LRUP requires proof mode without cube splitting");
+  if (options.verify_worker_proofs && !options.produce_proof)
+    throw std::invalid_argument("worker proof checks require proof generation");
   // The cube split and the seed portfolio produce proofs (the cube split joins
   // its threads' refutations, the portfolio keeps the winner's) but not the
   // CEGAR CNF trace, so the automatic cube default steps aside for that. It also

@@ -100,6 +100,7 @@ struct AigOptions {
 
   bool produce_proof = false;
   bool lrup_proof = false;  // Requires produce_proof and an assumption-free budget.
+  bool verify_worker_proofs = false;  // Check an UNSAT claim before accepting it from a worker.
   // Optional textual mathematical certificate. Minimum search checks it
   // against the target before relying on its floor.
   std::string math_certificate;
@@ -188,6 +189,8 @@ struct AigBudgetResult {
   std::vector<int> counterexample_rows;
   std::string drup;
   std::string lrup;
+  int worker_certificates_checked = 0;
+  double proof_check_seconds = -1.0;  // Set when a worker checked the returned artifact.
   bool light_attempted = false;
   bool light_fallback = false;
   double light_seconds = 0.0;
