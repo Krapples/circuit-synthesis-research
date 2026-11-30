@@ -63,13 +63,13 @@ public:
     const auto found = by_key_.find(key(clause));
     if (found == by_key_.end()) return false;
     std::vector<int>& ids = found->second;
-    while (!ids.empty() && deleted_[static_cast<std::size_t>(ids.back())]) ids.pop_back();
-    if (ids.empty()) {
-      by_key_.erase(found);
-      return false;
-    }
-    deleted_[static_cast<std::size_t>(ids.back())] = 1;  // watches drop it lazily
+    const auto id = static_cast<std::size_t>(ids.back());
     ids.pop_back();
+    if (ids.empty()) by_key_.erase(found);
+    // Keep the numeric slot for stale watch IDs. Propagation checks this
+    // flag before touching the clause, so its literal allocation can go now.
+    deleted_[id] = 1;
+    std::vector<int>{}.swap(clauses_[id]);
     return true;
   }
 

@@ -26,6 +26,15 @@ static bool same_set(std::vector<int> left, std::vector<int> right) {
 
 int main() {
   {
+    const std::vector<std::vector<int>> cnf{{1, 2}, {1, 2}, {1, -2}, {-1, 3}, {-1, -3}};
+    const auto proof = synsat::check_drup(cnf, "d 2 1 0\n1 0\n0\n");
+    require(proof.ok && proof.refuted && proof.deletions == 1,
+            "deleting one duplicate must keep the other live");
+    const auto rejected = synsat::check_drup(cnf, "d 2 1 0\nd 1 2 0\nd 1 2 0\n1 0\n0\n");
+    require(!rejected.ok && rejected.deletions == 2 && rejected.failed_lemma == 1,
+            "stale watches must ignore both deleted clauses and an absent key");
+  }
+  {
     Solver solver;
     solver.set_proof_enabled(true);
     bool rejected = false;
