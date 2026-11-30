@@ -29,6 +29,43 @@ static bool same_set(std::vector<int> left, std::vector<int> right) {
 
 int main() try {
   {
+    const std::vector<std::vector<int>> cnf{{-1, 2}, {-1, -2}, {4}};
+    Solver solver;
+    solver.enable_lrup();
+    for (const auto& clause : cnf) solver.add_clause(clause);
+    require(solver.solve({1, -2, 9}) == Result::Unsat,
+            "conflict before the full assumption tuple should refute that tuple");
+    require(solver.solve({-1}) == Result::Sat, "assumption conflict must preserve SAT at the root");
+    require(solver.solve({-4, 0, -4}) == Result::Unsat,
+            "a root implication should refute the opposite assumption");
+    require(solver.solve({-1, 7, -7}) == Result::Unsat,
+            "opposite assumptions should refute their tuple");
+    std::ostringstream output;
+    solver.write_lrup(output);
+    std::istringstream proof(output.str());
+    const auto check = synsat::check_lrup(cnf, proof, {{-1, 2, -9}, {4}, {1, -7, 7}});
+    require(check.ok && !check.refuted, "the checked exclusions should leave the base CNF SAT");
+    std::istringstream missing(output.str());
+    require(!synsat::check_lrup(cnf, missing, {{-4}}).ok,
+            "a checked LRUP log must contain the requested exclusion");
+  }
+  {
+    // Unit propagation on the assumption succeeds until search learns a clause.
+    const std::vector<std::vector<int>> cnf{
+        {-1, 2, 3}, {-1, 2, -3}, {-1, -2, 3}, {-1, -2, -3}};
+    Solver solver;
+    solver.enable_lrup();
+    for (const auto& clause : cnf) solver.add_clause(clause);
+    require(solver.solve({1}) == Result::Unsat && solver.stats().learned > 0,
+            "LRUP should record learning during an assumption solve");
+    std::ostringstream output;
+    solver.write_lrup(output);
+    std::istringstream proof(output.str());
+    require(synsat::check_lrup(cnf, proof, {{-1}}).ok,
+            "the learned proof must exclude the assumption from the base formula");
+    require(solver.solve({-1}) == Result::Sat, "learned clauses must remain valid across cubes");
+  }
+  {
     // Learn after the initial input, then add clauses that simplify against
     // the learned root unit. Input IDs must still match the final CNF order.
     const std::vector<std::vector<int>> cnf{{-1, 2}, {-1, -2}, {3, -3}, {1, 4, 4}, {-4}, {5}};

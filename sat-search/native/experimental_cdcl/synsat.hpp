@@ -97,7 +97,8 @@ public:
   void set_blocking_literals(bool enabled);
   void set_clause_minimization(bool enabled);
   void set_proof_enabled(bool enabled);
-  // Enable before adding clauses. LRUP currently supports assumption-free CNF solves.
+  // Enable before adding clauses. An assumption refutation concludes with the
+  // clause excluding that assumption tuple, or the empty clause at the root.
   void enable_lrup();
   void write_lrup(std::ostream& output) const;
   void set_initial_variable_order(InitialVariableOrder order);
@@ -170,7 +171,7 @@ private:
   };
   ProofRef record_lrup(const std::vector<int>& lemma, const std::vector<int>& falsified,
                        ProofRef conflict, bool learned = false);
-  void record_lrup_conflict(int clause);
+  void record_lrup_conflict(int clause, const std::vector<int>& assumptions = {});
   void record_lrup_deletion(int clause);
   int attach_clause(const std::vector<int>& literals, bool learned, int lbd,
                     bool attach_watches = true, ProofRef proof_ref = 0);

@@ -16,7 +16,10 @@ struct LrupCheckResult {
   std::string message;
 };
 
-// Checks the ordered positive-hint subset of ASCII LRAT.
-LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istream& proof);
+// Checks the ordered positive-hint subset of ASCII LRAT. A checked empty
+// clause covers all requirements. Otherwise each required clause must occur
+// among the checked additions, up to literal order and duplicates.
+LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istream& proof,
+                          const std::vector<std::vector<int>>& required = {});
 
 }  // namespace synsat

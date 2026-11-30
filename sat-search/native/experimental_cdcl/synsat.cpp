@@ -638,8 +638,32 @@ Solver::ProofRef Solver::record_lrup(const std::vector<int>& lemma,
   return -++lrup_additions_;
 }
 
-void Solver::record_lrup_conflict(int clause) {
-  record_lrup({}, copy_clause_literals(clause), lrup_refs_[clause]);
+void Solver::record_lrup_conflict(int clause, const std::vector<int>& assumptions) {
+  std::vector<int> exclusion = assumptions;
+  if (!normalize_clause(exclusion)) {
+    // The exclusion is tautological. Its negation contradicts itself
+    // before any hint is needed.
+    exclusion.clear();
+    for (int literal : assumptions)
+      if (literal != 0) exclusion.push_back(-literal);
+    lrup_steps_.push_back({std::move(exclusion), {}, 0});
+    ++lrup_additions_;
+    return;
+  }
+  for (int& literal : exclusion) literal = -literal;
+  if (clause < 0) throw std::logic_error("LRUP assumption conflict has no reason");
+  auto core = assumptions.empty() ? std::vector<int>{} : assumption_core_;
+  if (!normalize_clause(core)) throw std::logic_error("inconsistent LRUP assumption core");
+  for (int& literal : core) literal = -literal;
+  // A solve can stop before processing all assumptions. Prove the core
+  // against the actual trail, then weaken it to the requested exclusion.
+  const ProofRef proved = record_lrup(core, copy_clause_literals(clause), lrup_refs_[clause]);
+  if (core.empty()) {
+    consistent_ = false;
+  } else if (exclusion != core) {
+    lrup_steps_.push_back({std::move(exclusion), {proved}, 0});
+    ++lrup_additions_;
+  }
 }
 
 void Solver::record_lrup_deletion(int clause) {
@@ -1423,8 +1447,6 @@ void Solver::collect_assumption_core_from_clause(int clause) {
 }
 
 Result Solver::solve(const std::vector<int>& assumptions) {
-  if (lrup_enabled_ && !assumptions.empty())
-    throw std::invalid_argument("LRUP requires assumption-free CNF solves");
   for (int literal : assumptions)
     if (literal < -kMaxVariable || literal > kMaxVariable)
       throw std::invalid_argument("assumption exceeds the supported watch index range");
@@ -1469,6 +1491,7 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
   // are consequences of the clauses alone, so they hold at level 0.
   for (const auto& unit : pending_root_units_) {
     if (fast_value(unit.first) < 0) {
+      if (lrup_enabled_) record_lrup_conflict(unit.second);
       consistent_ = false;
       last_call_unsat_ = true;
       last_result_ = static_cast<int>(Result::Unsat);
@@ -1500,6 +1523,9 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
       std::vector<std::uint8_t> seen(static_cast<std::size_t>(variable_count_), 0);
       collect_assumption_core_from_variable(abs_literal(literal) - 1, seen);
       assumption_core_.push_back(literal);
+      // The reason forces -literal. Under the attempted assumption that
+      // clause is false, once its other literals have been propagated.
+      if (lrup_enabled_) record_lrup_conflict(reasons_[abs_literal(literal) - 1], assumptions);
       cancel_until(0);
       last_call_unsat_ = true;
       last_result_ = static_cast<int>(Result::Unsat);
@@ -1511,6 +1537,7 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
     assumption_by_level_[static_cast<std::size_t>(decision_level())] = literal;
     if (!enqueue(literal, -1)) {
       assumption_core_.push_back(literal);
+      if (lrup_enabled_) record_lrup_conflict(reasons_[abs_literal(literal) - 1], assumptions);
       cancel_until(0);
       last_call_unsat_ = true;
       last_result_ = static_cast<int>(Result::Unsat);
@@ -1523,6 +1550,7 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
     }
     if (conflict >= 0) {
       collect_assumption_core_from_clause(conflict);
+      if (lrup_enabled_) record_lrup_conflict(conflict, assumptions);
       cancel_until(0);
       last_call_unsat_ = true;
       last_result_ = static_cast<int>(Result::Unsat);
@@ -1553,8 +1581,11 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
         // testing it there marked the solver inconsistent after any conflict
         // under assumptions, so every later incremental solve returned UNSAT.
         const bool root_conflict = decision_level() == 0;
-        if (lrup_enabled_) record_lrup_conflict(conflict);
         collect_assumption_core_from_clause(conflict);
+        if (lrup_enabled_) {
+          if (root_conflict) record_lrup_conflict(conflict);
+          else record_lrup_conflict(conflict, assumptions);
+        }
         cancel_until(0);
         last_call_unsat_ = true;
         last_result_ = static_cast<int>(Result::Unsat);
@@ -1576,14 +1607,20 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
         if (decision_level() > 0)
           pending_root_units_.emplace_back(clause_literal(learned_id, 0), learned_id);
         if (!enqueue(clause_literal(learned_id, 0), learned_id)) {
-          if (lrup_enabled_) record_lrup_conflict(learned_id);
+          if (lrup_enabled_) {
+            collect_assumption_core_from_clause(learned_id);
+            record_lrup_conflict(learned_id, assumptions);
+          }
           cancel_until(0);
           last_call_unsat_ = true;
           last_result_ = static_cast<int>(Result::Unsat);
           return Result::Unsat;
         }
       } else if (!enqueue(clause_literal(learned_id, 0), learned_id)) {
-        if (lrup_enabled_) record_lrup_conflict(learned_id);
+        if (lrup_enabled_) {
+          collect_assumption_core_from_clause(learned_id);
+          record_lrup_conflict(learned_id, assumptions);
+        }
         cancel_until(0);
         last_call_unsat_ = true;
         last_result_ = static_cast<int>(Result::Unsat);
@@ -1683,7 +1720,7 @@ std::string Solver::drup_lemmas() const { return format_proof(); }
 
 void Solver::write_lrup(std::ostream& output) const {
   if (!lrup_enabled_ || !last_call_unsat_ || lrup_steps_.empty() ||
-      !lrup_steps_.back().literals.empty() || lrup_steps_.back().hints.empty())
+      lrup_steps_.back().deletion != 0)
     throw std::logic_error("no complete LRUP refutation is available");
   // CEGAR can add input clauses after learning. Number all input clauses first
   // in the final DIMACS order, then number the already stable proof references.

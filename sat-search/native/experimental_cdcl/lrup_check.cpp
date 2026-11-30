@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <istream>
 #include <limits>
+#include <set>
 #include <string_view>
 #include <unordered_map>
 
@@ -46,7 +47,8 @@ void remove_duplicates(std::vector<int>& clause) {
 
 }  // namespace
 
-LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istream& proof) {
+LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istream& proof,
+                          const std::vector<std::vector<int>>& required) {
   LrupCheckResult result;
   std::size_t line_number = 0;
   const auto fail = [&](const char* message) {
@@ -64,6 +66,11 @@ LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istrea
     remove_duplicates(stored);
   }
   std::unordered_map<int, bool> values;
+  std::set<std::vector<int>> missing;
+  for (auto clause : required) {
+    remove_duplicates(clause);
+    missing.insert(std::move(clause));
+  }
   std::string line;
   while (std::getline(proof, line)) {
     ++line_number;
@@ -90,6 +97,7 @@ LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istrea
     ++result.lemmas;
     std::vector<int> lemma;
     values.clear();
+    bool conflict = false;
     while (true) {
       int literal = 0;
       if (!parse_integer(word, literal)) return fail("invalid lemma literal");
@@ -97,11 +105,10 @@ LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istrea
       if (!valid_literal(literal)) return fail("invalid lemma literal");
       const auto assignment = values.emplace(std::abs(literal), literal < 0);
       if (!assignment.second && assignment.first->second != (literal < 0))
-        return fail("tautological lemma");
+        conflict = true;
       lemma.push_back(literal);
       word = token(fields);
     }
-    bool conflict = false;
     while (true) {
       ClauseId hint = 0;
       if (!parse_integer(token(fields), hint)) return fail("expected a positive hint ID or 0");
@@ -128,10 +135,12 @@ LrupCheckResult check_lrup(const std::vector<std::vector<int>>& cnf, std::istrea
     if (lemma.empty()) result.refuted = true;
     else {
       remove_duplicates(lemma);
+      if (!missing.empty()) missing.erase(lemma);
       clauses.emplace(id, std::move(lemma));
     }
   }
   if (proof.bad() || !proof.eof()) return fail("cannot read proof");
+  if (!result.refuted && !missing.empty()) return fail("proof is missing a required exclusion");
   result.ok = true;
   if (!result.refuted) result.message = "empty clause was not derived";
   return result;
