@@ -7,11 +7,18 @@ Model: the synsat AIG model (two-input AND-type gates, free NOTs, gates counted)
 Lemma (paper proved, see AUDIT_20261129.md "One-hot elimination"):
   (a) C(M) >= C(M') for every submatrix M' (set the removed inputs to 0;
       the remaining promise rows are untouched).
-  (b) If rows r1, r2 have different patterns, C(M) >= 1 + min(C(M - r1), C(M - r2)).
-      A circuit that never reads x_r outputs the same value at (r, c) as at the
-      non-promise input with only column c set, so all unread rows share one
-      pattern; one of r1, r2 is read, and setting it to 0 removes every gate
-      reading it (its readers become wires or constants; NOTs are free).
+  (z) C(M) = 0 iff M is a zero-gate function on the promise: a constant, or
+      x_i / not x_i for one row or column input i (zero_gate below).
+  (b) If C(M) >= 1 and rows r1, r2 have different patterns, then
+      C(M) >= 1 + min(C(M - r1), C(M - r2)).
+      A minimum circuit with a gate has a gate as its output, so an input that
+      no gate reads never reaches the output. A circuit in which no gate reads
+      x_r outputs the same value at (r, c) as at the non-promise input with only
+      column c set, so all such rows share one pattern; one of r1, r2 is read by
+      a gate, and setting it to 0 removes every gate reading it (its readers
+      become wires or constants; NOTs are free).
+      The premise C(M) >= 1 is needed: f = x_r1 reads r1 with no gate at all
+      (M = [[1], [0]]: rows differ, C = 0). Without it the recursion is unsound.
   The same holds for columns, and C(M) = C(M^T).
 Bases: the read-set bound and synsat solver verdicts on small submatrices
 (solver verdicts, not certificates).
@@ -19,6 +26,7 @@ Bases: the read-set bound and synsat solver verdicts on small submatrices
 usage:
   onehot_bound.py --word W [--rows 8 --cols 8] [--base-size S] [--cap SEC] [--cli PATH]
   onehot_bound.py --selftest [--cli PATH]     # check lemma (b) on random small matrices
+  onehot_bound.py --exhaustive 3x4 [--cli PATH]  # every matrix up to 3 x 4, all submatrices
 """
 import argparse, functools, itertools, json, os, random, subprocess, sys, tempfile
 
@@ -89,6 +97,24 @@ def read_set_brute(M, rows, cols):
     return len(labels) - 1
 
 
+def zero_gate(M, rows, cols):
+    """C(M[rows][cols]) == 0: the cared function is a constant or a (complemented)
+    input on the promise. Row input x_r is 1 exactly on the points of row r."""
+    rows, cols = list(rows), list(cols)
+    vals = {M[r][c] for r in rows for c in cols}
+    if len(vals) < 2:
+        return True
+    for r0 in rows:
+        on = M[r0][cols[0]]
+        if all(M[r][c] == (on if r == r0 else 1 - on) for r in rows for c in cols):
+            return True
+    for c0 in cols:
+        on = M[rows[0]][c0]
+        if all(M[r][c] == (on if c == c0 else 1 - on) for r in rows for c in cols):
+            return True
+    return False
+
+
 def canonical(M, rows, cols):
     """Canonical key under row/column permutation and transposition (brute force)."""
     best = None
@@ -105,11 +131,17 @@ def canonical(M, rows, cols):
     return best
 
 
-def lemma_bound(M, R, C, base):
-    """L(rows, cols) = max(base, lemma (b) over distinct-pattern row/column pairs)."""
+def lemma_bound(M, R, C, base, zero_gate_guard=True):
+    """L(rows, cols) = 0 on zero-gate submatrices (z); otherwise
+    max(base, lemma (b) over distinct-pattern row/column pairs).
+    zero_gate_guard=False reproduces the old, unsound recursion (tests only)."""
     @functools.lru_cache(maxsize=None)
     def L(rows, cols):
         b = base(rows, cols)
+        if zero_gate_guard and zero_gate(M, rows, cols):
+            if b != 0:
+                raise AssertionError(f"base {b} on a zero-gate submatrix {sorted(rows)} {sorted(cols)}")
+            return 0
         for axis in (0, 1):
             items = rows if axis == 0 else cols
             pat = {x: tuple(M[x][c] for c in cols) if axis == 0 else tuple(M[r][x] for r in rows)
@@ -148,7 +180,9 @@ def selftest(cli, trials, cap):
             print("READ-SET CLOSED FORM MISMATCH", M); bad += 1
         if rs > full:
             print("READ-SET VIOLATION", M, rs, full); bad += 1
-        for axis in (0, 1):
+        if zero_gate(M, range(nr), range(nc)) != (full == 0):
+            print("ZERO-GATE MISMATCH", M, full); bad += 1
+        for axis in (0, 1) if full >= 1 else ():
             items = range(nr) if axis == 0 else range(nc)
             for x1, x2 in itertools.combinations(items, 2):
                 p1 = [M[x1][c] for c in range(nc)] if axis == 0 else [M[r][x1] for r in range(nr)]
@@ -169,6 +203,74 @@ def selftest(cli, trials, cap):
     return bad
 
 
+def exhaustive(cli, max_rows, max_cols, cap):
+    """Every 0/1 matrix with 1 <= rows <= max_rows, 1 <= cols <= max_cols (up to
+    permutation and transposition), against exact synsat minima of the matrix
+    and of every submatrix the rules touch. Checks (z), (b) with its premise,
+    the read-set bound, and the guarded recursion with the read-set base; counts
+    where the old unguarded rule and recursion overshoot the exact minimum."""
+    exact = {}
+
+    def ex(M, rows, cols):
+        key = canonical(M, list(rows), list(cols))
+        if key not in exact:
+            v, ok = run_exact(cli, M, list(rows), list(cols), cap)
+            exact[key] = v if ok else None
+        return exact[key]
+
+    stats = dict(matrices=0, timeouts=0, zero_gate=0, pairs=0, violations=0,
+                 old_rule_overshoots=0, old_recursion_overshoots=0)
+    seen = set()
+    for nr in range(1, max_rows + 1):
+        for nc in range(1, max_cols + 1):
+            for word in range(1 << (nr * nc)):
+                M = [[(word >> (nc * r + c)) & 1 for c in range(nc)] for r in range(nr)]
+                R, C = range(nr), range(nc)
+                key = canonical(M, list(R), list(C))
+                if key in seen:
+                    continue
+                seen.add(key)
+                full = ex(M, R, C)
+                stats["matrices"] += 1
+                if full is None:
+                    stats["timeouts"] += 1
+                    continue
+                zg = zero_gate(M, R, C)
+                stats["zero_gate"] += zg
+                bad = []
+                if zg != (full == 0):
+                    bad.append(("zero_gate", zg, full))
+                if read_set_bound(M, R, C) > full:
+                    bad.append(("read_set", read_set_bound(M, R, C), full))
+                for axis, items in ((0, R), (1, C)):
+                    pat = {x: tuple(M[x][c] for c in C) if axis == 0 else
+                           tuple(M[r][x] for r in R) for x in items}
+                    for x1, x2 in itertools.combinations(items, 2):
+                        if pat[x1] == pat[x2]:
+                            continue
+                        subs = [ex(M, [r for r in R if axis or r != x],
+                                   [c for c in C if not axis or c != x]) for x in (x1, x2)]
+                        if None in subs:
+                            continue
+                        stats["pairs"] += 1
+                        if full < 1 + min(subs):
+                            if full >= 1:
+                                bad.append(("rule_b", axis, x1, x2, full, subs))
+                            else:
+                                stats["old_rule_overshoots"] += 1
+                read_set = lambda rs, cs: read_set_bound(M, sorted(rs), sorted(cs))  # noqa: E731
+                guarded = lemma_bound(M, R, C, read_set)
+                if guarded > full:
+                    bad.append(("recursion", guarded, full))
+                stats["old_recursion_overshoots"] += \
+                    lemma_bound(M, R, C, read_set, zero_gate_guard=False) > full
+                if bad:
+                    stats["violations"] += len(bad)
+                    print("VIOLATION", M, bad, flush=True)
+        print(json.dumps({"through_rows": nr, "max_cols": max_cols, **stats}), flush=True)
+    return stats
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--word", type=int)
@@ -179,7 +281,11 @@ def main():
     ap.add_argument("--cli", default=os.environ.get("SYNSAT_CLI", os.path.join(HERE, "synsat_synth_cli.exe")))
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--trials", type=int, default=12)
+    ap.add_argument("--exhaustive", help="RxC: every matrix up to R rows and C columns")
     a = ap.parse_args()
+    if a.exhaustive:
+        R, C = map(int, a.exhaustive.lower().split("x"))
+        sys.exit(1 if exhaustive(a.cli, R, C, a.cap)["violations"] else 0)
     if a.selftest:
         sys.exit(1 if selftest(a.cli, a.trials, a.cap) else 0)
     M = [[(a.word >> (a.cols * r + c)) & 1 for c in range(a.cols)] for r in range(a.rows)]

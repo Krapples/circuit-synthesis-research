@@ -437,6 +437,10 @@ int main(int argc, char** argv) {
                 << ",\"proof_checked_bounds_enabled\":" << (synsat::proof_checked_bounds_enabled() ? "true" : "false") << "}\n";
       return 0;
     }
+    // A fence run refutes each fenced CNF separately; no budget-level
+    // certificate combines them, so proofs and fences do not mix.
+    if (fence_topology && options.produce_proof)
+      throw std::invalid_argument("--fence-topology does not produce budget certificates; drop the proof options");
     if (construct_only) {
       if(fence_topology || !proof_prefix.empty()) throw std::invalid_argument("construct-only cannot generate fence or UNSAT proofs");
       int lower=synsat::circuit_lower_bound(n,truth,care,options.trust_archived_bounds);

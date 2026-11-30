@@ -1,0 +1,14 @@
+{"f": "0x0", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "0x1", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "0x3", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "0x6", "exact": 4, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 4}
+{"f": "0x7", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "0xf", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "0x16", "exact": 6, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 4}
+{"f": "0x17", "exact": 4, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "0x18", "exact": 5, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "0x19", "exact": 4, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 4}
+{"f": "0x1b", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "0x1e", "exact": 4, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 4}
+{"f": "0x3c", "exact": 3, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "0x69", "exact": 6, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 4}

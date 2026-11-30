@@ -31,6 +31,7 @@ int main(int argc, char** argv) {
     std::cout << "{\"ok\":" << (result.ok ? "true" : "false")
               << ",\"refuted\":" << (result.refuted ? "true" : "false")
               << ",\"clauses\":" << cnf.size() << ",\"lemmas\":" << result.lemmas
+              << ",\"deletions\":" << result.deletions
               << ",\"failed_lemma\":" << result.failed_lemma << ",\"seconds\":" << seconds
               << ",\"message\":\"" << result.message << "\"}\n";
     return result.ok && result.refuted ? 0 : 1;

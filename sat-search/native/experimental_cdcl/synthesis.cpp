@@ -23,6 +23,29 @@
 namespace synsat {
 namespace {
 
+// The option part of the symvar / signed-symmetry proof scope (AUDIT_20261129.md,
+// "Symmetric-input order"): native operator order, the default breaks, and none
+// of the opt-in pruning rules the proof does not cover. Not the monotone basis.
+bool symmetry_options_proved_compatible(const AigOptions& options) {
+  return !options.monotone && options.operator_order_policy == OperatorOrderPolicy::Native &&
+         !options.full_no_reapplication && !options.prune_output_canalization &&
+         !options.cofactor_reader_caps && !options.residual_frontier &&
+         !options.recursive_gate_elimination && !options.single_reader_constraints &&
+         !options.essential_input_coverage && !options.signed_path_constraints;
+}
+
+// --symvar / --symgroup force the symmetry orders on even outside that scope.
+// That is a research knob for solver verdicts; a certificate would then rest on
+// an unproved combination, so proof mode refuses it.
+void require_certified_symmetry_scope(const AigOptions& options) {
+  if (!options.produce_proof) return;
+  if ((options.symmetric_input_order == 1 || options.signed_symmetry_order == 1) &&
+      !symmetry_options_proved_compatible(options))
+    throw std::invalid_argument(
+        "proofs with --symvar/--symgroup need the symvar proof scope: native operator "
+        "order, no monotone basis and no opt-in pruning rule outside that proof");
+}
+
 struct PairSelector {
   int first = -1;
   int second = -1;
@@ -1374,12 +1397,7 @@ private:
     // A DRUP certificate refutes the CNF including its symmetry breaks, so it
     // rests on the symvar argument exactly as on colex and the operator order.
     // The monotone basis is outside that argument's proof.
-    return topology_fence_.empty() && !options_.monotone &&
-           options_.operator_order_policy == OperatorOrderPolicy::Native &&
-           !options_.full_no_reapplication && !options_.prune_output_canalization &&
-           !options_.cofactor_reader_caps && !options_.residual_frontier &&
-           !options_.recursive_gate_elimination && !options_.single_reader_constraints &&
-           !options_.essential_input_coverage && !options_.signed_path_constraints;
+    return topology_fence_.empty() && symmetry_options_proved_compatible(options_);
   }
 
   void add_symmetric_input_order() {
@@ -1919,17 +1937,34 @@ void assemble_cube_certificate(std::vector<CubeCertificatePart>& parts,
     int part_max = base_variables;
     for (const auto& clause : part.cnf)
       for (int literal : clause) part_max = std::max(part_max, std::abs(literal));
+    // One lemma or deletion ("d ...") per line. A deletion only drops the
+    // most recent live copy of that clause in the checker, which is this
+    // part's own lemma (parts are appended in order), so the parts stay
+    // independent; deleting can only make RUP checks stricter.
     std::istringstream lemma_input(part.lemmas);
-    std::vector<std::vector<int>> lemmas(1);
-    for (int literal; lemma_input >> literal;) {
-      if (literal == 0) {
-        lemmas.emplace_back();
-      } else {
-        lemmas.back().push_back(literal);
+    std::vector<std::vector<int>> lemmas;
+    std::vector<char> deletion;
+    for (std::string line; std::getline(lemma_input, line);) {
+      std::istringstream fields(line);
+      const bool is_deletion = !line.empty() && line[0] == 'd';
+      if (is_deletion) fields.get();
+      std::vector<int> clause;
+      bool terminated = false;
+      for (int literal; fields >> literal;) {
+        if (literal == 0) {
+          terminated = true;
+          break;
+        }
+        clause.push_back(literal);
         part_max = std::max(part_max, std::abs(literal));
       }
+      if (!terminated) {
+        if (clause.empty() && !is_deletion) continue;  // blank line
+        throw std::logic_error("cube certificate: unterminated proof line");
+      }
+      lemmas.push_back(std::move(clause));
+      deletion.push_back(is_deletion ? 1 : 0);
     }
-    lemmas.pop_back();  // the text ends with a terminating 0
     const int offset = next - base_variables;
     const auto rename = [&](int literal) {
       const int variable = std::abs(literal);
@@ -1941,8 +1976,9 @@ void assemble_cube_certificate(std::vector<CubeCertificatePart>& parts,
       for (int literal : part.cnf[c]) clause.push_back(rename(literal));
       out.cnf.push_back(std::move(clause));
     }
-    for (const auto& lemma : lemmas) {
-      for (int literal : lemma) proof += std::to_string(rename(literal)) + ' ';
+    for (std::size_t l = 0; l < lemmas.size(); ++l) {
+      if (deletion[l]) proof += "d ";
+      for (int literal : lemmas[l]) proof += std::to_string(rename(literal)) + ' ';
       proof += "0\n";
     }
     next += part_max - base_variables;
@@ -2270,6 +2306,7 @@ AigMinimumResult minimum_aig(
     const std::vector<std::uint8_t>& care, int start, int max_budget,
     const AigOptions& options, const AigBudgetCallback& on_budget) {
   validate_tables(n, truth, care);
+  require_certified_symmetry_scope(options);
   if (options.monotone) {
     require_monotone_extension(n, truth, care);
     require_monotone_scope(options);
@@ -2373,6 +2410,7 @@ AigMinimumResult minimum_aig_topology_fences(
     const std::vector<std::uint8_t>& care, int start, int max_budget,
     const AigOptions& options, const AigBudgetCallback& on_fence) {
   validate_tables(n, truth, care);
+  require_certified_symmetry_scope(options);
   if (options.monotone) {
     require_monotone_extension(n, truth, care);
     require_monotone_scope(options);
