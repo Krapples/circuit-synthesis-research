@@ -1,6 +1,7 @@
 #include "synthesis.hpp"
 #include "complexity_bounds.hpp"
 #include "constructive.hpp"
+#include "math_certificate.hpp"
 
 #include <algorithm>
 #include <array>
@@ -13,6 +14,7 @@
 #include <memory>
 #include <mutex>
 #include <random>
+#include <sstream>
 #include <stdexcept>
 #include <thread>
 #include <unordered_map>
@@ -2306,6 +2308,11 @@ AigMinimumResult minimum_aig(
   }
 
   AigMinimumResult result;
+  if (!options.math_certificate.empty()) {
+    const auto target = pack_math_target(n, truth, care);
+    std::istringstream certificate(options.math_certificate);
+    result.certified_math_lower_bound = check_math_certificate(certificate, &target).lower;
+  }
   for (int value = 0; value <= 1; ++value) {
     if (matches_zero_gate(n, truth, care, true, value, -1, false)) {
       result.status = AigStatus::Sat;
@@ -2334,14 +2341,13 @@ AigMinimumResult minimum_aig(
         n, truth, care, options.trust_archived_bounds, options.fanout_elimination_bound);
   else  // always sound and cheap (see complexity_bounds.hpp)
     result.mathematical_lower_bound = read_set_lower_bound(n, truth, care);
-  // A proof run searches every budget from start, so each UNSAT verdict below
-  // the answer comes with a DRUP certificate; the bound is still reported.
-  const int first = options.produce_proof
-      ? std::max(1, start)
-      : std::max({1, start, result.mathematical_lower_bound});
+  // Only the checked mathematical floor can replace individual DRUP
+  // refutations. Heuristic/lookup floors are still reported.
+  const int floor = options.produce_proof ? result.certified_math_lower_bound
+      : std::max(result.mathematical_lower_bound, result.certified_math_lower_bound);
+  const int first = std::max({1, start, floor});
   if (first > max_budget) {
-    result.status = result.mathematical_lower_bound > max_budget && start <= max_budget &&
-                            !options.produce_proof
+    result.status = floor > max_budget && start <= max_budget
         ? AigStatus::Unsat : AigStatus::Unknown;
     return result;
   }

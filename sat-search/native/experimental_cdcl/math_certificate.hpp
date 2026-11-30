@@ -1,0 +1,34 @@
+#pragma once
+
+#include <cstdint>
+#include <iosfwd>
+#include <vector>
+
+namespace synsat {
+
+// Row r sets input i to bit i of r. Truth is masked by care.
+struct MathTarget {
+  int inputs;
+  std::uint64_t truth;
+  std::uint64_t care;
+};
+
+struct MathBound {
+  MathTarget target;
+  int lower;
+};
+
+MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
+                            const std::vector<std::uint8_t>& care);
+
+// Free-NOT, two-input AND-type gate model. The text format is:
+//   SYNSAT-AIG-BOUND-1
+//   n truth care rule [operands]     (one node per line; unsigned decimal)
+//   root node-id                    (IDs are zero-based line ordinals)
+// Rules: trivial (0), nonliteral (1), read k (k-1), small k (k),
+// eliminate a b ids..., fanout a b ids..., max id id. Elimination rules list
+// the zero/one cofactor IDs for each bit of a XOR b in increasing input order.
+// Throws on invalid inferences, malformed data, or a wrong target.
+MathBound check_math_certificate(std::istream& input, const MathTarget* expected = nullptr);
+
+}  // namespace synsat

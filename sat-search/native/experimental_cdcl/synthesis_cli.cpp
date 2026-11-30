@@ -2,6 +2,7 @@
 #include "complexity_bounds.hpp"
 #include "constructive.hpp"
 #include "drup_check.hpp"
+#include "math_certificate.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -87,7 +88,7 @@ void print_usage() {
          "[--cardinality sequential|pairwise|hybrid|native] [--pairwise-threshold N] "
          "[--factored-mux] "
          "[--prune-output-canalization] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
-         "[--complexity-bounds] [--fanout-elimination-bound] [--trust-archived-bounds] [--bound-only] "
+         "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH] [--trust-archived-bounds] [--bound-only] "
          "[--constructive] [--construct-only] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
          "[--witness-cache PATH] [--search-profile standard|light|adaptive] [--light-conflicts N] "
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
@@ -135,6 +136,7 @@ int main(int argc, char** argv) {
     // time from the growth of the last two and stop early if it would end past S.
     double time_limit = 0.0;
     std::string proof_prefix;
+    std::string math_certificate_path;
     // --check-proofs: check every UNSAT budget's DRUP certificate with the
     // independent checker (drup_check.cpp) before reporting it. Implied by
     // --auto with proofs: a budget counts as decided only once its certificate checks.
@@ -376,6 +378,12 @@ int main(int argc, char** argv) {
       } else if (arg == "--proof-prefix") {
         proof_prefix = take_value("--proof-prefix");
         options.produce_proof = true;
+      } else if (arg == "--math-certificate") {
+        math_certificate_path = take_value("--math-certificate");
+        if (math_certificate_path.empty())
+          throw std::invalid_argument("--math-certificate needs an output path");
+        options.produce_proof = true;
+        check_proofs = true;
       } else if (arg == "--check-proofs") {
         check_proofs = true;
         options.produce_proof = true;
@@ -435,17 +443,44 @@ int main(int argc, char** argv) {
 
     if (options.trust_archived_bounds)
       std::cerr << "WARNING: archived four-input bounds are conditional on historical solver verdicts, not checked proofs.\n";
+    // A fence run refutes each fenced CNF separately and has no combined proof.
+    if (!bound_only && fence_topology && options.produce_proof)
+      throw std::invalid_argument("--fence-topology does not produce budget certificates; drop the proof options");
+    if (!bound_only && construct_only && !math_certificate_path.empty())
+      throw std::invalid_argument("--construct-only does not run certified minimum search");
+    int certified_lower = 0;
+    if (!math_certificate_path.empty()) {
+      std::ostringstream generated;
+      synsat::write_math_certificate(generated, n, truth, care);
+      options.math_certificate = generated.str();
+      const auto target = synsat::pack_math_target(n, truth, care);
+      std::istringstream input(options.math_certificate);
+      certified_lower = synsat::check_math_certificate(input, &target).lower;
+      std::ofstream output(math_certificate_path);
+      if (!output) throw std::runtime_error("cannot open mathematical certificate: " + math_certificate_path);
+      output << options.math_certificate;
+      output.close();
+      if (!output) throw std::runtime_error("cannot finish mathematical certificate: " + math_certificate_path);
+      if (!bound_only) {
+        std::cout << "{\"math_certificate\":\"" << json_escape(math_certificate_path)
+                  << "\",\"certified_math_lower_bound\":" << certified_lower
+                  << ",\"proved_through\":" << std::min(max_budget, certified_lower - 1)
+                  << "}\n";
+      }
+    }
     if (bound_only) {
-      std::cout << "{\"lower_bound\":" << synsat::circuit_lower_bound(
-                    n, truth, care, options.trust_archived_bounds, options.fanout_elimination_bound)
+      const int lower = math_certificate_path.empty()
+          ? synsat::circuit_lower_bound(n, truth, care, options.trust_archived_bounds,
+                                        options.fanout_elimination_bound)
+          : certified_lower;
+      std::cout << "{\"lower_bound\":" << lower;
+      if (!math_certificate_path.empty())
+        std::cout << ",\"math_certificate\":\"" << json_escape(math_certificate_path) << "\"";
+      std::cout
                 << ",\"archived_bounds_enabled\":" << (options.trust_archived_bounds ? "true" : "false")
                 << ",\"proof_checked_bounds_enabled\":" << (synsat::proof_checked_bounds_enabled() ? "true" : "false") << "}\n";
       return 0;
     }
-    // A fence run refutes each fenced CNF separately; no budget-level
-    // certificate combines them, so proofs and fences do not mix.
-    if (fence_topology && options.produce_proof)
-      throw std::invalid_argument("--fence-topology does not produce budget certificates; drop the proof options");
     if (construct_only) {
       if(fence_topology || !proof_prefix.empty()) throw std::invalid_argument("construct-only cannot generate fence or UNSAT proofs");
       int lower=synsat::circuit_lower_bound(n,truth,care,options.trust_archived_bounds);
@@ -600,9 +635,8 @@ int main(int argc, char** argv) {
     if (auto_mode) {
       if (fence_topology || options.trace_cegar_cnf)
         throw std::invalid_argument("--auto does not combine with --fence-topology or --trace-cnf");
-      // Proof mode is the certificate-checking universal search: every UNSAT
-      // budget must come with a DRUP refutation that the independent checker
-      // accepts, and SAT witnesses are simulated on the full table.
+      // Proof mode checks each DRUP refutation above the certified floor and
+      // simulates SAT witnesses on the full table.
       if (options.produce_proof) check_proofs = true;
       struct Candidate {
         std::string name;
@@ -690,11 +724,9 @@ int main(int argc, char** argv) {
               });
           const double wall =
               std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
-          // minimum_aig starts at its lower bound (proved, or archived when the
-          // user trusts archived bounds), so the budgets below it count as decided.
-          // In proof mode every budget needs its own certificate instead.
-          if (!options.produce_proof)
-            through = std::max(through, slice.mathematical_lower_bound - 1);
+          const int slice_floor = options.produce_proof
+              ? slice.certified_math_lower_bound : slice.mathematical_lower_bound;
+          through = std::max(through, std::min(max_budget, slice_floor - 1));
           std::cout << "{\"auto_slice\":\"" << candidates[c].name << "\",\"round\":" << round
                     << ",\"from_k\":" << k << ",\"conflicts\":" << cap << ",\"status\":\""
                     << synsat::aig_status_name(slice.status) << "\",\"proved_through\":"
@@ -768,10 +800,12 @@ int main(int argc, char** argv) {
       }
     }
     if (options.complexity_bounds || options.trust_archived_bounds) {
+      const int floor = options.produce_proof
+          ? result.certified_math_lower_bound : result.mathematical_lower_bound;
       std::cout << "{\"mathematical_lower_bound\":" << result.mathematical_lower_bound
                 << ",\"archived_bounds_enabled\":" << (options.trust_archived_bounds ? "true" : "false")
                 << ",\"proof_checked_bounds_enabled\":" << (synsat::proof_checked_bounds_enabled() ? "true" : "false")
-                << ",\"first_budget\":" << std::max({1,start,result.mathematical_lower_bound}) << "}\n";
+                << ",\"first_budget\":" << std::max({1,start,floor}) << "}\n";
     }
     if (options.constructive || !options.witness_cache.empty()) {
       std::cout << "{\"constructive_attempts\":" << result.constructive_attempts

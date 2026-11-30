@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(synsat_core STATIC synsat.cpp synthesis.cpp complexity_bounds.cpp constructive.cpp drup_check.cpp)
+add_library(synsat_core STATIC synsat.cpp synthesis.cpp complexity_bounds.cpp constructive.cpp drup_check.cpp math_certificate.cpp)
 set_target_properties(synsat_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(synsat_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(synsat_core PUBLIC Threads::Threads)
@@ -27,6 +27,7 @@ target_link_libraries(synsat_cli PRIVATE synsat_core)
 
 # The standalone checker is built from its own sources only, not synsat_core.
 add_executable(synsat_drup_check drup_check_main.cpp drup_check.cpp)
+add_executable(synsat_math_check math_certificate_main.cpp math_certificate.cpp)
 
 add_executable(synsat_synth_cli synthesis_cli.cpp)
 target_link_libraries(synsat_synth_cli PRIVATE synsat_core)
@@ -52,4 +53,8 @@ if(BUILD_TESTING)
   add_executable(synsat_test_solver_options tests/test_solver_options.cpp)
   target_link_libraries(synsat_test_solver_options PRIVATE synsat_core)
   add_test(NAME synsat_solver_options COMMAND synsat_test_solver_options)
+
+  add_executable(synsat_test_math_certificate tests/test_math_certificate.cpp)
+  target_link_libraries(synsat_test_math_certificate PRIVATE synsat_core)
+  add_test(NAME synsat_math_certificate COMMAND synsat_test_math_certificate)
 endif()

@@ -99,6 +99,9 @@ struct AigOptions {
   InitialPolarity initial_polarity = InitialPolarity::Positive;
 
   bool produce_proof = false;
+  // Optional textual mathematical certificate. Minimum search checks it
+  // against the target before relying on its floor.
+  std::string math_certificate;
   bool synthesis_branching = false;
   bool clause_subsumption = false;
   bool binary_implication_simplification = false;
@@ -215,6 +218,7 @@ struct AigMinimumResult {
   std::vector<AigGate> gates;
   std::vector<AigBudgetSummary> budgets;
   int mathematical_lower_bound = 0;
+  int certified_math_lower_bound = 0;
   bool archived_bounds_enabled = false;
   std::uint64_t constructive_attempts = 0;
   double constructive_seconds = 0.0;

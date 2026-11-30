@@ -1,14 +1,19 @@
 #include "complexity_bounds.hpp"
+#include "math_certificate.hpp"
 #include "archived_bounds.hpp"
 #include "enumerated_bounds4.hpp"
 #include "proof_checked_bounds4.hpp"
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <map>
+#include <ostream>
 #include <stdexcept>
+#include <tuple>
 #include <cmath>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 namespace synsat { namespace {
 using Bytes = std::vector<std::uint8_t>;
 // Regenerate with tools/enumerate_small.cpp. Index = normalized TT >> 1.
@@ -211,16 +216,43 @@ Word project_cofactor(Word table, int n, int input, int value) {
   return result;
 }
 
+bool has_zero_gate_completion(int n, Word truth, Word care) {
+  if (truth == 0 || truth == care) return true;
+  for (int input = 0; input < n; ++input) {
+    const Word column = input_columns[input] & care;
+    if (truth == column || truth == (care ^ column)) return true;
+  }
+  return false;
+}
+
+int minimum_readers(int n, Word differences) {
+  // A set of omitted inputs is invalid iff it contains a conflicting
+  // pair's difference mask. Each shift closes upward in one coordinate.
+  Word invalid_omissions = differences;
+  for (int input = 0; input < n; ++input)
+    invalid_omissions |= (invalid_omissions & ~input_columns[input]) << (1 << input);
+  int fewest_kept = n;
+  for (unsigned omit = 0; omit < (1u << n); ++omit) {
+    if ((invalid_omissions >> omit) & 1) continue;
+    int kept = n;
+    for (unsigned bits = omit; bits; bits &= bits - 1) --kept;
+    fewest_kept = std::min(fewest_kept, kept);
+  }
+  return fewest_kept;
+}
+
+int fanout_weight(int lb0, int lb1, bool constant0, bool constant1) {
+  const int control0 = constant0 ? 1 + lb1 : std::max(2 + lb0, 1 + lb1);
+  const int control1 = constant1 ? 1 + lb0 : std::max(2 + lb1, 1 + lb0);
+  return std::min(control0, control1);
+}
+
 class FanoutBound {
 public:
   explicit FanoutBound(bool trust) : trust_(trust) {}
 
   int compute(int n, Word truth, Word care) {
-    if (truth == 0 || truth == care) return 0;
-    for (int input = 0; input < n; ++input) {
-      const Word column = input_columns[input] & care;
-      if (truth == column || truth == (care ^ column)) return 0;
-    }
+    if (has_zero_gate_completion(n, truth, care)) return 0;
     // Complementing the output leaves its minimum size unchanged.
     truth = std::min(truth, care ^ truth);
     if (n <= 3) {
@@ -247,19 +279,7 @@ public:
         for (unsigned b = 0; b < rows; ++b)
           if (((care ^ truth) >> b) & 1) differences |= Word{1} << (a ^ b);
 
-    // A set of omitted inputs is invalid iff it contains a conflicting
-    // pair's difference mask. Each shift closes upward in one coordinate.
-    Word invalid_omissions = differences;
-    for (int input = 0; input < n; ++input)
-      invalid_omissions |= (invalid_omissions & ~input_columns[input]) << (1 << input);
-    int fewest_kept = n;
-    for (unsigned omit = 0; omit < rows; ++omit) {
-      if ((invalid_omissions >> omit) & 1) continue;
-      int kept = n;
-      for (unsigned bits = omit; bits; bits &= bits - 1) --kept;
-      fewest_kept = std::min(fewest_kept, kept);
-    }
-    int result = std::max(fewest_kept - 1, 1);
+    int result = std::max(minimum_readers(n, differences) - 1, 1);
     if (n == 4)
       result = std::max(result, four_input_lookup(static_cast<unsigned>(truth),
                                                   static_cast<unsigned>(care), trust_));
@@ -278,11 +298,8 @@ public:
       const int lb1 = compute(n - 1, truth1, care1);
       // A controlling value removes the reader and a successor, unless the
       // reader is the output. That exception requires a constant cofactor.
-      const int control0 = truth0 == 0 || truth0 == care0
-          ? 1 + lb1 : std::max(2 + lb0, 1 + lb1);
-      const int control1 = truth1 == 0 || truth1 == care1
-          ? 1 + lb0 : std::max(2 + lb1, 1 + lb0);
-      weights[input] = std::min(control0, control1);
+      weights[input] = fanout_weight(lb0, lb1, truth0 == 0 || truth0 == care0,
+                                    truth1 == 0 || truth1 == care1);
     }
     for (unsigned d = 1; d < rows; ++d) {
       if (!((differences >> d) & 1)) continue;
@@ -298,6 +315,113 @@ public:
 private:
   bool trust_;
   std::array<std::unordered_map<Word, int>, 6> memo_;
+};
+
+class MathCertificateBuilder {
+public:
+  explicit MathCertificateBuilder(std::ostream& out) : out_(out) {}
+
+  struct Node { int lower; unsigned id; };
+
+  Node prove(int n, Word truth, Word care) {
+    const auto key = std::make_tuple(n, truth, care);
+    const auto found = memo_.find(key);
+    if (found != memo_.end()) return found->second;
+
+    const auto emit = [&](int lower, const char* rule) {
+      out_ << n << ' ' << truth << ' ' << care << ' ' << rule;
+      const Node node{lower, static_cast<unsigned>(memo_.size())};
+      memo_.emplace(key, node);
+      return node;
+    };
+    if (has_zero_gate_completion(n, truth, care)) {
+      const Node node = emit(0, "trivial");
+      out_ << '\n';
+      return node;
+    }
+
+    // Only the enumerator in the standalone checker is needed to trust this
+    // leaf. The small table here just tells the producer which rule to try.
+    const int small = n <= 3 ? std::min(3, FanoutBound(false).compute(n, truth, care)) : 0;
+    if (n <= 2) {
+      const Node node = emit(small, "small");
+      out_ << ' ' << small << '\n';
+      return node;
+    }
+
+    const unsigned rows = 1u << n;
+    std::array<std::pair<unsigned,unsigned>, 64> example{};
+    Word differences = 0;
+    unsigned relevant = 0;
+    for (unsigned a = 0; a < rows; ++a) {
+      if (!((truth >> a) & 1)) continue;
+      for (unsigned b = 0; b < rows; ++b) {
+        if (!(((care ^ truth) >> b) & 1)) continue;
+        example[a ^ b] = {a, b};
+        differences |= Word{1} << (a ^ b);
+        relevant |= a ^ b;
+      }
+    }
+
+    std::array<Node, 6> low{}, high{};
+    std::array<int, 6> weights{};
+    for (int i = 0; i < n; ++i) {
+      if (!(relevant & (1u << i))) continue;
+      const Word t0 = project_cofactor(truth, n, i, 0);
+      const Word t1 = project_cofactor(truth, n, i, 1);
+      const Word c0 = project_cofactor(care, n, i, 0);
+      const Word c1 = project_cofactor(care, n, i, 1);
+      low[i] = prove(n - 1, t0, c0);
+      high[i] = prove(n - 1, t1, c1);
+      weights[i] = fanout_weight(low[i].lower, high[i].lower,
+                                 t0 == 0 || t0 == c0, t1 == 0 || t1 == c1);
+    }
+
+    const int readers = minimum_readers(n, differences);
+    int best = std::max({1, small, readers - 1});
+    unsigned witness = 0;
+    int basic_for_witness = 0;
+    for (unsigned d = 1; d < rows; ++d) {
+      if (!((differences >> d) & 1)) continue;
+      int fanout = std::numeric_limits<int>::max();
+      int basic = fanout;
+      for (int i = 0; i < n; ++i) {
+        if (!(d & (1u << i))) continue;
+        fanout = std::min(fanout, weights[i]);
+        basic = std::min(basic, 1 + std::max(low[i].lower, high[i].lower));
+      }
+      if (fanout <= best) continue;
+      best = fanout;
+      witness = d;
+      basic_for_witness = basic;
+    }
+
+    if (witness) {
+      const Node node = emit(best, basic_for_witness == best ? "eliminate" : "fanout");
+      out_ << ' ' << example[witness].first << ' ' << example[witness].second;
+      for (int i = 0; i < n; ++i)
+        if (witness & (1u << i)) out_ << ' ' << low[i].id << ' ' << high[i].id;
+      out_ << '\n';
+      return node;
+    }
+    if (readers - 1 == best) {
+      const Node node = emit(best, "read");
+      out_ << ' ' << readers << '\n';
+      return node;
+    }
+    if (small == best) {
+      const Node node = emit(best, "small");
+      out_ << ' ' << small << '\n';
+      return node;
+    }
+    const Node node = emit(best, "nonliteral");
+    out_ << '\n';
+    return node;
+  }
+
+private:
+  std::ostream& out_;
+  std::map<std::tuple<int,Word,Word>, Node> memo_;
 };
 
 int fanout_bound(int n, const Bytes& truth, const Bytes& care, bool trust) {
@@ -386,5 +510,12 @@ int restricted_circuit_lower_bound(int n,const Bytes& t,const Bytes& c,
   const int remaining = n - static_cast<int>(inputs.size());
   if (fanout && remaining <= 6) return fanout_bound(remaining,rt,rc,trust);
   std::unordered_map<std::uint64_t,int> memo;return bound(remaining,rt,rc,trust,memo,false);
+}
+
+void write_math_certificate(std::ostream& out, int n, const Bytes& truth, const Bytes& care) {
+  const auto t = pack_math_target(n, truth, care);
+  out << "SYNSAT-AIG-BOUND-1\n";
+  const auto root = MathCertificateBuilder(out).prove(t.inputs, t.truth, t.care);
+  out << "root " << root.id << '\n';
 }
 } // namespace synsat
