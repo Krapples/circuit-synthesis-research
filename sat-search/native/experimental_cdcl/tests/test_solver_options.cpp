@@ -1,3 +1,4 @@
+#include "cube_certificate.hpp"
 #include "drup_check.hpp"
 #include "lrup_check.hpp"
 #include "synsat.hpp"
@@ -91,6 +92,9 @@ int main() try {
       std::istringstream bad(text);
       require(!synsat::check_lrup(cnf, bad).ok, "checker must reject invalid LRUP chains");
     }
+    std::istringstream sparse("900000000 0 1 2 0\n");
+    const auto sparse_check = synsat::check_lrup({{2000000000}, {-2000000000}}, sparse);
+    require(sparse_check.ok && sparse_check.refuted, "LRUP should accept sparse IDs");
   }
   {
     const std::vector<std::uint8_t> parity{0, 1, 1, 0, 1, 0, 0, 1};
@@ -188,6 +192,42 @@ int main() try {
     require(portfolio.status == synsat::AigStatus::Unsat &&
                 portfolio.worker_certificates_checked == 1 && portfolio.proof_check_seconds >= 0.0,
             "the portfolio's winning proof should be checked before the result is returned");
+    options.portfolio_workers = 1;
+    options.cube_workers = 4;
+    options.retain_cube_lrup = true;
+    const auto cube_lrup = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
+    require(cube_lrup.status == synsat::AigStatus::Unsat && cube_lrup.covered_cubes == 315 &&
+                cube_lrup.cube_lrup && cube_lrup.worker_certificates_checked > 0 &&
+                cube_lrup.cube_assembly_seconds == 0.0 && cube_lrup.drup.empty(),
+            "worker LRUP logs and coverage must certify all cubes without a joined proof");
+    std::ostringstream cube_text;
+    synsat::write_cube_lrup(cube_text, *cube_lrup.cube_lrup);
+    std::istringstream package(cube_text.str());
+    require(synsat::check_cube_lrup(package) == 315, "the exported cube package must replay");
+  }
+  {
+    synsat::CubeLrupCertificate certificate;
+    certificate.base_clauses = 1;
+    certificate.base_variables = 2;
+    certificate.selectors = {{1, 2}};
+    certificate.parts = {{{{1, 2}, {-1}}, {}, {0}}, {{{1, 2}, {-2}}, {}, {1}}};
+    require(synsat::check_cube_coverage(certificate) == 2, "coverage must use the base clause");
+    const auto reject_coverage = [&]() {
+      try {
+        synsat::check_cube_coverage(certificate);
+      } catch (const std::invalid_argument&) {
+        return;
+      }
+      throw std::runtime_error("invalid cube coverage was accepted");
+    };
+    certificate.parts[1].cubes = {0};
+    reject_coverage();
+    certificate.parts[1].cubes = {1};
+    certificate.parts[1].cnf[0] = {1, -2};
+    reject_coverage();
+    certificate.parts[1].cnf[0] = {1, 2};
+    certificate.selectors = {{1}};
+    reject_coverage();
   }
   {
     Solver solver;

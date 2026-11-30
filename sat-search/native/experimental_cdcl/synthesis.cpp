@@ -1,6 +1,7 @@
 #include "synthesis.hpp"
 #include "complexity_bounds.hpp"
 #include "constructive.hpp"
+#include "cube_certificate.hpp"
 #include "drup_check.hpp"
 #include "lrup_check.hpp"
 #include "math_certificate.hpp"
@@ -382,6 +383,11 @@ public:
             std::move(row_order_), std::move(cegar_clause_offsets_),
             std::move(cegar_round_variables_), base_clause_count_, base_variable_count_};
   }
+  CubeLrupPart take_lrup_certificate(std::vector<std::size_t> cubes) {
+    return {std::move(clauses_), std::move(solver_).take_lrup_steps(), std::move(cubes)};
+  }
+  std::size_t base_clause_count() const { return static_cast<std::size_t>(base_clause_count_); }
+  int base_variable_count() const { return base_variable_count_; }
 
   AigBudgetResult run(const std::vector<int>& seed_rows = {}) {
     AigBudgetResult result;
@@ -1926,7 +1932,7 @@ AigBudgetResult solve_budget_portfolio(
 // Thread count for the automatic cube split; on the measured 12-core machine
 // depth-2 cubes peak at 6-8 threads (AUDIT_20261129.md, thread sweep).
 constexpr int kAutoCubeWorkers = 6;
-constexpr long long kMaxCubes = 4096;  // above every depth-2 count measured at n <= 4
+constexpr long long kMaxCubes = static_cast<long long>(kMaxCertificateCubes);
 
 void append_unique(std::vector<int>& into, const std::vector<int>& rows) {
   for (int row : rows)
@@ -2057,6 +2063,7 @@ AigBudgetResult solve_budget_cubes(
   int depth = std::max(1, options.cube_depth);
   long long count = 0;
   std::vector<std::vector<int>> selectors;
+  CubeLrupCertificate lrup_certificate;
   {
     const SsvAigEncoding probe(n, budget, truth, care, own, no_fence);
     for (;; --depth) {
@@ -2064,6 +2071,11 @@ AigBudgetResult solve_budget_cubes(
       if (count <= kMaxCubes || depth == 1) break;
     }
     if (options.produce_proof) selectors = probe.cube_selectors(depth);
+    if (options.lrup_proof) {
+      lrup_certificate.base_clauses = probe.base_clause_count();
+      lrup_certificate.base_variables = probe.base_variable_count();
+      lrup_certificate.selectors = selectors;
+    }
   }
   std::vector<CubeCertificatePart> certificate_parts;
   if (count > kMaxCubes)
@@ -2104,25 +2116,51 @@ AigBudgetResult solve_budget_cubes(
         // Solver stats are cumulative per encoding: merge the last snapshot
         // once, when the encoding is retired.
         Stats latest{};
-        std::vector<std::vector<int>> required_exclusions;
+        std::vector<std::size_t> required_cubes;
+        double own_check_seconds = 0.0;
         const auto retire = [&]() {
           if (!encoding) return;
           CubeCertificatePart part;
-          if (own.produce_proof)
-            part = encoding->take_certificate();
-          const bool needs_check = !required_exclusions.empty();
-          if (needs_check) {
-            const auto check = check_drup_steps(part.cnf, part.proof, required_exclusions);
+          CubeLrupPart lrup_part;
+          const bool needs_check = !required_cubes.empty();
+          const auto check_begin = needs_check ? std::chrono::steady_clock::now()
+                                               : std::chrono::steady_clock::time_point{};
+          if (own.lrup_proof && needs_check) {
+            lrup_part = encoding->take_lrup_certificate(std::move(required_cubes));
+            const auto required = cube_exclusions(selectors, lrup_part.cubes);
+            const auto check = check_lrup_steps(lrup_part.cnf, lrup_part.proof, required);
             if (!check.ok)
-              throw std::runtime_error("cube worker DRUP proof failed at lemma " +
-                                       std::to_string(check.failed_lemma) + ": " + check.message);
-            required_exclusions.clear();
+              throw std::runtime_error("cube worker LRUP proof failed at step " +
+                                       std::to_string(check.failed_line) + ": " + check.message);
+          } else if (own.produce_proof && !own.lrup_proof) {
+            part = encoding->take_certificate();
+            if (needs_check) {
+              const auto required = cube_exclusions(selectors, required_cubes);
+              const auto check = check_drup_steps(part.cnf, part.proof, required);
+              if (!check.ok)
+                throw std::runtime_error("cube worker DRUP proof failed at lemma " +
+                                         std::to_string(check.failed_lemma) + ": " + check.message);
+            }
+          }
+          required_cubes.clear();
+          double elapsed = 0.0;
+          if (needs_check) {
+            elapsed = std::chrono::duration<double>(
+                std::chrono::steady_clock::now() - check_begin).count();
+            own_check_seconds += elapsed;
           }
           std::lock_guard<std::mutex> lock(mutex);
           merge_stats(merged.stats, latest);
           latest = Stats{};
-          if (needs_check) ++merged.worker_certificates_checked;
-          if (own.produce_proof) certificate_parts.push_back(std::move(part));
+          if (needs_check) {
+            ++merged.worker_certificates_checked;
+            merged.worker_check_sum_seconds += elapsed;
+            merged.worker_check_max_seconds = std::max(merged.worker_check_max_seconds, own_check_seconds);
+          }
+          if (own.lrup_proof && needs_check)
+            lrup_certificate.parts.push_back(std::move(lrup_part));
+          else if (own.produce_proof && !own.lrup_proof)
+            certificate_parts.push_back(std::move(part));
         };
         while (true) {
           int cube = 0;
@@ -2146,16 +2184,9 @@ AigBudgetResult solve_budget_cubes(
           encoding->restrict_to_cube(depth, cube);
           AigBudgetResult result = encoding->run(seed_rows);
           latest = result.stats;
-          if (own.verify_worker_proofs && result.status == AigStatus::Unsat) {
-            // Reconstruct the expected exclusion from the scheduler's cube
-            // number, without consulting the encoding's active assumptions.
-            auto& exclusion = required_exclusions.emplace_back();
-            for (const auto& group : selectors) {
-              const int width = static_cast<int>(group.size());
-              exclusion.push_back(-group[static_cast<std::size_t>(cube % width)]);
-              cube /= width;
-            }
-          }
+          // Use the queue's cube ID, independently of the solver's assumptions.
+          if ((own.verify_worker_proofs || own.lrup_proof) && result.status == AigStatus::Unsat)
+            required_cubes.push_back(static_cast<std::size_t>(cube));
           std::lock_guard<std::mutex> lock(mutex);
           merged.rows_added = std::max(merged.rows_added, result.rows_added);
           merged.rows_reused = std::max(merged.rows_reused, result.rows_reused);
@@ -2185,8 +2216,21 @@ AigBudgetResult solve_budget_cubes(
     return winner;
   }
   merged.status = unknown ? AigStatus::Unknown : AigStatus::Unsat;
-  if (merged.status == AigStatus::Unsat && options.produce_proof)
-    assemble_cube_certificate(certificate_parts, selectors, merged);
+  if (merged.status == AigStatus::Unsat && options.produce_proof) {
+    const auto begin = std::chrono::steady_clock::now();
+    if (options.lrup_proof) {
+      merged.covered_cubes = check_cube_coverage(lrup_certificate);
+      merged.cube_coverage_check_seconds = std::chrono::duration<double>(
+          std::chrono::steady_clock::now() - begin).count();
+      merged.proof_check_seconds = merged.cube_coverage_check_seconds;
+      if (options.retain_cube_lrup)
+        merged.cube_lrup = std::make_shared<CubeLrupCertificate>(std::move(lrup_certificate));
+    } else {
+      assemble_cube_certificate(certificate_parts, selectors, merged);
+      merged.cube_assembly_seconds = std::chrono::duration<double>(
+          std::chrono::steady_clock::now() - begin).count();
+    }
+  }
   return merged;
 }
 
@@ -2199,8 +2243,8 @@ AigBudgetResult solve_budget_internal(
   if (budget <= 0) {
     throw std::invalid_argument("positive gate budget required; zero-gate functions are handled by minimum_aig");
   }
-  if (options.lrup_proof && (!options.produce_proof || options.cube_workers > 0))
-    throw std::invalid_argument("LRUP requires proof mode without cube splitting");
+  if (options.lrup_proof && !options.produce_proof)
+    throw std::invalid_argument("LRUP requires proof generation");
   if (options.verify_worker_proofs && !options.produce_proof)
     throw std::invalid_argument("worker proof checks require proof generation");
   // The cube split and the seed portfolio produce proofs (the cube split joins

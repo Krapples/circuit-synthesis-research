@@ -1,6 +1,7 @@
 #include "synthesis.hpp"
 #include "complexity_bounds.hpp"
 #include "constructive.hpp"
+#include "cube_certificate.hpp"
 #include "drup_check.hpp"
 #include "lrup_check.hpp"
 #include "math_certificate.hpp"
@@ -96,7 +97,7 @@ void print_usage() {
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
          "[--essential-input-coverage] [--signed-paths] "
          "[--truth-table-ops] [--prefix-colex] [--fence-topology] [--filter-fences] "
-         "[--fence-workers N] [--portfolio N] [--cubes N] [--cube-depth d] [--blocking-literals] [--symvar|--no-symvar] [--symgroup|--no-symgroup] [--symmetry-limit N] [--auto [--auto-conflicts N]] [--time-limit S] [--monotone] [--check-proofs]"
+         "[--fence-workers N] [--portfolio N] [--cubes N] [--cube-depth d] [--cube-lrup] [--blocking-literals] [--symvar|--no-symvar] [--symgroup|--no-symgroup] [--symmetry-limit N] [--auto [--auto-conflicts N]] [--time-limit S] [--monotone] [--check-proofs]"
          "[--no-clause-minimization] [--clause-subsumption] [--binary-implication-simplification] "
          "[--all-steps-used|--no-all-steps-used] [--colex-fanins|--no-colex-fanins] "
          "[--operator-order native|percy|none] [--no-basic-noreapply] "
@@ -145,6 +146,7 @@ int main(int argc, char** argv) {
     // independent checker (drup_check.cpp) before reporting it. Implied by
     // --auto with proofs: a budget counts as decided only once its certificate checks.
     bool check_proofs = false;
+    bool cube_lrup = false;
     std::string trace_cnf_prefix;
     synsat::AigOptions options;
 
@@ -387,6 +389,11 @@ int main(int argc, char** argv) {
         if (lrup_prefix.empty()) throw std::invalid_argument("--lrup-prefix needs an output path");
         options.produce_proof = true;
         options.lrup_proof = true;
+      } else if (arg == "--cube-lrup") {
+        cube_lrup = true;
+        options.produce_proof = true;
+        options.lrup_proof = true;
+        check_proofs = true;
       } else if (arg == "--math-certificate") {
         math_certificate_path = take_value("--math-certificate");
         if (math_certificate_path.empty())
@@ -460,10 +467,13 @@ int main(int argc, char** argv) {
       std::cerr << "WARNING: archived four-input bounds are conditional on historical solver verdicts, not checked proofs.\n";
     if (options.lrup_proof) {
       if (!proof_prefix.empty())
-        throw std::invalid_argument("choose either --proof-prefix or --lrup-prefix");
-      if (auto_mode || options.cube_workers > 0)
-        throw std::invalid_argument("--lrup-prefix currently requires a fixed profile without cubes");
+        throw std::invalid_argument("choose DRUP or LRUP output");
+      if (auto_mode)
+        throw std::invalid_argument("LRUP currently requires a fixed profile");
+      if (cube_lrup && options.cube_workers <= 0)
+        throw std::invalid_argument("--cube-lrup requires --cubes with a positive worker count");
       proof_prefix = lrup_prefix;
+      options.retain_cube_lrup = options.cube_workers > 0 && !lrup_prefix.empty();
     }
     if (auto_mode && options.produce_proof) check_proofs = true;
     options.verify_worker_proofs = check_proofs;
@@ -541,7 +551,9 @@ int main(int argc, char** argv) {
                                double seconds) {
       std::string cnf_path;
       std::string proof_path;
+      double proof_output_seconds = 0.0;
       if (!proof_prefix.empty() && budget.status == synsat::AigStatus::Unsat) {
+        const auto output_begin = std::chrono::steady_clock::now();
         std::string stem = proof_prefix + ".k" + std::to_string(budget.budget);
         if (!budget.topology_fence.empty()) {
           stem += ".f";
@@ -550,14 +562,21 @@ int main(int argc, char** argv) {
             stem += std::to_string(budget.topology_fence[index]);
           }
         }
-        cnf_path = stem + ".cnf";
-        proof_path = stem + (options.lrup_proof ? ".lrat" : ".drup");
-        write_cnf(cnf_path, budget.variables, budget.cnf);
+        if (budget.cube_lrup) {
+          proof_path = stem + ".cube-lrup";
+        } else {
+          cnf_path = stem + ".cnf";
+          proof_path = stem + (options.lrup_proof ? ".lrat" : ".drup");
+          write_cnf(cnf_path, budget.variables, budget.cnf);
+        }
         std::ofstream proof(proof_path, std::ios::binary);
         if (!proof) throw std::runtime_error("cannot open proof output: " + proof_path);
-        proof << (options.lrup_proof ? budget.lrup : budget.drup);
+        if (budget.cube_lrup) synsat::write_cube_lrup(proof, *budget.cube_lrup);
+        else proof << (options.lrup_proof ? budget.lrup : budget.drup);
         proof.close();
         if (!proof) throw std::runtime_error("cannot finish proof output: " + proof_path);
+        proof_output_seconds = std::chrono::duration<double>(
+            std::chrono::steady_clock::now() - output_begin).count();
       }
       double check_seconds = budget.proof_check_seconds;
       if (check_proofs && budget.status == synsat::AigStatus::Unsat && check_seconds < 0.0) {
@@ -673,7 +692,18 @@ int main(int argc, char** argv) {
       if (check_seconds >= 0.0)
         std::cout << ",\"proof_checked\":true,\"proof_check_seconds\":" << check_seconds;
       if (budget.worker_certificates_checked > 0)
-        std::cout << ",\"worker_certificates_checked\":" << budget.worker_certificates_checked;
+        std::cout << ",\"worker_certificates_checked\":" << budget.worker_certificates_checked
+                  << ",\"worker_check_sum_seconds\":" << budget.worker_check_sum_seconds
+                  << ",\"worker_check_max_seconds\":" << budget.worker_check_max_seconds;
+      if (budget.covered_cubes > 0)
+        std::cout << ",\"covered_cubes\":" << budget.covered_cubes
+                  << ",\"cube_coverage_check_seconds\":" << budget.cube_coverage_check_seconds;
+      if (budget.cube_assembly_seconds > 0.0)
+        std::cout << ",\"cube_assembly_seconds\":" << budget.cube_assembly_seconds;
+      if (proof_output_seconds > 0.0)
+        std::cout << ",\"proof_output_seconds\":" << proof_output_seconds;
+      if (budget.cube_lrup)
+        std::cout << ",\"proof_cube_lrup\":\"" << json_escape(proof_path) << "\"";
       if (!cnf_path.empty()) {
         std::cout << ",\"proof_cnf\":\"" << json_escape(cnf_path)
                   << (options.lrup_proof ? "\",\"proof_lrat\":\"" : "\",\"proof_drup\":\"")

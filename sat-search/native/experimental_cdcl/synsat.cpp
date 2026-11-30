@@ -1722,26 +1722,17 @@ void Solver::write_lrup(std::ostream& output) const {
   if (!lrup_enabled_ || !last_call_unsat_ || lrup_steps_.empty() ||
       lrup_steps_.back().deletion != 0)
     throw std::logic_error("no complete LRUP refutation is available");
-  // CEGAR can add input clauses after learning. Number all input clauses first
-  // in the final DIMACS order, then number the already stable proof references.
-  const auto id = [this](ProofRef ref) { return ref > 0 ? ref : input_clause_count_ - ref; };
-  ProofRef last_id = input_clause_count_;
-  for (const LrupStep& step : lrup_steps_) {
-    if (step.deletion != 0) {
-      output << last_id << " d " << id(step.deletion) << " 0\n";
-    } else {
-      output << ++last_id << ' ';
-      for (int literal : step.literals) output << literal << ' ';
-      output << "0 ";
-      for (ProofRef hint : step.hints) output << id(hint) << ' ';
-      output << "0\n";
-    }
-  }
+  write_lrup_steps(output, static_cast<std::size_t>(input_clause_count_), lrup_steps_);
 }
 
 std::vector<DrupStep> Solver::take_drup_steps() && {
   proof_enabled_ = false;
   return std::move(proof_steps_);
+}
+
+std::vector<LrupStep> Solver::take_lrup_steps() && {
+  lrup_enabled_ = false;
+  return std::move(lrup_steps_);
 }
 
 } // namespace synsat

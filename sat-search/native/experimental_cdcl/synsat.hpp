@@ -1,5 +1,7 @@
 #pragma once
 
+#include "lrup_proof.hpp"
+
 #include <atomic>
 #include <cstdint>
 #include <iosfwd>
@@ -124,6 +126,7 @@ public:
   std::string drup_lemmas() const;
   // Consume the proof of a retired solver without converting it to text.
   std::vector<DrupStep> take_drup_steps() &&;
+  std::vector<LrupStep> take_lrup_steps() &&;
 
 private:
   Result solve_internal(const std::vector<int>& assumptions);
@@ -162,13 +165,7 @@ private:
   void minimize_learned_clause(std::vector<int>& learned_clause);
   void recompute_learned_quality(std::vector<int>& learned_clause,
                                  int& backtrack_level, int& lbd);
-  // Positive references index input clauses, negative references index proof additions.
-  using ProofRef = std::int64_t;
-  struct LrupStep {
-    std::vector<int> literals;
-    std::vector<ProofRef> hints;
-    ProofRef deletion = 0;
-  };
+  using ProofRef = LrupReference;
   ProofRef record_lrup(const std::vector<int>& lemma, const std::vector<int>& falsified,
                        ProofRef conflict, bool learned = false);
   void record_lrup_conflict(int clause, const std::vector<int>& assumptions = {});

@@ -5,10 +5,13 @@
 #include <cstdint>
 #include <cstddef>
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
 namespace synsat {
+
+struct CubeLrupCertificate;
 
 enum class AigStatus { Sat, Unsat, Unknown };
 enum class CegarRowPolicy {
@@ -99,7 +102,8 @@ struct AigOptions {
   InitialPolarity initial_polarity = InitialPolarity::Positive;
 
   bool produce_proof = false;
-  bool lrup_proof = false;  // Requires produce_proof and an assumption-free budget.
+  bool lrup_proof = false;  // Requires produce_proof.
+  bool retain_cube_lrup = false;  // Keep the checked package for export.
   bool verify_worker_proofs = false;  // Check an UNSAT claim before accepting it from a worker.
   // Optional textual mathematical certificate. Minimum search checks it
   // against the target before relying on its floor.
@@ -191,6 +195,12 @@ struct AigBudgetResult {
   std::string lrup;
   int worker_certificates_checked = 0;
   double proof_check_seconds = -1.0;  // Set when a worker checked the returned artifact.
+  double worker_check_sum_seconds = 0.0;  // Sum of elapsed check times across workers.
+  double worker_check_max_seconds = 0.0;  // Largest per-worker sum.
+  double cube_coverage_check_seconds = 0.0;
+  double cube_assembly_seconds = 0.0;
+  std::size_t covered_cubes = 0;
+  std::shared_ptr<const CubeLrupCertificate> cube_lrup;
   bool light_attempted = false;
   bool light_fallback = false;
   double light_seconds = 0.0;
