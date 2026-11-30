@@ -129,6 +129,9 @@ struct AigOptions {
   bool residual_frontier = false;
   // Exhaustive small-function lookup and recursive gate-elimination bounds.
   bool complexity_bounds = false;
+  // Generalize elimination to every cared opposite-output pair (up to six
+  // remaining inputs). Also strengthens requested reader caps.
+  bool fanout_elimination_bound = false;
   // Historical >=4-input solver verdicts are NOT proof checked. Explicit opt-in.
   bool trust_archived_bounds = false;
   // Encode constant propagation under tight cofactors, and sole-reader rules.

@@ -1,7 +1,10 @@
+#include "drup_check.hpp"
 #include "synsat.hpp"
+#include "synthesis.hpp"
 
 #include <algorithm>
 #include <cstdlib>
+#include <limits>
 #include <random>
 #include <stdexcept>
 #include <vector>
@@ -22,6 +25,51 @@ static bool same_set(std::vector<int> left, std::vector<int> right) {
 }
 
 int main() {
+  {
+    Solver solver;
+    solver.set_proof_enabled(true);
+    bool rejected = false;
+    try {
+      solver.solve({std::numeric_limits<int>::min()});
+    } catch (const std::invalid_argument&) {
+      rejected = true;
+    }
+    require(rejected, "out-of-range assumptions must be rejected before negation");
+    require(solver.solve({1, -1}) == Result::Unsat,
+            "contradictory assumptions should be UNSAT");
+    const auto proof = synsat::check_drup({}, solver.drup_proof());
+    require(proof.ok && !proof.refuted,
+            "a tautological assumption lemma should check without refuting the formula");
+    require(!synsat::check_drup({}, solver.drup_proof() + "0\n").ok,
+            "a tautology cannot justify an empty clause");
+  }
+  {
+    std::vector<std::uint8_t> truth(8), care(8, 1);
+    for (int row = 0; row < 8; ++row)
+      truth[row] = (row ^ (row >> 1) ^ (row >> 2)) & 1;
+    synsat::AigOptions options;
+    options.produce_proof = true;
+    options.cegar = false;
+    options.cube_workers = 0;
+    const auto full = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
+    require(full.status == synsat::AigStatus::Unsat, "XOR3 requires more than five gates");
+    options.cube_workers = 4;
+    options.cube_depth = 2;
+    const auto merged = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
+    require(merged.status == synsat::AigStatus::Unsat, "cube split must refute XOR3 at five gates");
+    require(merged.cnf == full.cnf && merged.variables == full.variables,
+            "all-row cube workers should export a single copy of the full CNF");
+    const auto check = synsat::check_drup(merged.cnf, merged.drup);
+    require(check.ok && check.refuted, "shared-row cube proof should check");
+    options.cegar = true;
+    options.preallocate_simulation_variables = false;
+    options.factored_mux = true;
+    options.clause_insertion_order = synsat::ClauseInsertionOrder::Lexicographic;
+    const auto dynamic = synsat::solve_aig_minimum_budget(3, truth, care, 5, options);
+    require(dynamic.status == synsat::AigStatus::Unsat, "dynamic cube split must refute XOR3");
+    const auto dynamic_check = synsat::check_drup(dynamic.cnf, dynamic.drup);
+    require(dynamic_check.ok && dynamic_check.refuted, "dynamic shared-row cube proof should check");
+  }
   {
     Solver solver;
     solver.add_clause({1, 2});

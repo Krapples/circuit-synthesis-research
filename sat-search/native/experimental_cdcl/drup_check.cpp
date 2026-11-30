@@ -85,9 +85,14 @@ public:
     bool conflict = false;
     for (int literal : clause) {
       const int v = value(literal);
+      if (v > 0) {
+        // An earlier negated literal in this same clause is its complement.
+        conflict = true;
+        break;
+      }
       if (v == 0) assign(-literal);
     }
-    conflict = !propagate();
+    if (!conflict) conflict = !propagate();
     while (trail_.size() > mark) {
       values_[static_cast<std::size_t>(std::abs(trail_.back()))] = 0;
       trail_.pop_back();

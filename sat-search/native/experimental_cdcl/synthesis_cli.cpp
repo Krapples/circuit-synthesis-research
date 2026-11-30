@@ -74,6 +74,8 @@ void write_cnf(const std::string& path, int variables,
     for (int literal : clause) output << literal << ' ';
     output << "0\n";
   }
+  output.close();
+  if (!output) throw std::runtime_error("cannot finish CNF output: " + path);
 }
 
 void print_usage() {
@@ -85,7 +87,7 @@ void print_usage() {
          "[--cardinality sequential|pairwise|hybrid|native] [--pairwise-threshold N] "
          "[--factored-mux] "
          "[--prune-output-canalization] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
-         "[--complexity-bounds] [--trust-archived-bounds] [--bound-only] "
+         "[--complexity-bounds] [--fanout-elimination-bound] [--trust-archived-bounds] [--bound-only] "
          "[--constructive] [--construct-only] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
          "[--witness-cache PATH] [--search-profile standard|light|adaptive] [--light-conflicts N] "
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
@@ -227,6 +229,8 @@ int main(int argc, char** argv) {
         options.residual_frontier = true;
       } else if (arg == "--complexity-bounds") {
         options.complexity_bounds = true;
+      } else if (arg == "--fanout-elimination-bound") {
+        options.fanout_elimination_bound = true;
       } else if (arg == "--trust-archived-bounds") {
         options.complexity_bounds = true;
         options.trust_archived_bounds = true;
@@ -432,7 +436,8 @@ int main(int argc, char** argv) {
     if (options.trust_archived_bounds)
       std::cerr << "WARNING: archived four-input bounds are conditional on historical solver verdicts, not checked proofs.\n";
     if (bound_only) {
-      std::cout << "{\"lower_bound\":" << synsat::circuit_lower_bound(n, truth, care, options.trust_archived_bounds)
+      std::cout << "{\"lower_bound\":" << synsat::circuit_lower_bound(
+                    n, truth, care, options.trust_archived_bounds, options.fanout_elimination_bound)
                 << ",\"archived_bounds_enabled\":" << (options.trust_archived_bounds ? "true" : "false")
                 << ",\"proof_checked_bounds_enabled\":" << (synsat::proof_checked_bounds_enabled() ? "true" : "false") << "}\n";
       return 0;
@@ -472,6 +477,8 @@ int main(int argc, char** argv) {
         std::ofstream proof(drup_path);
         if (!proof) throw std::runtime_error("cannot open DRUP output: " + drup_path);
         proof << budget.drup;
+        proof.close();
+        if (!proof) throw std::runtime_error("cannot finish DRUP output: " + drup_path);
       }
       bool checked = false;
       double check_seconds = 0.0;

@@ -116,14 +116,16 @@ def zero_gate(M, rows, cols):
 
 
 def canonical(M, rows, cols):
-    """Canonical key under row/column permutation and transposition (brute force)."""
+    """Exact symmetry key when the shorter axis has at most seven entries."""
     best = None
     for A, B, get in ((rows, cols, lambda a, b: M[a][b]), (cols, rows, lambda a, b: M[b][a])):
-        if len(A) > 7:
-            key = (len(A), len(B), tuple(sorted(tuple(get(a, b) for b in B) for a in A)),
-                   tuple(sorted(tuple(get(a, b) for a in A) for b in B)))  # invariant only
-            return ("inv",) + key  # weak key: only used when it is a true invariant match
-        for perm in itertools.permutations(A):
+        # The dimensions prefix the key, so only the shorter axis needs
+        # permutation. For large squares/rectangles, identity and sorted
+        # columns still give a sound cache hit, but may miss row permutations.
+        if len(A) > len(B):
+            continue
+        orders = itertools.permutations(A) if len(A) <= 7 else (A,)
+        for perm in orders:
             colvecs = tuple(sorted(tuple(get(a, b) for a in perm) for b in B))
             key = (len(A), len(B), colvecs)
             if best is None or key < best:
@@ -295,7 +297,7 @@ def main():
         b = read_set_bound(M, sorted(rows), sorted(cols))
         if len(rows) + len(cols) <= a.base_size:
             key = canonical(M, sorted(rows), sorted(cols))
-            if key not in solved or key[0] == "inv":
+            if key not in solved:
                 solved[key] = run_exact(a.cli, M, sorted(rows), sorted(cols), a.cap)[0]
             b = max(b, solved[key])
         return b

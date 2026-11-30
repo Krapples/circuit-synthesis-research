@@ -58,6 +58,9 @@ std::uint64_t luby_value(std::uint64_t index) {
 
 bool is_true(int value) { return value > 0; }
 
+// Watch lists use signed indexes 2 * (variable - 1) + sign.
+constexpr int kMaxVariable = std::numeric_limits<int>::max() / 2 + 1;
+
 int abs_literal(int literal) { return literal < 0 ? -literal : literal; }
 
 bool normalize_clause(std::vector<int>& literals) {
@@ -106,6 +109,8 @@ std::vector<int> Solver::copy_clause_literals(int clause) const {
 
 void Solver::ensure_variable(int variable) {
   if (variable <= variable_count_) return;
+  if (variable > kMaxVariable)
+    throw std::invalid_argument("variable exceeds the supported watch index range");
   const int old_count = variable_count_;
   variable_count_ = variable;
   assignments_.resize(variable_count_, 0);
@@ -313,10 +318,7 @@ int Solver::attach_clause(const std::vector<int>& literals, bool learned, int lb
     ++stats_.learned;
     if (clause_size(id) > 2) live_long_learned_.push_back(id);
     ++learned_since_reduce_;
-    if (proof_enabled_) {
-      proof_learned_.push_back(copy_clause_literals(id));
-      proof_deletion_.push_back(0);
-    }
+    if (proof_enabled_) proof_steps_.push_back({copy_clause_literals(id), false});
   }
   if (attach_watches && clause_size(id) == 2) {
     const int first = clause_literal(id, 0);
@@ -567,7 +569,7 @@ void Solver::set_binary_implication_simplification(bool enabled) {
 void Solver::set_proof_enabled(bool enabled) {
   // Refuse an incomplete log if proof recording starts after prior learning or
   // resumes after learning was omitted while recording was disabled.
-  if (enabled && proof_learned_.size() - proof_extra_ - proof_deletions_ != stats_.learned) {
+  if (enabled && proof_steps_.size() != stats_.learned + proof_extra_ + proof_deletions_) {
     proof_enabled_ = false;
     return;
   }
@@ -1045,12 +1047,9 @@ void Solver::reduce_database() {
   for (std::size_t i = 0; i < remove_count; ++i) {
     Clause& clause = clauses_[candidates[i].clause];
     // Log the deletion so a DRUP checker drops the clause too; the checker
-    // otherwise propagates over every lemma ever learned. Deleting only
-    // removes clauses, so every later lemma and the final assumption lemma
-    // stay RUP over the clauses the solver still has.
+    // otherwise propagates over every lemma ever learned.
     if (proof_enabled_) {
-      proof_learned_.push_back(copy_clause_literals(candidates[i].clause));
-      proof_deletion_.push_back(1);
+      proof_steps_.push_back({copy_clause_literals(candidates[i].clause), true});
       ++proof_deletions_;
     }
     clause.deleted = true;
@@ -1346,11 +1345,14 @@ void Solver::collect_assumption_core_from_clause(int clause) {
 }
 
 Result Solver::solve(const std::vector<int>& assumptions) {
+  for (int literal : assumptions)
+    if (literal < -kMaxVariable || literal > kMaxVariable)
+      throw std::invalid_argument("assumption exceeds the supported watch index range");
   const Result result = solve_internal(assumptions);
   if (result != Result::Unsat || !proof_enabled_) return result;
   // Log what this UNSAT proves. Every UNSAT path in solve_internal ends in a
   // conflict found by propagating the assumptions over the clauses and the
-  // learned clauses (none is logged as deleted), so the negated assumptions
+  // remaining learned clauses, so the negated assumptions
   // form a RUP lemma. Without assumptions, or once the clauses themselves are
   // refuted, the lemma is the empty clause.
   std::vector<int> lemma;
@@ -1358,9 +1360,8 @@ Result Solver::solve(const std::vector<int>& assumptions) {
     for (int literal : assumptions)
       if (literal != 0 && std::find(lemma.begin(), lemma.end(), -literal) == lemma.end())
         lemma.push_back(-literal);
-  if (!proof_learned_.empty() && proof_learned_.back().empty()) return result;
-  proof_learned_.push_back(std::move(lemma));
-  proof_deletion_.push_back(0);
+  if (!proof_steps_.empty() && proof_steps_.back().literals.empty()) return result;
+  proof_steps_.push_back({std::move(lemma), false});
   ++proof_extra_;
   return result;
 }
@@ -1576,9 +1577,9 @@ std::string Solver::format_clause(const std::vector<int>& clause) {
 
 std::string Solver::format_proof() const {
   std::string proof;
-  for (std::size_t i = 0; i < proof_learned_.size(); ++i) {
-    if (proof_deletion_[i]) proof += "d ";
-    proof += format_clause(proof_learned_[i]);
+  for (const auto& step : proof_steps_) {
+    if (step.deletion) proof += "d ";
+    proof += format_clause(step.literals);
   }
   return proof;
 }
@@ -1592,5 +1593,10 @@ std::string Solver::drup_proof() const {
 }
 
 std::string Solver::drup_lemmas() const { return format_proof(); }
+
+std::vector<DrupStep> Solver::take_drup_steps() && {
+  proof_enabled_ = false;
+  return std::move(proof_steps_);
+}
 
 } // namespace synsat

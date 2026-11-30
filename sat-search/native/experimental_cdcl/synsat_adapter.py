@@ -27,6 +27,18 @@ class _Stats(ctypes.Structure):
 _ROLES = {"unknown": 0, "operation": 1, "selector": 2, "value": 3, "argument": 4, "read": 5, "auxiliary": 6}
 _POLICIES = {"lbd": 0, "size": 1, "scope": 2, "tiered-lbd": 3}
 _RESTARTS = {"geometric": 0, "luby": 1, "dynamic-lbd": 2}
+_MAX_VARIABLE = 1 << (8 * ctypes.sizeof(ctypes.c_int) - 2)
+
+
+def _literal_array(values):
+    literals = []
+    for value in values:
+        literal = int(value)
+        if not -_MAX_VARIABLE <= literal <= _MAX_VARIABLE:
+            raise ValueError("SynSat literal exceeds the supported watch index range")
+        if literal:
+            literals.append(literal)
+    return (ctypes.c_int * len(literals))(*literals), len(literals)
 
 
 def _find_library() -> Path:
@@ -161,19 +173,17 @@ class SynSatSolver:
         # Some encoders allocate row variables lazily while yielding clauses.
         self._sync_scopes()
         self._model = None
-        literals = tuple(int(lit) for lit in clause if int(lit) != 0)
-        array = (ctypes.c_int * len(literals))(*literals) if literals else None
-        if not self._lib.synsat_add_clause(self._handle, array, len(literals)):
+        array, count = _literal_array(clause)
+        if not self._lib.synsat_add_clause(self._handle, array, count):
             # False means the permanent formula has become inconsistent.
             return False
         return True
 
     def solve(self, assumptions=()):
         self._sync_scopes()
-        literals = tuple(int(lit) for lit in assumptions if int(lit) != 0)
-        array = (ctypes.c_int * len(literals))(*literals) if literals else None
+        array, count = _literal_array(assumptions)
         self._lib.synsat_set_limits(self._handle, *self._limits)
-        result = self._lib.synsat_solve(self._handle, array, len(literals))
+        result = self._lib.synsat_solve(self._handle, array, count)
         if result == 10:
             count = self._lib.synsat_variable_count(self._handle)
             output = (ctypes.c_int * count)() if count else None

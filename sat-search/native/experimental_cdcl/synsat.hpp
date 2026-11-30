@@ -37,6 +37,11 @@ struct VariableScope {
   int row = -1;
 };
 
+struct DrupStep {
+  std::vector<int> literals;
+  bool deletion = false;
+};
+
 struct Stats {
   std::uint64_t conflicts = 0;
   std::uint64_t decisions = 0;
@@ -112,6 +117,8 @@ public:
   // Every logged lemma (learned clauses and assumption lemmas), whatever the
   // last result; an empty clause appears once the clauses are refuted.
   std::string drup_lemmas() const;
+  // Consume the proof of a retired solver without converting it to text.
+  std::vector<DrupStep> take_drup_steps() &&;
 
 private:
   Result solve_internal(const std::vector<int>& assumptions);
@@ -241,10 +248,7 @@ private:
   std::vector<std::int8_t> saved_phase_;
   std::vector<VariableScope> variable_scope_;
   std::vector<int> model_;
-  std::vector<std::vector<int>> proof_learned_;
-  // proof_deletion_[i] != 0: entry i is a DRUP deletion ("d" line) of a learned
-  // clause dropped by reduce_db, not a lemma.
-  std::vector<std::uint8_t> proof_deletion_;
+  std::vector<DrupStep> proof_steps_;
   std::uint64_t proof_extra_ = 0;  // logged lemmas that are not learned clauses
   std::uint64_t proof_deletions_ = 0;
   std::string format_proof() const;

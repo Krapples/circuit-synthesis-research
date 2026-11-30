@@ -128,12 +128,12 @@ static bool parse(const std::string& line, Unit& u) {
   std::string item;
   while (std::getline(rs, item, ',')) {
     size_t c = item.find(':');
-    if (c == std::string::npos) return false;
+    if (c == std::string::npos || u.row.size() == 32) return false;
     u.row.push_back(std::stoull(item.substr(0, c), nullptr, 16));
     if (std::stoi(item.substr(c + 1))) u.T |= V(1) << (u.row.size() - 1);
   }
   u.rows = (int)u.row.size();
-  if (u.rows > 32 || u.n > 16 || u.n < 2) return false;
+  if (u.rows == 0 || u.n > 16 || u.n < 2) return false;
   u.FULL = u.rows == 32 ? ~V(0) : (V(1) << u.rows) - 1;
   u.wire.assign(u.n, 0);
   for (int j = 0; j < u.rows; ++j)
@@ -486,8 +486,10 @@ template <int NE> struct DPT {
 // (Y[y] = 1 + index of some v with v^T inside y; then ask Y[~D]) when the scan would cost more than the bitmap.
 static bool meet(const std::vector<V>& vs, const std::vector<V>& Ds, V T, int* vi, int* di) {
   if (vs.empty() || Ds.empty()) return false;
-  double scan = (double)vs.size() * Ds.size(), build = (double)(1u << g_rows) * g_rows;
-  if (scan <= 4 * build) {
+  constexpr int kMaxBitmapRows = 24;  // At most 64 MiB per worker for this table.
+  const size_t bitmap_size = g_rows <= kMaxBitmapRows ? (size_t{1} << g_rows) : 0;
+  const double scan = static_cast<double>(vs.size()) * Ds.size();
+  if (!bitmap_size || scan <= 4.0 * bitmap_size * g_rows) {
     if (g_prof) g_pf.mscan += (uint64_t)scan;
     for (size_t a = 0; a < vs.size(); ++a) {
       V x = vs[a] ^ T;
@@ -496,11 +498,13 @@ static bool meet(const std::vector<V>& vs, const std::vector<V>& Ds, V T, int* v
     return false;
   }
   if (g_prof) ++g_pf.mbit;
-  const V FULL = g_rows == 32 ? ~V(0) : (V(1) << g_rows) - 1;
-  std::vector<uint32_t> Y((size_t)1 << g_rows, 0);
+  const V FULL = static_cast<V>(bitmap_size - 1);
+  std::vector<uint32_t> Y(bitmap_size, 0);
   for (size_t a = 0; a < vs.size(); ++a) { V y = (vs[a] ^ T) & FULL; if (!Y[y]) Y[y] = (uint32_t)a + 1; }
-  for (int b = 0; b < g_rows; ++b)
-    for (size_t y = 0; y < Y.size(); ++y) if ((y >> b & 1) && !Y[y]) Y[y] = Y[y ^ ((size_t)1 << b)];
+  for (size_t stride = 1; stride < bitmap_size; stride <<= 1)
+    for (size_t block = stride; block < bitmap_size; block += 2 * stride)
+      for (size_t y = block; y < block + stride; ++y)
+        if (!Y[y]) Y[y] = Y[y - stride];
   for (size_t b = 0; b < Ds.size(); ++b)
     if (uint32_t w = Y[~Ds[b] & FULL]) { *vi = (int)w - 1; *di = (int)b; return true; }
   return false;
@@ -903,7 +907,10 @@ int main(int argc, char** argv) {
     else if (a == "--sym") g_sym = true;  // store one key per twin-input orbit (memory; opt-in)
     else if (a == "--fold") g_fold = true;  // fold and filter output tables per placeholder value (time; opt-in)
   }
-  if (smax < 0 || smax > 3 || heavy < 1) { std::fprintf(stderr, "--smax must be 0..3, --heavy >= 1\n"); return 2; }
+  if (smax < 0 || smax > 3 || threads < 1 || heavy < 1) {
+    std::fprintf(stderr, "--smax must be 0..3, --threads and --heavy must be positive\n");
+    return 2;
+  }
   std::vector<Unit> units;
   std::vector<char> skip;
   std::string line;

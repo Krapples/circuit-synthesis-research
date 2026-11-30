@@ -145,14 +145,14 @@ def constant(f):
     return len({q & 1 for q in f}) < 2
 
 
-def weight(f, i, l0, l1, fanout):
+def weight(f0, f1, l0, l1, fanout):
     """w(i) from lower bounds l0, l1 on C(f|x_i=0), C(f|x_i=1)."""
     if not fanout:
         return 1 + max(l0, l1)
     cands = [max(2 + l0, 1 + l1), max(2 + l1, 1 + l0)]
-    if constant(restrict(f, i, 0)):
+    if constant(f0):
         cands.append(1 + l1)
-    if constant(restrict(f, i, 1)):
+    if constant(f1):
         cands.append(1 + l0)
     return min(cands)
 
@@ -192,7 +192,8 @@ class GE:
         else:
             w = {}
             for i in bits(free_mask(f)):
-                w[i] = weight(f, i, self(restrict(f, i, 0)), self(restrict(f, i, 1)), self.fanout)
+                f0, f1 = restrict(f, i, 0), restrict(f, i, 1)
+                w[i] = weight(f0, f1, self(f0), self(f1), self.fanout)
             value = max(self.base(f), bottleneck(f, w))
         self.memo[f] = value
         return value
@@ -222,15 +223,22 @@ def run_exact(cli, f, cap, max_budget=40):
             fh.write(f"{p} {v}\n")
         path = fh.name
     lower = 0
+    timed_out = False
     try:
         proc = subprocess.run([cli, "--n", str(max(m, 1)), "--table-file", path, "--start", "0",
                                "--max", str(max_budget)], capture_output=True, text=True, timeout=cap)
+        if proc.returncode not in (0, 1):  # 1 means the synthesis query was undecided
+            proc.check_returncode()
         out = proc.stdout
     except subprocess.TimeoutExpired as e:
+        timed_out = True
         out = e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
     finally:
         os.unlink(path)
-    for line in out.splitlines():
+    lines = out.splitlines()
+    if timed_out and not out.endswith("\n"):
+        lines = lines[:-1]  # A killed process may leave a partial JSON record.
+    for line in lines:
         if not line.startswith("{"):
             continue
         rec = json.loads(line)
@@ -293,7 +301,7 @@ class Exact:
 
     def __call__(self, f):
         k = self.key(f)
-        if k not in self.memo:
+        if k not in self.memo and not self.lookup(k):
             self.memo[k] = run_exact(self.cli, f, self.cap)
         return self.memo[k]
 

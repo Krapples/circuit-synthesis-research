@@ -43,6 +43,23 @@ const std::array<std::uint8_t,65536>& checked_table() {
   static const auto table=expand_bounds(detail::checked_bounds);return table;
 }
 #endif
+int four_input_lookup(unsigned truth, unsigned care, bool trust) {
+  const unsigned free = 65535u ^ care;
+  int missing = 0;
+  for (unsigned x = free; x; x &= x - 1) ++missing;
+  if (missing > 8) return 0;
+  int best = 99;
+  for (unsigned sub = free;; sub = (sub - 1) & free) {
+    const unsigned full = truth | sub;
+    int lb = detail::enumerated_bounds4[(full ^ (full & 1u ? 65535u : 0u)) >> 1];
+    if (trust) lb = std::max(lb, int(archive_table()[full]));
+#ifdef SYNSAT_ENABLE_CHECKED_NPN4_BOUNDS
+    lb = std::max(lb, int(checked_table()[full]));
+#endif
+    best = std::min(best, lb);
+    if (!sub) return best;
+  }
+}
 void restrict_tables(int n, const Bytes& truth, const Bytes& care,
     const std::vector<int>& inputs, int assignment, Bytes& rt, Bytes& rc) {
   unsigned fixed_mask=0,fixed_bits=0;
@@ -151,24 +168,9 @@ int bound(int n,const Bytes& t,const Bytes& c,bool trust,
   if(n==4) {
     unsigned f=0, mask=0;
     for(unsigned r=0;r<16;++r){mask|=unsigned(c[r])<<r;f|=unsigned(t[r]&&c[r])<<r;}
-    unsigned free=65535u^mask;
     // Enumerate at most 256 completions. A partial table with more don't-cares
     // still receives the independent support and restriction bounds below.
-    int missing=0;for(unsigned x=free;x;x&=x-1)++missing;
-    if(missing<=8) {
-      int best=99;
-      for(unsigned sub=free;;sub=(sub-1)&free) {
-        unsigned full=f|sub;
-        int lb=detail::enumerated_bounds4[(full^(full&1u?65535u:0u))>>1];
-        if(trust)lb=std::max(lb,int(archive_table()[full]));
-#ifdef SYNSAT_ENABLE_CHECKED_NPN4_BOUNDS
-        lb=std::max(lb,int(checked_table()[full]));
-#endif
-        best=std::min(best,lb);
-        if(!sub)break;
-      }
-      result=std::max(result,best);
-    }
+    result = std::max(result, four_input_lookup(f, mask, trust));
   }
   for(int i=0;i<n;++i) {
     bool essential=false;
@@ -193,6 +195,119 @@ int bound(int n,const Bytes& t,const Bytes& c,bool trust,
   }
   if(n<=4) memo.emplace(key,result);
   return result;
+}
+
+using Word = std::uint64_t;
+constexpr std::array<Word, 6> input_columns{{
+    0xAAAAAAAAAAAAAAAAULL, 0xCCCCCCCCCCCCCCCCULL, 0xF0F0F0F0F0F0F0F0ULL,
+    0xFF00FF00FF00FF00ULL, 0xFFFF0000FFFF0000ULL, 0xFFFFFFFF00000000ULL}};
+
+Word project_cofactor(Word table, int n, int input, int value) {
+  const int width = 1 << input;
+  const Word block = (Word{1} << width) - 1;
+  Word result = 0;
+  for (int row = 0; row < (1 << (n - 1)); row += width)
+    result |= ((table >> (2 * row + value * width)) & block) << row;
+  return result;
+}
+
+class FanoutBound {
+public:
+  explicit FanoutBound(bool trust) : trust_(trust) {}
+
+  int compute(int n, Word truth, Word care) {
+    if (truth == 0 || truth == care) return 0;
+    for (int input = 0; input < n; ++input) {
+      const Word column = input_columns[input] & care;
+      if (truth == column || truth == (care ^ column)) return 0;
+    }
+    // Complementing the output leaves its minimum size unchanged.
+    truth = std::min(truth, care ^ truth);
+    if (n <= 3) {
+      const unsigned free = 255u ^ static_cast<unsigned>(care);
+      int best = 7;
+      for (unsigned sub = free;; sub = (sub - 1) & free) {
+        const unsigned full = static_cast<unsigned>(truth) | sub;
+        best = std::min(best, min3[(full ^ (full & 1u ? 255u : 0u)) >> 1]);
+        if (!sub) return best;
+      }
+    }
+    // A six-input root has no six-input descendants. The smaller arities
+    // fit both masks in one key and need no permutation canonicalization.
+    const Word key = n < 6 ? (care << 32) | truth : 0;
+    if (n < 6) {
+      const auto found = memo_[n].find(key);
+      if (found != memo_[n].end()) return found->second;
+    }
+
+    const unsigned rows = 1u << n;
+    Word differences = 0;
+    for (unsigned a = 0; a < rows; ++a)
+      if ((truth >> a) & 1)
+        for (unsigned b = 0; b < rows; ++b)
+          if (((care ^ truth) >> b) & 1) differences |= Word{1} << (a ^ b);
+
+    // A set of omitted inputs is invalid iff it contains a conflicting
+    // pair's difference mask. Each shift closes upward in one coordinate.
+    Word invalid_omissions = differences;
+    for (int input = 0; input < n; ++input)
+      invalid_omissions |= (invalid_omissions & ~input_columns[input]) << (1 << input);
+    int fewest_kept = n;
+    for (unsigned omit = 0; omit < rows; ++omit) {
+      if ((invalid_omissions >> omit) & 1) continue;
+      int kept = n;
+      for (unsigned bits = omit; bits; bits &= bits - 1) --kept;
+      fewest_kept = std::min(fewest_kept, kept);
+    }
+    int result = std::max(fewest_kept - 1, 1);
+    if (n == 4)
+      result = std::max(result, four_input_lookup(static_cast<unsigned>(truth),
+                                                  static_cast<unsigned>(care), trust_));
+
+    unsigned relevant = 0;
+    for (unsigned d = 1; d < rows; ++d)
+      if ((differences >> d) & 1) relevant |= d;
+    std::array<int, 6> weights{};
+    for (int input = 0; input < n; ++input) {
+      if (!(relevant & (1u << input))) continue;
+      const Word care0 = project_cofactor(care, n, input, 0);
+      const Word care1 = project_cofactor(care, n, input, 1);
+      const Word truth0 = project_cofactor(truth, n, input, 0);
+      const Word truth1 = project_cofactor(truth, n, input, 1);
+      const int lb0 = compute(n - 1, truth0, care0);
+      const int lb1 = compute(n - 1, truth1, care1);
+      // A controlling value removes the reader and a successor, unless the
+      // reader is the output. That exception requires a constant cofactor.
+      const int control0 = truth0 == 0 || truth0 == care0
+          ? 1 + lb1 : std::max(2 + lb0, 1 + lb1);
+      const int control1 = truth1 == 0 || truth1 == care1
+          ? 1 + lb0 : std::max(2 + lb1, 1 + lb0);
+      weights[input] = std::min(control0, control1);
+    }
+    for (unsigned d = 1; d < rows; ++d) {
+      if (!((differences >> d) & 1)) continue;
+      int weakest = std::numeric_limits<int>::max();
+      for (int input = 0; input < n; ++input)
+        if (d & (1u << input)) weakest = std::min(weakest, weights[input]);
+      result = std::max(result, weakest);
+    }
+    if (n < 6) memo_[n].emplace(key, result);
+    return result;
+  }
+
+private:
+  bool trust_;
+  std::array<std::unordered_map<Word, int>, 6> memo_;
+};
+
+int fanout_bound(int n, const Bytes& truth, const Bytes& care, bool trust) {
+  Word cared = 0, value = 0;
+  for (unsigned row = 0; row < truth.size(); ++row) {
+    if (!care[row]) continue;
+    cared |= Word{1} << row;
+    if (truth[row]) value |= Word{1} << row;
+  }
+  return FanoutBound(trust).compute(n, value, cared);
 }
 void validate(int n,const Bytes& t,const Bytes& c) {
   if(n<0||n>16||t.size()!=(std::size_t(1)<<n)||c.size()!=t.size())
@@ -253,19 +368,23 @@ bool proof_checked_bounds_enabled() {
   return false;
 #endif
 }
-int circuit_lower_bound(int n,const Bytes& t,const Bytes& c,bool trust) {
-  validate(n,t,c);std::unordered_map<std::uint64_t,int> memo;
-  return std::max(bound(n,t,c,trust,memo,false),read_set_lower_bound(n,t,c));
+int circuit_lower_bound(int n,const Bytes& t,const Bytes& c,bool trust,bool fanout) {
+  validate(n,t,c);
+  if (fanout && n <= 6) return fanout_bound(n,t,c,trust);
+  std::unordered_map<std::uint64_t,int> memo;
+  return std::max(bound(n,t,c,trust,memo,false), std::max(0, min_read_set(n,t,c) - 1));
 }
 int read_set_lower_bound(int n,const Bytes& t,const Bytes& c) {
   validate(n,t,c);return std::max(0,min_read_set(n,t,c)-1);
 }
 int restricted_circuit_lower_bound(int n,const Bytes& t,const Bytes& c,
-    const std::vector<int>& inputs,int assignment,bool trust) {
+    const std::vector<int>& inputs,int assignment,bool trust,bool fanout) {
   validate(n,t,c);
   if(inputs.size()>static_cast<unsigned>(n)||assignment<0||assignment>=(1<<inputs.size()))
     throw std::invalid_argument("invalid restriction assignment");
   Bytes rt,rc;restrict_tables(n,t,c,inputs,assignment,rt,rc);
-  std::unordered_map<std::uint64_t,int> memo;return bound(n-static_cast<int>(inputs.size()),rt,rc,trust,memo,false);
+  const int remaining = n - static_cast<int>(inputs.size());
+  if (fanout && remaining <= 6) return fanout_bound(remaining,rt,rc,trust);
+  std::unordered_map<std::uint64_t,int> memo;return bound(remaining,rt,rc,trust,memo,false);
 }
 } // namespace synsat

@@ -13,7 +13,6 @@
 #include <memory>
 #include <mutex>
 #include <random>
-#include <sstream>
 #include <stdexcept>
 #include <thread>
 #include <unordered_map>
@@ -282,6 +281,16 @@ std::shared_ptr<const std::vector<InputSymmetry>> find_input_symmetries(
   return cache.back().second;
 }
 
+struct CubeCertificatePart {
+  std::vector<std::vector<int>> cnf;
+  std::vector<DrupStep> proof;
+  std::vector<int> rows;
+  std::vector<std::size_t> clause_ends;
+  std::vector<int> variable_ends;
+  int base_clauses = 0;
+  int base_variables = 0;
+};
+
 class SsvAigEncoding {
 public:
   SsvAigEncoding(int n, int budget, const std::vector<std::uint8_t>& truth,
@@ -363,13 +372,10 @@ public:
   // Keep the clauses across run() calls (the cube split reuses one encoding)
   // and hand them over once with take_certificate().
   void defer_certificate() { defer_certificate_ = true; }
-  void take_certificate(std::vector<std::vector<int>>& cnf, std::string& lemmas,
-                        int& base_clauses, int& base_variables) {
-    cnf = std::move(clauses_);
-    clauses_.clear();
-    lemmas = solver_.drup_lemmas();
-    base_clauses = base_clause_count_;
-    base_variables = base_variable_count_;
+  CubeCertificatePart take_certificate() {
+    return {std::move(clauses_), std::move(solver_).take_drup_steps(),
+            std::move(row_order_), std::move(cegar_clause_offsets_),
+            std::move(cegar_round_variables_), base_clause_count_, base_variable_count_};
   }
 
   AigBudgetResult run(const std::vector<int>& seed_rows = {}) {
@@ -464,12 +470,6 @@ public:
       }
 
       decode_model(result.gates, result.output_node, result.output_inverted);
-      if (satisfies_aig(n_, truth_, care_, result.gates, result.output_node,
-                        result.output_inverted)) {
-        result.status = AigStatus::Sat;
-        break;
-      }
-
       std::vector<int> counterexamples;
       const std::vector<std::uint8_t> output =
           evaluate_aig(n_, result.gates, result.output_node,
@@ -481,7 +481,8 @@ public:
         }
       }
       if (counterexamples.empty()) {
-        throw std::logic_error("circuit checker and counterexample scan disagree");
+        result.status = AigStatus::Sat;
+        break;
       }
       if (options_.cegar_row_policy == CegarRowPolicy::SeededRandom)
         std::shuffle(counterexamples.begin(), counterexamples.end(), rng_);
@@ -1101,10 +1102,12 @@ private:
   int restricted_support_lower_bound(const std::vector<int>& inputs,
                                      int assignment) const {
     if (options_.residual_frontier || options_.complexity_bounds ||
+        options_.fanout_elimination_bound ||
         options_.trust_archived_bounds ||
         options_.recursive_gate_elimination)
       return restricted_circuit_lower_bound(n_, truth_, care_, inputs, assignment,
-                                            options_.trust_archived_bounds);
+                                            options_.trust_archived_bounds,
+                                            options_.fanout_elimination_bound);
     std::vector<int> fixed(static_cast<std::size_t>(n_), -1);
     for (std::size_t index = 0; index < inputs.size(); ++index)
       fixed[static_cast<std::size_t>(inputs[index])] =
@@ -1897,22 +1900,10 @@ void append_unique(std::vector<int>& into, const std::vector<int>& rows) {
     if (std::find(into.begin(), into.end(), row) == into.end()) into.push_back(row);
 }
 
-// One thread's share of a cube-split refutation: its final CNF (the common
-// base clauses, then its own CEGAR rows) and every lemma its solver logged,
-// including (-cube) after each refuted cube.
-struct CubeCertificatePart {
-  std::vector<std::vector<int>> cnf;
-  std::string lemmas;
-  int base_clauses = 0;
-  int base_variables = 0;
-};
-
 // Joins the parts into one CNF and one DRUP proof of its refutation.
-// Variables above the common base are CEGAR row variables whose numbers depend
-// on the order a thread added rows, so each part's are moved to a range of
-// their own. The union is then satisfiable whenever the full encoding is (each
-// renamed row copy takes its values from the same structure assignment), so a
-// refutation of the union refutes the budget. After the parts' lemmas, the
+// Each CEGAR row has a private block of variables with fixed meanings within
+// that row. Rename blocks to share identical rows across workers. The merged
+// CNF is a subset of the full encoding up to renaming. After the parts' lemmas, the
 // cube lemmas are folded one gate at a time: assuming selectors for gates
 // 1..d-1, every lemma (-s0 v -s1 v ...) propagates -s0 for each selector of
 // gate 0, and that gate's at-least-one clause conflicts, so the shorter clause
@@ -1930,63 +1921,66 @@ void assemble_cube_certificate(std::vector<CubeCertificatePart>& parts,
       throw std::logic_error("cube certificate: threads built different base encodings");
   }
   out.cnf.assign(first.cnf.begin(), first.cnf.begin() + first.base_clauses);
+  struct JoinedRow {
+    int first_variable;
+    int variable_count;
+    std::size_t first_clause;
+    std::size_t clause_count;
+  };
+  std::unordered_map<int, JoinedRow> rows;
   std::string proof;
-  int next = base_variables;
   int max_variable = base_variables;
   for (auto& part : parts) {
-    int part_max = base_variables;
-    for (const auto& clause : part.cnf)
-      for (int literal : clause) part_max = std::max(part_max, std::abs(literal));
-    // One lemma or deletion ("d ...") per line. A deletion only drops the
-    // most recent live copy of that clause in the checker, which is this
-    // part's own lemma (parts are appended in order), so the parts stay
-    // independent; deleting can only make RUP checks stricter.
-    std::istringstream lemma_input(part.lemmas);
-    std::vector<std::vector<int>> lemmas;
-    std::vector<char> deletion;
-    for (std::string line; std::getline(lemma_input, line);) {
-      std::istringstream fields(line);
-      const bool is_deletion = !line.empty() && line[0] == 'd';
-      if (is_deletion) fields.get();
-      std::vector<int> clause;
-      bool terminated = false;
-      for (int literal; fields >> literal;) {
-        if (literal == 0) {
-          terminated = true;
-          break;
-        }
-        clause.push_back(literal);
-        part_max = std::max(part_max, std::abs(literal));
-      }
-      if (!terminated) {
-        if (clause.empty() && !is_deletion) continue;  // blank line
-        throw std::logic_error("cube certificate: unterminated proof line");
-      }
-      lemmas.push_back(std::move(clause));
-      deletion.push_back(is_deletion ? 1 : 0);
-    }
-    const int offset = next - base_variables;
+    if (part.rows.size() != part.clause_ends.size() ||
+        part.rows.size() != part.variable_ends.size())
+      throw std::logic_error("cube certificate: missing simulation row metadata");
+    std::vector<int> rename_row_variable;
     const auto rename = [&](int literal) {
       const int variable = std::abs(literal);
       if (variable <= base_variables) return literal;
-      return literal > 0 ? variable + offset : -(variable + offset);
+      const auto offset = static_cast<std::size_t>(variable - base_variables - 1);
+      if (offset >= rename_row_variable.size())
+        throw std::logic_error("cube certificate: unknown simulation variable");
+      const int renamed = rename_row_variable[offset];
+      return literal > 0 ? renamed : -renamed;
     };
-    for (std::size_t c = static_cast<std::size_t>(part.base_clauses); c < part.cnf.size(); ++c) {
-      std::vector<int> clause;
-      for (int literal : part.cnf[c]) clause.push_back(rename(literal));
-      out.cnf.push_back(std::move(clause));
+    int first_variable = base_variables + 1;
+    std::size_t first_clause = static_cast<std::size_t>(part.base_clauses);
+    for (std::size_t row = 0; row < part.rows.size(); ++row) {
+      const int end_variable = part.variable_ends[row] + 1;
+      const auto end_clause = part.clause_ends[row];
+      if (end_variable < first_variable || end_clause < first_clause ||
+          end_clause > part.cnf.size())
+        throw std::logic_error("cube certificate: invalid simulation row boundaries");
+      const int variable_count = end_variable - first_variable;
+      const auto clause_count = end_clause - first_clause;
+      const auto [entry, inserted] = rows.try_emplace(
+          part.rows[row], JoinedRow{max_variable + 1, variable_count, out.cnf.size(), clause_count});
+      const JoinedRow& joined = entry->second;
+      if (joined.variable_count != variable_count || joined.clause_count != clause_count)
+        throw std::logic_error("cube certificate: threads built different simulation rows");
+      if (inserted) max_variable += variable_count;
+      for (int j = 0; j < variable_count; ++j)
+        rename_row_variable.push_back(joined.first_variable + j);
+      for (std::size_t c = first_clause; c < end_clause; ++c) {
+        auto& clause = part.cnf[c];
+        for (int& literal : clause) literal = rename(literal);
+        if (inserted) out.cnf.push_back(std::move(clause));
+        else if (clause != out.cnf[joined.first_clause + c - first_clause])
+          throw std::logic_error("cube certificate: threads built different simulation clauses");
+      }
+      first_variable = end_variable;
+      first_clause = end_clause;
     }
-    for (std::size_t l = 0; l < lemmas.size(); ++l) {
-      if (deletion[l]) proof += "d ";
-      for (int literal : lemmas[l]) proof += std::to_string(rename(literal)) + ' ';
+    if (first_clause != part.cnf.size())
+      throw std::logic_error("cube certificate: clauses outside the simulation rows");
+    for (const auto& step : part.proof) {
+      if (step.deletion) proof += "d ";
+      for (int literal : step.literals) proof += std::to_string(rename(literal)) + ' ';
       proof += "0\n";
     }
-    next += part_max - base_variables;
-    max_variable = std::max(max_variable, next);
-  }
-  for (auto& part : parts) {
     part.cnf.clear();
-    part.lemmas.clear();
+    part.proof.clear();
   }
   const int depth = static_cast<int>(selectors.size());
   for (int level = 1; level <= depth; ++level) {
@@ -2081,8 +2075,7 @@ AigBudgetResult solve_budget_cubes(
           if (!encoding) return;
           CubeCertificatePart part;
           if (own.produce_proof)
-            encoding->take_certificate(part.cnf, part.lemmas, part.base_clauses,
-                                       part.base_variables);
+            part = encoding->take_certificate();
           std::lock_guard<std::mutex> lock(mutex);
           merge_stats(merged.stats, latest);
           latest = Stats{};
@@ -2335,8 +2328,10 @@ AigMinimumResult minimum_aig(
   }
 
   result.archived_bounds_enabled = options.trust_archived_bounds;
-  if (options.complexity_bounds || options.trust_archived_bounds)
-    result.mathematical_lower_bound = circuit_lower_bound(n, truth, care, options.trust_archived_bounds);
+  if (options.complexity_bounds || options.trust_archived_bounds ||
+      options.fanout_elimination_bound)
+    result.mathematical_lower_bound = circuit_lower_bound(
+        n, truth, care, options.trust_archived_bounds, options.fanout_elimination_bound);
   else  // always sound and cheap (see complexity_bounds.hpp)
     result.mathematical_lower_bound = read_set_lower_bound(n, truth, care);
   // A proof run searches every budget from start, so each UNSAT verdict below
@@ -2444,8 +2439,10 @@ AigMinimumResult minimum_aig_topology_fences(
   }
 
   result.archived_bounds_enabled = options.trust_archived_bounds;
-  if (options.complexity_bounds || options.trust_archived_bounds)
-    result.mathematical_lower_bound = circuit_lower_bound(n, truth, care, options.trust_archived_bounds);
+  if (options.complexity_bounds || options.trust_archived_bounds ||
+      options.fanout_elimination_bound)
+    result.mathematical_lower_bound = circuit_lower_bound(
+        n, truth, care, options.trust_archived_bounds, options.fanout_elimination_bound);
   else  // always sound and cheap (see complexity_bounds.hpp)
     result.mathematical_lower_bound = read_set_lower_bound(n, truth, care);
   const int first = std::max({1, start, result.mathematical_lower_bound});
