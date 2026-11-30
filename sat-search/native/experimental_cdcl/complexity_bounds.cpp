@@ -317,6 +317,39 @@ private:
   std::array<std::unordered_map<Word, int>, 6> memo_;
 };
 
+struct CertificateOrbit {
+  Word key = 0;
+  std::array<unsigned, 4> axes{};
+  unsigned input_phase = 0;
+  unsigned output_phase = 0;
+};
+
+CertificateOrbit certificate_orbit(int n, Word truth, Word care) {
+  CertificateOrbit best;
+  best.key = std::numeric_limits<Word>::max();
+  std::array<unsigned, 4> axes{0, 1, 2, 3};
+  const unsigned rows = 1u << n;
+  do {
+    std::array<unsigned, 16> permuted{};
+    for (unsigned row = 0; row < rows; ++row)
+      for (int i = 0; i < n; ++i) permuted[row] |= ((row >> i) & 1u) << axes[i];
+    for (unsigned phase = 0; phase < rows; ++phase) {
+      Word canonical_care = 0, canonical_truth = 0;
+      for (unsigned row = 0; row < rows; ++row) {
+        const unsigned original = permuted[row] ^ phase;
+        canonical_care |= ((care >> original) & 1) << row;
+        canonical_truth |= ((truth >> original) & 1) << row;
+      }
+      const Word complement = canonical_care ^ canonical_truth;
+      const unsigned output_phase = complement < canonical_truth;
+      const Word key = (Word(n) << 32) | (canonical_care << 16) |
+                       std::min(canonical_truth, complement);
+      if (key < best.key) best = {key, axes, phase, output_phase};
+    }
+  } while (std::next_permutation(axes.begin(), axes.begin() + n));
+  return best;
+}
+
 class MathCertificateBuilder {
 public:
   explicit MathCertificateBuilder(std::ostream& out) : out_(out) {}
@@ -328,16 +361,42 @@ public:
     const auto found = memo_.find(key);
     if (found != memo_.end()) return found->second;
 
+    CertificateOrbit orbit;
     const auto emit = [&](int lower, const char* rule) {
       out_ << n << ' ' << truth << ' ' << care << ' ' << rule;
       const Node node{lower, static_cast<unsigned>(memo_.size())};
       memo_.emplace(key, node);
+      if (orbit.key != 0) representatives_.try_emplace(orbit.key, Representative{node, orbit});
       return node;
     };
     if (has_zero_gate_completion(n, truth, care)) {
       const Node node = emit(0, "trivial");
       out_ << '\n';
       return node;
+    }
+
+    // Canonicalize only small residuals. The checker validates the explicit
+    // transform and never relies on the producer's canonicalization.
+    if (n <= 4) {
+      orbit = certificate_orbit(n, truth, care);
+      const auto previous = representatives_.find(orbit.key);
+      if (previous != representatives_.end()) {
+        const auto& representative = previous->second;
+        const Node node = emit(representative.node.lower, "npn");
+        out_ << ' ' << representative.node.id;
+        std::array<unsigned, 4> axes{};
+        unsigned phase = representative.orbit.input_phase;
+        for (int i = 0; i < n; ++i) {
+          const unsigned target_axis = orbit.axes[i];
+          const unsigned source_axis = representative.orbit.axes[i];
+          axes[target_axis] = source_axis;
+          phase ^= ((orbit.input_phase >> target_axis) & 1u) << source_axis;
+        }
+        for (int i = 0; i < n; ++i) out_ << ' ' << axes[i];
+        out_ << ' ' << phase << ' ' << (orbit.output_phase ^ representative.orbit.output_phase)
+             << '\n';
+        return node;
+      }
     }
 
     // Only the enumerator in the standalone checker is needed to trust this
@@ -415,8 +474,10 @@ public:
   }
 
 private:
+  struct Representative { Node node; CertificateOrbit orbit; };
   std::ostream& out_;
   std::map<std::tuple<int,Word,Word>, Node> memo_;
+  std::unordered_map<Word, Representative> representatives_;
 };
 
 int fanout_bound(int n, const Bytes& truth, const Bytes& care, bool trust) {

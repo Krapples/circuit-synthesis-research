@@ -101,6 +101,26 @@ int main() {
   reject(prefix + "1 0 3 trivial\n1 2 3 trivial\n2 8 15 fanout 3 1 0\nroot 2\n");
   reject(prefix + "0 0 1 trivial\n");
   reject(prefix + "0 0 1 trivial\nroot 0\nroot 0\n");
+  {
+    // Map row bits 0,1,2 to premise bits 2,0,1, flip premise bits
+    // 0 and 1, and complement the cared output.
+    const std::string source = prefix + "3 8 15 small 1\n";
+    require(check(source + "3 84 85 npn 0 2 0 1 3 1\nroot 1\n") == 1,
+            "NPN must transfer the exact partial specification");
+    reject(source + "3 84 85 npn 0 2 0 0 3 1\nroot 1\n");
+    reject(source + "3 84 85 npn 0 2 0 1 0 1\nroot 1\n");
+    reject(source + "3 84 85 npn 0 2 0 1 3 0\nroot 1\n");
+    reject(source + "3 84 87 npn 0 2 0 1 3 1\nroot 1\n");
+
+    Bytes parity4(16), full_care(16, 1);
+    for (unsigned row = 0; row < parity4.size(); ++row)
+      parity4[row] = (row ^ (row >> 1) ^ (row >> 2) ^ (row >> 3)) & 1;
+    const auto generated = generate(4, parity4, full_care);
+    require(generated.find(" npn ") != std::string::npos,
+            "the producer must reuse an equivalent cofactor proof");
+    const auto target = synsat::pack_math_target(4, parity4, full_care);
+    require(check(generated, &target) == 8, "NPN reuse must preserve the parity4 bound");
+  }
 
   for (int row = 0; row < 8; ++row) {
     care[row] = 1;

@@ -30,6 +30,9 @@ MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
 // the zero/one cofactor IDs for each bit of a XOR b in increasing input order.
 // The small rule exhausts AIGs through k-1 gates for at most three inputs
 // and accepts claims up to six gates.
+// The npn rule takes a premise ID, n axes, an input phase mask and an output
+// phase bit. Map target row r to the premise by permuting its bits and XORing
+// the mask. The output phase applies to the cared truth bits only.
 // Throws on invalid inferences, malformed data, or a wrong target.
 MathBound check_math_certificate(std::istream& input, const MathTarget* expected = nullptr);
 

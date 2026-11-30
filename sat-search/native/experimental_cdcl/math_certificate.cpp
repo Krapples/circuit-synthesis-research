@@ -217,6 +217,33 @@ int infer(std::istream& in, MathTarget t, const std::vector<MathBound>& nodes) {
       throw std::invalid_argument("composition premises have different targets");
     return std::max(left.lower, right.lower);
   }
+  if (rule == "npn") {
+    const auto& source = premise(in, nodes);
+    if (source.target.inputs != t.inputs)
+      throw std::invalid_argument("NPN premise has a different input count");
+    std::array<unsigned, 6> permutation{};
+    unsigned used = 0;
+    for (int i = 0; i < t.inputs; ++i) {
+      permutation[i] = bounded(in, t.inputs - 1);
+      const unsigned bit = 1u << permutation[i];
+      if (used & bit) throw std::invalid_argument("NPN axes must be a permutation");
+      used |= bit;
+    }
+    const unsigned phase = bounded(in, (1u << t.inputs) - 1);
+    const unsigned complement = bounded(in, 1);
+    for (unsigned row = 0; row < (1u << t.inputs); ++row) {
+      unsigned mapped = phase;
+      for (int i = 0; i < t.inputs; ++i)
+        mapped ^= ((row >> i) & 1u) << permutation[i];
+      const Word cared = (t.care >> row) & 1;
+      if (cared != ((source.target.care >> mapped) & 1) ||
+          (cared && ((t.truth >> row) & 1) != (((source.target.truth >> mapped) & 1) ^ complement)))
+        throw std::invalid_argument("NPN transform does not match the target");
+    }
+    // This bijection and its inverse only rename inputs and complement
+    // input/output edges, so they preserve the minimum counted gate size.
+    return source.lower;
+  }
   if (rule != "eliminate" && rule != "fanout")
     throw std::invalid_argument("unknown certificate rule");
   if (zero_gate(t)) throw std::invalid_argument("elimination needs a positive gate count");
