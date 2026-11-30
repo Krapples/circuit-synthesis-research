@@ -8,7 +8,7 @@ from classify import CircuitSpec, FiniteEquality
 
 
 MODULE = re.compile(r"PEqualNP\.Outside\.[A-Za-z][A-Za-z0-9_]*")
-IMPORT = re.compile(r"PEqualNP(?:\.[A-Za-z0-9_]+)+")
+IMPORT = re.compile(r"(?:PEqualNP|Mathlib)(?:\.[A-Za-z0-9_]+)*")
 MODEL_IMPORT = "PEqualNP.Defs"
 LEAF_IMPORTS = {
     "rect-bound": "PEqualNP.Defs.Represents",

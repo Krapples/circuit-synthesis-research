@@ -2,8 +2,10 @@
 
 from dataclasses import replace
 import itertools
+import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -48,7 +50,7 @@ class DispatchTests(unittest.TestCase):
         self.assertFalse(check_witness(spec, Witness((("not", (4, 0)),), 4)))
         self.assertTrue(check_witness(replace(spec, basis="FanInTwo", rows=((0, True),)),
                                       Witness((("not", (9, 0)),), 4)))
-        source = render(MODULE, RECT, ["PEqualNP.Defs"], spec, "check", witness)
+        source = render(MODULE, RECT, ["Mathlib", "PEqualNP.Defs"], spec, "check", witness)
         self.assertIn(RECT, source)
         self.assertNotIn("sorry", source)
         self.assertNotIn("native_decide", source)
@@ -160,6 +162,18 @@ class DispatchTests(unittest.TestCase):
                 self.assertNotIn("synthetic-lease", (root / "stdout").read_text(encoding="utf-8"))
                 with self.assertRaises(DeskError):
                     desk.acquire(root, 1, "search", uid)
+
+    def test_posix_checker_requirement_is_detected_before_windows_acquisition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tools/bin").mkdir(parents=True)
+            (root / "tools/pnp.sh").touch()
+            (root / "tools/bin/lake").write_text("#!/usr/bin/env bash\n", encoding="utf-8")
+            (root / "tools/check-lean.mjs").write_text("spawnSync(SHIM, args)", encoding="utf-8")
+            windows = SimpleNamespace(name="nt", environ=os.environ)
+            with patch("pnp_adapter.os", windows), patch("pnp_adapter.shutil.which", return_value="present"):
+                with self.assertRaisesRegex(DeskError, "POSIX runtime"):
+                    Desk(root, bash="bash")
 
 
 if __name__ == "__main__":

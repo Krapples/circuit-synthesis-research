@@ -84,6 +84,12 @@ class Desk:
         for command in (self.bash, self.node, "git"):
             if shutil.which(command) is None:
                 raise DeskError(f"missing executable: {command}")
+        shim = self.root / "tools/bin/lake"
+        checker = self.root / "tools/check-lean.mjs"
+        if (os.name == "nt" and Path(self.node).name.lower() in {"node", "node.exe"}
+                and shim.is_file() and shim.read_bytes().startswith(b"#!")
+                and "spawnSync(SHIM," in checker.read_text(encoding="utf-8")):
+            raise DeskError("the official checker needs a POSIX runtime for this checkout; use --record to work offline")
 
     def _pnp(self, log, timeout, *args, cancel=None):
         return run_logged([self.bash, "tools/pnp.sh", *args], self.root, log, timeout, cancel=cancel)
