@@ -91,7 +91,7 @@ void print_usage() {
          "[--cegar-refine single|batch|all|adaptive] [--cegar-batch N] "
          "[--cardinality sequential|pairwise|hybrid|native] [--pairwise-threshold N] "
          "[--factored-mux] "
-         "[--prune-output-canalization] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
+         "[--prune-output-canalization] [--first-gate-bounds] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
          "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH | --math-certificate-db DIR] [--certified-enum4] [--trust-archived-bounds] [--bound-only] "
          "[--constructive] [--construct-only] [--recursive-constructive] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
          "[--witness-cache PATH] [--search-profile standard|light|adaptive] [--light-conflicts N] "
@@ -300,6 +300,8 @@ int main(int argc, char** argv) {
         options.factored_mux = true;
       } else if (arg == "--prune-output-canalization") {
         options.prune_output_canalization = true;
+      } else if (arg == "--first-gate-bounds") {
+        options.first_gate_bounds = true;
       } else if (arg == "--cofactor-reader-caps") {
         options.cofactor_reader_caps = true;
       } else if (arg == "--residual-frontier") {
@@ -799,6 +801,9 @@ int main(int argc, char** argv) {
         std::cout << ",\"cube_assembly_seconds\":" << budget.cube_assembly_seconds;
       if (proof_output_seconds > 0.0)
         std::cout << ",\"proof_output_seconds\":" << proof_output_seconds;
+      if (options.first_gate_bounds)
+        std::cout << ",\"first_gate_choices_excluded\":" << budget.first_gate_choices_excluded
+                  << ",\"first_gate_bounds_seconds\":" << budget.first_gate_bounds_seconds;
       if (options.proof_timing) {
         std::cout << ",\"solver_search_sum_seconds\":" << static_cast<double>(budget.stats.search_ns) * 1e-9
                   << ",\"proof_record_sum_seconds\":" << static_cast<double>(budget.stats.proof_record_ns) * 1e-9

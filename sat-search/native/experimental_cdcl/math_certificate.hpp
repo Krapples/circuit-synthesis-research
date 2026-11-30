@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <iosfwd>
 #include <vector>
@@ -22,6 +23,12 @@ struct MathBound {
 // unreachable completion contributes the lower bound five.
 inline constexpr int certified_four_input_cap = 5;
 int independent_four_input_lower_bound(MathTarget target);
+
+// Conditional floor for a live first gate. Each pair lists the already
+// checked zero/one restrictions for that pin of the specified gate.
+int checked_first_gate_floor(MathTarget target, int first, int second, int operation,
+    const std::array<MathBound, 2>& first_restrictions,
+    const std::array<MathBound, 2>& second_restrictions);
 
 MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
                             const std::vector<std::uint8_t>& care);

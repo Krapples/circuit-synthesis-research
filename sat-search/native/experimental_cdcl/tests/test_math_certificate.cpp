@@ -110,6 +110,16 @@ int main() {
   reject(prefix + "4 8 15 small4 2\nroot 0\n");
   reject(prefix + "4 27030 65535 small4 6\nroot 0\n");
   reject(prefix + "3 150 255 small4 3\nroot 0\n");
+  const synsat::MathTarget and2{2, 8, 15};
+  const std::array<synsat::MathBound, 2> restrictions{{{{1, 0, 3}, 0}, {{1, 2, 3}, 0}}};
+  require(synsat::checked_first_gate_floor(and2, 0, 1, 8, restrictions, restrictions) == 1 &&
+          synsat::checked_first_gate_floor(and2, 0, 1, 14, restrictions, restrictions) == 2,
+          "conditional first gate must distinguish a wrong controlling value");
+  try {
+    synsat::checked_first_gate_floor(and2, 0, 1, 8, {restrictions[1], restrictions[0]}, restrictions);
+    throw std::runtime_error("first-gate checking accepted mismatched cofactors");
+  } catch (const std::invalid_argument&) {
+  }
   Bytes four_truth(16), four_care(16, 1);
   for (int row = 0; row < 16; ++row) four_truth[row] = (0xba3f >> row) & 1;
   std::ostringstream four_certificate;

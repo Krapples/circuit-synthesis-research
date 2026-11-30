@@ -338,6 +338,34 @@ int infer(std::istream& in, MathTarget t, const std::vector<MathBound>& nodes) {
 
 }  // namespace
 
+int checked_first_gate_floor(MathTarget target, int first, int second, int operation,
+    const std::array<MathBound, 2>& first_restrictions,
+    const std::array<MathBound, 2>& second_restrictions) {
+  if (target.inputs < 2 || target.inputs > 6 || first < 0 || first >= second ||
+      second >= target.inputs || (operation != 2 && operation != 4 &&
+                                  operation != 8 && operation != 14))
+    throw std::invalid_argument("invalid first-gate premise");
+  int floor = 1;
+  for (int pin = 0; pin < 2; ++pin) {
+    const int axis = pin == 0 ? first : second;
+    const auto& bounds = pin == 0 ? first_restrictions : second_restrictions;
+    for (int value = 0; value < 2; ++value) {
+      const auto& bound = bounds[value];
+      if (!equal(bound.target, cofactor(target, axis, value)))
+        throw std::invalid_argument("first-gate premise is not the required cofactor");
+      const int row = value << pin;
+      const bool controlling = ((operation >> row) & 1) ==
+                               ((operation >> (row | (1 << (1 - pin)))) & 1);
+      // Fixing either pin makes the gate unary or constant. When it
+      // becomes constant and the target is nonconstant, it cannot be
+      // the output and at least one of its readers simplifies too.
+      const int removed = controlling && !constant(bound.target) ? 2 : 1;
+      floor = std::max(floor, removed + bound.lower);
+    }
+  }
+  return floor;
+}
+
 int independent_four_input_lower_bound(MathTarget t) {
   if (t.inputs != 4 || (t.care & ~Word{kFourInputMask}) || (t.truth & ~t.care))
     throw std::invalid_argument("invalid four-input enumeration target");

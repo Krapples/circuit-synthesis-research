@@ -9,9 +9,9 @@ import time
 from pathlib import Path
 
 
-def invoke(command):
+def invoke(command, timeout=60):
     start = time.perf_counter()
-    result = subprocess.run(command, text=True, capture_output=True, timeout=60)
+    result = subprocess.run(command, text=True, capture_output=True, timeout=timeout)
     return time.perf_counter() - start, result
 
 
@@ -88,6 +88,30 @@ def measure(args, row):
             record["runs"].append({"mode": mode, "repeat": repeat, "wall_seconds": wall,
                                    "proved_minimum": witness.get("steps") == certified,
                                    "witness": witness})
+    if args.first_gate_screen:
+        budget = max(1, certified - 1)
+        commands = [*common, "--start", str(budget), "--max", str(budget), "--seed", "1",
+                    "--cubes", "0"]
+        record["first_gate_screen"] = []
+        for mode in ("unpruned", "conditioned"):
+            command = [*commands, "--first-gate-bounds"] if mode == "conditioned" else commands
+            try:
+                wall, result = invoke(command, args.first_gate_screen)
+            except subprocess.TimeoutExpired:
+                record["first_gate_screen"].append(
+                    {"mode": mode, "budget": budget, "status": "TIMEOUT"})
+                continue
+            if result.returncode:
+                raise RuntimeError(result.stderr)
+            rows = [json.loads(line) for line in result.stdout.splitlines()]
+            verdict = rows[-1]
+            if verdict["final"] == "SAT":
+                verify(verdict, n, truth, care)
+                if verdict["steps"] < certified:
+                    raise RuntimeError(f"SAT contradicts certificate on {row['name']}")
+            record["first_gate_screen"].append(
+                {"mode": mode, "budget": budget, "status": verdict["final"],
+                 "wall_seconds": wall, "records": rows})
     return record
 
 
@@ -103,8 +127,10 @@ def main():
                         help="measure the four-input certificate rule and its descendants")
     parser.add_argument("--held-out", type=int, default=0,
                         help="append this many random four-input complete/partial specifications")
+    parser.add_argument("--first-gate-screen", type=float, default=0,
+                        metavar="SECONDS", help="also compare isolated first-gate pruning at a fixed budget")
     args = parser.parse_args()
-    if min(args.attempts, args.repeats) <= 0 or args.held_out < 0:
+    if min(args.attempts, args.repeats) <= 0 or args.held_out < 0 or args.first_gate_screen < 0:
         parser.error("attempts and repeats must be positive and held-out count nonnegative")
     args.output.mkdir(parents=True, exist_ok=True)
     with args.diagnostic.open(encoding="utf-8-sig") as source, \

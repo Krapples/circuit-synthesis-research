@@ -39,6 +39,13 @@ r=invoke(5,0xfffefef8,['--construct-only','--recursive-constructive','--construc
 assert r.returncode==1 and json.loads(r.stdout)=={'final':'NO_WITNESS','attempts':1}
 r=invoke(4,0x6996,['--construct-only','--recursive-constructive','--constructive-attempts','1'],k=9)[-1]
 assert r['final']=='WITNESS' and r['steps']==9 and r['attempts']==1
+for tt in range(16):
+    baseline=invoke(2,tt,[],k=3)[-1]
+    for encoding in ([],['--truth-table-ops']):
+        pruned=invoke(2,tt,['--first-gate-bounds',*encoding],k=3)
+        assert pruned[-1]['steps']==baseline['steps']
+        if baseline['steps']==1:
+            assert next(r for r in pruned if r.get('k')==1)['first_gate_choices_excluded']>0
 # Cumulative one-conflict attempt must fall back, but the final answer remains exact.
 r=invoke(3,0x96,math+['--search-profile','adaptive','--light-conflicts','1','--cegar-order','diverse'],k=6)
 assert r[-1]['steps']==6 and any(x.get('light_fallback') for x in r)
@@ -86,6 +93,8 @@ for i in range(50):
     n=3;tt=rng.randrange(256);care=rng.randrange(256)
     a=invoke(n,tt,[],care=care,k=6)[-1];b=invoke(n,tt,math+['--constructive','--search-profile','adaptive','--light-conflicts','2','--cegar-order','diverse'],care=care,k=6)[-1]
     assert a['final']==b['final']=='SAT' and a['steps']==b['steps']
+    g=invoke(n,tt,['--first-gate-bounds','--truth-table-ops'],care=care,k=6)[-1]
+    assert g['final']=='SAT' and a['steps']==g['steps']
 for i in range(60):
     n=rng.choice([4,5,6]);full=(1<<(1<<n))-1;v=[sum((r>>j&1)<<r for r in range(1<<n)) for j in range(n)]
     for j in range(rng.randrange(1,6)):

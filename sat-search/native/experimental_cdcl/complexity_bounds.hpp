@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <cstdint>
 #include <iosfwd>
 #include <vector>
@@ -21,4 +22,8 @@ int restricted_circuit_lower_bound(int n, const std::vector<std::uint8_t>& truth
 void write_math_certificate(std::ostream& out, int n,
     const std::vector<std::uint8_t>& truth, const std::vector<std::uint8_t>& care,
     bool enumerate_four = false);
+
+// In colex fanin-pair order. Entries correspond to truth tables 8, 2, 4, 14.
+std::vector<std::array<int, 4>> certified_first_gate_floors(int n,
+    const std::vector<std::uint8_t>& truth, const std::vector<std::uint8_t>& care);
 }

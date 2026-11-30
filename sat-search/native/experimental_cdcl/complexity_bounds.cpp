@@ -8,6 +8,7 @@
 #include <limits>
 #include <map>
 #include <ostream>
+#include <sstream>
 #include <stdexcept>
 #include <tuple>
 #include <cmath>
@@ -584,5 +585,32 @@ void write_math_certificate(std::ostream& out, int n, const Bytes& truth, const 
   out << "SYNSAT-AIG-BOUND-1\n";
   const auto root = MathCertificateBuilder(out, enumerate_four).prove(t.inputs, t.truth, t.care);
   out << "root " << root.id << '\n';
+}
+
+std::vector<std::array<int, 4>> certified_first_gate_floors(int n,
+    const Bytes& truth, const Bytes& care) {
+  const auto target = pack_math_target(n, truth, care);
+  std::array<std::array<MathBound, 2>, 6> restrictions{};
+  for (int axis = 0; axis < n; ++axis) {
+    for (int value = 0; value < 2; ++value) {
+      Bytes sub_truth, sub_care;
+      restrict_tables(n, truth, care, {axis}, value, sub_truth, sub_care);
+      const auto projected = pack_math_target(n - 1, sub_truth, sub_care);
+      std::stringstream proof;
+      write_math_certificate(proof, n - 1, sub_truth, sub_care);
+      restrictions[axis][value] = check_math_certificate(proof, &projected);
+    }
+  }
+  constexpr std::array<int, 4> operations{8, 2, 4, 14};
+  std::vector<std::array<int, 4>> floors;
+  for (int second = 1; second < n; ++second) {
+    for (int first = 0; first < second; ++first) {
+      auto& pair = floors.emplace_back();
+      for (std::size_t op = 0; op < operations.size(); ++op)
+        pair[op] = checked_first_gate_floor(target, first, second, operations[op],
+                                            restrictions[first], restrictions[second]);
+    }
+  }
+  return floors;
 }
 } // namespace synsat

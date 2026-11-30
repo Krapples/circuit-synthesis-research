@@ -304,6 +304,11 @@ public:
       : n_(n), budget_(budget), truth_(truth), care_(care), options_(options),
         topology_fence_(topology_fence), rng_(options.seed) {
     if (budget_ <= 0) throw std::invalid_argument("positive gate budget required");
+    if (options_.first_gate_bounds &&
+        (n_ > 6 || !options_.all_steps_used || options_.produce_proof || options_.monotone))
+      throw std::invalid_argument(
+          "first-gate bounds require a live-gate free-complement search with at most six inputs; "
+          "portable proof export for its selector exclusions is still unavailable");
     initialize_topology_fence();
     solver_.set_reduce_policy(options_.reduce_policy);
     solver_.set_reduce_interval(options_.reduce_interval);
@@ -328,6 +333,7 @@ public:
       if (options_.monotone) add_clause({-inverter_});
     }
     create_structural_variables();
+    if (options_.first_gate_bounds) exclude_first_gate_choices();
     preallocate_simulation_variables();
     add_minimum_search_constraints();
     flush_clauses();
@@ -338,6 +344,8 @@ public:
   // Thread-safe and sticky: the solver never clears the flag itself, so an
   // interrupt sent before or during run() makes it return UNKNOWN.
   void interrupt() { solver_.interrupt(); }
+  int first_gate_choices_excluded() const { return first_gate_choices_excluded_; }
+  double first_gate_bounds_seconds() const { return first_gate_bounds_seconds_; }
 
   // Cube split on the last gate's fanin pair. The gate's at-least-one clause
   // over these selectors makes the cubes exhaustive, so the budget is UNSAT
@@ -392,6 +400,8 @@ public:
 
   AigBudgetResult run(const std::vector<int>& seed_rows = {}) {
     AigBudgetResult result;
+    result.first_gate_choices_excluded = first_gate_choices_excluded_;
+    result.first_gate_bounds_seconds = first_gate_bounds_seconds_;
     result.budget = budget_;
     result.topology_fence = topology_fence_;
 
@@ -789,6 +799,33 @@ private:
     }
     add_clause({-variables.back(), -prefix.back()});
     return prefix;
+  }
+
+  void exclude_first_gate_choices() {
+    const auto begin = std::chrono::steady_clock::now();
+    const auto floors = certified_first_gate_floors(n_, truth_, care_);
+    const auto& ops = operations_.front();
+    for (const auto& pair : pairs_.front()) {
+      const auto index = static_cast<std::size_t>(pair.second * (pair.second - 1) / 2 + pair.first);
+      const auto& lower = floors.at(index);
+      if (*std::min_element(lower.begin(), lower.end()) > budget_) {
+        add_clause({-pair.variable});
+        first_gate_choices_excluded_ += 4;
+        continue;
+      }
+      for (int op = 0; op < 4; ++op) {
+        if (lower[op] <= budget_) continue;
+        ++first_gate_choices_excluded_;
+        if (options_.truth_table_operators) {
+          add_clause({-pair.variable, (op & 1) ? -ops[0] : ops[0],
+                                      (op & 2) ? -ops[1] : ops[1]});
+        } else {
+          add_clause({-pair.variable, -ops[op]});
+        }
+      }
+    }
+    first_gate_bounds_seconds_ = std::chrono::duration<double>(
+        std::chrono::steady_clock::now() - begin).count();
   }
 
   void create_structural_variables() {
@@ -1810,6 +1847,8 @@ private:
   bool fixed_output_phase_ = false;
   int cegar_iterations_ = 0;
   std::vector<std::vector<PairSelector>> pairs_;
+  int first_gate_choices_excluded_ = 0;
+  double first_gate_bounds_seconds_ = 0.0;
   std::vector<int> assumptions_;  // cube restriction; empty outside the cube split
   // One-hot selectors, or three truth bits in row order (last slot unused).
   std::vector<std::array<int, 4>> operations_;
@@ -2068,10 +2107,14 @@ AigBudgetResult solve_budget_cubes(
   // reach ~10^5 at 16 inputs); depth 1 always fits for supported sizes.
   int depth = std::max(1, options.cube_depth);
   long long count = 0;
+  AigBudgetResult merged;  // stats and rows over all finished cubes
+  merged.budget = budget;
   std::vector<std::vector<int>> selectors;
   CubeLrupCertificate lrup_certificate;
   {
     const SsvAigEncoding probe(n, budget, truth, care, own, no_fence);
+    merged.first_gate_choices_excluded = probe.first_gate_choices_excluded();
+    merged.first_gate_bounds_seconds = probe.first_gate_bounds_seconds();
     for (;; --depth) {
       count = probe.cube_count(depth, kMaxCubes);
       if (count <= kMaxCubes || depth == 1) break;
@@ -2095,8 +2138,6 @@ AigBudgetResult solve_budget_cubes(
   std::vector<SsvAigEncoding*> live;
   AigBudgetResult winner;
   bool have_winner = false;
-  AigBudgetResult merged;  // stats and rows over all finished cubes
-  merged.budget = budget;
   const auto stop_all = [&]() {  // caller holds mutex
     stop = true;
     for (SsvAigEncoding* encoding : live) encoding->interrupt();
@@ -2183,6 +2224,7 @@ AigBudgetResult solve_budget_cubes(
             encoding = std::make_unique<SsvAigEncoding>(n, budget, truth, care, own, no_fence);
             if (own.produce_proof) encoding->defer_certificate();
             std::lock_guard<std::mutex> lock(mutex);
+            merged.first_gate_bounds_seconds += encoding->first_gate_bounds_seconds();
             live.push_back(encoding.get());
             if (stop) encoding->interrupt();
             registration.reset(new Registration{mutex, live, encoding.get()});
@@ -2219,6 +2261,7 @@ AigBudgetResult solve_budget_cubes(
   if (error) std::rethrow_exception(error);
   if (have_winner) {
     winner.stats = merged.stats;
+    winner.first_gate_bounds_seconds = merged.first_gate_bounds_seconds;
     return winner;
   }
   merged.status = unknown ? AigStatus::Unknown : AigStatus::Unsat;

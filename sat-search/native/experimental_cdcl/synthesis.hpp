@@ -133,6 +133,7 @@ struct AigOptions {
   bool factored_mux = false;
   // Target-derived sound restrictions on the final gate and PI fanout.
   bool prune_output_canalization = false;
+  bool first_gate_bounds = false;
   bool cofactor_reader_caps = false;
   // Use recursive restriction-complexity lower bounds in the cofactor reader
   // frontier inequality. This is stronger than support-only reader caps.
@@ -176,6 +177,8 @@ struct AigBudgetResult {
   int rows_reused = 0;
   int variables = 0;
   int clauses = 0;
+  int first_gate_choices_excluded = 0;
+  double first_gate_bounds_seconds = 0.0;
   Stats stats;
   std::vector<AigGate> gates;
   int output_node = -1;
