@@ -27,7 +27,7 @@ tool writes. It can generate a candidate offline with status
 | Desk kind | Current automated statement fragment |
 |---|---|
 | `search` | Single-output one-hot rectangle and one/two-lit existence templates, with the exact upstream `Monotone2` or `FanInTwo` model. |
-| `value` | The same upper-bound templates with one bound placeholder. A witness at zero proves the least possible natural bound. Positive minima require formal lower-bound evidence. |
+| `value` | The same upper-bound templates with one bound placeholder support zero. A rectangle bound also supports one when a construction succeeds and Lean rules out zero gates. Higher minima require additional formal lower-bound evidence. |
 | `refute` | Universal equality of literal masks over a concrete `Fin` domain. A differing bit gives a Lean proof of the recorded proposition's negation. |
 | `prove` | The supported existence templates and universal finite mask equalities. |
 | `cut` | Recognized as a desk category. Generation requires a supported official reduction workflow and a proof of the decomposition. |

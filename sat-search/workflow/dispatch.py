@@ -1,7 +1,7 @@
 """Dispatch bounded SynSat work through the official PEqualNP CLI."""
 
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import hashlib
 from pathlib import Path
 import sys
@@ -43,7 +43,11 @@ def solve(spec, unit, folder, state, seconds, cancel=None):
         if witness:
             return {"status": "candidate", "method": "zero is the least natural bound",
                     "witness": asdict(witness), "value": 0}
-        return {"status": "open", "reason": "positive minima require formal lower-bound evidence"}
+        if spec.shape == "rect-bound" and unit.gap.get("value_max", 0) >= 1:
+            if witness := construct(replace(spec, budget=1)):
+                return {"status": "candidate", "method": "one-gate construction and zero-gate exclusion",
+                        "witness": asdict(witness), "value": 1}
+        return {"status": "open", "reason": "this positive minimum requires additional formal lower-bound evidence"}
     witness = recall(state, spec)
     if witness:
         return {"status": "candidate", "method": "reused-witness", "witness": asdict(witness)}
@@ -88,6 +92,8 @@ def attempt(args, state, folder, unit, desk=None, previous_files=(), heartbeat=N
     result.update(verdict)
     if verdict["status"] != "candidate":
         return result, unit
+    if "value" in verdict:
+        spec = replace(spec, budget=verdict["value"])
     if isinstance(spec, CircuitSpec):
         evidence = Witness.decode(verdict["witness"])
         if not check_witness(spec, evidence):
@@ -105,7 +111,8 @@ def attempt(args, state, folder, unit, desk=None, previous_files=(), heartbeat=N
     atomic_text(statement, unit.statement)
     candidate = folder / f"{unit.gap['module'].split('.')[-1]}.lean"
     try:
-        proof = render(unit.gap["module"], unit.statement, unit.imports, spec, unit.mode, evidence)
+        proof = render(unit.gap["module"], unit.statement, unit.imports, spec, unit.mode, evidence,
+                       minimum=verdict.get("value"))
     except ValueError as exc:
         return {**result, "status": "bridge-open", "reason": str(exc)}, unit
     atomic_text(candidate, proof)

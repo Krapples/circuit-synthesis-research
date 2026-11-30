@@ -59,6 +59,14 @@ class DispatchTests(unittest.TestCase):
             self.assertEqual(solve(zero, value_unit, folder, folder, 1)["status"], "open")
             projection = replace(zero, rows=tuple((mask, bool(mask & 1)) for mask, _ in zero.rows))
             self.assertEqual(solve(projection, value_unit, folder, folder, 1)["value"], 0)
+            one_statement = RECT.replace("(9 :", "(1 :")[:-1] + "1"
+            one = classify(one_statement, "value")
+            value_unit = Unit({"id": value_unit.id, "value_max": 3}, "value")
+            verdict = solve(replace(one, budget=0), value_unit, folder, folder, 1)
+            self.assertEqual(verdict["value"], 1)
+            self.assertIn("List.getD_eq_default", render(
+                MODULE, one_statement, ["PEqualNP.Defs.Represents"], one, "check",
+                Witness.decode(verdict["witness"]), minimum=1))
 
     def test_checker_polarity(self):
         unit = Unit.decode({"gap": {"id": "L-meta-900001", "kind": "refute", "statement": TABLE}})
