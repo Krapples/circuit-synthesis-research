@@ -28,6 +28,8 @@ MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
 // Rules: trivial (0), nonliteral (1), read k (k-1), small k (k),
 // eliminate a b ids..., fanout a b ids..., max id id. Elimination rules list
 // the zero/one cofactor IDs for each bit of a XOR b in increasing input order.
+// The small rule exhausts AIGs through k-1 gates for at most three inputs
+// and accepts claims up to six gates.
 // Throws on invalid inferences, malformed data, or a wrong target.
 MathBound check_math_certificate(std::istream& input, const MathTarget* expected = nullptr);
 

@@ -342,8 +342,8 @@ public:
 
     // Only the enumerator in the standalone checker is needed to trust this
     // leaf. The small table here just tells the producer which rule to try.
-    const int small = n <= 3 ? std::min(3, FanoutBound(false).compute(n, truth, care)) : 0;
-    if (n <= 2) {
+    if (n <= 3) {
+      const int small = FanoutBound(false).compute(n, truth, care);
       const Node node = emit(small, "small");
       out_ << ' ' << small << '\n';
       return node;
@@ -378,7 +378,7 @@ public:
     }
 
     const int readers = minimum_readers(n, differences);
-    int best = std::max({1, small, readers - 1});
+    int best = std::max(1, readers - 1);
     unsigned witness = 0;
     int basic_for_witness = 0;
     for (unsigned d = 1; d < rows; ++d) {
@@ -407,11 +407,6 @@ public:
     if (readers - 1 == best) {
       const Node node = emit(best, "read");
       out_ << ' ' << readers << '\n';
-      return node;
-    }
-    if (small == best) {
-      const Node node = emit(best, "small");
-      out_ << ' ' << small << '\n';
       return node;
     }
     const Node node = emit(best, "nonliteral");

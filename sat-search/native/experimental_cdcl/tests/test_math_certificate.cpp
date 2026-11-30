@@ -53,8 +53,10 @@ int main() {
     const auto target = synsat::pack_math_target(3, truth, care);
     const int lower = check(generate(3, truth, care), &target);
     const int exact = synsat::circuit_lower_bound(3, truth, care);
-    require(lower <= exact && lower >= (exact < 3 ? exact : 3),
-            "certified bound disagrees with the three-input exact table");
+    require(lower == exact, "certified bound disagrees with the three-input exact table");
+    if (exact < 6)
+      reject(std::string(header) + "3 " + std::to_string(target.truth) + " " +
+             std::to_string(target.care) + " small " + std::to_string(exact + 1) + "\nroot 0\n");
   }
 
   // Generate partial specifications from known signed fanin-two circuits.
@@ -108,13 +110,25 @@ int main() {
   options.cube_workers = 0;
   options.produce_proof = true;
   options.math_certificate = generate(3, truth, care);
-  require(check(options.math_certificate) == 5, "expected fanout lower bound 5 for parity3");
+  require(check(options.math_certificate) == 6, "expected exact certified bound 6 for parity3");
   const synsat::MathTarget wrong{3, 0x69, 0xff};
   reject(options.math_certificate, &wrong);
 
-  const auto math_only = synsat::minimum_aig(3, truth, care, 0, 4, options);
+  const auto math_only = synsat::minimum_aig(3, truth, care, 0, 5, options);
   require(math_only.status == synsat::AigStatus::Unsat && math_only.budgets.empty(),
           "the mathematical certificate should cover the entire requested range");
+  options.constructive = true;
+  const auto exact_only = synsat::minimum_aig(
+      3, truth, care, 0, 6, options, [&](const synsat::AigBudgetResult& budget, double) {
+        require(budget.budget == 6 && budget.method != "sat" && budget.stats.decisions == 0,
+                "the exact floor and constructive witness should avoid every SAT call");
+      });
+  require(exact_only.status == synsat::AigStatus::Sat && exact_only.steps == 6,
+          "certified enumeration and construction should meet at six gates for parity3");
+
+  // A weaker certificate remains composable with a SAT refutation.
+  options.constructive = false;
+  options.math_certificate = std::string(header) + "3 150 255 small 5\nroot 0\n";
   int refutations = 0;
   const auto mixed = synsat::minimum_aig(
       3, truth, care, 0, 6, options, [&](const synsat::AigBudgetResult& budget, double) {

@@ -2,12 +2,14 @@
 
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <charconv>
 #include <istream>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 namespace synsat {
@@ -74,34 +76,90 @@ bool verifies_read_set(MathTarget t, int readers) {
   return true;
 }
 
-// Enumerate all circuits with fewer than the claimed number of gates. The
-// format caps claims at three here, so this uses at most two internal gates
-// and three PIs. Each fanin and the output can be complemented freely.
-bool small_witness(MathTarget t, int budget, std::array<Word, 6>& wires, int size) {
-  if (constant(t)) return true;
-  for (int i = 0; i < size; ++i)
-    if (agrees(t, wires[i]) || agrees(t, ~wires[i])) return true;
-  if (budget == 0) return false;
-  // A gate with two copies of one wire, or a constant input, can be removed.
-  for (int b = 1; b < size; ++b) {
-    for (int a = 0; a < b; ++a) {
-      for (int phase = 0; phase < 4; ++phase) {
-        const Word lhs = (phase & 1) ? ~wires[a] : wires[a];
-        const Word rhs = (phase & 2) ? ~wires[b] : wires[b];
-        wires[size] = lhs & rhs;
-        if (small_witness(t, budget - 1, wires, size + 1)) return true;
-      }
-    }
-  }
-  return false;
+constexpr unsigned kThreeInputMask = 0xff;
+constexpr unsigned kSignalCount = 128;
+constexpr unsigned kSignalBits = 7;
+constexpr int kSmallMaxGates = 6;
+
+unsigned signal_id(unsigned table) {
+  return ((table & 1) ? table ^ kThreeInputMask : table) >> 1;
 }
 
-bool verifies_small(MathTarget t, int lower) {
-  std::array<Word, 6> wires{};
-  for (int row = 0; row < (1 << t.inputs); ++row)
-    for (int i = 0; i < t.inputs; ++i)
-      if ((row >> i) & 1) wires[i] |= Word{1} << row;
-  return !small_witness(t, lower - 1, wires, t.inputs);
+const std::array<int, kSignalCount>& small_minima() {
+  static const auto minima = [] {
+    // The three primary input columns; representatives have a zero at row 0.
+    const std::array<unsigned, 3> inputs{signal_id(0xaa), signal_id(0xcc), signal_id(0xf0)};
+    using Signals = std::bitset<kSignalCount>;
+    std::array<std::array<Signals, kSignalCount>, kSignalCount> combine{};
+    for (unsigned a = 1; a < kSignalCount; ++a) {
+      for (unsigned b = 1; b < a; ++b) {
+        for (unsigned lhs : {a << 1, (a << 1) ^ kThreeInputMask})
+          for (unsigned rhs : {b << 1, (b << 1) ^ kThreeInputMask})
+            combine[a][b].set(signal_id(lhs & rhs));
+        combine[b][a] = combine[a][b];
+      }
+    }
+    std::array<int, kSignalCount> minimum;
+    minimum.fill(kSmallMaxGates + 1);
+    minimum[0] = 0;
+    for (unsigned id : inputs) minimum[id] = 0;
+    unsigned missing = kSignalCount - 1 - static_cast<unsigned>(inputs.size());
+
+    // A minimum circuit can bypass constant gates and gates whose signals
+    // are already present up to complement. Its future extensions depend
+    // only on the available signals, regardless of how sharing produced them.
+    // A state packs the sorted IDs of the internal signals, seven bits each.
+    std::unordered_set<Word> frontier{0};
+    for (int gates = 1; gates <= kSmallMaxGates; ++gates) {
+      std::unordered_set<Word> next;
+      const int wires = static_cast<int>(inputs.size()) + gates - 1;
+      for (Word state : frontier) {
+        std::array<unsigned, 3 + kSmallMaxGates - 1> signal{};
+        std::copy(inputs.begin(), inputs.end(), signal.begin());
+        for (int i = 3; i < wires; ++i)
+          signal[i] = (state >> (kSignalBits * (i - 3))) & (kSignalCount - 1);
+        Signals candidates;
+        for (int a = 1; a < wires; ++a)
+          for (int b = 0; b < a; ++b)
+            candidates |= combine[signal[a]][signal[b]];
+        candidates.reset(0);
+        for (int i = 0; i < wires; ++i) candidates.reset(signal[i]);
+        for (unsigned id = 1; id < kSignalCount; ++id) {
+          if (!candidates.test(id)) continue;
+          if (minimum[id] > gates) {
+            minimum[id] = gates;
+            if (--missing == 0) return minimum;
+          }
+          if (gates == kSmallMaxGates) continue;
+          const auto slot = std::lower_bound(signal.begin() + 3, signal.begin() + wires, id);
+          const unsigned shift = kSignalBits * static_cast<unsigned>(slot - signal.begin() - 3);
+          const Word mask = (Word{1} << shift) - 1;
+          next.insert((state & mask) | (Word{id} << shift) | ((state & ~mask) << kSignalBits));
+        }
+      }
+      frontier.swap(next);
+    }
+    return minimum;
+  }();
+  return minima;
+}
+
+int small_minimum(MathTarget t) {
+  // Lift a smaller target by adding dummy inputs. Conversely fixing those
+  // inputs in any realizing AIG cannot increase its gate count.
+  unsigned truth = 0, care = 0;
+  for (unsigned row = 0; row < 8; ++row) {
+    const unsigned original = row & ((1u << t.inputs) - 1);
+    truth |= static_cast<unsigned>((t.truth >> original) & 1) << row;
+    care |= static_cast<unsigned>((t.care >> original) & 1) << row;
+  }
+  const auto& minima = small_minima();
+  int best = kSmallMaxGates + 1;
+  const unsigned free = kThreeInputMask ^ care;
+  for (unsigned fill = free;; fill = (fill - 1) & free) {
+    best = std::min(best, minima[signal_id(truth | fill)]);
+    if (fill == 0 || best == 0) return best;
+  }
 }
 
 std::string token(std::istream& in) {
@@ -147,8 +205,8 @@ int infer(std::istream& in, MathTarget t, const std::vector<MathBound>& nodes) {
     return k - 1;
   }
   if (rule == "small") {
-    const int k = bounded(in, 3);
-    if (t.inputs > 3 || k == 0 || !verifies_small(t, k))
+    const int k = bounded(in, kSmallMaxGates);
+    if (t.inputs > 3 || k == 0 || small_minimum(t) < k)
       throw std::invalid_argument("claimed small-function floor fails");
     return k;
   }
