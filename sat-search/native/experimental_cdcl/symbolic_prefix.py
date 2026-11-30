@@ -53,6 +53,26 @@ theorem step (k : Nat) (x : Input) :
     · simpa [e] using hk
     · exact h i (by omega)
 
+-- The chain starts at input 0. Each later stage uses the previous wire
+-- and one additional input, so stage k costs exactly k binary gates.
+def chain (x : Input) : Nat → Prop
+  | 0 => x 0 = true
+  | k + 1 => chain x k ∧ x (k + 1) = true
+
+theorem chain_correct (x : Input) (k : Nat) :
+    chain x k ↔ conjunction (k + 1) x := by
+  induction k with
+  | zero =>
+    constructor
+    · intro h i hi
+      have atZero : i = 0 := by omega
+      simpa [atZero, chain] using h
+    · intro h
+      exact h 0 (by omega)
+  | succ k ih =>
+    simp only [chain]
+    exact (and_congr_left fun _ => ih).trans (step (k + 1) x).symm
+
 theorem threshold (k m : Nat) :
     conjunction k (fun i => decide (i < m)) ↔ k ≤ m := by
   constructor
@@ -147,6 +167,14 @@ theorem sharing_identity (count : Nat) :
   | succ count ih =>
     simp only [separate, Nat.mul_add, ih, Nat.add_mul, Nat.mul_one, Nat.one_mul]
     omega
+
+-- For any requested factor, the certified independent cost outgrows
+-- the shared linear cost at that factor once count + 1 is large enough.
+theorem sharing_factor (count factor : Nat) (large : 2 * factor ≤ count + 1) :
+    factor * count ≤ separate count := by
+  have scaled := Nat.mul_le_mul_right count large
+  rw [Nat.mul_assoc, ← sharing_identity count] at scaled
+  omega
 
 end PrefixAnd
 """
