@@ -6,6 +6,7 @@
 #include "lrup_check.hpp"
 #include "math_certificate.hpp"
 #include "math_certificate_store.hpp"
+#include "multi_synthesis.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -108,14 +109,80 @@ void print_usage() {
          "[--initial-variable-order creation|reverse|role] [--initial-polarity positive|negative] "
          "[--reduce lbd|size|scope|tiered-lbd] [--reduce-interval N] [--reduce-increment N] [--restart geometric|luby|dynamic-lbd] [--proof-prefix PATH | --lrup-prefix PATH] [--proof-timing] [--check-joined-drup] "
          "[--synthesis-branching]\n"
+      << "       synsat_synth_cli --multi-output --n N --target HEX[/CARE] "
+         "[--target HEX[/CARE] ...] --max K [--basis free-complement|counted-not] "
+         "[--conflict-limit N]\n"
       << "truth-table bit t is the target value at assignment row t; input i is bit i of t.\n"
       << "--start must be a proved lower bound for nontrivial functions. The search is minimum-only.\n";
+}
+
+int run_multi_output(int argc, char** argv) {
+  int inputs = -1;
+  int budget = -1;
+  std::uint64_t conflict_limit = 0;
+  auto basis = synsat::MultiBasis::FreeComplement;
+  std::vector<std::string> target_strings;
+  for (int i = 2; i < argc; ++i) {
+    const std::string arg = argv[i];
+    if (++i == argc) throw std::invalid_argument("missing value for " + arg);
+    const std::string value = argv[i];
+    if (arg == "--n") inputs = parse_int(value);
+    else if (arg == "--max") budget = parse_int(value);
+    else if (arg == "--target") target_strings.push_back(value);
+    else if (arg == "--conflict-limit" && !value.empty() && value.front() != '-')
+      conflict_limit = parse_u64(value);
+    else if (arg == "--basis" && value == "free-complement")
+      basis = synsat::MultiBasis::FreeComplement;
+    else if (arg == "--basis" && value == "counted-not")
+      basis = synsat::MultiBasis::CountedNot;
+    else throw std::invalid_argument("unsupported multi-output option: " + arg + " " + value);
+  }
+  if (inputs < 0 || inputs > 6) throw std::invalid_argument("--n must be between 0 and 6");
+  const auto full = inputs == 6 ? ~std::uint64_t(0) : (std::uint64_t(1) << (1 << inputs)) - 1;
+  std::vector<synsat::MultiTarget> targets;
+  for (const auto& target : target_strings) {
+    const auto slash = target.find('/');
+    targets.push_back({parse_hex_u64(target.substr(0, slash)),
+        slash == std::string::npos ? full : parse_hex_u64(target.substr(slash + 1))});
+  }
+  const auto result = synsat::synthesize_multi(inputs, targets, basis, budget, conflict_limit);
+  const char* status = result.status == synsat::Result::Sat ? "SAT" :
+                       result.status == synsat::Result::Unsat ? "UNSAT_WITHIN_RANGE" : "UNKNOWN";
+  std::cout << "{\"final\":\"" << status << "\",\"n\":" << inputs
+            << ",\"basis\":\"" << (basis == synsat::MultiBasis::CountedNot ?
+                                      "counted-not" : "free-complement")
+            << "\",\"lower_bound\":" << result.lower_bound << ",\"sat_calls\":" << result.sat_calls;
+  if (result.status == synsat::Result::Sat) {
+    std::cout << ",\"steps\":" << result.witness.gates.size() << ",\"gates\":[";
+    bool comma = false;
+    for (const auto& gate : result.witness.gates) {
+      if (comma) std::cout << ',';
+      std::cout << '[' << gate.left << ',' << gate.right << ']';
+      comma = true;
+    }
+    std::cout << "],\"outputs\":[";
+    for (std::size_t i = 0; i < targets.size(); ++i) {
+      if (i) std::cout << ',';
+      std::cout << result.witness.outputs[i];
+    }
+    std::cout << "],\"targets\":[";
+    for (std::size_t i = 0; i < targets.size(); ++i) {
+      if (i) std::cout << ',';
+      std::cout << "[\"" << std::hex << targets[i].truth << "\",\"" << targets[i].care
+                << std::dec << "\"]";
+    }
+    std::cout << ']';
+  }
+  std::cout << "}\n";
+  return 0;
 }
 
 } // namespace
 
 int main(int argc, char** argv) {
   try {
+    if (argc > 1 && std::string(argv[1]) == "--multi-output")
+      return run_multi_output(argc, argv);
     int n = -1;
     int start = -1;
     int max_budget = -1;
