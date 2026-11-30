@@ -139,6 +139,19 @@ in the run. --proof-prefix PATH writes a final CEGAR-expanded DIMACS file and a
 DRUP proof for each UNSAT budget. The checker must receive that final CNF
 because it includes the rows added during refinement.
 
+--check-proofs (implied by --auto together with proofs) checks every UNSAT
+budget's DRUP refutation in process with an independent forward RUP checker
+and reports "proof_checked". The same checker runs standalone as
+`synsat_drup_check CNF DRUP`. Proof runs certify every budget from --start;
+they do not skip budgets below the read-set bound. The cube split joins its
+threads' refutations into one proof, and the seed portfolio keeps the winner's.
+LRAT output is not produced. See AUDIT_20261129.md, "Proof-producing search".
+
+--monotone restricts gates to AND/OR with no inversions (the desk's Monotone2
+basis). It refuses functions without a monotone extension and every opt-in
+pruning rule. `tests/test_proof_auto.py` checks it against published monotone
+minima (pequalnp note-1 and note-2).
+
 Run the C++ frontend integration check after building:
 
     python -B sat-search/native/experimental_cdcl/test_synthesis_frontend.py

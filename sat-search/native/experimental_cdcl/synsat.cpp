@@ -563,7 +563,7 @@ void Solver::set_binary_implication_simplification(bool enabled) {
 void Solver::set_proof_enabled(bool enabled) {
   // Refuse an incomplete log if proof recording starts after prior learning or
   // resumes after learning was omitted while recording was disabled.
-  if (enabled && proof_learned_.size() != stats_.learned) {
+  if (enabled && proof_learned_.size() - proof_extra_ != stats_.learned) {
     proof_enabled_ = false;
     return;
   }
@@ -1333,6 +1333,25 @@ void Solver::collect_assumption_core_from_clause(int clause) {
 }
 
 Result Solver::solve(const std::vector<int>& assumptions) {
+  const Result result = solve_internal(assumptions);
+  if (result != Result::Unsat || !proof_enabled_) return result;
+  // Log what this UNSAT proves. Every UNSAT path in solve_internal ends in a
+  // conflict found by propagating the assumptions over the clauses and the
+  // learned clauses (none is logged as deleted), so the negated assumptions
+  // form a RUP lemma. Without assumptions, or once the clauses themselves are
+  // refuted, the lemma is the empty clause.
+  std::vector<int> lemma;
+  if (consistent_)
+    for (int literal : assumptions)
+      if (literal != 0 && std::find(lemma.begin(), lemma.end(), -literal) == lemma.end())
+        lemma.push_back(-literal);
+  if (!proof_learned_.empty() && proof_learned_.back().empty()) return result;
+  proof_learned_.push_back(std::move(lemma));
+  ++proof_extra_;
+  return result;
+}
+
+Result Solver::solve_internal(const std::vector<int>& assumptions) {
   model_.clear();
   assumption_core_.clear();
   assumption_by_level_.assign(1, 0);
@@ -1540,7 +1559,14 @@ std::string Solver::drup_proof() const {
   if (!proof_enabled_ || !last_call_unsat_) return {};
   std::string proof;
   for (const std::vector<int>& clause : proof_learned_) proof += format_clause(clause);
-  proof += "0\n";
+  // solve() logged the final lemma: the empty clause after a refutation without
+  // assumptions, or the negated assumptions after a cube refutation.
+  return proof;
+}
+
+std::string Solver::drup_lemmas() const {
+  std::string proof;
+  for (const std::vector<int>& clause : proof_learned_) proof += format_clause(clause);
   return proof;
 }
 

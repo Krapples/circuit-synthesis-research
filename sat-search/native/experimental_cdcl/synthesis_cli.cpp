@@ -1,6 +1,7 @@
 #include "synthesis.hpp"
 #include "complexity_bounds.hpp"
 #include "constructive.hpp"
+#include "drup_check.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -90,7 +91,7 @@ void print_usage() {
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
          "[--essential-input-coverage] [--signed-paths] "
          "[--truth-table-ops] [--prefix-colex] [--fence-topology] [--filter-fences] "
-         "[--fence-workers N] [--portfolio N] [--cubes N] [--cube-depth d] [--blocking-literals] [--symvar|--no-symvar] [--symgroup|--no-symgroup] [--symmetry-limit N] [--auto [--auto-conflicts N]] [--time-limit S]"
+         "[--fence-workers N] [--portfolio N] [--cubes N] [--cube-depth d] [--blocking-literals] [--symvar|--no-symvar] [--symgroup|--no-symgroup] [--symmetry-limit N] [--auto [--auto-conflicts N]] [--time-limit S] [--monotone] [--check-proofs]"
          "[--no-clause-minimization] [--clause-subsumption] [--binary-implication-simplification] "
          "[--all-steps-used|--no-all-steps-used] [--colex-fanins|--no-colex-fanins] "
          "[--operator-order native|percy|none] [--no-basic-noreapply] "
@@ -132,6 +133,10 @@ int main(int argc, char** argv) {
     // time from the growth of the last two and stop early if it would end past S.
     double time_limit = 0.0;
     std::string proof_prefix;
+    // --check-proofs: check every UNSAT budget's DRUP certificate with the
+    // independent checker (drup_check.cpp) before reporting it. Implied by
+    // --auto with proofs: a budget counts as decided only once its certificate checks.
+    bool check_proofs = false;
     std::string trace_cnf_prefix;
     synsat::AigOptions options;
 
@@ -367,6 +372,11 @@ int main(int argc, char** argv) {
       } else if (arg == "--proof-prefix") {
         proof_prefix = take_value("--proof-prefix");
         options.produce_proof = true;
+      } else if (arg == "--check-proofs") {
+        check_proofs = true;
+        options.produce_proof = true;
+      } else if (arg == "--monotone") {
+        options.monotone = true;
       } else {
         throw std::invalid_argument("unknown option: " + arg);
       }
@@ -459,6 +469,19 @@ int main(int argc, char** argv) {
         if (!proof) throw std::runtime_error("cannot open DRUP output: " + drup_path);
         proof << budget.drup;
       }
+      bool checked = false;
+      double check_seconds = 0.0;
+      if (check_proofs && budget.status == synsat::AigStatus::Unsat) {
+        const auto check_begin = std::chrono::steady_clock::now();
+        const auto check = synsat::check_drup(budget.cnf, budget.drup);
+        check_seconds = std::chrono::duration<double>(
+            std::chrono::steady_clock::now() - check_begin).count();
+        if (!check.ok || !check.refuted)
+          throw std::runtime_error("DRUP certificate for budget " + std::to_string(budget.budget) +
+                                   " failed the check (lemma " +
+                                   std::to_string(check.failed_lemma) + "): " + check.message);
+        checked = true;
+      }
 
       if (!trace_cnf_prefix.empty()) {
         const std::string stem = trace_cnf_prefix + ".k" + std::to_string(budget.budget);
@@ -550,6 +573,8 @@ int main(int argc, char** argv) {
         std::cout << ",\"cnf_trace_prefix\":\""
                   << json_escape(trace_cnf_prefix + ".k" + std::to_string(budget.budget))
                   << "\"";
+      if (checked)
+        std::cout << ",\"proof_checked\":true,\"proof_check_seconds\":" << check_seconds;
       if (!cnf_path.empty()) {
         std::cout << ",\"proof_cnf\":\"" << json_escape(cnf_path)
                   << "\",\"proof_drup\":\"" << json_escape(drup_path) << "\"";
@@ -562,8 +587,12 @@ int main(int argc, char** argv) {
     const auto total_start = std::chrono::steady_clock::now();
     std::optional<synsat::AigMinimumResult> decided;
     if (auto_mode) {
-      if (fence_topology || options.produce_proof || options.trace_cegar_cnf)
-        throw std::invalid_argument("--auto does not combine with --fence-topology, proofs or --trace-cnf");
+      if (fence_topology || options.trace_cegar_cnf)
+        throw std::invalid_argument("--auto does not combine with --fence-topology or --trace-cnf");
+      // Proof mode is the certificate-checking universal search: every UNSAT
+      // budget must come with a DRUP refutation that the independent checker
+      // accepts, and SAT witnesses are simulated on the full table.
+      if (options.produce_proof) check_proofs = true;
       struct Candidate {
         std::string name;
         synsat::AigOptions options;
@@ -591,7 +620,8 @@ int main(int argc, char** argv) {
           !options.cofactor_reader_caps && !options.residual_frontier &&
           !options.recursive_gate_elimination && !options.single_reader_constraints &&
           !options.essential_input_coverage && !options.signed_path_constraints;
-      if (symgroup_in_scope && options.signed_symmetry_order != 1)
+      // Not on the monotone basis, which is outside the symvar proof.
+      if (symgroup_in_scope && options.signed_symmetry_order != 1 && !options.monotone)
         add("cubes6-d2-symgroup", 6, 2, 1, true);
       // Levin-style interleaving: no early ranking is trusted. Every candidate
       // takes turns on the first undecided budget k, in slices whose time target
@@ -651,7 +681,9 @@ int main(int argc, char** argv) {
               std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
           // minimum_aig starts at its lower bound (proved, or archived when the
           // user trusts archived bounds), so the budgets below it count as decided.
-          through = std::max(through, slice.mathematical_lower_bound - 1);
+          // In proof mode every budget needs its own certificate instead.
+          if (!options.produce_proof)
+            through = std::max(through, slice.mathematical_lower_bound - 1);
           std::cout << "{\"auto_slice\":\"" << candidates[c].name << "\",\"round\":" << round
                     << ",\"from_k\":" << k << ",\"conflicts\":" << cap << ",\"status\":\""
                     << synsat::aig_status_name(slice.status) << "\",\"proved_through\":"

@@ -96,6 +96,9 @@ public:
   void set_variable_active(int variable, bool active);
   void set_limits(std::uint64_t conflict_limit, std::uint64_t propagation_limit);
 
+  // With proofs on, an UNSAT answer under assumptions logs the clause
+  // (-a1 v ... v -ak) over the given assumptions; it is RUP from the clauses
+  // and the logged lemmas, so cube refutations compose into one DRUP proof.
   Result solve(const std::vector<int>& assumptions = {});
   void interrupt();
   void clear_interrupt();
@@ -106,8 +109,12 @@ public:
   const std::vector<int>& assumption_core() const;
   Stats stats() const;
   std::string drup_proof() const;
+  // Every logged lemma (learned clauses and assumption lemmas), whatever the
+  // last result; an empty clause appears once the clauses are refuted.
+  std::string drup_lemmas() const;
 
 private:
+  Result solve_internal(const std::vector<int>& assumptions);
   struct Clause;
   struct ClauseStructuralMetadata;
   struct HeapEntry {
@@ -235,6 +242,7 @@ private:
   std::vector<VariableScope> variable_scope_;
   std::vector<int> model_;
   std::vector<std::vector<int>> proof_learned_;
+  std::uint64_t proof_extra_ = 0;  // logged lemmas that are not learned clauses
 
   // The queue is defined out-of-line because HeapEntry is private.
   std::vector<HeapEntry> heap_storage_;
