@@ -3,7 +3,7 @@
 #include <charconv>
 #include <fstream>
 #include <iostream>
-#include <sstream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -56,11 +56,12 @@ bool read_dimacs(std::istream& input, synsat::Solver& solver, int& declared_vari
 }
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char** argv) try {
   synsat::ReducePolicy policy = synsat::ReducePolicy::Lbd;
   synsat::RestartPolicy restart = synsat::RestartPolicy::Geometric;
   std::string input_path;
   std::string proof_path;
+  std::string lrup_path;
   bool print_stats = false;
   bool blocking_literals = false;
   bool synthesis_branching = false;
@@ -77,6 +78,9 @@ int main(int argc, char** argv) {
       else { std::cerr << "unknown reduction policy: " << value << '\n'; return 2; }
     } else if (arg == "--proof" && i + 1 < argc) {
       proof_path = argv[++i];
+    } else if (arg == "--lrup" && i + 1 < argc) {
+      lrup_path = argv[++i];
+      if (lrup_path.empty()) throw std::invalid_argument("--lrup needs an output path");
     } else if (arg == "--restart" && i + 1 < argc) {
       const std::string value = argv[++i];
       if (value == "geometric") restart = synsat::RestartPolicy::Geometric;
@@ -94,7 +98,7 @@ int main(int argc, char** argv) {
     } else if (arg == "--binary-implication-simplification") {
       binary_implication_simplification = true;
     } else if (arg == "--help") {
-      std::cout << "usage: synsat_cli [--reduce lbd|size|scope|tiered-lbd] [--restart geometric|luby|dynamic-lbd] [--blocking-literals] [--synthesis-branching] [--clause-subsumption] [--binary-implication-simplification] [--proof FILE] [--stats] [DIMACS.cnf]\n";
+      std::cout << "usage: synsat_cli [--reduce lbd|size|scope|tiered-lbd] [--restart geometric|luby|dynamic-lbd] [--blocking-literals] [--synthesis-branching] [--clause-subsumption] [--binary-implication-simplification] [--proof FILE | --lrup FILE] [--stats] [DIMACS.cnf]\n";
       return 0;
     } else if (!arg.empty() && arg[0] == '-') {
       std::cerr << "unknown option: " << arg << '\n'; return 2;
@@ -105,6 +109,10 @@ int main(int argc, char** argv) {
     }
   }
 
+  if (!proof_path.empty() && !lrup_path.empty()) {
+    std::cerr << "choose either --proof or --lrup\n";
+    return 2;
+  }
   std::ifstream file;
   std::istream* input = &std::cin;
   if (!input_path.empty()) {
@@ -121,6 +129,7 @@ int main(int argc, char** argv) {
   solver.set_binary_implication_simplification(binary_implication_simplification);
   solver.set_blocking_literals(blocking_literals);
   solver.set_proof_enabled(!proof_path.empty());
+  if (!lrup_path.empty()) solver.enable_lrup();
   int variables = 0;
   if (!read_dimacs(*input, solver, variables)) {
     std::cerr << "invalid or incomplete DIMACS CNF input\n";
@@ -138,10 +147,14 @@ int main(int argc, char** argv) {
     std::cout << " 0\n";
   } else if (result == synsat::Result::Unsat) {
     std::cout << "s UNSATISFIABLE\n";
-    if (!proof_path.empty()) {
-      std::ofstream proof(proof_path, std::ios::binary);
-      if (!proof) { std::cerr << "cannot open proof output: " << proof_path << '\n'; return 2; }
-      proof << solver.drup_proof();
+    const auto& output_path = lrup_path.empty() ? proof_path : lrup_path;
+    if (!output_path.empty()) {
+      std::ofstream proof(output_path, std::ios::binary);
+      if (!proof) { std::cerr << "cannot open proof output: " << output_path << '\n'; return 2; }
+      if (lrup_path.empty()) proof << solver.drup_proof();
+      else solver.write_lrup(proof);
+      proof.close();
+      if (!proof) { std::cerr << "cannot finish proof output: " << output_path << '\n'; return 2; }
     }
   } else {
     std::cout << "s UNKNOWN\n";
@@ -172,4 +185,7 @@ int main(int argc, char** argv) {
               << " binary_clauses_simplified " << s.binary_clauses_simplified << '\n';
   }
   return result == synsat::Result::Sat ? 10 : result == synsat::Result::Unsat ? 20 : 0;
+} catch (const std::exception& error) {
+  std::cerr << "synsat_cli: " << error.what() << '\n';
+  return 2;
 }

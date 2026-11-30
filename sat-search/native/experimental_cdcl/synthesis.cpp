@@ -311,7 +311,8 @@ public:
     solver_.set_binary_implication_simplification(options_.binary_implication_simplification);
     solver_.set_blocking_literals(options_.blocking_literals);
     solver_.set_clause_minimization(options_.clause_minimization);
-    solver_.set_proof_enabled(options_.produce_proof);
+    if (options_.lrup_proof) solver_.enable_lrup();
+    else solver_.set_proof_enabled(options_.produce_proof);
     solver_.set_initial_variable_order(options_.initial_variable_order);
     solver_.set_initial_polarity(options_.initial_polarity);
     if (!options_.cegar && !options_.cegar_replay_rows.empty())
@@ -540,7 +541,14 @@ public:
     result.stats = solver_.stats();
     if ((options_.produce_proof || options_.trace_cegar_cnf) && !defer_certificate_) {
       result.cnf = std::move(clauses_);
-      if (options_.produce_proof) result.drup = solver_.drup_proof();
+      if (options_.lrup_proof && result.status == AigStatus::Unsat) {
+        std::ostringstream proof;
+        solver_.write_lrup(proof);
+        result.lrup = proof.str();
+        if (!proof) throw std::runtime_error("cannot finish encoding LRUP proof");
+      } else if (options_.produce_proof && !options_.lrup_proof) {
+        result.drup = solver_.drup_proof();
+      }
     }
     return result;
   }
@@ -2148,13 +2156,15 @@ AigBudgetResult solve_budget_internal(
   if (budget <= 0) {
     throw std::invalid_argument("positive gate budget required; zero-gate functions are handled by minimum_aig");
   }
+  if (options.lrup_proof && (!options.produce_proof || options.cube_workers > 0))
+    throw std::invalid_argument("LRUP requires proof mode without cube splitting");
   // The cube split and the seed portfolio produce proofs (the cube split joins
   // its threads' refutations, the portfolio keeps the winner's) but not the
   // CEGAR CNF trace, so the automatic cube default steps aside for that. It also
   // stays out of the light and adaptive profiles, whose conflict budgets are
   // cumulative over one solver (a per-cube cap would multiply them).
   if (options.cube_workers < 0 && topology_fence.empty() && options.cegar &&
-      !options.trace_cegar_cnf && options.portfolio_workers <= 1 &&
+      !options.trace_cegar_cnf && !options.lrup_proof && options.portfolio_workers <= 1 &&
       options.search_profile == SearchProfile::Standard) {
     AigOptions automatic = options;
     automatic.cube_workers = kAutoCubeWorkers;

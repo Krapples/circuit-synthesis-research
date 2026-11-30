@@ -99,6 +99,7 @@ struct AigOptions {
   InitialPolarity initial_polarity = InitialPolarity::Positive;
 
   bool produce_proof = false;
+  bool lrup_proof = false;  // Requires produce_proof and an assumption-free budget.
   // Optional textual mathematical certificate. Minimum search checks it
   // against the target before relying on its floor.
   std::string math_certificate;
@@ -186,6 +187,7 @@ struct AigBudgetResult {
   // selective candidates carried to a larger gate budget.
   std::vector<int> counterexample_rows;
   std::string drup;
+  std::string lrup;
   bool light_attempted = false;
   bool light_fallback = false;
   double light_seconds = 0.0;

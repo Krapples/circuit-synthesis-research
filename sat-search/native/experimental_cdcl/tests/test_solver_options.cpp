@@ -1,4 +1,5 @@
 #include "drup_check.hpp"
+#include "lrup_check.hpp"
 #include "synsat.hpp"
 #include "synthesis.hpp"
 
@@ -6,6 +7,7 @@
 #include <cstdlib>
 #include <limits>
 #include <random>
+#include <sstream>
 #include <stdexcept>
 #include <vector>
 
@@ -25,6 +27,49 @@ static bool same_set(std::vector<int> left, std::vector<int> right) {
 }
 
 int main() {
+  {
+    // Learn after the initial input, then add clauses that simplify against
+    // the learned root unit. Input IDs must still match the final CNF order.
+    const std::vector<std::vector<int>> cnf{{-1, 2}, {-1, -2}, {3, -3}, {1, 4, 4}, {-4}, {5}};
+    Solver solver;
+    solver.enable_lrup();
+    for (std::size_t i = 0; i < 3; ++i) solver.add_clause(cnf[i]);
+    require(solver.solve() == Result::Sat && solver.stats().learned > 0,
+            "incremental LRUP fixture should learn its root unit");
+    for (std::size_t i = 3; i < cnf.size(); ++i) solver.add_clause(cnf[i]);
+    require(solver.solve() == Result::Unsat, "incremental LRUP fixture should refute");
+    std::ostringstream output;
+    solver.write_lrup(output);
+    std::istringstream proof(output.str());
+    const auto check = synsat::check_lrup(cnf, proof);
+    require(check.ok && check.refuted, "incremental LRUP proof must check");
+  }
+  {
+    const std::vector<std::vector<int>> cnf{{1}, {-1, 2}, {-2}};
+    std::istringstream good("4 0 1 2 3 0\n");
+    require(synsat::check_lrup(cnf, good).refuted, "ordered LRUP chain must refute");
+    for (const char* text : {"4 0 2 1 3 0\n", "4 0 1 2 4 0\n", "4 0 1 2 0\n",
+                             "3 d 2 0\n4 0 1 2 3 0\n", "4 0 1 2 3 0 extra\n"}) {
+      std::istringstream bad(text);
+      require(!synsat::check_lrup(cnf, bad).ok, "checker must reject invalid LRUP chains");
+    }
+  }
+  {
+    const std::vector<std::uint8_t> parity{0, 1, 1, 0, 1, 0, 0, 1};
+    const std::vector<std::uint8_t> care(8, 1);
+    synsat::AigOptions options;
+    options.produce_proof = true;
+    options.lrup_proof = true;
+    options.reduce_interval = 4;
+    const auto budget = synsat::solve_aig_minimum_budget(3, parity, care, 5, options);
+    require(budget.status == synsat::AigStatus::Unsat && !budget.counterexample_rows.empty() &&
+                budget.stats.garbage_collections > 0 && budget.stats.learned_literals_removed > 0,
+            "LRUP fixture should refine the CNF, minimize clauses and compact the solver");
+    std::istringstream proof(budget.lrup);
+    const auto check = synsat::check_lrup(budget.cnf, proof);
+    require(check.ok && check.refuted && check.deletions > 0,
+            "LRUP must preserve references through minimization and deletion");
+  }
   {
     const std::vector<std::vector<int>> cnf{{1, 2}, {1, 2}, {1, -2}, {-1, 3}, {-1, -3}};
     const auto proof = synsat::check_drup(cnf, "d 2 1 0\n1 0\n0\n");

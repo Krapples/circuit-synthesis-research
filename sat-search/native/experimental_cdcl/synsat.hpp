@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <iosfwd>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -96,6 +97,9 @@ public:
   void set_blocking_literals(bool enabled);
   void set_clause_minimization(bool enabled);
   void set_proof_enabled(bool enabled);
+  // Enable before adding clauses. LRUP currently supports assumption-free CNF solves.
+  void enable_lrup();
+  void write_lrup(std::ostream& output) const;
   void set_initial_variable_order(InitialVariableOrder order);
   void set_initial_polarity(InitialPolarity polarity);
   void set_variable_active(int variable, bool active);
@@ -157,8 +161,19 @@ private:
   void minimize_learned_clause(std::vector<int>& learned_clause);
   void recompute_learned_quality(std::vector<int>& learned_clause,
                                  int& backtrack_level, int& lbd);
+  // Positive references index input clauses, negative references index proof additions.
+  using ProofRef = std::int64_t;
+  struct LrupStep {
+    std::vector<int> literals;
+    std::vector<ProofRef> hints;
+    ProofRef deletion = 0;
+  };
+  ProofRef record_lrup(const std::vector<int>& lemma, const std::vector<int>& falsified,
+                       ProofRef conflict, bool learned = false);
+  void record_lrup_conflict(int clause);
+  void record_lrup_deletion(int clause);
   int attach_clause(const std::vector<int>& literals, bool learned, int lbd,
-                    bool attach_watches = true);
+                    bool attach_watches = true, ProofRef proof_ref = 0);
   int native_at_most_one_reason(int first_variable, int second_variable);
   void reduce_database();
   void garbage_collect();
@@ -186,10 +201,11 @@ private:
   static std::string format_clause(const std::vector<int>& clause);
 
   int variable_count_ = 0;
-  int input_clause_count_ = 0;
+  ProofRef input_clause_count_ = 0;
   int active_clause_count_ = 0;
   bool consistent_ = true;
   bool proof_enabled_ = false;
+  bool lrup_enabled_ = false;
   bool last_call_unsat_ = false;
   ReducePolicy reduce_policy_ = ReducePolicy::Lbd;
   RestartPolicy restart_policy_ = RestartPolicy::Geometric;
@@ -252,6 +268,13 @@ private:
   std::uint64_t proof_extra_ = 0;  // logged lemmas that are not learned clauses
   std::uint64_t proof_deletions_ = 0;
   std::string format_proof() const;
+  std::vector<LrupStep> lrup_steps_;
+  std::vector<ProofRef> lrup_refs_;
+  ProofRef lrup_additions_ = 0;
+  std::vector<std::uint32_t> lrup_seen_;
+  std::uint32_t lrup_stamp_ = 0;
+  std::vector<int> lrup_stack_;
+  std::vector<std::pair<int, int>> lrup_binary_reasons_;
 
   // The queue is defined out-of-line because HeapEntry is private.
   std::vector<HeapEntry> heap_storage_;

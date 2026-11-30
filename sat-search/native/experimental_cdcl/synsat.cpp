@@ -293,7 +293,7 @@ bool Solver::enqueue(int literal, int reason_clause) {
 }
 
 int Solver::attach_clause(const std::vector<int>& literals, bool learned, int lbd,
-                          bool attach_watches) {
+                          bool attach_watches, ProofRef proof_ref) {
   Clause clause;
   clause.offset = literal_arena_.size();
   clause.size = static_cast<std::uint32_t>(literals.size());
@@ -307,6 +307,7 @@ int Solver::attach_clause(const std::vector<int>& literals, bool learned, int lb
   const int id = static_cast<int>(clauses_.size());
   literal_arena_.insert(literal_arena_.end(), literals.begin(), literals.end());
   clauses_.push_back(std::move(clause));
+  if (lrup_enabled_) lrup_refs_.push_back(proof_ref);
   if (reduce_policy_ == ReducePolicy::Scope) structural_metadata_.emplace_back();
   if (!learned) binary_implication_simplification_pending_ = true;
   if (reduce_policy_ == ReducePolicy::Scope) compute_clause_metadata(id);
@@ -437,6 +438,8 @@ bool Solver::add_clause(const std::vector<int>& input) {
     if (literal != 0) ensure_variable(abs_literal(literal));
   }
   if (!normalize_clause(literals)) return true; // tautology; variables still belong to the model
+  ProofRef proof_ref = input_clause_count_;
+  std::vector<int> root_false;
 
   // Calls after a solve occur at decision level zero. Simplifying against
   // permanent root assignments makes a newly added clause immediately
@@ -452,12 +455,14 @@ bool Solver::add_clause(const std::vector<int>& input) {
         break;
       }
       if (value == 0) reduced.push_back(literal);
+      else if (lrup_enabled_) root_false.push_back(literal);
     }
     if (satisfied) return true;
     literals.swap(reduced);
   }
 
   if (literals.empty()) {
+    if (lrup_enabled_) record_lrup(literals, root_false, proof_ref);
     consistent_ = false;
     return false;
   }
@@ -465,8 +470,10 @@ bool Solver::add_clause(const std::vector<int>& input) {
     ++stats_.subsumed_clauses;
     return true;
   }
-  const int id = attach_clause(std::move(literals), false, 0);
+  if (!root_false.empty()) proof_ref = record_lrup(literals, root_false, proof_ref);
+  const int id = attach_clause(literals, false, 0, true, proof_ref);
   if (clause_size(id) == 1 && !enqueue(clause_literal(id, 0), id)) {
+    if (lrup_enabled_) record_lrup_conflict(id);
     consistent_ = false;
     return false;
   }
@@ -474,7 +481,7 @@ bool Solver::add_clause(const std::vector<int>& input) {
 }
 
 void Solver::add_native_at_most_one(const std::vector<int>& input_variables) {
-  if (proof_enabled_)
+  if (proof_enabled_ || lrup_enabled_)
     throw std::logic_error("native cardinality requires explicit CNF clauses in proof mode");
   std::vector<int> variables = input_variables;
   for (int variable : variables) {
@@ -567,6 +574,7 @@ void Solver::set_binary_implication_simplification(bool enabled) {
   binary_implication_simplification_pending_ = enabled;
 }
 void Solver::set_proof_enabled(bool enabled) {
+  if (enabled && lrup_enabled_) throw std::logic_error("choose DRUP or LRUP");
   // Refuse an incomplete log if proof recording starts after prior learning or
   // resumes after learning was omitted while recording was disabled.
   if (enabled && proof_steps_.size() != stats_.learned + proof_extra_ + proof_deletions_) {
@@ -574,6 +582,68 @@ void Solver::set_proof_enabled(bool enabled) {
     return;
   }
   proof_enabled_ = enabled;
+}
+
+void Solver::enable_lrup() {
+  if (input_clause_count_ != 0 || !clauses_.empty() || !native_at_most_one_constraints_.empty() ||
+      proof_enabled_)
+    throw std::logic_error("enable LRUP before adding clauses, without DRUP");
+  lrup_enabled_ = true;
+}
+
+Solver::ProofRef Solver::record_lrup(const std::vector<int>& lemma,
+                                    const std::vector<int>& falsified, ProofRef conflict,
+                                    bool learned) {
+  lrup_seen_.resize(assignments_.size());
+  if (++lrup_stamp_ == 0) {
+    std::fill(lrup_seen_.begin(), lrup_seen_.end(), 0);
+    ++lrup_stamp_;
+  }
+  // Negating the lemma fixes these variables to their current values. Walk
+  // backwards from the conflict, then emit each other variable's reason
+  // after its dependencies so the checker can propagate in the listed order.
+  for (int literal : lemma) lrup_seen_[abs_literal(literal) - 1] = lrup_stamp_;
+  LrupStep step;
+  step.literals = lemma;
+  if (learned) {
+    // Binary minimization uses a potentially different reason than the trail.
+    // Its other literal was still in the clause when the pivot was removed.
+    // Reversing the removals therefore makes each binary hint unit.
+    for (auto it = lrup_binary_reasons_.rbegin(); it != lrup_binary_reasons_.rend(); ++it) {
+      lrup_seen_[abs_literal(it->first) - 1] = lrup_stamp_;
+      step.hints.push_back(lrup_refs_[it->second]);
+    }
+  }
+  for (int literal : falsified) lrup_stack_.push_back(abs_literal(literal));
+  while (!lrup_stack_.empty()) {
+    const int entry = lrup_stack_.back();
+    lrup_stack_.pop_back();
+    const int variable = abs_literal(entry) - 1;
+    const int reason = reasons_[variable];
+    if (entry < 0) {
+      step.hints.push_back(lrup_refs_[reason]);
+      continue;
+    }
+    if (lrup_seen_[variable] == lrup_stamp_) continue;
+    lrup_seen_[variable] = lrup_stamp_;
+    if (reason < 0) throw std::logic_error("LRUP trace reached an unexplained decision");
+    lrup_stack_.push_back(-entry);
+    for (int i = 0; i < clause_size(reason); ++i) {
+      const int dependency = abs_literal(clause_literal(reason, i));
+      if (dependency != entry) lrup_stack_.push_back(dependency);
+    }
+  }
+  step.hints.push_back(conflict);
+  lrup_steps_.push_back(std::move(step));
+  return -++lrup_additions_;
+}
+
+void Solver::record_lrup_conflict(int clause) {
+  record_lrup({}, copy_clause_literals(clause), lrup_refs_[clause]);
+}
+
+void Solver::record_lrup_deletion(int clause) {
+  lrup_steps_.push_back({{}, {}, lrup_refs_[clause]});
 }
 
 void Solver::set_initial_variable_order(InitialVariableOrder order) {
@@ -782,6 +852,7 @@ void Solver::decay_activities() {
 void Solver::analyze(int conflict_clause, std::vector<int>& learned_clause,
                      int& backtrack_level, int& lbd) {
   learned_clause.clear();
+  if (lrup_enabled_) lrup_binary_reasons_.clear();
   learned_clause.push_back(0); // asserting literal is filled at the end
   int paths_at_current_level = 0;
   int pivot = 0;
@@ -923,6 +994,7 @@ void Solver::minimize_learned_clause(std::vector<int>& learned_clause) {
     for (const auto& implication : binary_watches_[static_cast<std::size_t>(literal_index(lit))]) {
       if (minimize_membership_[static_cast<std::size_t>(abs_literal(implication.implied) - 1)] ==
           implication.implied) {
+        if (lrup_enabled_) lrup_binary_reasons_.emplace_back(lit, implication.reason);
         resolved = true;
         break;
       }
@@ -1052,6 +1124,7 @@ void Solver::reduce_database() {
       proof_steps_.push_back({copy_clause_literals(candidates[i].clause), true});
       ++proof_deletions_;
     }
+    if (lrup_enabled_) record_lrup_deletion(candidates[i].clause);
     clause.deleted = true;
     --active_clause_count_;
     ++stats_.deleted;
@@ -1071,11 +1144,13 @@ void Solver::garbage_collect() {
   std::vector<Clause> compact_clauses;
   std::vector<ClauseStructuralMetadata> compact_metadata;
   std::vector<int> compact_literals;
+  std::vector<ProofRef> compact_lrup_refs;
   compact_clauses.reserve(static_cast<std::size_t>(active_clause_count_));
   std::size_t live_literal_count = 0;
   for (const Clause& clause : clauses_) if (!clause.deleted) live_literal_count += clause.size;
   compact_literals.reserve(live_literal_count);
   if (!structural_metadata_.empty()) compact_metadata.reserve(static_cast<std::size_t>(active_clause_count_));
+  if (lrup_enabled_) compact_lrup_refs.reserve(static_cast<std::size_t>(active_clause_count_));
 
   for (std::size_t old_id = 0; old_id < old_count; ++old_id) {
     const Clause& old_clause = clauses_[old_id];
@@ -1087,6 +1162,7 @@ void Solver::garbage_collect() {
         literal_arena_.begin() + static_cast<std::ptrdiff_t>(old_clause.offset + old_clause.size));
     if (!structural_metadata_.empty())
       compact_metadata.push_back(structural_metadata_[old_id]);
+    if (lrup_enabled_) compact_lrup_refs.push_back(lrup_refs_[old_id]);
     remap[old_id] = static_cast<int>(compact_clauses.size());
     compact_clauses.push_back(moved);
   }
@@ -1118,6 +1194,7 @@ void Solver::garbage_collect() {
   }
 
   clauses_.swap(compact_clauses);
+  lrup_refs_.swap(compact_lrup_refs);
   literal_arena_.swap(compact_literals);
   if (!structural_metadata_.empty()) structural_metadata_.swap(compact_metadata);
   active_clause_count_ = static_cast<int>(clauses_.size());
@@ -1292,6 +1369,7 @@ void Solver::simplify_binary_implications() {
     // omitted from both directions, so the check cannot justify itself.
     if (reachable_without(literal_index(-first), literal_index(second), static_cast<int>(id)) ||
         reachable_without(literal_index(-second), literal_index(first), static_cast<int>(id))) {
+      if (lrup_enabled_) record_lrup_deletion(static_cast<int>(id));
       clause.deleted = true;
       --active_clause_count_;
       ++stats_.binary_clauses_simplified;
@@ -1345,6 +1423,8 @@ void Solver::collect_assumption_core_from_clause(int clause) {
 }
 
 Result Solver::solve(const std::vector<int>& assumptions) {
+  if (lrup_enabled_ && !assumptions.empty())
+    throw std::invalid_argument("LRUP requires assumption-free CNF solves");
   for (int literal : assumptions)
     if (literal < -kMaxVariable || literal > kMaxVariable)
       throw std::invalid_argument("assumption exceeds the supported watch index range");
@@ -1404,6 +1484,7 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
   int conflict = propagate();
   if (conflict == kInterrupted) return Result::Unknown;
   if (conflict >= 0) {
+    if (lrup_enabled_) record_lrup_conflict(conflict);
     consistent_ = false;
     last_call_unsat_ = true;
     last_result_ = static_cast<int>(Result::Unsat);
@@ -1472,6 +1553,7 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
         // testing it there marked the solver inconsistent after any conflict
         // under assumptions, so every later incremental solve returned UNSAT.
         const bool root_conflict = decision_level() == 0;
+        if (lrup_enabled_) record_lrup_conflict(conflict);
         collect_assumption_core_from_clause(conflict);
         cancel_until(0);
         last_call_unsat_ = true;
@@ -1484,19 +1566,24 @@ Result Solver::solve_internal(const std::vector<int>& assumptions) {
       int backtrack_level = 0;
       int lbd = 0;
       analyze(conflict, learned_clause, backtrack_level, lbd);
+      const ProofRef proof_ref = lrup_enabled_
+          ? record_lrup(learned_clause, copy_clause_literals(conflict), lrup_refs_[conflict], true)
+          : 0;
       cancel_until(std::max(backtrack_level, assumption_level));
-      const int learned_id = attach_clause(learned_clause, true, lbd);
+      const int learned_id = attach_clause(learned_clause, true, lbd, true, proof_ref);
       record_learned_lbd(lbd);
       if (clause_size(learned_id) == 1) {
         if (decision_level() > 0)
           pending_root_units_.emplace_back(clause_literal(learned_id, 0), learned_id);
         if (!enqueue(clause_literal(learned_id, 0), learned_id)) {
+          if (lrup_enabled_) record_lrup_conflict(learned_id);
           cancel_until(0);
           last_call_unsat_ = true;
           last_result_ = static_cast<int>(Result::Unsat);
           return Result::Unsat;
         }
       } else if (!enqueue(clause_literal(learned_id, 0), learned_id)) {
+        if (lrup_enabled_) record_lrup_conflict(learned_id);
         cancel_until(0);
         last_call_unsat_ = true;
         last_result_ = static_cast<int>(Result::Unsat);
@@ -1593,6 +1680,27 @@ std::string Solver::drup_proof() const {
 }
 
 std::string Solver::drup_lemmas() const { return format_proof(); }
+
+void Solver::write_lrup(std::ostream& output) const {
+  if (!lrup_enabled_ || !last_call_unsat_ || lrup_steps_.empty() ||
+      !lrup_steps_.back().literals.empty() || lrup_steps_.back().hints.empty())
+    throw std::logic_error("no complete LRUP refutation is available");
+  // CEGAR can add input clauses after learning. Number all input clauses first
+  // in the final DIMACS order, then number the already stable proof references.
+  const auto id = [this](ProofRef ref) { return ref > 0 ? ref : input_clause_count_ - ref; };
+  ProofRef last_id = input_clause_count_;
+  for (const LrupStep& step : lrup_steps_) {
+    if (step.deletion != 0) {
+      output << last_id << " d " << id(step.deletion) << " 0\n";
+    } else {
+      output << ++last_id << ' ';
+      for (int literal : step.literals) output << literal << ' ';
+      output << "0 ";
+      for (ProofRef hint : step.hints) output << id(hint) << ' ';
+      output << "0\n";
+    }
+  }
+}
 
 std::vector<DrupStep> Solver::take_drup_steps() && {
   proof_enabled_ = false;
