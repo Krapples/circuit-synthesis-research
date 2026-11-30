@@ -242,7 +242,12 @@ private:
   std::vector<VariableScope> variable_scope_;
   std::vector<int> model_;
   std::vector<std::vector<int>> proof_learned_;
+  // proof_deletion_[i] != 0: entry i is a DRUP deletion ("d" line) of a learned
+  // clause dropped by reduce_db, not a lemma.
+  std::vector<std::uint8_t> proof_deletion_;
   std::uint64_t proof_extra_ = 0;  // logged lemmas that are not learned clauses
+  std::uint64_t proof_deletions_ = 0;
+  std::string format_proof() const;
 
   // The queue is defined out-of-line because HeapEntry is private.
   std::vector<HeapEntry> heap_storage_;

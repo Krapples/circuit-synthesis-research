@@ -9,14 +9,19 @@ namespace synsat {
 // Forward DRUP checker, independent of the solver (it shares no code with
 // synsat.cpp). Every lemma must be RUP with respect to the input clauses and
 // the lemmas before it: assigning its negation and running unit propagation
-// must reach a conflict. Deletion lines ("d ...") are ignored; keeping a clause
-// only makes RUP easier, and every kept clause is implied by the input, so the
-// check stays sound. A proof refutes the input when it derives the empty
-// clause, which is RUP exactly when unit propagation at the root conflicts.
+// must reach a conflict. A deletion line ("d ...") drops the most recent live
+// clause with the same literal set (matched by a 64-bit hash of the sorted
+// literals; a collision would only drop a different clause, which can make a
+// check fail but never pass). Deleting clauses only makes RUP harder, so the
+// check stays sound. Root-level units are kept after their clauses are deleted:
+// they are implied by the input. Deleting a clause that is not present is
+// ignored. A proof refutes the input when it derives the empty clause, which is
+// RUP exactly when unit propagation at the root conflicts.
 struct DrupCheckResult {
   bool ok = false;            // every lemma checked was RUP
   bool refuted = false;       // the empty clause was derived
   std::size_t lemmas = 0;     // lemmas read
+  std::size_t deletions = 0;  // deletion lines that removed a clause
   std::size_t failed_lemma = 0;  // 1-based index of the first non-RUP lemma, 0 if none
   std::string message;
 };

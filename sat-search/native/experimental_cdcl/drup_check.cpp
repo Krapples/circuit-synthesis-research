@@ -4,18 +4,33 @@
 #include <cstdint>
 #include <cstdlib>
 #include <stdexcept>
+#include <unordered_map>
 
 namespace synsat {
 namespace {
 
 // Root-level unit propagation with two watched literals. Root assignments are
-// permanent because no clause is ever removed.
+// permanent: a deleted clause's root consequences are still implied by the input.
 class RupChecker {
 public:
-  void add(std::vector<int> clause) {
-    if (root_conflict_) return;
+  static void normalize(std::vector<int>& clause) {
     std::sort(clause.begin(), clause.end());
     clause.erase(std::unique(clause.begin(), clause.end()), clause.end());
+  }
+  static std::uint64_t key(const std::vector<int>& sorted) {
+    std::uint64_t h = 0x9E3779B97F4A7C15ULL ^ sorted.size();
+    for (int literal : sorted) {
+      h ^= static_cast<std::uint64_t>(static_cast<std::uint32_t>(literal)) + 0x9E3779B97F4A7C15ULL +
+           (h << 6) + (h >> 2);
+      h *= 0xBF58476D1CE4E5B9ULL;
+    }
+    return h ^ (h >> 31);
+  }
+
+  void add(std::vector<int> clause) {
+    if (root_conflict_) return;
+    normalize(clause);
+    const std::uint64_t clause_key = key(clause);
     std::vector<int> open;
     for (int literal : clause) {
       grow(literal);
@@ -37,6 +52,25 @@ public:
     watches_[index(open[0])].push_back(id);
     watches_[index(open[1])].push_back(id);
     clauses_.push_back(std::move(open));
+    deleted_.push_back(0);
+    by_key_[clause_key].push_back(id);
+  }
+
+  // Drops the most recent live stored copy; false if none is stored (the
+  // clause was satisfied or unit at the root when added, or never added).
+  bool remove(std::vector<int> clause) {
+    normalize(clause);
+    const auto found = by_key_.find(key(clause));
+    if (found == by_key_.end()) return false;
+    std::vector<int>& ids = found->second;
+    while (!ids.empty() && deleted_[static_cast<std::size_t>(ids.back())]) ids.pop_back();
+    if (ids.empty()) {
+      by_key_.erase(found);
+      return false;
+    }
+    deleted_[static_cast<std::size_t>(ids.back())] = 1;  // watches drop it lazily
+    ids.pop_back();
+    return true;
   }
 
   // RUP test: the negated clause propagates to a conflict.
@@ -90,6 +124,7 @@ private:
       std::size_t keep = 0;
       for (std::size_t i = 0; i < list.size(); ++i) {
         const int id = list[i];
+        if (deleted_[static_cast<std::size_t>(id)]) continue;
         std::vector<int>& c = clauses_[static_cast<std::size_t>(id)];
         if (c[0] == falsified) std::swap(c[0], c[1]);
         if (value(c[0]) > 0) {
@@ -120,6 +155,8 @@ private:
   }
 
   std::vector<std::vector<int>> clauses_;
+  std::vector<std::uint8_t> deleted_;
+  std::unordered_map<std::uint64_t, std::vector<int>> by_key_;
   std::vector<std::vector<int>> watches_;
   std::vector<std::int8_t> values_;
   std::vector<int> trail_;
@@ -193,7 +230,11 @@ DrupCheckResult check_drup(const std::vector<std::vector<int>>& cnf, const std::
   result.ok = true;
   try {
     parse_clauses(proof, [&](const std::vector<int>& clause, bool deletion) {
-      if (deletion || !result.ok) return;
+      if (!result.ok) return;
+      if (deletion) {
+        if (checker.remove(clause)) ++result.deletions;
+        return;
+      }
       ++result.lemmas;
       if (clause.empty()) {
         if (checker.root_conflict()) {

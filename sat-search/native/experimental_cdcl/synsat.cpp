@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -312,7 +313,10 @@ int Solver::attach_clause(const std::vector<int>& literals, bool learned, int lb
     ++stats_.learned;
     if (clause_size(id) > 2) live_long_learned_.push_back(id);
     ++learned_since_reduce_;
-    if (proof_enabled_) proof_learned_.push_back(copy_clause_literals(id));
+    if (proof_enabled_) {
+      proof_learned_.push_back(copy_clause_literals(id));
+      proof_deletion_.push_back(0);
+    }
   }
   if (attach_watches && clause_size(id) == 2) {
     const int first = clause_literal(id, 0);
@@ -563,7 +567,7 @@ void Solver::set_binary_implication_simplification(bool enabled) {
 void Solver::set_proof_enabled(bool enabled) {
   // Refuse an incomplete log if proof recording starts after prior learning or
   // resumes after learning was omitted while recording was disabled.
-  if (enabled && proof_learned_.size() - proof_extra_ != stats_.learned) {
+  if (enabled && proof_learned_.size() - proof_extra_ - proof_deletions_ != stats_.learned) {
     proof_enabled_ = false;
     return;
   }
@@ -1040,6 +1044,15 @@ void Solver::reduce_database() {
   const std::size_t remove_count = candidates.size() / 2;
   for (std::size_t i = 0; i < remove_count; ++i) {
     Clause& clause = clauses_[candidates[i].clause];
+    // Log the deletion so a DRUP checker drops the clause too; the checker
+    // otherwise propagates over every lemma ever learned. Deleting only
+    // removes clauses, so every later lemma and the final assumption lemma
+    // stay RUP over the clauses the solver still has.
+    if (proof_enabled_) {
+      proof_learned_.push_back(copy_clause_literals(candidates[i].clause));
+      proof_deletion_.push_back(1);
+      ++proof_deletions_;
+    }
     clause.deleted = true;
     --active_clause_count_;
     ++stats_.deleted;
@@ -1347,6 +1360,7 @@ Result Solver::solve(const std::vector<int>& assumptions) {
         lemma.push_back(-literal);
   if (!proof_learned_.empty() && proof_learned_.back().empty()) return result;
   proof_learned_.push_back(std::move(lemma));
+  proof_deletion_.push_back(0);
   ++proof_extra_;
   return result;
 }
@@ -1549,25 +1563,34 @@ const std::vector<int>& Solver::assumption_core() const { return assumption_core
 Stats Solver::stats() const { return stats_; }
 
 std::string Solver::format_clause(const std::vector<int>& clause) {
-  std::ostringstream output;
-  for (int literal : clause) output << literal << ' ';
-  output << "0\n";
-  return output.str();
+  std::string output;
+  char buffer[16];
+  for (int literal : clause) {
+    const auto end = std::to_chars(buffer, buffer + sizeof(buffer), literal).ptr;
+    output.append(buffer, end);
+    output.push_back(' ');
+  }
+  output += "0\n";
+  return output;
+}
+
+std::string Solver::format_proof() const {
+  std::string proof;
+  for (std::size_t i = 0; i < proof_learned_.size(); ++i) {
+    if (proof_deletion_[i]) proof += "d ";
+    proof += format_clause(proof_learned_[i]);
+  }
+  return proof;
 }
 
 std::string Solver::drup_proof() const {
   if (!proof_enabled_ || !last_call_unsat_) return {};
-  std::string proof;
-  for (const std::vector<int>& clause : proof_learned_) proof += format_clause(clause);
+  std::string proof = format_proof();
   // solve() logged the final lemma: the empty clause after a refutation without
   // assumptions, or the negated assumptions after a cube refutation.
   return proof;
 }
 
-std::string Solver::drup_lemmas() const {
-  std::string proof;
-  for (const std::vector<int>& clause : proof_learned_) proof += format_clause(clause);
-  return proof;
-}
+std::string Solver::drup_lemmas() const { return format_proof(); }
 
 } // namespace synsat

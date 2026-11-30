@@ -8,6 +8,8 @@ Checks:
     with a DRUP refutation accepted by both the native checker
     (synsat_drup_check) and the Python RUP checker in certify_synthesis.py;
   * a truncated proof is rejected;
+  * proof mode refuses forced --symvar/--symgroup outside the symvar proof
+    scope and --fence-topology;
   * --monotone reproduces published monotone minima (pequalnp note-1 edge
     functions, note-2 board functions), witnesses use only AND/OR without an
     output inverter, the free-NOT minimum never exceeds the monotone one, and a
@@ -132,6 +134,17 @@ def check_proof_modes(cli, drup_check, temp):
                             capture_output=True, text=True, timeout=CALL_TIMEOUT)
     if native.returncode == 0:
         raise AssertionError("native checker accepted a truncated proof")
+
+    # Certified runs stay inside the proved scope: forcing the symmetry orders
+    # next to an opt-in rule outside the symvar proof, or combining proofs with
+    # topology fences, is refused; forcing symvar inside the scope is accepted.
+    xor3 = ("--n", 3, "--tt", "0x96", "--start", 1, "--max", 7)
+    for extra in (["--symvar", "--essential-input-coverage"],
+                  ["--symgroup", "--operator-order", "percy"],
+                  ["--symvar", "--signed-paths"], ["--fence-topology"]):
+        run_cli(cli, *xor3, "--check-proofs", *extra, expect_error=True)
+    assert minimum(run_cli(cli, *xor3, "--check-proofs", "--symvar", "--symgroup")) == 6
+    assert minimum(run_cli(cli, *xor3, "--symvar", "--essential-input-coverage")) == 6
     return answers.pop()
 
 
