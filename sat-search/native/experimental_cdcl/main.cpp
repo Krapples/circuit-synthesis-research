@@ -1,5 +1,6 @@
 #include "synsat.hpp"
 
+#include <charconv>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -15,7 +16,7 @@ bool read_dimacs(std::istream& input, synsat::Solver& solver, int& declared_vari
   bool have_header = false;
 
   while (input >> token) {
-    if (token == "c") {
+    if (token[0] == 'c') { // "c", and also comments written without a space
       std::string remainder;
       std::getline(input, remainder);
       continue;
@@ -29,10 +30,15 @@ bool read_dimacs(std::istream& input, synsat::Solver& solver, int& declared_vari
       continue;
     }
     if (!have_header) return false;
-    std::istringstream number(token);
+    // from_chars: no stream construction per literal (the old istringstream
+    // dominated parse time on large CNFs); still rejects trailing garbage.
+    // It does not accept a leading '+', which the old parser did.
     int literal = 0;
-    char extra = 0;
-    if (!(number >> literal) || (number >> extra)) return false;
+    const char* first = token.data();
+    const char* last = first + token.size();
+    if (*first == '+') ++first;
+    const auto parsed = std::from_chars(first, last, literal);
+    if (parsed.ec != std::errc() || parsed.ptr != last) return false;
     if (literal == 0) {
       solver.add_clause(clause); // An inconsistent formula is valid DIMACS and solves as UNSAT.
       clause.clear();
@@ -52,9 +58,14 @@ bool read_dimacs(std::istream& input, synsat::Solver& solver, int& declared_vari
 
 int main(int argc, char** argv) {
   synsat::ReducePolicy policy = synsat::ReducePolicy::Lbd;
+  synsat::RestartPolicy restart = synsat::RestartPolicy::Geometric;
   std::string input_path;
   std::string proof_path;
   bool print_stats = false;
+  bool blocking_literals = false;
+  bool synthesis_branching = false;
+  bool clause_subsumption = false;
+  bool binary_implication_simplification = false;
   for (int i = 1; i < argc; ++i) {
     const std::string arg = argv[i];
     if (arg == "--reduce" && i + 1 < argc) {
@@ -62,13 +73,28 @@ int main(int argc, char** argv) {
       if (value == "lbd") policy = synsat::ReducePolicy::Lbd;
       else if (value == "size") policy = synsat::ReducePolicy::Size;
       else if (value == "scope") policy = synsat::ReducePolicy::Scope;
+      else if (value == "tiered-lbd") policy = synsat::ReducePolicy::TieredLbd;
       else { std::cerr << "unknown reduction policy: " << value << '\n'; return 2; }
     } else if (arg == "--proof" && i + 1 < argc) {
       proof_path = argv[++i];
+    } else if (arg == "--restart" && i + 1 < argc) {
+      const std::string value = argv[++i];
+      if (value == "geometric") restart = synsat::RestartPolicy::Geometric;
+      else if (value == "luby") restart = synsat::RestartPolicy::Luby;
+      else if (value == "dynamic-lbd") restart = synsat::RestartPolicy::DynamicLbd;
+      else { std::cerr << "unknown restart policy: " << value << '\n'; return 2; }
     } else if (arg == "--stats") {
       print_stats = true;
+    } else if (arg == "--blocking-literals") {
+      blocking_literals = true;
+    } else if (arg == "--synthesis-branching") {
+      synthesis_branching = true;
+    } else if (arg == "--clause-subsumption") {
+      clause_subsumption = true;
+    } else if (arg == "--binary-implication-simplification") {
+      binary_implication_simplification = true;
     } else if (arg == "--help") {
-      std::cout << "usage: synsat_cli [--reduce lbd|size|scope] [--proof FILE] [--stats] [DIMACS.cnf]\n";
+      std::cout << "usage: synsat_cli [--reduce lbd|size|scope|tiered-lbd] [--restart geometric|luby|dynamic-lbd] [--blocking-literals] [--synthesis-branching] [--clause-subsumption] [--binary-implication-simplification] [--proof FILE] [--stats] [DIMACS.cnf]\n";
       return 0;
     } else if (!arg.empty() && arg[0] == '-') {
       std::cerr << "unknown option: " << arg << '\n'; return 2;
@@ -89,6 +115,11 @@ int main(int argc, char** argv) {
 
   synsat::Solver solver;
   solver.set_reduce_policy(policy);
+  solver.set_restart_policy(restart);
+  solver.set_synthesis_branching(synthesis_branching);
+  solver.set_clause_subsumption(clause_subsumption);
+  solver.set_binary_implication_simplification(binary_implication_simplification);
+  solver.set_blocking_literals(blocking_literals);
   solver.set_proof_enabled(!proof_path.empty());
   int variables = 0;
   if (!read_dimacs(*input, solver, variables)) {
@@ -121,7 +152,24 @@ int main(int argc, char** argv) {
     std::cerr << "c conflicts " << s.conflicts << " decisions " << s.decisions
               << " propagations " << s.propagations << " restarts " << s.restarts
               << " learned " << s.learned << " deleted " << s.deleted
-              << " reason_uses " << s.reason_uses << '\n';
+              << " reason_uses " << s.reason_uses
+              << " blocker_hits " << s.watcher_blocker_hits
+              << " watcher_visits " << s.watcher_visits
+              << " clause_fetches " << s.watcher_clause_fetches
+              << " stale_watchers " << s.watcher_stale_entries
+              << " watch_moves " << s.watcher_relocations
+              << " binary_visits " << s.binary_visits
+              << " binary_propagations " << s.binary_propagations
+              << " binary_conflicts " << s.binary_conflicts
+              << " minimized_literals " << s.learned_literals_removed
+              << " gc_runs " << s.garbage_collections
+              << " clauses_relocated " << s.clauses_relocated
+              << " watcher_clause_remaps " << s.watcher_clause_remaps
+              << " binary_clause_remaps " << s.binary_clause_remaps
+              << " long_clause_literal_scans " << s.long_clause_literal_scans
+              << " lbd_updates " << s.learned_lbd_updates
+              << " subsumed_clauses " << s.subsumed_clauses
+              << " binary_clauses_simplified " << s.binary_clauses_simplified << '\n';
   }
   return result == synsat::Result::Sat ? 10 : result == synsat::Result::Unsat ? 20 : 0;
 }

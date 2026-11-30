@@ -7,17 +7,26 @@ library when it is outside the default build directories.
 from __future__ import annotations
 
 import ctypes
+import functools
 import os
 from pathlib import Path
 
 
 class _Stats(ctypes.Structure):
     _fields_ = [(name, ctypes.c_uint64) for name in
-                ("conflicts", "decisions", "propagations", "restarts", "learned", "deleted", "reason_uses")]
+                ("conflicts", "decisions", "propagations", "restarts", "learned", "deleted",
+                 "reason_uses", "watcher_blocker_hits", "watcher_visits",
+                 "watcher_clause_fetches", "watcher_stale_entries", "watcher_relocations",
+                 "binary_visits", "binary_propagations", "binary_conflicts",
+                 "learned_literals_before_minimization", "learned_literals_removed",
+                 "garbage_collections", "clauses_relocated", "watcher_clause_remaps",
+                 "binary_clause_remaps", "long_clause_literal_scans", "learned_lbd_updates",
+                 "subsumed_clauses", "binary_clauses_simplified")]
 
 
 _ROLES = {"unknown": 0, "operation": 1, "selector": 2, "value": 3, "argument": 4, "read": 5, "auxiliary": 6}
-_POLICIES = {"lbd": 0, "size": 1, "scope": 2}
+_POLICIES = {"lbd": 0, "size": 1, "scope": 2, "tiered-lbd": 3}
+_RESTARTS = {"geometric": 0, "luby": 1, "dynamic-lbd": 2}
 
 
 def _find_library() -> Path:
@@ -34,7 +43,10 @@ def _find_library() -> Path:
     raise FileNotFoundError("synsat shared library is not built; see experimental_cdcl/README.md")
 
 
+@functools.lru_cache(maxsize=None)
 def _load_library():
+    # Cached: cube_search creates many solvers, and each previously re-ran the
+    # library lookup and all argtypes assignments.
     library = ctypes.CDLL(str(_find_library()))
     handle = ctypes.c_void_p
     library.synsat_create.argtypes = [ctypes.c_int]
@@ -44,6 +56,12 @@ def _load_library():
     library.synsat_add_clause.restype = ctypes.c_int
     library.synsat_set_variable_scope.argtypes = [handle, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int]
     library.synsat_set_reduce_interval.argtypes = [handle, ctypes.c_uint64]
+    library.synsat_set_restart_policy.argtypes = [handle, ctypes.c_int]
+    library.synsat_set_synthesis_branching.argtypes = [handle, ctypes.c_int]
+    library.synsat_set_clause_subsumption.argtypes = [handle, ctypes.c_int]
+    library.synsat_set_binary_implication_simplification.argtypes = [handle, ctypes.c_int]
+    library.synsat_set_blocking_literals.argtypes = [handle, ctypes.c_int]
+    library.synsat_set_clause_minimization.argtypes = [handle, ctypes.c_int]
     library.synsat_set_proof_enabled.argtypes = [handle, ctypes.c_int]
     library.synsat_set_limits.argtypes = [handle, ctypes.c_uint64, ctypes.c_uint64]
     library.synsat_solve.argtypes = [handle, ctypes.POINTER(ctypes.c_int), ctypes.c_size_t]
@@ -67,14 +85,31 @@ class SynSatSolver:
     """Incremental native solver with the small interface used by cube_search.py."""
 
     def __init__(self, bootstrap_with=(), *, pool=None, reduce_policy="lbd",
-                 reduce_interval=2000, n_inputs=None, name=None):
+                 reduce_interval=2000, n_inputs=None, blocking_literals=False,
+                 clause_minimization=True, restart_policy="geometric",
+                 synthesis_branching=False, clause_subsumption=False,
+                 binary_implication_simplification=False, name=None):
         del name
+        restart = _RESTARTS.get(str(restart_policy).lower())
+        if restart is None:
+            raise ValueError(f"unknown restart policy: {restart_policy}")
+        # An unknown reduce policy used to fall back to "lbd" silently while an
+        # unknown restart policy raised; both now raise.
+        self._policy = _POLICIES.get(str(reduce_policy).lower())
+        if self._policy is None:
+            raise ValueError(f"unknown reduce policy: {reduce_policy}")
         self._lib = _load_library()
-        self._policy = _POLICIES.get(str(reduce_policy).lower(), 0)
         self._handle = self._lib.synsat_create(self._policy)
         if not self._handle:
             raise RuntimeError("synsat_create failed")
         self._lib.synsat_set_reduce_interval(self._handle, max(1, int(reduce_interval)))
+        self._lib.synsat_set_restart_policy(self._handle, restart)
+        self._lib.synsat_set_synthesis_branching(self._handle, bool(synthesis_branching))
+        self._lib.synsat_set_clause_subsumption(self._handle, bool(clause_subsumption))
+        self._lib.synsat_set_binary_implication_simplification(
+            self._handle, bool(binary_implication_simplification))
+        self._lib.synsat_set_blocking_literals(self._handle, bool(blocking_literals))
+        self._lib.synsat_set_clause_minimization(self._handle, bool(clause_minimization))
         self._pool = pool
         self._n_inputs = None if n_inputs is None else max(0, int(n_inputs))
         self._scope_top = 0

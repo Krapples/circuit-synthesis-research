@@ -1,0 +1,202 @@
+"""Lower bounds for one-hot matrix promise problems by gate elimination.
+
+Problem: an R x C 0/1 matrix M. Inputs are one per row and one per column; the
+cared inputs set exactly one row input r and one column input c, with value M[r][c].
+Model: the synsat AIG model (two-input AND-type gates, free NOTs, gates counted).
+
+Lemma (paper proved, see AUDIT_20261129.md "One-hot elimination"):
+  (a) C(M) >= C(M') for every submatrix M' (set the removed inputs to 0;
+      the remaining promise rows are untouched).
+  (b) If rows r1, r2 have different patterns, C(M) >= 1 + min(C(M - r1), C(M - r2)).
+      A circuit that never reads x_r outputs the same value at (r, c) as at the
+      non-promise input with only column c set, so all unread rows share one
+      pattern; one of r1, r2 is read, and setting it to 0 removes every gate
+      reading it (its readers become wires or constants; NOTs are free).
+  The same holds for columns, and C(M) = C(M^T).
+Bases: the read-set bound and synsat solver verdicts on small submatrices
+(solver verdicts, not certificates).
+
+usage:
+  onehot_bound.py --word W [--rows 8 --cols 8] [--base-size S] [--cap SEC] [--cli PATH]
+  onehot_bound.py --selftest [--cli PATH]     # check lemma (b) on random small matrices
+"""
+import argparse, functools, itertools, json, os, random, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def run_exact(cli, M, rows, cols, cap, max_budget=40):
+    """Solver lower bound (and exact value when a witness is found) for M[rows][cols]."""
+    n = len(rows) + len(cols)
+    vals = [M[r][c] for r in rows for c in cols]
+    if not vals or min(vals) == max(vals):
+        return 0, True
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+        for i, r in enumerate(rows):
+            for j, c in enumerate(cols):
+                f.write(f"{(1 << i) | (1 << (len(rows) + j))} {M[r][c]}\n")
+        path = f.name
+    lower, exact = 0, False
+    try:
+        p = subprocess.run([cli, "--n", str(n), "--table-file", path, "--start", "0",
+                            "--max", str(max_budget)], capture_output=True, text=True, timeout=cap)
+        out = p.stdout
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
+    finally:
+        os.unlink(path)
+    for line in out.splitlines():
+        if not line.startswith("{"):
+            continue
+        rec = json.loads(line)
+        if rec.get("status") == "UNSAT" and "k" in rec:
+            lower = max(lower, rec["k"] + 1)
+        if rec.get("final") == "SAT":
+            return rec["steps"], True
+    return lower, exact
+
+
+def read_set_bound(M, rows, cols):
+    """Closed form of read_set_brute for one-hot promises. Points (r,c), (r',c')
+    get the same projection iff they differ only in unread inputs, so a read set
+    separates iff unread rows share one pattern and unread columns share one
+    pattern (then the unread block is constant). Hence the minimum read set is
+    |rows| + |cols| - (largest identical-row class) - (largest identical-column class)."""
+    rows, cols = list(rows), list(cols)
+    vals = {M[r][c] for r in rows for c in cols}
+    if len(vals) < 2:
+        return 0
+    rcls, ccls = {}, {}
+    for r in rows:
+        k = tuple(M[r][c] for c in cols); rcls[k] = rcls.get(k, 0) + 1
+    for c in cols:
+        k = tuple(M[r][c] for r in rows); ccls[k] = ccls.get(k, 0) + 1
+    return max(0, len(rows) + len(cols) - max(rcls.values()) - max(ccls.values()) - 1)
+
+
+def read_set_brute(M, rows, cols):
+    """min inputs separating cared 0- and 1-rows, minus 1 (exact by brute force)."""
+    labels = [("r", r) for r in rows] + [("c", c) for c in cols]
+    pts = [({("r", r), ("c", c)}, M[r][c]) for r in rows for c in cols]
+    if len({v for _, v in pts}) < 2:
+        return 0
+    for k in range(len(labels) + 1):
+        for keep in itertools.combinations(labels, k):
+            ks = set(keep)
+            zero = {frozenset(s & ks) for s, v in pts if v == 0}
+            if all(frozenset(s & ks) not in zero for s, v in pts if v == 1):
+                return max(0, k - 1)
+    return len(labels) - 1
+
+
+def canonical(M, rows, cols):
+    """Canonical key under row/column permutation and transposition (brute force)."""
+    best = None
+    for A, B, get in ((rows, cols, lambda a, b: M[a][b]), (cols, rows, lambda a, b: M[b][a])):
+        if len(A) > 7:
+            key = (len(A), len(B), tuple(sorted(tuple(get(a, b) for b in B) for a in A)),
+                   tuple(sorted(tuple(get(a, b) for a in A) for b in B)))  # invariant only
+            return ("inv",) + key  # weak key: only used when it is a true invariant match
+        for perm in itertools.permutations(A):
+            colvecs = tuple(sorted(tuple(get(a, b) for a in perm) for b in B))
+            key = (len(A), len(B), colvecs)
+            if best is None or key < best:
+                best = key
+    return best
+
+
+def lemma_bound(M, R, C, base):
+    """L(rows, cols) = max(base, lemma (b) over distinct-pattern row/column pairs)."""
+    @functools.lru_cache(maxsize=None)
+    def L(rows, cols):
+        b = base(rows, cols)
+        for axis in (0, 1):
+            items = rows if axis == 0 else cols
+            pat = {x: tuple(M[x][c] for c in cols) if axis == 0 else tuple(M[r][x] for r in rows)
+                   for x in items}
+            for x1, x2 in itertools.combinations(items, 2):
+                if pat[x1] == pat[x2]:
+                    continue
+                if axis == 0:
+                    v = 1 + min(L(rows - {x1}, cols), L(rows - {x2}, cols))
+                else:
+                    v = 1 + min(L(rows, cols - {x1}), L(rows, cols - {x2}))
+                b = max(b, v)
+        return b
+    return L(frozenset(R), frozenset(C))
+
+
+def selftest(cli, trials, cap):
+    rnd = random.Random(1)
+    bad = 0
+    for t in range(trials):
+        nr, nc = rnd.choice([(2, 3), (3, 3), (3, 4)])
+        M = [[rnd.randint(0, 1) for _ in range(nc)] for _ in range(nr)]
+        exact = {}
+
+        def ex(rows, cols):
+            key = (tuple(sorted(rows)), tuple(sorted(cols)))
+            if key not in exact:
+                v, ok = run_exact(cli, M, key[0], key[1], cap)
+                exact[key] = v if ok else None
+            return exact[key]
+        full = ex(range(nr), range(nc))
+        if full is None:
+            print("trial", t, "timeout, skipped"); continue
+        rs = read_set_bound(M, range(nr), range(nc))
+        if rs != read_set_brute(M, range(nr), range(nc)):
+            print("READ-SET CLOSED FORM MISMATCH", M); bad += 1
+        if rs > full:
+            print("READ-SET VIOLATION", M, rs, full); bad += 1
+        for axis in (0, 1):
+            items = range(nr) if axis == 0 else range(nc)
+            for x1, x2 in itertools.combinations(items, 2):
+                p1 = [M[x1][c] for c in range(nc)] if axis == 0 else [M[r][x1] for r in range(nr)]
+                p2 = [M[x2][c] for c in range(nc)] if axis == 0 else [M[r][x2] for r in range(nr)]
+                if p1 == p2:
+                    continue
+                subs = []
+                for x in (x1, x2):
+                    rows = [r for r in range(nr) if axis == 1 or r != x]
+                    cols = [c for c in range(nc) if axis == 0 or c != x]
+                    subs.append(ex(rows, cols))
+                if None in subs:
+                    continue
+                if full < 1 + min(subs):
+                    print("LEMMA VIOLATION", M, axis, x1, x2, full, subs); bad += 1
+        print("trial", t, M, "C =", full, "read-set =", rs, flush=True)
+    print("selftest violations:", bad)
+    return bad
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--word", type=int)
+    ap.add_argument("--rows", type=int, default=8)
+    ap.add_argument("--cols", type=int, default=8)
+    ap.add_argument("--base-size", type=int, default=6, help="exact SAT for |rows|+|cols| <= S")
+    ap.add_argument("--cap", type=float, default=10.0, help="seconds per SAT base instance")
+    ap.add_argument("--cli", default=os.environ.get("SYNSAT_CLI", os.path.join(HERE, "synsat_synth_cli.exe")))
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--trials", type=int, default=12)
+    a = ap.parse_args()
+    if a.selftest:
+        sys.exit(1 if selftest(a.cli, a.trials, a.cap) else 0)
+    M = [[(a.word >> (a.cols * r + c)) & 1 for c in range(a.cols)] for r in range(a.rows)]
+    solved = {}
+
+    def base(rows, cols):
+        b = read_set_bound(M, sorted(rows), sorted(cols))
+        if len(rows) + len(cols) <= a.base_size:
+            key = canonical(M, sorted(rows), sorted(cols))
+            if key not in solved or key[0] == "inv":
+                solved[key] = run_exact(a.cli, M, sorted(rows), sorted(cols), a.cap)[0]
+            b = max(b, solved[key])
+        return b
+    bound = lemma_bound(M, range(a.rows), range(a.cols), base)
+    print(json.dumps({"lower_bound": bound, "base_size": a.base_size,
+                      "sat_instances": len(solved), "grade": "solver verdicts + paper lemma"}))
+
+
+if __name__ == "__main__":
+    main()

@@ -161,6 +161,9 @@ def solve_formula(kind, policy, clauses, pool, timeout, proof=False):
         return answer, elapsed, stats, model, proof_lines
     finally:
         timer.cancel()
+        # cancel() does not stop a callback already running; without join()
+        # interrupt() could touch the native handle after delete() freed it.
+        timer.join()
         solver.delete()
 
 

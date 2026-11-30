@@ -145,25 +145,27 @@ class SynSatDifferential(unittest.TestCase):
         assignments = list(product((False, True), repeat=2))
         for mask in range(1 << len(universe)):
             formula = [c for i, c in enumerate(universe) if mask >> i & 1]
-            with self.subTest(formula=formula), SynSatSolver() as solver:
-                solver.set_proof_enabled(True)
-                prefix = []
-                for clause in formula:
-                    self.assertTrue(solver.add_clause(clause) or not oracle(prefix + [clause]))
-                    prefix.append(clause)
-                    self.assert_base_answer(solver, prefix)
+            for blockers in (False, True):
+                with self.subTest(formula=formula, blockers=blockers), SynSatSolver(
+                        blocking_literals=blockers) as solver:
+                    solver.set_proof_enabled(True)
+                    prefix = []
+                    for clause in formula:
+                        self.assertTrue(solver.add_clause(clause) or not oracle(prefix + [clause]))
+                        prefix.append(clause)
+                        self.assert_base_answer(solver, prefix)
 
-                for values in assignments:
-                    assumptions = tuple((i + 1) if value else -(i + 1)
-                                        for i, value in enumerate(values))
-                    expected = oracle(formula + [[lit] for lit in assumptions])
-                    result = solver.solve(assumptions)
-                    self.assertIs(result, expected, (formula, assumptions))
-                    if result:
-                        self.assert_model_satisfies(solver, formula, assumptions)
+                    for values in assignments:
+                        assumptions = tuple((i + 1) if value else -(i + 1)
+                                            for i, value in enumerate(values))
+                        expected = oracle(formula + [[lit] for lit in assumptions])
+                        result = solver.solve(assumptions)
+                        self.assertIs(result, expected, (formula, assumptions, blockers))
+                        if result:
+                            self.assert_model_satisfies(solver, formula, assumptions)
 
-                # Re-solving without assumptions checks that assumption decisions were undone.
-                self.assert_base_answer(solver, formula)
+                    # Re-solving without assumptions checks that assumption decisions were undone.
+                    self.assert_base_answer(solver, formula)
 
     def test_three_variable_formulas_against_exhaustive_oracle(self):
         universe = cnf_clauses(3)
@@ -177,7 +179,8 @@ class SynSatDifferential(unittest.TestCase):
 
         for formula in (*formulas, *random_formulas):
             clauses = [list(c) for c in formula]
-            with self.subTest(clauses=clauses), SynSatSolver(bootstrap_with=clauses) as solver:
+            with self.subTest(clauses=clauses), SynSatSolver(
+                    bootstrap_with=clauses, blocking_literals=True) as solver:
                 solver.set_proof_enabled(True)
                 self.assert_base_answer(solver, clauses)
 
@@ -205,7 +208,7 @@ class SynSatDifferential(unittest.TestCase):
         cases = [([[1, 2], [-1, 3], [-3, 2]], True),
                  ([[1, 2, 3], [1, 2, -3], [1, -2, 3], [1, -2, -3],
                    [-1, 2, 3], [-1, 2, -3], [-1, -2, 3], [-1, -2, -3]], False)]
-        for policy in ("lbd", "size", "scope"):
+        for policy in ("lbd", "size", "scope", "tiered-lbd"):
             for clauses, expected in cases:
                 with self.subTest(policy=policy, expected=expected), SynSatSolver(
                         bootstrap_with=clauses, reduce_policy=policy) as solver:
@@ -217,13 +220,89 @@ class SynSatDifferential(unittest.TestCase):
                     else:
                         self.assertGreater(check_proof(max_variable(clauses), clauses, solver.get_proof()), 0)
 
+    def test_synthesis_aware_branching_preserves_answers_and_proofs(self):
+        formulas = [
+            [[1, 2], [-1, 3], [-2, 3]],
+            pigeonhole_cnf(3, 2),
+        ]
+        for clauses in formulas:
+            for synthesis_branching in (False, True):
+                with self.subTest(clauses=clauses, synthesis_branching=synthesis_branching), SynSatSolver(
+                        pool=_StressScopePool(), synthesis_branching=synthesis_branching,
+                        reduce_policy="tiered-lbd", restart_policy="dynamic-lbd") as solver:
+                    solver.set_proof_enabled(True)
+                    for clause in clauses:
+                        solver.add_clause(clause)
+                    self.assert_base_answer(solver, clauses)
+
+    def test_forward_clause_subsumption_is_sound_and_indexed(self):
+        clauses = [[1, 2], [1, 2, 3], [-1, 4], [-2, 4], [-4]]
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled), SynSatSolver(
+                    clause_subsumption=enabled) as solver:
+                for clause in clauses:
+                    solver.add_clause(clause)
+                self.assertFalse(solver.solve())
+                self.assertEqual(solver.accum_stats()["subsumed_clauses"], int(enabled))
+                self.assertEqual(solver.nof_clauses(), len(clauses) - int(enabled))
+
+    def test_binary_implication_path_simplification_and_proof(self):
+        redundant = [[1, 2], [1, 3], [-3, 2]]
+        blockers = [[(v if bit else -v) for v, bit in enumerate(bits, 1)]
+                    for bits in product((False, True), repeat=3)]
+        clauses = redundant + blockers
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled), SynSatSolver(
+                    binary_implication_simplification=enabled) as solver:
+                for clause in clauses:
+                    solver.add_clause(clause)
+                solver.set_proof_enabled(True)
+                self.assertFalse(solver.solve())
+                self.assertEqual(solver.accum_stats()["binary_clauses_simplified"], int(enabled))
+                self.assertGreater(check_proof(max_variable(clauses), clauses, solver.get_proof()), 0)
+
+    def test_blocking_literal_fast_path_and_differential_answers(self):
+        # The negative unit falsifies the first watched literal while the
+        # positive unit makes its remembered blocker true.
+        clauses = [[1, 2, 3], [-1], [2]]
+        with SynSatSolver(bootstrap_with=clauses, blocking_literals=True) as solver:
+            self.assertTrue(solver.solve())
+            stats = solver.accum_stats()
+            self.assertGreater(stats["watcher_blocker_hits"], 0)
+            self.assertEqual(stats["watcher_visits"],
+                             stats["watcher_blocker_hits"] + stats["watcher_clause_fetches"])
+            self.assert_model_satisfies(solver, clauses)
+        with SynSatSolver(bootstrap_with=clauses, blocking_literals=False) as solver:
+            self.assertTrue(solver.solve())
+            stats = solver.accum_stats()
+            self.assertEqual(stats["watcher_blocker_hits"], 0)
+            self.assertEqual(stats["watcher_visits"], stats["watcher_clause_fetches"])
+
+        rng = random.Random(0xB10C)
+        literals = (-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6)
+        for case in range(120):
+            formula = [rng.sample(literals, rng.randint(1, 5))
+                       for _ in range(rng.randint(5, 24))]
+            expected = oracle(formula)
+            with self.subTest(case=case), SynSatSolver(
+                    bootstrap_with=formula, blocking_literals=True) as solver:
+                solver.set_proof_enabled(True)
+                result = solver.solve()
+                self.assertIs(result, expected, (case, formula))
+                if result:
+                    self.assert_model_satisfies(solver, formula)
+                else:
+                    self.assertGreater(
+                        check_proof(max_variable(formula), formula, solver.get_proof()), 0
+                    )
+
     def test_reduction_deletion_on_conflict_heavy_formula(self):
         # Every clause blocks exactly one of the 2^5 assignments, so the whole CNF is UNSAT.
         # Its 5-literal clauses cause non-binary learned clauses, exercising actual DB deletion.
         nvars = 5
         clauses = [[(i + 1) if not (row >> i & 1) else -(i + 1) for i in range(nvars)]
                    for row in range(1 << nvars)]
-        for policy in ("lbd", "size", "scope"):
+        for policy in ("lbd", "size", "scope", "tiered-lbd"):
             options = {"pool": _StressScopePool()} if policy == "scope" else {}
             with self.subTest(policy=policy), SynSatSolver(
                     bootstrap_with=clauses, reduce_policy=policy, reduce_interval=1,
@@ -236,6 +315,38 @@ class SynSatDifferential(unittest.TestCase):
                 self.assertGreater(check_proof(nvars, clauses, solver.get_proof()), 0)
                 print(f"  deletion stress {policy}: conflicts={stats['conflicts']} "
                       f"learned={stats['learned']} deleted={stats['deleted']}")
+
+    def test_compacting_gc_relocates_reasons_and_dynamic_lbd(self):
+        # Force repeated learned-clause reduction while proof logging is active.
+        # GC must remap live reasons and preserve/compact the watch lists without
+        # changing the UNSAT result or invalidating the independently checked proof.
+        clauses = pigeonhole_cnf(6, 5)
+        with SynSatSolver(bootstrap_with=clauses, reduce_policy="tiered-lbd",
+                          reduce_interval=4, restart_policy="dynamic-lbd") as solver:
+            solver.set_proof_enabled(True)
+            self.assertFalse(solver.solve())
+            stats = solver.accum_stats()
+            self.assertGreater(stats["garbage_collections"], 0, stats)
+            self.assertGreater(stats["clauses_relocated"], 0, stats)
+            self.assertGreater(stats["watcher_clause_remaps"], 0, stats)
+            self.assertGreater(stats["binary_clause_remaps"], 0, stats)
+            self.assertGreater(stats["long_clause_literal_scans"], 0, stats)
+            self.assertGreater(stats["deleted"], 0, stats)
+            self.assertGreater(check_proof(30, clauses, solver.get_proof()), 0)
+
+        rng = random.Random(0xC011EC7)
+        literals = (-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)
+        for case in range(60):
+            formula = [rng.sample(literals, rng.randint(2, 5))
+                       for _ in range(rng.randint(12, 30))]
+            expected = oracle(formula)
+            with self.subTest(case=case), SynSatSolver(
+                    bootstrap_with=formula, reduce_policy="tiered-lbd",
+                    reduce_interval=2, restart_policy="dynamic-lbd") as solver:
+                result = solver.solve()
+                self.assertIs(result, expected, (case, formula))
+                if result:
+                    self.assert_model_satisfies(solver, formula)
 
     def test_asynchronous_interrupt_returns_unknown_and_solver_recovers(self):
         variable_count = 500000
@@ -258,6 +369,41 @@ class SynSatDifferential(unittest.TestCase):
             self.assertIsNone(result.get("answer"), "interrupted search should return UNKNOWN")
             solver.clear_interrupt()
             self.assertTrue(solver.solve())
+            self.assert_model_satisfies(solver, clauses)
+
+    def test_mid_watchlist_interrupt_replays_root_assignment(self):
+        # A single root assignment has a wide watch list. Interrupting while it
+        # is being scanned must leave the propagation cursor on that assignment
+        # so a later solve call rechecks the retained prefix as well as suffix.
+        watcher_count = 1000000
+        clauses = [[1, variable] for variable in range(2, watcher_count + 2)]
+        clauses.append([-1])
+        with SynSatSolver(bootstrap_with=clauses) as solver:
+            result = {}
+            started = threading.Event()
+
+            def solve_in_background():
+                started.set()
+                result["answer"] = solver.solve()
+
+            worker = threading.Thread(target=solve_in_background)
+            worker.start()
+            self.assertTrue(started.wait(timeout=2), "solver thread failed to start")
+            time.sleep(0.002)
+            solver.interrupt()
+            worker.join(timeout=10)
+            self.assertFalse(worker.is_alive(), "interrupt did not stop the active search")
+            self.assertIsNone(result.get("answer"), "interrupted search should return UNKNOWN")
+            partial_visits = solver.accum_stats()["binary_visits"]
+            self.assertGreater(partial_visits, 0, "test did not reach the wide implication list")
+            self.assertLess(partial_visits, watcher_count,
+                            "test must interrupt before the implication list finishes")
+
+            solver.clear_interrupt()
+            self.assertTrue(solver.solve())
+            total_visits = solver.accum_stats()["binary_visits"]
+            self.assertGreater(total_visits, watcher_count,
+                               "resume should replay the partially scanned implication list")
             self.assert_model_satisfies(solver, clauses)
 
     def test_cube_search_witness_passes_independent_full_table_checker(self):
