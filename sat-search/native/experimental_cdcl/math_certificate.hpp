@@ -18,6 +18,11 @@ struct MathBound {
   int lower;
 };
 
+// Four-input enumeration visits every circuit through four gates. An
+// unreachable completion contributes the lower bound five.
+inline constexpr int certified_four_input_cap = 5;
+int independent_four_input_lower_bound(MathTarget target);
+
 MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
                             const std::vector<std::uint8_t>& care);
 
@@ -30,6 +35,7 @@ MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
 // the zero/one cofactor IDs for each bit of a XOR b in increasing input order.
 // The small rule exhausts AIGs through k-1 gates for at most three inputs
 // and accepts claims up to six gates.
+// The small4 rule is for four inputs and accepts claims up to five gates.
 // The npn rule takes a premise ID, n axes, an input phase mask and an output
 // phase bit. Map target row r to the premise by permuting its bits and XORing
 // the mask. The output phase applies to the cared truth bits only.

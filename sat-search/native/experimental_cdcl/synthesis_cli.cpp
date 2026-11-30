@@ -92,7 +92,7 @@ void print_usage() {
          "[--cardinality sequential|pairwise|hybrid|native] [--pairwise-threshold N] "
          "[--factored-mux] "
          "[--prune-output-canalization] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
-         "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH | --math-certificate-db DIR] [--trust-archived-bounds] [--bound-only] "
+         "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH | --math-certificate-db DIR] [--certified-enum4] [--trust-archived-bounds] [--bound-only] "
          "[--constructive] [--construct-only] [--recursive-constructive] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
          "[--witness-cache PATH] [--search-profile standard|light|adaptive] [--light-conflicts N] "
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
@@ -209,6 +209,7 @@ int main(int argc, char** argv) {
     std::string lrup_prefix;
     std::string math_certificate_path;
     std::string math_certificate_db;
+    bool certified_enum4 = false;
     // --check-proofs: check every UNSAT budget's certificate with the
     // independent checker (drup_check.cpp) before reporting it. Implied by
     // --auto with proofs: a budget counts as decided only once its certificate checks.
@@ -478,6 +479,8 @@ int main(int argc, char** argv) {
           throw std::invalid_argument("--math-certificate-db needs a directory");
         options.produce_proof = true;
         check_proofs = true;
+      } else if (arg == "--certified-enum4") {
+        certified_enum4 = true;
       } else if (arg == "--check-proofs") {
         check_proofs = true;
         options.produce_proof = true;
@@ -563,23 +566,34 @@ int main(int argc, char** argv) {
     if (!math_certificate_path.empty() && !math_certificate_db.empty())
       throw std::invalid_argument("choose either --math-certificate or --math-certificate-db");
     const bool use_math_certificate = !math_certificate_path.empty() || !math_certificate_db.empty();
+    if (certified_enum4 && !use_math_certificate)
+      throw std::invalid_argument("--certified-enum4 requires mathematical certificate output");
     if (!bound_only && construct_only && use_math_certificate)
       throw std::invalid_argument("--construct-only does not run certified minimum search");
     int certified_lower = 0;
     bool reused_math_certificate = false;
+    double math_generation_seconds = 0.0;
+    double math_verification_seconds = 0.0;
     if (!math_certificate_db.empty()) {
-      auto stored = synsat::get_math_certificate(math_certificate_db, n, truth, care);
+      auto stored = synsat::get_math_certificate(math_certificate_db, n, truth, care, certified_enum4);
       math_certificate_path = stored.path.string();
       options.math_certificate = std::move(stored.text);
       certified_lower = stored.lower;
       reused_math_certificate = stored.reused;
     } else if (!math_certificate_path.empty()) {
+      const auto begin = std::chrono::steady_clock::now();
       std::ostringstream generated;
-      synsat::write_math_certificate(generated, n, truth, care);
+      synsat::write_math_certificate(generated, n, truth, care, certified_enum4);
       options.math_certificate = generated.str();
       const auto target = synsat::pack_math_target(n, truth, care);
+      const auto verify_begin = std::chrono::steady_clock::now();
       std::istringstream input(options.math_certificate);
       certified_lower = synsat::check_math_certificate(input, &target).lower;
+      if (options.proof_timing) {
+        math_generation_seconds = std::chrono::duration<double>(verify_begin - begin).count();
+        math_verification_seconds = std::chrono::duration<double>(
+            std::chrono::steady_clock::now() - verify_begin).count();
+      }
       std::ofstream output(math_certificate_path);
       if (!output) throw std::runtime_error("cannot open mathematical certificate: " + math_certificate_path);
       output << options.math_certificate;
@@ -591,6 +605,9 @@ int main(int argc, char** argv) {
       if (!math_certificate_db.empty()) {
         std::cout << ",\"math_certificate_db_hit\":"
                   << (reused_math_certificate ? "true" : "false");
+      } else if (options.proof_timing) {
+        std::cout << ",\"math_certificate_generation_seconds\":" << math_generation_seconds
+                  << ",\"math_certificate_verification_seconds\":" << math_verification_seconds;
       }
     };
     if (use_math_certificate && !bound_only) {

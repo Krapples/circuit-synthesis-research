@@ -162,6 +162,60 @@ int small_minimum(MathTarget t) {
   }
 }
 
+constexpr unsigned kFourInputMask = 0xffff;
+constexpr int kFourMaxGates = certified_four_input_cap - 1;
+using FourWires = std::array<unsigned, 4 + kFourMaxGates - 1>;
+
+const std::array<std::uint8_t, 32768>& four_minima() {
+  static const auto minima = [] {
+    constexpr std::array<unsigned, 4> primary{0xaaaa, 0xcccc, 0xf0f0, 0xff00};
+    std::array<std::uint8_t, 32768> minimum;
+    minimum.fill(certified_four_input_cap);
+    minimum[0] = 0;
+    for (unsigned input : primary) minimum[input >> 1] = 0;
+
+    // Each state records its sorted set of nonconstant, non-primary signals.
+    // Available truth tables suffice for every later AND. In a minimum AIG,
+    // a gate coinciding with an available signal up to phase can be bypassed.
+    std::unordered_set<Word> frontier{0};
+    for (int gates = 1; gates <= kFourMaxGates; ++gates) {
+      std::unordered_set<Word> next;
+      const int wires = 4 + gates - 1;
+      for (Word state : frontier) {
+        FourWires values{};
+        std::copy(primary.begin(), primary.end(), values.begin());
+        for (int i = 4; i < wires; ++i)
+          values[i] = (state >> (16 * (i - 4))) & kFourInputMask;
+        const auto add = [&](unsigned value) {
+          if (value & 1) value ^= kFourInputMask;
+          auto& lower = minimum[value >> 1];
+          if (gates < lower) lower = static_cast<std::uint8_t>(gates);
+          if (gates == kFourMaxGates || value == 0 ||
+              std::find(values.begin(), values.begin() + wires, value) != values.begin() + wires)
+            return;
+          const auto slot = std::lower_bound(values.begin() + 4, values.begin() + wires, value);
+          const int shift = 16 * static_cast<int>(slot - values.begin() - 4);
+          const Word prefix = (Word{1} << shift) - 1;
+          next.insert((state & prefix) | (Word{value} << shift) |
+                      ((state & ~prefix) << 16));
+        };
+        for (int a = 1; a < wires; ++a) {
+          for (int b = 0; b < a; ++b) {
+            const unsigned x = values[a], y = values[b];
+            add(x & y);
+            add((x ^ kFourInputMask) & y);
+            add(x & (y ^ kFourInputMask));
+            add((x ^ kFourInputMask) & (y ^ kFourInputMask));
+          }
+        }
+      }
+      frontier.swap(next);
+    }
+    return minimum;
+  }();
+  return minima;
+}
+
 std::string token(std::istream& in) {
   std::string s;
   if (!(in >> s)) throw std::invalid_argument("missing certificate field");
@@ -208,6 +262,12 @@ int infer(std::istream& in, MathTarget t, const std::vector<MathBound>& nodes) {
     const int k = bounded(in, kSmallMaxGates);
     if (t.inputs > 3 || k == 0 || small_minimum(t) < k)
       throw std::invalid_argument("claimed small-function floor fails");
+    return k;
+  }
+  if (rule == "small4") {
+    const int k = bounded(in, certified_four_input_cap);
+    if (k == 0 || independent_four_input_lower_bound(t) < k)
+      throw std::invalid_argument("claimed four-input enumeration floor fails");
     return k;
   }
   if (rule == "max") {
@@ -277,6 +337,21 @@ int infer(std::istream& in, MathTarget t, const std::vector<MathBound>& nodes) {
 }
 
 }  // namespace
+
+int independent_four_input_lower_bound(MathTarget t) {
+  if (t.inputs != 4 || (t.care & ~Word{kFourInputMask}) || (t.truth & ~t.care))
+    throw std::invalid_argument("invalid four-input enumeration target");
+  const auto& minima = four_minima();
+  const auto truth = static_cast<unsigned>(t.truth);
+  const auto free = kFourInputMask ^ static_cast<unsigned>(t.care);
+  int best = certified_four_input_cap;
+  for (unsigned fill = free;; fill = (fill - 1) & free) {
+    unsigned table = truth | fill;
+    if (table & 1) table ^= kFourInputMask;
+    best = std::min(best, static_cast<int>(minima[table >> 1]));
+    if (fill == 0 || best == 0) return best;
+  }
+}
 
 MathTarget pack_math_target(int n, const std::vector<std::uint8_t>& truth,
                             const std::vector<std::uint8_t>& care) {

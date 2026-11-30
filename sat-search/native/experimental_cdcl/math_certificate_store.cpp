@@ -48,15 +48,17 @@ fs::path reserve_stage(const fs::path& directory) {
 
 StoredMathCertificate get_math_certificate(const fs::path& directory, int n,
                                             const std::vector<std::uint8_t>& truth,
-                                            const std::vector<std::uint8_t>& care) {
+                                            const std::vector<std::uint8_t>& care,
+                                            bool enumerate_four) {
   const auto target = pack_math_target(n, truth, care);
   std::ostringstream name;
-  name << "aig-bound-1-n" << n << '-' << std::hex << target.truth << '-' << target.care << ".math";
+  name << "aig-bound-1-" << (enumerate_four && n >= 4 ? "four-" : "") << 'n' << n
+       << '-' << std::hex << target.truth << '-' << target.care << ".math";
   const auto path = directory / name.str();
   if (auto existing = load_certificate(path, target)) return std::move(*existing);
 
   std::ostringstream generated;
-  write_math_certificate(generated, n, truth, care);
+  write_math_certificate(generated, n, truth, care, enumerate_four);
   auto text = generated.str();
   std::istringstream proof(text);
   const int lower = check_math_certificate(proof, &target).lower;

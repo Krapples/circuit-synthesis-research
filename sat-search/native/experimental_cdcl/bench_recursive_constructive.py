@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import random
 import re
 import subprocess
 import time
@@ -32,6 +33,8 @@ def verify(record, n, truth, care):
 
 
 def spec(row):
+    if "truth" in row:
+        return row["n"], int(row["truth"], 16), int(row["care"], 16)
     path = row["certified_bound"]["result"][0]["math_certificate"]
     match = re.search(r"-n(\d+)-([0-9a-f]+)-([0-9a-f]+)\.math$", path)
     if not match or int(match[1]) != row["n"]:
@@ -43,10 +46,14 @@ def measure(args, row):
     n, truth, care = spec(row)
     common = [args.exe, "--n", str(n), "--tt", f"{truth:x}", "--care", f"{care:x}"]
     cert = args.output / f"{row['name']}.math"
-    seconds, generated = invoke([*common, "--bound-only", "--math-certificate", cert])
+    command = [*common, "--bound-only", "--math-certificate", cert, "--proof-timing"]
+    if args.certified_enum4:
+        command.append("--certified-enum4")
+    seconds, generated = invoke(command)
     if generated.returncode:
         raise RuntimeError(generated.stderr)
-    certified = json.loads(generated.stdout)["lower_bound"]
+    certificate = json.loads(generated.stdout)
+    certified = certificate["lower_bound"]
     checked_seconds, checked = invoke([args.checker, cert])
     if checked.returncode:
         raise RuntimeError(checked.stderr)
@@ -54,14 +61,17 @@ def measure(args, row):
     if (not verdict["verified"] or verdict["lower_bound"] != certified or verdict["n"] != n
             or int(verdict["care"], 16) != care or int(verdict["truth"], 16) != (truth & care)):
         raise RuntimeError(f"math checker disagreed on {row['name']}: {verdict}")
+    reference = row.get("reference_gates")
     record = {"name": row["name"], "n": n, "family": row["family"], "truth": f"{truth:x}",
-              "care": f"{care:x}", "reference_gates": row["reference_gates"],
+              "care": f"{care:x}", "reference_gates": reference,
               "certified_lower_bound": certified, "certificate_run_seconds": seconds,
+              "certificate_generation_seconds": certificate["math_certificate_generation_seconds"],
+              "certificate_in_process_check_seconds": certificate["math_certificate_verification_seconds"],
               "standalone_check_seconds": checked_seconds, "runs": []}
     for repeat in range(args.repeats):
         order = ("baseline", "recursive") if repeat % 2 == 0 else ("recursive", "baseline")
         for mode in order:
-            command = [*common, "--construct-only", "--max", str(max(16, row["reference_gates"])),
+            command = [*common, "--construct-only", "--max", str(max(16, reference or 0)),
                        "--constructive-attempts", str(args.attempts)]
             if mode == "recursive":
                 command.append("--recursive-constructive")
@@ -89,17 +99,27 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--attempts", type=int, default=50_000)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--certified-enum4", action="store_true",
+                        help="measure the four-input certificate rule and its descendants")
+    parser.add_argument("--held-out", type=int, default=0,
+                        help="append this many random four-input complete/partial specifications")
     args = parser.parse_args()
-    if min(args.attempts, args.repeats) <= 0:
-        parser.error("attempts and repeats must be positive")
+    if min(args.attempts, args.repeats) <= 0 or args.held_out < 0:
+        parser.error("attempts and repeats must be positive and held-out count nonnegative")
     args.output.mkdir(parents=True, exist_ok=True)
     with args.diagnostic.open(encoding="utf-8-sig") as source, \
             (args.output / "runs.jsonl").open("x", encoding="utf-8") as output:
-        for line in source:
-            if line.strip():
-                row = measure(args, json.loads(line))
-                print(json.dumps(row), file=output, flush=True)
-                print(row["name"], flush=True)
+        cases = [json.loads(line) for line in source if line.strip()]
+        rng = random.Random(417301)
+        for i in range(args.held_out):
+            truth = rng.getrandbits(16)
+            care = rng.getrandbits(16) if i % 2 else 0xffff
+            cases.append({"name": f"held-out-{i:02d}", "family": "random-partial" if i % 2 else "random-complete",
+                          "n": 4, "truth": f"{truth:x}", "care": f"{care:x}"})
+        for case in cases:
+            row = measure(args, case)
+            print(json.dumps(row), file=output, flush=True)
+            print(row["name"], flush=True)
 
 
 if __name__ == "__main__":

@@ -19,5 +19,6 @@ int restricted_circuit_lower_bound(int n, const std::vector<std::uint8_t>& truth
     int assignment, bool trust_archived = false, bool fanout = false);
 // Emits a structural derivation for an independently checkable lower bound.
 void write_math_certificate(std::ostream& out, int n,
-    const std::vector<std::uint8_t>& truth, const std::vector<std::uint8_t>& care);
+    const std::vector<std::uint8_t>& truth, const std::vector<std::uint8_t>& care,
+    bool enumerate_four = false);
 }

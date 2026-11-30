@@ -1,9 +1,11 @@
 #include "complexity_bounds.hpp"
 #include "drup_check.hpp"
+#include "enumerated_bounds4.hpp"
 #include "math_certificate.hpp"
 #include "math_certificate_store.hpp"
 #include "synthesis.hpp"
 
+#include <algorithm>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -96,6 +98,26 @@ int main() {
   }
 
   const std::string prefix(header);
+  for (unsigned id = 0; id < synsat::detail::enumerated_bounds4.size(); ++id) {
+    const int known = synsat::detail::enumerated_bounds4[id];
+    const int expected = std::min(known, synsat::certified_four_input_cap);
+    require(synsat::independent_four_input_lower_bound({4, id << 1, 0xffff}) == expected,
+            "independent enumerator disagrees on a four-input function");
+  }
+  require(check(prefix + "4 27030 65535 small4 5\nroot 0\n") == 5,
+          "valid four-input leaf must check");
+  reject(prefix + "4 43690 65535 small4 1\nroot 0\n");
+  reject(prefix + "4 8 15 small4 2\nroot 0\n");
+  reject(prefix + "4 27030 65535 small4 6\nroot 0\n");
+  reject(prefix + "3 150 255 small4 3\nroot 0\n");
+  Bytes four_truth(16), four_care(16, 1);
+  for (int row = 0; row < 16; ++row) four_truth[row] = (0xba3f >> row) & 1;
+  std::ostringstream four_certificate;
+  synsat::write_math_certificate(four_certificate, 4, four_truth, four_care, true);
+  require(check(generate(4, four_truth, four_care)) == 4 &&
+          check(four_certificate.str()) == 5 &&
+          four_certificate.str().find(" small4 5\n") != std::string::npos,
+          "four-input enumeration must strengthen the generated proof");
   require(check(prefix + "2 8 15 nonliteral\n2 8 15 read 2\n2 8 15 max 0 1\nroot 2\n") == 1,
           "valid read-set and composition rules must check");
   reject(prefix + "3 170 255 read 2\nroot 0\n");

@@ -352,7 +352,8 @@ CertificateOrbit certificate_orbit(int n, Word truth, Word care) {
 
 class MathCertificateBuilder {
 public:
-  explicit MathCertificateBuilder(std::ostream& out) : out_(out) {}
+  MathCertificateBuilder(std::ostream& out, bool enumerate_four)
+      : out_(out), enumerate_four_(enumerate_four) {}
 
   struct Node { int lower; unsigned id; };
 
@@ -455,6 +456,14 @@ public:
       basic_for_witness = basic;
     }
 
+    if (enumerate_four_ && n == 4 && best < certified_four_input_cap) {
+      const int enumerated = independent_four_input_lower_bound({n, truth, care});
+      if (enumerated > best) {
+        const Node node = emit(enumerated, "small4");
+        out_ << ' ' << enumerated << '\n';
+        return node;
+      }
+    }
     if (witness) {
       const Node node = emit(best, basic_for_witness == best ? "eliminate" : "fanout");
       out_ << ' ' << example[witness].first << ' ' << example[witness].second;
@@ -476,6 +485,7 @@ public:
 private:
   struct Representative { Node node; CertificateOrbit orbit; };
   std::ostream& out_;
+  bool enumerate_four_;
   std::map<std::tuple<int,Word,Word>, Node> memo_;
   std::unordered_map<Word, Representative> representatives_;
 };
@@ -568,10 +578,11 @@ int restricted_circuit_lower_bound(int n,const Bytes& t,const Bytes& c,
   std::unordered_map<std::uint64_t,int> memo;return bound(remaining,rt,rc,trust,memo,false);
 }
 
-void write_math_certificate(std::ostream& out, int n, const Bytes& truth, const Bytes& care) {
+void write_math_certificate(std::ostream& out, int n, const Bytes& truth, const Bytes& care,
+                            bool enumerate_four) {
   const auto t = pack_math_target(n, truth, care);
   out << "SYNSAT-AIG-BOUND-1\n";
-  const auto root = MathCertificateBuilder(out).prove(t.inputs, t.truth, t.care);
+  const auto root = MathCertificateBuilder(out, enumerate_four).prove(t.inputs, t.truth, t.care);
   out << "root " << root.id << '\n';
 }
 } // namespace synsat
