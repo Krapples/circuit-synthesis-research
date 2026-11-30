@@ -24,7 +24,7 @@ Full statements: [desk step results](sat-search/NOTES_DESK_STEPS.md).
 | L-meta-4653 | Lean: uniform 40 lower bound; 104 when marked centres induce a forest | unrestricted 104 |
 | L-meta-4081 | Lean: edge-charge inequality; structural SAT excluded counterexamples through 12 gates | sizes 13–21 timed out |
 | L-meta-7893 | Lean: 20-gate circuit, optimal with separate star covers | 19-gate limit |
-| L-meta-11869 | Computational lower bound 17; Lean upper bound 30 | budget 20 |
+| L-meta-11869 | Upstream Lean (`L_meta_11869.lean`, open-goat commit 941c42fc9, 2026-11-26): monotone size ≥ 21, so budget 20 is refuted; our earlier computational bound was 17; Lean upper bound 30 | monotone sizes 21–29 |
 | L-meta-2216 | Lean: 62-gate construction; 62 lower bound for single-level graph-output cone | budget 61 |
 | L-meta-16102 | Lean: 8-gate monotone construction; ≥ 8 binary gates even with free NOTs; excess-3 core shards DRUP-checked UNSAT | posted statement false on this evidence; no PR possible |
 | L-meta-17889 | Lean: posted statement is false (K_{2,2} counterexample; the 4-cycle-free hypothesis was dropped); released | no refute twin; no PR possible |

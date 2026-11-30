@@ -114,6 +114,11 @@ struct AigOptions {
   bool clause_minimization = true;
   // Encode operators by their three nonzero-row truth-table positions.
   bool truth_table_operators = false;
+  // Monotone basis: AND and OR gates only, no free input or output negation
+  // (the pequalnp desk's Monotone2 / RepSizeAtMost model for non-constant
+  // functions; copies and constant gates never shrink a minimum circuit).
+  // The cared function must extend to a monotone function.
+  bool monotone = false;
   // Factor selector-controlled fanin muxes from shared gate-operator semantics.
   bool factored_mux = false;
   // Target-derived sound restrictions on the final gate and PI fanout.

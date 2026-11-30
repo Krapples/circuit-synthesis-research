@@ -7,11 +7,13 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <exception>
 #include <limits>
 #include <memory>
 #include <mutex>
 #include <random>
+#include <sstream>
 #include <stdexcept>
 #include <thread>
 #include <unordered_map>
@@ -284,6 +286,7 @@ public:
       fixed_output_phase_ = truth_[0] != 0;
     } else {
       inverter_ = new_variable({VarRole::Auxiliary, -1, -1});
+      if (options_.monotone) add_clause({-inverter_});
     }
     create_structural_variables();
     preallocate_simulation_variables();
@@ -320,6 +323,30 @@ public:
       assumptions_.push_back(pairs[static_cast<std::size_t>(index % size)].variable);
       index /= size;
     }
+  }
+
+  // The selector variables of the last d gates, last gate first, in the digit
+  // order restrict_to_cube uses.
+  std::vector<std::vector<int>> cube_selectors(int depth) const {
+    std::vector<std::vector<int>> selectors;
+    for (int gate = budget_ - 1; gate >= std::max(0, budget_ - depth); --gate) {
+      selectors.emplace_back();
+      for (const auto& pair : pairs_[static_cast<std::size_t>(gate)])
+        selectors.back().push_back(pair.variable);
+    }
+    return selectors;
+  }
+
+  // Keep the clauses across run() calls (the cube split reuses one encoding)
+  // and hand them over once with take_certificate().
+  void defer_certificate() { defer_certificate_ = true; }
+  void take_certificate(std::vector<std::vector<int>>& cnf, std::string& lemmas,
+                        int& base_clauses, int& base_variables) {
+    cnf = std::move(clauses_);
+    clauses_.clear();
+    lemmas = solver_.drup_lemmas();
+    base_clauses = base_clause_count_;
+    base_variables = base_variable_count_;
   }
 
   AigBudgetResult run(const std::vector<int>& seed_rows = {}) {
@@ -485,7 +512,7 @@ public:
     result.variables = solver_.variable_count();
     result.clauses = static_cast<int>(clauses_.size());
     result.stats = solver_.stats();
-    if (options_.produce_proof || options_.trace_cegar_cnf) {
+    if ((options_.produce_proof || options_.trace_cegar_cnf) && !defer_certificate_) {
       result.cnf = std::move(clauses_);
       if (options_.produce_proof) result.drup = solver_.drup_proof();
     }
@@ -794,6 +821,13 @@ private:
         add_clause({low, -high, -both});
       } else {
         add_exactly_one(std::vector<int>(ops.begin(), ops.end()), gate);
+      }
+      if (options_.monotone) {
+        // op_value: 0 = a&b, 1 = a&!b, 2 = !a&b, 3 = a|b. Keep AND and OR.
+        if (options_.truth_table_operators)
+          throw std::invalid_argument("--monotone needs the one-hot operator encoding");
+        add_clause({-ops[1]});
+        add_clause({-ops[2]});
       }
     }
   }
@@ -1337,7 +1371,10 @@ private:
   // cardinality, prefix colex, branching, cubes) do not change the solution
   // set. Every other pruning rule is outside the proof, so auto mode skips symvar.
   bool symvar_proved_compatible() const {
-    return topology_fence_.empty() &&
+    // A DRUP certificate refutes the CNF including its symmetry breaks, so it
+    // rests on the symvar argument exactly as on colex and the operator order.
+    // The monotone basis is outside that argument's proof.
+    return topology_fence_.empty() && !options_.monotone &&
            options_.operator_order_policy == OperatorOrderPolicy::Native &&
            !options_.full_no_reapplication && !options_.prune_output_canalization &&
            !options_.cofactor_reader_caps && !options_.residual_frontier &&
@@ -1744,6 +1781,7 @@ private:
   std::vector<int> cegar_round_variables_;
   int base_clause_count_ = 0;
   int base_variable_count_ = 0;
+  bool defer_certificate_ = false;
   bool native_cardinality_used_ = false;
   std::vector<std::vector<int>> clauses_;
   std::vector<std::vector<int>> pending_clauses_;
@@ -1841,6 +1879,102 @@ void append_unique(std::vector<int>& into, const std::vector<int>& rows) {
     if (std::find(into.begin(), into.end(), row) == into.end()) into.push_back(row);
 }
 
+// One thread's share of a cube-split refutation: its final CNF (the common
+// base clauses, then its own CEGAR rows) and every lemma its solver logged,
+// including (-cube) after each refuted cube.
+struct CubeCertificatePart {
+  std::vector<std::vector<int>> cnf;
+  std::string lemmas;
+  int base_clauses = 0;
+  int base_variables = 0;
+};
+
+// Joins the parts into one CNF and one DRUP proof of its refutation.
+// Variables above the common base are CEGAR row variables whose numbers depend
+// on the order a thread added rows, so each part's are moved to a range of
+// their own. The union is then satisfiable whenever the full encoding is (each
+// renamed row copy takes its values from the same structure assignment), so a
+// refutation of the union refutes the budget. After the parts' lemmas, the
+// cube lemmas are folded one gate at a time: assuming selectors for gates
+// 1..d-1, every lemma (-s0 v -s1 v ...) propagates -s0 for each selector of
+// gate 0, and that gate's at-least-one clause conflicts, so the shorter clause
+// is RUP. The last fold is the empty clause.
+void assemble_cube_certificate(std::vector<CubeCertificatePart>& parts,
+                               const std::vector<std::vector<int>>& selectors,
+                               AigBudgetResult& out) {
+  if (parts.empty()) throw std::logic_error("cube certificate: no parts");
+  const CubeCertificatePart& first = parts.front();
+  const int base_variables = first.base_variables;
+  for (const auto& part : parts) {
+    if (part.base_clauses != first.base_clauses || part.base_variables != base_variables ||
+        static_cast<int>(part.cnf.size()) < part.base_clauses ||
+        !std::equal(first.cnf.begin(), first.cnf.begin() + first.base_clauses, part.cnf.begin()))
+      throw std::logic_error("cube certificate: threads built different base encodings");
+  }
+  out.cnf.assign(first.cnf.begin(), first.cnf.begin() + first.base_clauses);
+  std::string proof;
+  int next = base_variables;
+  int max_variable = base_variables;
+  for (auto& part : parts) {
+    int part_max = base_variables;
+    for (const auto& clause : part.cnf)
+      for (int literal : clause) part_max = std::max(part_max, std::abs(literal));
+    std::istringstream lemma_input(part.lemmas);
+    std::vector<std::vector<int>> lemmas(1);
+    for (int literal; lemma_input >> literal;) {
+      if (literal == 0) {
+        lemmas.emplace_back();
+      } else {
+        lemmas.back().push_back(literal);
+        part_max = std::max(part_max, std::abs(literal));
+      }
+    }
+    lemmas.pop_back();  // the text ends with a terminating 0
+    const int offset = next - base_variables;
+    const auto rename = [&](int literal) {
+      const int variable = std::abs(literal);
+      if (variable <= base_variables) return literal;
+      return literal > 0 ? variable + offset : -(variable + offset);
+    };
+    for (std::size_t c = static_cast<std::size_t>(part.base_clauses); c < part.cnf.size(); ++c) {
+      std::vector<int> clause;
+      for (int literal : part.cnf[c]) clause.push_back(rename(literal));
+      out.cnf.push_back(std::move(clause));
+    }
+    for (const auto& lemma : lemmas) {
+      for (int literal : lemma) proof += std::to_string(rename(literal)) + ' ';
+      proof += "0\n";
+    }
+    next += part_max - base_variables;
+    max_variable = std::max(max_variable, next);
+  }
+  for (auto& part : parts) {
+    part.cnf.clear();
+    part.lemmas.clear();
+  }
+  const int depth = static_cast<int>(selectors.size());
+  for (int level = 1; level <= depth; ++level) {
+    // Every combination of selectors for gates level..depth-1.
+    std::vector<std::size_t> digit(static_cast<std::size_t>(depth), 0);
+    while (true) {
+      for (int g = level; g < depth; ++g)
+        proof += std::to_string(-selectors[static_cast<std::size_t>(g)]
+                                          [digit[static_cast<std::size_t>(g)]]) + ' ';
+      proof += "0\n";
+      int g = level;
+      while (g < depth && ++digit[static_cast<std::size_t>(g)] ==
+                              selectors[static_cast<std::size_t>(g)].size()) {
+        digit[static_cast<std::size_t>(g)] = 0;
+        ++g;
+      }
+      if (g >= depth) break;
+    }
+  }
+  out.drup = std::move(proof);
+  out.variables = max_variable;
+  out.clauses = static_cast<int>(out.cnf.size());
+}
+
 // Cube split for one budget: one cube per fanin pair of the last gate, taken
 // from a shared queue by cube_workers threads. SAT in any cube is a witness
 // for the budget (the cube only adds an assumption); UNSAT needs every cube
@@ -1859,13 +1993,16 @@ AigBudgetResult solve_budget_cubes(
   // reach ~10^5 at 16 inputs); depth 1 always fits for supported sizes.
   int depth = std::max(1, options.cube_depth);
   long long count = 0;
+  std::vector<std::vector<int>> selectors;
   {
     const SsvAigEncoding probe(n, budget, truth, care, own, no_fence);
     for (;; --depth) {
       count = probe.cube_count(depth, kMaxCubes);
       if (count <= kMaxCubes || depth == 1) break;
     }
+    if (options.produce_proof) selectors = probe.cube_selectors(depth);
   }
+  std::vector<CubeCertificatePart> certificate_parts;
   if (count > kMaxCubes)
     throw std::runtime_error("cube split: depth-1 cube count exceeds the limit");
   const int cubes = static_cast<int>(count);
@@ -1906,9 +2043,14 @@ AigBudgetResult solve_budget_cubes(
         Stats latest{};
         const auto retire = [&]() {
           if (!encoding) return;
+          CubeCertificatePart part;
+          if (own.produce_proof)
+            encoding->take_certificate(part.cnf, part.lemmas, part.base_clauses,
+                                       part.base_variables);
           std::lock_guard<std::mutex> lock(mutex);
           merge_stats(merged.stats, latest);
           latest = Stats{};
+          if (own.produce_proof) certificate_parts.push_back(std::move(part));
         };
         while (true) {
           int cube = 0;
@@ -1923,6 +2065,7 @@ AigBudgetResult solve_budget_cubes(
             retire();
             registration.reset();
             encoding = std::make_unique<SsvAigEncoding>(n, budget, truth, care, own, no_fence);
+            if (own.produce_proof) encoding->defer_certificate();
             std::lock_guard<std::mutex> lock(mutex);
             live.push_back(encoding.get());
             if (stop) encoding->interrupt();
@@ -1960,6 +2103,8 @@ AigBudgetResult solve_budget_cubes(
     return winner;
   }
   merged.status = unknown ? AigStatus::Unknown : AigStatus::Unsat;
+  if (merged.status == AigStatus::Unsat && options.produce_proof)
+    assemble_cube_certificate(certificate_parts, selectors, merged);
   return merged;
 }
 
@@ -1972,20 +2117,19 @@ AigBudgetResult solve_budget_internal(
   if (budget <= 0) {
     throw std::invalid_argument("positive gate budget required; zero-gate functions are handled by minimum_aig");
   }
-  // The cube split and the seed portfolio record neither proofs nor the CEGAR
-  // CNF trace, so the automatic cube default steps aside for both. It also
+  // The cube split and the seed portfolio produce proofs (the cube split joins
+  // its threads' refutations, the portfolio keeps the winner's) but not the
+  // CEGAR CNF trace, so the automatic cube default steps aside for that. It also
   // stays out of the light and adaptive profiles, whose conflict budgets are
   // cumulative over one solver (a per-cube cap would multiply them).
   if (options.cube_workers < 0 && topology_fence.empty() && options.cegar &&
-      !options.produce_proof && !options.trace_cegar_cnf && options.portfolio_workers <= 1 &&
+      !options.trace_cegar_cnf && options.portfolio_workers <= 1 &&
       options.search_profile == SearchProfile::Standard) {
     AigOptions automatic = options;
     automatic.cube_workers = kAutoCubeWorkers;
     return solve_budget_cubes(n, truth, care, budget, automatic, seed_rows);
   }
   if (options.cube_workers >= 1 && topology_fence.empty()) {
-    if (options.produce_proof)
-      throw std::invalid_argument("the cube split does not produce proofs");
     if (options.trace_cegar_cnf)
       throw std::invalid_argument("the cube split does not record the CEGAR CNF trace");
     if (options.portfolio_workers > 1)
@@ -1993,8 +2137,6 @@ AigBudgetResult solve_budget_internal(
     return solve_budget_cubes(n, truth, care, budget, options, seed_rows);
   }
   if (options.portfolio_workers > 1 && topology_fence.empty()) {
-    if (options.produce_proof)
-      throw std::invalid_argument("the seed portfolio does not produce proofs");
     if (options.trace_cegar_cnf)
       throw std::invalid_argument("the seed portfolio does not record the CEGAR CNF trace");
     return solve_budget_portfolio(n, truth, care, budget, options, seed_rows);
@@ -2091,11 +2233,47 @@ AigBudgetResult solve_aig_minimum_budget(
   return solve_budget_internal(n, truth, care, budget, options, {});
 }
 
+// A partial function extends to a monotone one iff no cared 1 lies below a
+// cared 0. below[x] marks the rows x that are above some cared 1 (subset sums
+// over the input bits, O(n 2^n)).
+void require_monotone_extension(int n, const std::vector<std::uint8_t>& truth,
+                                const std::vector<std::uint8_t>& care) {
+  std::vector<std::uint8_t> above_one(care.size(), 0);
+  for (std::size_t row = 0; row < care.size(); ++row)
+    above_one[row] = care[row] && truth[row] ? 1 : 0;
+  for (int bit = 0; bit < n; ++bit)
+    for (std::size_t row = 0; row < care.size(); ++row)
+      if ((row >> bit) & 1U) above_one[row] |= above_one[row ^ (std::size_t{1} << bit)];
+  for (std::size_t row = 0; row < care.size(); ++row)
+    if (care[row] && !truth[row] && above_one[row])
+      throw std::invalid_argument("--monotone: the cared function has no monotone extension");
+  // The default breaks (colex, operator order, all-steps-used, absorption) only
+  // reorder gates or rewire AND-after-AND / OR-after-OR, which keeps a circuit
+  // in the AND/OR basis, so they stay exact there. The opt-in rules and the
+  // symmetry orders were proved for the full basis only.
+}
+
+void require_monotone_scope(const AigOptions& options) {
+  if (options.constructive || !options.witness_cache.empty() || options.truth_table_operators ||
+      options.signed_symmetry_order == 1 || options.symmetric_input_order == 1 ||
+      options.prune_output_canalization || options.cofactor_reader_caps ||
+      options.residual_frontier || options.recursive_gate_elimination ||
+      options.single_reader_constraints || options.essential_input_coverage ||
+      options.signed_path_constraints)
+    throw std::invalid_argument(
+        "--monotone combines only with the default breaks: no constructive witnesses, "
+        "witness cache, truth-table operators, symmetry orders or opt-in pruning rules");
+}
+
 AigMinimumResult minimum_aig(
     int n, const std::vector<std::uint8_t>& truth,
     const std::vector<std::uint8_t>& care, int start, int max_budget,
     const AigOptions& options, const AigBudgetCallback& on_budget) {
   validate_tables(n, truth, care);
+  if (options.monotone) {
+    require_monotone_extension(n, truth, care);
+    require_monotone_scope(options);
+  }
 
   AigMinimumResult result;
   for (int value = 0; value <= 1; ++value) {
@@ -2108,7 +2286,7 @@ AigMinimumResult minimum_aig(
     }
   }
   for (int node = 0; node < n; ++node) {
-    for (int inv = 0; inv <= 1; ++inv) {
+    for (int inv = 0; inv <= (options.monotone ? 0 : 1); ++inv) {
       if (matches_zero_gate(n, truth, care, false, 0, node, inv != 0)) {
         result.status = AigStatus::Sat;
         result.steps = 0;
@@ -2124,9 +2302,14 @@ AigMinimumResult minimum_aig(
     result.mathematical_lower_bound = circuit_lower_bound(n, truth, care, options.trust_archived_bounds);
   else  // always sound and cheap (see complexity_bounds.hpp)
     result.mathematical_lower_bound = read_set_lower_bound(n, truth, care);
-  const int first = std::max({1, start, result.mathematical_lower_bound});
+  // A proof run searches every budget from start, so each UNSAT verdict below
+  // the answer comes with a DRUP certificate; the bound is still reported.
+  const int first = options.produce_proof
+      ? std::max(1, start)
+      : std::max({1, start, result.mathematical_lower_bound});
   if (first > max_budget) {
-    result.status = result.mathematical_lower_bound > max_budget && start <= max_budget
+    result.status = result.mathematical_lower_bound > max_budget && start <= max_budget &&
+                            !options.produce_proof
         ? AigStatus::Unsat : AigStatus::Unknown;
     return result;
   }
@@ -2190,6 +2373,10 @@ AigMinimumResult minimum_aig_topology_fences(
     const std::vector<std::uint8_t>& care, int start, int max_budget,
     const AigOptions& options, const AigBudgetCallback& on_fence) {
   validate_tables(n, truth, care);
+  if (options.monotone) {
+    require_monotone_extension(n, truth, care);
+    require_monotone_scope(options);
+  }
   if(options.constructive || !options.witness_cache.empty() || options.search_profile!=SearchProfile::Standard)
     throw std::invalid_argument("constructive/cache/search profiles are currently monolithic-only");
   if (options.topology_workers <= 0) {
@@ -2207,7 +2394,7 @@ AigMinimumResult minimum_aig_topology_fences(
     }
   }
   for (int node = 0; node < n; ++node) {
-    for (int inv = 0; inv <= 1; ++inv) {
+    for (int inv = 0; inv <= (options.monotone ? 0 : 1); ++inv) {
       if (matches_zero_gate(n, truth, care, false, 0, node, inv != 0)) {
         result.status = AigStatus::Sat;
         result.steps = 0;
