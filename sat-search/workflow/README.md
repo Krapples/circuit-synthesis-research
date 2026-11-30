@@ -1,5 +1,62 @@
 # Research workflow
 
+## PEqualNP dispatcher
+
+`dispatch.py` is a bounded solving backend for a configured PEqualNP checkout.
+The same command is available as `research.py dispatch`. Run live dispatch in
+the environment supported by the official PEqualNP scripts, with the pinned
+Lean toolchain, authenticated `gh`, Node, Bash, Python, and the SynSat shared
+library. The SAT stage uses the existing ctypes adapter and the PySAT formula
+utilities. See [SynSat build instructions](../native/experimental_cdcl/README.md).
+
+```text
+python -B sat-search/workflow/dispatch.py --desk ../pequalnp-proofs --kind search --workers 22 --seconds 60
+python -B sat-search/workflow/research.py dispatch --record local-desk-record.json --kind refute
+```
+
+The first command fast-forwards the desk checkout and runs the official
+`pnp.sh next --another`. Use `--unit` for a specific unit or `--limit` for a
+bounded series of acquisitions. A run stops at the first verified package,
+when the desk has no work, or when lease ownership or release is uncertain.
+The worker argument is a ceiling. The current backend uses one SynSat
+worker, with a separate cap for the SAT stage, the local build, and the
+official verifier. The second command reads the same JSON shape the official
+tool writes. It can generate a candidate offline with status
+`prepared-unchecked`.
+
+| Desk kind | Current automated statement fragment |
+|---|---|
+| `search` | Single-output one-hot rectangle and one/two-lit existence templates, with the exact upstream `Monotone2` or `FanInTwo` model. |
+| `value` | The same upper-bound templates with one bound placeholder. A witness at zero proves the least possible natural bound. Positive minima require formal lower-bound evidence. |
+| `refute` | Universal equality of literal masks over a concrete `Fin` domain. A differing bit gives a Lean proof of the recorded proposition's negation. |
+| `prove` | The supported existence templates and universal finite mask equalities. |
+| `cut` | Recognized as a desk category. Generation requires a supported official reduction workflow and a proof of the decomposition. |
+
+For circuits, the dispatcher tries a previously verified witness, projections,
+constants, and a construction on the promise rows before invoking SynSat.
+Every candidate is simulated independently on all those rows. The SAT encoding
+uses one gate per slot and the upstream interpretations of missing wires and
+constants. A solver UNSAT result leaves the formal obligation open. The live
+circuit bridge checks definition source hashes against the audited upstream
+revision `bbfe488b0803a516339933705139477f5168475b` before solving.
+
+Live verification requires the `pnp.sh check` receipt for the candidate's bytes
+and an acceptance from `check-lean.mjs` for the exact recorded proposition or
+its negation. Windows Node cannot spawn the official checker's POSIX
+`tools/bin/lake` launcher directly. Use a supported POSIX runtime for live
+verification. The offline mode works with Windows Python and SynSat.
+
+Packages, evidence, checker logs, and SAT worker time are under
+`.research/dispatch`. The runner's `status --task <unit>` shows the associated
+progress record. Verified circuit witnesses can be reused under another
+compatible budget and still pass independent simulation and the official
+checker. On a verified package, the dispatcher leaves the checked proof in
+the desk checkout and returns the lease. Sol reviews the package before
+running the official `pnp.sh submit <unit>`, which manages lease acquisition
+and the upstream merge check. Submit from a desk checkout with only the
+packaged proof changed. The dispatcher reports zero submissions in its own
+metrics. Submission throughput requires subsequent official submission data.
+
 Run commands from the repository root with Python 3.11 or later. The SAT adapter uses the
 existing `cube_search.py` and independent `verify/manifest.py`. The administrative commands use
 the existing authenticated `gh`, Git, and pinned Lean installations.
