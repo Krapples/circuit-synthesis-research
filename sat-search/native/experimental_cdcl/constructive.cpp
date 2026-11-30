@@ -109,6 +109,13 @@ std::vector<Sig> other_inputs(int n,int i){std::vector<Sig> r;for(int j=0;j<n;++
 
 class Search {
   const AigOptions& options_;Cache cache_;std::uint64_t used_=0,limit_;
+  struct Realization {
+    W witness;
+    std::vector<U> signals;
+    U output;
+  };
+  using Alternatives = std::vector<Realization>;
+  std::map<std::tuple<int, U, U, int>, Alternatives> recursive_cache_;
   bool tick(){if(used_>=limit_)return false;++used_;return true;}
   bool consider(W& best,W w,int k,int n,U f,U c){if(!w.found||int(w.gates.size())>k|| (best.found&&w.gates.size()>=best.gates.size()))return false;
     if(!valid_witness(n,f,c,w))throw std::logic_error("constructive candidate failed independent simulation");
@@ -118,6 +125,83 @@ class Search {
     else if(n<=4){U free=mask(n)^c;int missing=0;for(U x=free;x;x&=x-1)++missing;if(missing<=8)for(U sub=free;;sub=(sub-1)&free){if(!tick())break;consider(best,lookup_complete(n,(f&c)|sub),k,n,f,c);if(!sub|| (best.found&&best.gates.empty()))break;}}
     return best;}
   bool done(const W& w,int stop){return w.found&&int(w.gates.size())<=stop;}
+
+  void retain(Alternatives& out, W w, int k, int n, U f, U c) {
+    constexpr std::size_t beam = 3;
+    if (!w.found || int(w.gates.size()) > k ||
+        (out.size() == beam && w.gates.size() > out.back().witness.gates.size())) return;
+    if (!valid_witness(n, f, c, w))
+      throw std::logic_error("recursive constructive candidate failed independent simulation");
+    Builder builder(n);
+    std::vector<Sig> inputs;
+    for (int axis = 0; axis < n; ++axis) inputs.push_back({axis, false});
+    const U value = builder.value(embed(builder, w, std::move(inputs)));
+    std::vector<U> signals(builder.bits.begin() + n, builder.bits.end());
+    std::sort(signals.begin(), signals.end());
+    for (const auto& existing : out)
+      if (existing.output == value && existing.signals == signals) return;
+    auto pos = std::upper_bound(out.begin(), out.end(), w.gates.size(),
+        [](std::size_t size, const Realization& item) { return size < item.witness.gates.size(); });
+    if (out.size() == beam && pos == out.end()) return;
+    out.insert(pos, {std::move(w), std::move(signals), value});
+    if (out.size() > beam) out.pop_back();
+  }
+
+  const Alternatives& recursive(int n, U f, U c, int k, int goal = -1) {
+    const auto key = std::make_tuple(n, f & c, c, k);
+    auto [entry, fresh] = recursive_cache_.try_emplace(key);
+    auto& out = entry->second;
+    if (!fresh || k < 0 || !tick()) return out;
+    retain(out, n <= 3 ? lookup(n, f & c, c, k) : zero_witness(n, f, c), k, n, f, c);
+    if (n < 2 || (!out.empty() && out.front().witness.gates.empty())) return out;
+    const auto reached_goal = [&] { return !out.empty() && done(out.front().witness, goal); };
+    for (int axis = 0; axis < n && !reached_goal() && tick(); ++axis) {
+      U f0, f1, c0, c1;
+      restrict_one(n, f, c, axis, 0, f0, c0);
+      restrict_one(n, f, c, axis, 1, f1, c1);
+      const auto inputs = other_inputs(n, axis);
+      // Compatible partial cofactors can share one completion and omit the
+      // selector even if their original don't-care masks differ.
+      if (!((f0 ^ f1) & c0 & c1)) {
+        for (const auto& shared : recursive(n - 1, (f0 & c0) | (f1 & c1), c0 | c1, k)) {
+          if (!tick()) break;
+          Builder builder(n);
+          const Sig out_signal = embed(builder, shared.witness, inputs);
+          retain(out, builder.finish(out_signal, "recursive-cofactor-merge"), k, n, f, c);
+        }
+      }
+      if (reached_goal()) break;
+      const auto& low = recursive(n - 1, f0, c0, k);
+      const auto& high = recursive(n - 1, f1, c1, k);
+      for (const auto& a : low) for (const auto& b : high) {
+        if (reached_goal() || !tick()) break;
+        Builder builder(n);
+        const Sig lo = embed(builder, a.witness, inputs);
+        const Sig hi = embed(builder, b.witness, inputs);
+        const Sig x{axis, false};
+        const U lo_bits = builder.value(lo), hi_bits = builder.value(hi);
+        if ((lo_bits & ~hi_bits) == 0 || (hi_bits & ~lo_bits) == 0) {
+          const bool increasing = (lo_bits & ~hi_bits) == 0;
+          const Sig narrow = increasing ? lo : hi;
+          const Sig wide = increasing ? hi : lo;
+          const Sig select = increasing ? x : neg(x);
+          // If narrow implies wide, the two forms are equivalent to the
+          // Shannon mux and each drops one selector conjunction.
+          const Sig by_union = builder.gate(14, narrow, builder.gate(8, select, wide));
+          retain(out, builder.finish(by_union, "recursive-cofactor-implication"), k, n, f, c);
+          if (reached_goal() || !tick()) continue;
+          const Sig by_intersection = builder.gate(8, wide, builder.gate(14, select, narrow));
+          retain(out, builder.finish(by_intersection, "recursive-cofactor-implication"), k, n, f, c);
+        } else {
+          const Sig l = builder.gate(8, neg(x), lo);
+          const Sig h = builder.gate(8, x, hi);
+          const Sig joined = builder.gate(14, l, h);
+          retain(out, builder.finish(joined, "recursive-cofactor-shannon"), k, n, f, c);
+        }
+      }
+    }
+    return out;
+  }
   // Insert one gate controlled by x on any nonempty subset of uses of a
   // cofactor signal. At x=a it is identity, at x=1-a a constant. Covers
   // both controlling values, including output use. No completeness claim.
@@ -148,6 +232,15 @@ class Search {
   }
 public:
   Search(const AigOptions& o):options_(o),cache_(load_cache(o.witness_cache)),limit_(o.constructive_attempts){}
+  W run_recursive(int n, U f, U c, int k, int stop) {
+    const auto& alternatives = recursive(n, f, c, k, stop);
+    W best = alternatives.empty() ? W{} : alternatives.front().witness;
+    // Preserve the known witness upper bound, including when the attempt
+    // budget interrupts a recursive subproblem.
+    if (!done(best, stop))
+      consider(best, lookup(n, f & c, c, k), k, n, f, c);
+    return best;
+  }
   W run(int n,U f,U c,int k,int stop,int recursion=0){
     if(k<0||used_>=limit_)return {};
     f&=c;W best=lookup(n,f,c,k);if(done(best,stop)||n<2||!options_.constructive)return best;
@@ -200,7 +293,12 @@ ConstructiveResult construct_aig(int n,const Bytes& t,const Bytes& c,int k,int s
     throw std::invalid_argument("constructive tables must be Boolean");
   if(options.constructive_extra_gates<0||options.constructive_extra_gates>3||!options.constructive_attempts)
     throw std::invalid_argument("invalid constructive search limits");
-  Search search(options);W w=search.run(n,pack(t),pack(c),k,stop);w.attempts=search.used();return w;
+  Search search(options);
+  const U truth = pack(t), care = pack(c);
+  W w = options.recursive_constructive ? search.run_recursive(n, truth, care, k, stop) :
+                                        search.run(n, truth, care, k, stop);
+  w.attempts=search.used();
+  return w;
 }
 void append_witness_cache(const std::string& path,int n,const Bytes& t,const Bytes& c,const AigMinimumResult& result){
   if(path.empty()||n<0||n>6||result.status!=AigStatus::Sat)return;

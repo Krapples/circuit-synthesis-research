@@ -93,7 +93,7 @@ void print_usage() {
          "[--factored-mux] "
          "[--prune-output-canalization] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
          "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH | --math-certificate-db DIR] [--trust-archived-bounds] [--bound-only] "
-         "[--constructive] [--construct-only] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
+         "[--constructive] [--construct-only] [--recursive-constructive] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
          "[--witness-cache PATH] [--search-profile standard|light|adaptive] [--light-conflicts N] "
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
          "[--essential-input-coverage] [--signed-paths] "
@@ -314,6 +314,10 @@ int main(int argc, char** argv) {
         options.constructive=true; options.complexity_bounds=true;
       } else if (arg == "--construct-only") {
         construct_only=true;options.constructive=true;options.complexity_bounds=true;
+      } else if (arg == "--recursive-constructive") {
+        options.recursive_constructive = true;
+        options.constructive = true;
+        options.complexity_bounds = true;
       } else if (arg == "--constructive-attempts") {
         options.constructive_attempts=parse_u64(take_value("--constructive-attempts"));
         if(!options.constructive_attempts) throw std::invalid_argument("constructive attempts must be positive");

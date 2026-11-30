@@ -31,6 +31,12 @@ for seed in (11,23,37):
 r=invoke(5,0x887939a6,['--constructive'],k=8,start=4)
 assert r[-1]['final']=='UNSAT_WITHIN_RANGE' and not any('k' in x for x in r)
 r=invoke(4,0x6996,['--construct-only'])[-1];assert r['final']=='WITNESS' and r['steps']>=r['lower_bound']
+r=invoke(5,0xfffefef8,['--construct-only','--recursive-constructive'],k=8)[-1]
+assert r['final']=='WITNESS' and r['steps']==8 and r['method']=='recursive-cofactor-implication'
+r=invoke(5,0xfffefef8,['--construct-only','--recursive-constructive','--constructive-attempts','1'],k=8,ok=False)
+assert r.returncode==1 and json.loads(r.stdout)=={'final':'NO_WITNESS','attempts':1}
+r=invoke(4,0x6996,['--construct-only','--recursive-constructive','--constructive-attempts','1'],k=9)[-1]
+assert r['final']=='WITNESS' and r['steps']==9 and r['attempts']==1
 # Cumulative one-conflict attempt must fall back, but the final answer remains exact.
 r=invoke(3,0x96,math+['--search-profile','adaptive','--light-conflicts','1','--cegar-order','diverse'],k=6)
 assert r[-1]['steps']==6 and any(x.get('light_fallback') for x in r)

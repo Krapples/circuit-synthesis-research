@@ -159,6 +159,7 @@ struct AigOptions {
   bool filter_impossible_fences = false;
   // Optional witness-only pre-search, capped by candidate count.
   bool constructive = false;
+  bool recursive_constructive = false;
   std::uint64_t constructive_attempts = 50000;
   int constructive_extra_gates = 2;
   std::string witness_cache;
