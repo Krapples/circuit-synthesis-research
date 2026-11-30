@@ -1,8 +1,13 @@
 #include "complexity_bounds.hpp"
 #include "drup_check.hpp"
 #include "math_certificate.hpp"
+#include "math_certificate_store.hpp"
 #include "synthesis.hpp"
 
+#include <chrono>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <random>
 #include <sstream>
 #include <stdexcept>
@@ -131,6 +136,33 @@ int main() {
   options.produce_proof = true;
   options.math_certificate = generate(3, truth, care);
   require(check(options.math_certificate) == 6, "expected exact certified bound 6 for parity3");
+  {
+    namespace fs = std::filesystem;
+    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+    const auto directory = fs::current_path() / ("math-test-" + std::to_string(stamp));
+    const auto created = synsat::get_math_certificate(directory, 3, truth, care);
+    struct Cleanup {
+      const fs::path& file;
+      const fs::path& directory;
+      ~Cleanup() {
+        std::error_code ignored;
+        fs::remove(file, ignored);
+        fs::remove(directory, ignored);
+      }
+    } cleanup{created.path, directory};
+    require(!created.reused && created.lower == 6, "database must publish a checked proof");
+    const auto loaded = synsat::get_math_certificate(directory, 3, truth, care);
+    require(loaded.reused && loaded.text == created.text, "database must reuse a checked proof");
+    {
+      std::ofstream wrong_root(created.path);
+      wrong_root << prefix << "3 105 255 small 6\nroot 0\n";
+    }
+    const auto repaired = synsat::get_math_certificate(directory, 3, truth, care);
+    require(!repaired.reused && repaired.text == created.text,
+            "database must reconstruct a proof with a mismatched target");
+    require(std::distance(fs::directory_iterator(directory), fs::directory_iterator{}) == 1,
+            "database should leave only the published proof");
+  }
   const synsat::MathTarget wrong{3, 0x69, 0xff};
   reject(options.math_certificate, &wrong);
 

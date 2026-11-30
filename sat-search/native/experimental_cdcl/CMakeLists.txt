@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(synsat_core STATIC synsat.cpp synthesis.cpp complexity_bounds.cpp constructive.cpp drup_check.cpp lrup_check.cpp math_certificate.cpp)
+add_library(synsat_core STATIC synsat.cpp synthesis.cpp complexity_bounds.cpp constructive.cpp drup_check.cpp lrup_check.cpp math_certificate.cpp math_certificate_store.cpp)
 set_target_properties(synsat_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(synsat_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(synsat_core PUBLIC Threads::Threads)

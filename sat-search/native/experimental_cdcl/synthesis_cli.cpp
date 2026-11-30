@@ -4,6 +4,7 @@
 #include "drup_check.hpp"
 #include "lrup_check.hpp"
 #include "math_certificate.hpp"
+#include "math_certificate_store.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -89,7 +90,7 @@ void print_usage() {
          "[--cardinality sequential|pairwise|hybrid|native] [--pairwise-threshold N] "
          "[--factored-mux] "
          "[--prune-output-canalization] [--cofactor-reader-caps] [--residual-frontier] [--reader-subsets N] "
-         "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH] [--trust-archived-bounds] [--bound-only] "
+         "[--complexity-bounds] [--fanout-elimination-bound] [--math-certificate PATH | --math-certificate-db DIR] [--trust-archived-bounds] [--bound-only] "
          "[--constructive] [--construct-only] [--constructive-attempts N] [--constructive-extra-gates 0..3] "
          "[--witness-cache PATH] [--search-profile standard|light|adaptive] [--light-conflicts N] "
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
@@ -139,6 +140,7 @@ int main(int argc, char** argv) {
     std::string proof_prefix;
     std::string lrup_prefix;
     std::string math_certificate_path;
+    std::string math_certificate_db;
     // --check-proofs: check every UNSAT budget's certificate with the
     // independent checker (drup_check.cpp) before reporting it. Implied by
     // --auto with proofs: a budget counts as decided only once its certificate checks.
@@ -391,6 +393,12 @@ int main(int argc, char** argv) {
           throw std::invalid_argument("--math-certificate needs an output path");
         options.produce_proof = true;
         check_proofs = true;
+      } else if (arg == "--math-certificate-db") {
+        math_certificate_db = take_value("--math-certificate-db");
+        if (math_certificate_db.empty())
+          throw std::invalid_argument("--math-certificate-db needs a directory");
+        options.produce_proof = true;
+        check_proofs = true;
       } else if (arg == "--check-proofs") {
         check_proofs = true;
         options.produce_proof = true;
@@ -462,10 +470,20 @@ int main(int argc, char** argv) {
     // A fence run refutes each fenced CNF separately and has no combined proof.
     if (!bound_only && fence_topology && options.produce_proof)
       throw std::invalid_argument("--fence-topology does not produce budget certificates; drop the proof options");
-    if (!bound_only && construct_only && !math_certificate_path.empty())
+    if (!math_certificate_path.empty() && !math_certificate_db.empty())
+      throw std::invalid_argument("choose either --math-certificate or --math-certificate-db");
+    const bool use_math_certificate = !math_certificate_path.empty() || !math_certificate_db.empty();
+    if (!bound_only && construct_only && use_math_certificate)
       throw std::invalid_argument("--construct-only does not run certified minimum search");
     int certified_lower = 0;
-    if (!math_certificate_path.empty()) {
+    bool reused_math_certificate = false;
+    if (!math_certificate_db.empty()) {
+      auto stored = synsat::get_math_certificate(math_certificate_db, n, truth, care);
+      math_certificate_path = stored.path.string();
+      options.math_certificate = std::move(stored.text);
+      certified_lower = stored.lower;
+      reused_math_certificate = stored.reused;
+    } else if (!math_certificate_path.empty()) {
       std::ostringstream generated;
       synsat::write_math_certificate(generated, n, truth, care);
       options.math_certificate = generated.str();
@@ -477,21 +495,31 @@ int main(int argc, char** argv) {
       output << options.math_certificate;
       output.close();
       if (!output) throw std::runtime_error("cannot finish mathematical certificate: " + math_certificate_path);
-      if (!bound_only) {
-        std::cout << "{\"math_certificate\":\"" << json_escape(math_certificate_path)
-                  << "\",\"certified_math_lower_bound\":" << certified_lower
-                  << ",\"proved_through\":" << std::min(max_budget, certified_lower - 1)
-                  << "}\n";
+    }
+    const auto report_math_certificate = [&]() {
+      std::cout << "\"math_certificate\":\"" << json_escape(math_certificate_path) << "\"";
+      if (!math_certificate_db.empty()) {
+        std::cout << ",\"math_certificate_db_hit\":"
+                  << (reused_math_certificate ? "true" : "false");
       }
+    };
+    if (use_math_certificate && !bound_only) {
+      std::cout << '{';
+      report_math_certificate();
+      std::cout << ",\"certified_math_lower_bound\":" << certified_lower
+                << ",\"proved_through\":" << std::min(max_budget, certified_lower - 1)
+                << "}\n";
     }
     if (bound_only) {
-      const int lower = math_certificate_path.empty()
+      const int lower = !use_math_certificate
           ? synsat::circuit_lower_bound(n, truth, care, options.trust_archived_bounds,
                                         options.fanout_elimination_bound)
           : certified_lower;
       std::cout << "{\"lower_bound\":" << lower;
-      if (!math_certificate_path.empty())
-        std::cout << ",\"math_certificate\":\"" << json_escape(math_certificate_path) << "\"";
+      if (use_math_certificate) {
+        std::cout << ',';
+        report_math_certificate();
+      }
       std::cout
                 << ",\"archived_bounds_enabled\":" << (options.trust_archived_bounds ? "true" : "false")
                 << ",\"proof_checked_bounds_enabled\":" << (synsat::proof_checked_bounds_enabled() ? "true" : "false") << "}\n";
