@@ -1,0 +1,6 @@
+All 256 complete three-input functions: baseline, lookup, combined synthesis and witness simulation PASS
+80 partial-care exact comparisons, including fences: PASS
+120 independently generated four-to-six-input upper-bound checks: PASS
+11 selected four-input baseline/combined comparisons: PASS
+Five-input target: lower bound 9 without archive, 10 conditional on archive; no SAT queries at k=4..8: PASS
+1199 CLI invocations passed

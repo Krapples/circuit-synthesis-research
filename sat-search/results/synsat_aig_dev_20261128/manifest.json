@@ -1,0 +1,64 @@
+{
+  "schema": "synsat-aig-npn4-screen/1",
+  "question": "On matched exact free-NOT AIG CNFs, does SynSat's LBD, size, or circuit-scope policy reduce solve time relative to MapleChrono?",
+  "decision": "Development screen only; do not change production defaults or claim general superiority.",
+  "corpus_status": "previously measured hard development targets, not held out",
+  "basis": "AIG size: exactly b two-input AND/OR nodes, free NOT/complemented edges, no XOR; n+b inverter-source budget as in baselines/runners.py:free_not_sat",
+  "encoding": "sat-search/theory/phase_budget_cnf.py:encode",
+  "targets": [
+    {
+      "name": "npn4-0116",
+      "n": 4,
+      "tt_hex": "0116",
+      "minimum": 9
+    },
+    {
+      "name": "npn4-0168",
+      "n": 4,
+      "tt_hex": "0168",
+      "minimum": 9
+    },
+    {
+      "name": "npn4-016a",
+      "n": 4,
+      "tt_hex": "016a",
+      "minimum": 8
+    }
+  ],
+  "budgets": "minimum - 1 (expected UNSAT) and minimum (expected SAT)",
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "clause_order": "random.Random(seed).shuffle over the same CNF clause list for every configuration",
+  "baseline": "PySAT MapleChrono, selected for PySAT drivers in workflow/SEARCH_WORKFLOW.md",
+  "challengers": [
+    "SynSat-lbd",
+    "SynSat-size",
+    "SynSat-scope"
+  ],
+  "caps_seconds": {
+    "baseline_probe": 10.0,
+    "challenger_policy": "max(10 s, 1.5 x matched MapleChrono wall time)",
+    "proof_check": 30.0
+  },
+  "environment": {
+    "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "python_sat": "1.9.dev24"
+  },
+  "validation": "SAT AIG circuits are independently re-simulated with baselines/run_baselines.py:verify. Optional separate UNSAT runs generate and RUP-check SynSat proofs; proof generation is excluded from timings.",
+  "inputs_sha256": {
+    "hard_npn4.jsonl": "f9b4309493c0964fc1f837d07561cf33cee1c9df5d81012482a8a7bcfa446367",
+    "screen_npn4_clean.jsonl": "d3e18e14c3ba4914beef8a982f88641948bf74d1da69384a53f4c1a784e51924",
+    "phase_budget_cnf.py": "1a7cbd1f5fe9ec9315a814bfe92146350ed0ab5325deffbc83ca77ecf7d4312c",
+    "phase_budget_synthesis.py": "6d358ae85ad400dc08b28d80708a644b59149db19cac1a2028ba99b71d56feb5",
+    "run_baselines.py": "49ccb78ed253974060f44f31ed2b17349785764d62e78c27f80c17d477b64c64",
+    "synsat.cpp": "fa96dd7ad89496b2bebad7cd26d5bb532250568662e5971ce56fe0b558b9c335",
+    "synsat.dll": "8c6583c7039f13e6fbc7eee8e375aaa716ae2ff71cf05eab390dbc374762ddf8",
+    "bench_aig_npn4.py": "442b5a22ca51e90f27dc1103e516921c3baee400cc7ce3295c6234a57ad2811b",
+    "summarize_aig_npn4.py": "430288568af6bcefe4287d7a1c4b01127cafab89dc50c8f0c66678123b1387a5"
+  }
+}

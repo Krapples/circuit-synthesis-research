@@ -1,0 +1,234 @@
+{
+  "task": "L-meta-1343-case-b-hard-cube",
+  "scope": {
+    "inputs": 11,
+    "positive_minterm_count": 16,
+    "prefix": [
+      [
+        1,
+        6,
+        9
+      ],
+      [
+        1,
+        7,
+        10
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        6,
+        7
+      ]
+    ],
+    "remaining_gate_budget": 14,
+    "exact_total_gate_budget": 18
+  },
+  "question": "Do complete-monotone certificate port costs strengthen the forced-prefix lower bound?",
+  "cost_profiles": [
+    {
+      "label": "monotone-baseline",
+      "certificate_level": null,
+      "certificate_output": false,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.806653
+    },
+    {
+      "label": "compatibility",
+      "certificate_level": "compatibility",
+      "certificate_output": false,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.510025
+    },
+    {
+      "label": "rank",
+      "certificate_level": "rank",
+      "certificate_output": false,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.602134
+    },
+    {
+      "label": "clique",
+      "certificate_level": "clique",
+      "certificate_output": false,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.519835
+    },
+    {
+      "label": "exact",
+      "certificate_level": "exact",
+      "certificate_output": false,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.478938
+    },
+    {
+      "label": "rank-with-output",
+      "certificate_level": "rank",
+      "certificate_output": true,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.513853
+    },
+    {
+      "label": "clique-with-output",
+      "certificate_level": "clique",
+      "certificate_output": true,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.568824
+    },
+    {
+      "label": "exact-with-output",
+      "certificate_level": "exact",
+      "certificate_output": true,
+      "port_subsets": 124,
+      "port_cost_seconds": 3.574579
+    }
+  ],
+  "baseline_ordered_prefix_bound": 18,
+  "source_sha256": {
+    "sat-search\\experiments\\l1343_case_b_portcert_probe.py": "d9d0704f2706afda8cf96c5f8d60232ba0d490d1536f442cd42f60cbc470bf4d",
+    "sat-search\\cube_search.py": "5225a4ccb37426b7b27ea482141ee59fa89a54b7ae525d5c86f5cb4b2fbc10b9",
+    "sat-search\\port_certificates.py": "dd9f5d8f70dff303538c6ae5dedddf79310948fbd0fd39dea4a9e4050acf4fa5",
+    "sat-search\\experiments\\l1343_case_b_deeper_prefix.py": "625e61dac597c6a4073a4e53ce6a5ae2f3a41743e066ca87250b155c628c3858"
+  },
+  "results": [
+    {
+      "label": "monotone-baseline",
+      "certificate_level": null,
+      "certificate_output": false,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.105732
+    },
+    {
+      "label": "compatibility",
+      "certificate_level": "compatibility",
+      "certificate_output": false,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.003539
+    },
+    {
+      "label": "compatibility-ordered",
+      "certificate_level": "compatibility",
+      "certificate_output": false,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.075208
+    },
+    {
+      "label": "rank",
+      "certificate_level": "rank",
+      "certificate_output": false,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.003497
+    },
+    {
+      "label": "rank-ordered",
+      "certificate_level": "rank",
+      "certificate_output": false,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.000709
+    },
+    {
+      "label": "clique",
+      "certificate_level": "clique",
+      "certificate_output": false,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.003553
+    },
+    {
+      "label": "clique-ordered",
+      "certificate_level": "clique",
+      "certificate_output": false,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.000772
+    },
+    {
+      "label": "exact",
+      "certificate_level": "exact",
+      "certificate_output": false,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.003636
+    },
+    {
+      "label": "exact-ordered",
+      "certificate_level": "exact",
+      "certificate_output": false,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.000731
+    },
+    {
+      "label": "rank-with-output",
+      "certificate_level": "rank",
+      "certificate_output": true,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.005097
+    },
+    {
+      "label": "rank-with-output-ordered",
+      "certificate_level": "rank",
+      "certificate_output": true,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.134202
+    },
+    {
+      "label": "clique-with-output",
+      "certificate_level": "clique",
+      "certificate_output": true,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.003478
+    },
+    {
+      "label": "clique-with-output-ordered",
+      "certificate_level": "clique",
+      "certificate_output": true,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.000823
+    },
+    {
+      "label": "exact-with-output",
+      "certificate_level": "exact",
+      "certificate_output": true,
+      "ordered": false,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.003443
+    },
+    {
+      "label": "exact-with-output-ordered",
+      "certificate_level": "exact",
+      "certificate_output": true,
+      "ordered": true,
+      "port_subsets": 124,
+      "prefix_bound": 17,
+      "prefix_bound_seconds": 0.00073
+    }
+  ]
+}

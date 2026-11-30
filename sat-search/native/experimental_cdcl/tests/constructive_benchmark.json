@@ -1,0 +1,554 @@
+{
+  "scope": "serial local Linux Release comparison; same prior source package and flags, add only --constructive; offline database construction excluded; one run per seed; one target, development evidence",
+  "records": [
+    {
+      "arm": "previous_math",
+      "seed": 11,
+      "wall_seconds": 0.10368043199991916,
+      "conflicts": 2637,
+      "records": [
+        {
+          "k": 8,
+          "status": "SAT",
+          "seconds": 0.10055369,
+          "rows": 15,
+          "variables": 905,
+          "clauses": 21883,
+          "conflicts": 2637,
+          "decisions": 4825,
+          "propagations": 259093,
+          "restarts": 5,
+          "learned": 2637,
+          "deleted": 988,
+          "blocker_hits": 2999666,
+          "watcher_visits": 3517561,
+          "watcher_clause_fetches": 517895,
+          "watcher_stale_entries": 1603,
+          "watcher_relocations": 354254,
+          "binary_visits": 700526,
+          "binary_propagations": 147552,
+          "binary_conflicts": 671,
+          "learned_literals_before_minimization": 154309,
+          "learned_literals_removed": 67002
+        },
+        {
+          "mathematical_lower_bound": 8,
+          "archived_bounds_enabled": false,
+          "first_budget": 8
+        },
+        {
+          "final": "SAT",
+          "steps": 8,
+          "out": [
+            12,
+            0
+          ],
+          "gates": [
+            [
+              8,
+              1,
+              3
+            ],
+            [
+              8,
+              0,
+              4
+            ],
+            [
+              14,
+              0,
+              4
+            ],
+            [
+              14,
+              3,
+              6
+            ],
+            [
+              14,
+              1,
+              8
+            ],
+            [
+              8,
+              7,
+              9
+            ],
+            [
+              14,
+              2,
+              10
+            ],
+            [
+              14,
+              5,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "new_constructive",
+      "seed": 11,
+      "wall_seconds": 0.005239722000169422,
+      "conflicts": 0,
+      "records": [
+        {
+          "k": 8,
+          "status": "SAT",
+          "seconds": 2e-07,
+          "rows": 0,
+          "variables": 0,
+          "clauses": 0,
+          "conflicts": 0,
+          "decisions": 0,
+          "propagations": 0,
+          "restarts": 0,
+          "learned": 0,
+          "deleted": 0,
+          "blocker_hits": 0,
+          "watcher_visits": 0,
+          "watcher_clause_fetches": 0,
+          "watcher_stale_entries": 0,
+          "watcher_relocations": 0,
+          "binary_visits": 0,
+          "binary_propagations": 0,
+          "binary_conflicts": 0,
+          "learned_literals_before_minimization": 0,
+          "learned_literals_removed": 0,
+          "method": "cofactor-insertion"
+        },
+        {
+          "mathematical_lower_bound": 8,
+          "archived_bounds_enabled": false,
+          "proof_checked_bounds_enabled": false,
+          "first_budget": 8
+        },
+        {
+          "constructive_attempts": 147,
+          "constructive_seconds": 0.003041619,
+          "constructive_upper_bound": 8,
+          "constructive_method": "cofactor-insertion"
+        },
+        {
+          "final": "SAT",
+          "steps": 8,
+          "method": "cofactor-insertion",
+          "out": [
+            12,
+            0
+          ],
+          "gates": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              14,
+              4,
+              5
+            ],
+            [
+              8,
+              4,
+              5
+            ],
+            [
+              14,
+              3,
+              7
+            ],
+            [
+              8,
+              6,
+              8
+            ],
+            [
+              8,
+              0,
+              1
+            ],
+            [
+              14,
+              2,
+              10
+            ],
+            [
+              14,
+              9,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "previous_math",
+      "seed": 23,
+      "wall_seconds": 1.3208610900001077,
+      "conflicts": 31925,
+      "records": [
+        {
+          "k": 8,
+          "status": "SAT",
+          "seconds": 1.3186472,
+          "rows": 16,
+          "variables": 913,
+          "clauses": 22816,
+          "conflicts": 31925,
+          "decisions": 51315,
+          "propagations": 3365425,
+          "restarts": 11,
+          "learned": 31925,
+          "deleted": 18743,
+          "blocker_hits": 48239811,
+          "watcher_visits": 59837540,
+          "watcher_clause_fetches": 11597729,
+          "watcher_stale_entries": 31943,
+          "watcher_relocations": 8511973,
+          "binary_visits": 9375279,
+          "binary_propagations": 1560476,
+          "binary_conflicts": 3211,
+          "learned_literals_before_minimization": 1898059,
+          "learned_literals_removed": 917101
+        },
+        {
+          "mathematical_lower_bound": 8,
+          "archived_bounds_enabled": false,
+          "first_budget": 8
+        },
+        {
+          "final": "SAT",
+          "steps": 8,
+          "out": [
+            12,
+            0
+          ],
+          "gates": [
+            [
+              8,
+              1,
+              4
+            ],
+            [
+              14,
+              1,
+              4
+            ],
+            [
+              8,
+              0,
+              6
+            ],
+            [
+              14,
+              0,
+              6
+            ],
+            [
+              14,
+              2,
+              7
+            ],
+            [
+              8,
+              3,
+              8
+            ],
+            [
+              14,
+              5,
+              9
+            ],
+            [
+              14,
+              10,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "new_constructive",
+      "seed": 23,
+      "wall_seconds": 0.005152564000127313,
+      "conflicts": 0,
+      "records": [
+        {
+          "k": 8,
+          "status": "SAT",
+          "seconds": 2.81e-07,
+          "rows": 0,
+          "variables": 0,
+          "clauses": 0,
+          "conflicts": 0,
+          "decisions": 0,
+          "propagations": 0,
+          "restarts": 0,
+          "learned": 0,
+          "deleted": 0,
+          "blocker_hits": 0,
+          "watcher_visits": 0,
+          "watcher_clause_fetches": 0,
+          "watcher_stale_entries": 0,
+          "watcher_relocations": 0,
+          "binary_visits": 0,
+          "binary_propagations": 0,
+          "binary_conflicts": 0,
+          "learned_literals_before_minimization": 0,
+          "learned_literals_removed": 0,
+          "method": "cofactor-insertion"
+        },
+        {
+          "mathematical_lower_bound": 8,
+          "archived_bounds_enabled": false,
+          "proof_checked_bounds_enabled": false,
+          "first_budget": 8
+        },
+        {
+          "constructive_attempts": 147,
+          "constructive_seconds": 0.00255497,
+          "constructive_upper_bound": 8,
+          "constructive_method": "cofactor-insertion"
+        },
+        {
+          "final": "SAT",
+          "steps": 8,
+          "method": "cofactor-insertion",
+          "out": [
+            12,
+            0
+          ],
+          "gates": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              14,
+              4,
+              5
+            ],
+            [
+              8,
+              4,
+              5
+            ],
+            [
+              14,
+              3,
+              7
+            ],
+            [
+              8,
+              6,
+              8
+            ],
+            [
+              8,
+              0,
+              1
+            ],
+            [
+              14,
+              2,
+              10
+            ],
+            [
+              14,
+              9,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "previous_math",
+      "seed": 37,
+      "wall_seconds": 0.12179415100013102,
+      "conflicts": 4425,
+      "records": [
+        {
+          "k": 8,
+          "status": "SAT",
+          "seconds": 0.1198422,
+          "rows": 16,
+          "variables": 913,
+          "clauses": 22808,
+          "conflicts": 4425,
+          "decisions": 7974,
+          "propagations": 336115,
+          "restarts": 6,
+          "learned": 4425,
+          "deleted": 986,
+          "blocker_hits": 4541293,
+          "watcher_visits": 5301805,
+          "watcher_clause_fetches": 760512,
+          "watcher_stale_entries": 1843,
+          "watcher_relocations": 511706,
+          "binary_visits": 873878,
+          "binary_propagations": 170791,
+          "binary_conflicts": 558,
+          "learned_literals_before_minimization": 222759,
+          "learned_literals_removed": 92421
+        },
+        {
+          "mathematical_lower_bound": 8,
+          "archived_bounds_enabled": false,
+          "first_budget": 8
+        },
+        {
+          "final": "SAT",
+          "steps": 8,
+          "out": [
+            12,
+            0
+          ],
+          "gates": [
+            [
+              8,
+              0,
+              3
+            ],
+            [
+              14,
+              0,
+              3
+            ],
+            [
+              8,
+              4,
+              6
+            ],
+            [
+              14,
+              4,
+              6
+            ],
+            [
+              8,
+              1,
+              8
+            ],
+            [
+              14,
+              7,
+              9
+            ],
+            [
+              14,
+              2,
+              10
+            ],
+            [
+              14,
+              5,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "new_constructive",
+      "seed": 37,
+      "wall_seconds": 0.005414780000137398,
+      "conflicts": 0,
+      "records": [
+        {
+          "k": 8,
+          "status": "SAT",
+          "seconds": 1.9e-07,
+          "rows": 0,
+          "variables": 0,
+          "clauses": 0,
+          "conflicts": 0,
+          "decisions": 0,
+          "propagations": 0,
+          "restarts": 0,
+          "learned": 0,
+          "deleted": 0,
+          "blocker_hits": 0,
+          "watcher_visits": 0,
+          "watcher_clause_fetches": 0,
+          "watcher_stale_entries": 0,
+          "watcher_relocations": 0,
+          "binary_visits": 0,
+          "binary_propagations": 0,
+          "binary_conflicts": 0,
+          "learned_literals_before_minimization": 0,
+          "learned_literals_removed": 0,
+          "method": "cofactor-insertion"
+        },
+        {
+          "mathematical_lower_bound": 8,
+          "archived_bounds_enabled": false,
+          "proof_checked_bounds_enabled": false,
+          "first_budget": 8
+        },
+        {
+          "constructive_attempts": 147,
+          "constructive_seconds": 0.002638336,
+          "constructive_upper_bound": 8,
+          "constructive_method": "cofactor-insertion"
+        },
+        {
+          "final": "SAT",
+          "steps": 8,
+          "method": "cofactor-insertion",
+          "out": [
+            12,
+            0
+          ],
+          "gates": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              14,
+              4,
+              5
+            ],
+            [
+              8,
+              4,
+              5
+            ],
+            [
+              14,
+              3,
+              7
+            ],
+            [
+              8,
+              6,
+              8
+            ],
+            [
+              8,
+              0,
+              1
+            ],
+            [
+              14,
+              2,
+              10
+            ],
+            [
+              14,
+              9,
+              11
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

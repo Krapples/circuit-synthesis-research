@@ -1,0 +1,2 @@
+{"name": "npn4-0116", "family": "npn4", "n": 4, "tool": "synsat-ssv", "deadline": 10.0, "start": 3, "partial": false, "budgets": [], "status": "TIMEOUT", "size": null, "verified": null, "seconds": 10.2456, "peak_mb": 16.4, "first_witness_seconds": null}
+{"name": "npn4-0116", "family": "npn4", "n": 4, "tool": "synsat-ssv-full", "deadline": 10.0, "start": 3, "partial": false, "budgets": [], "status": "TIMEOUT", "size": null, "verified": null, "seconds": 10.2046, "peak_mb": 16.5, "first_witness_seconds": null}

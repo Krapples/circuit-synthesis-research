@@ -37,7 +37,8 @@ def small_threshold_bound(table):
 def evaluate(report, case, budget, preflight, max_excess, proof, lazy, local_intersection,
              preflight_only, conflicts,
              static_coexistence, max_cells, prefix_cofactors, prefix_oracle, closed_sets,
-             profile_jsonl, cprofile_path, encode_only, solve_seconds, prefix_evidence,
+             input_symmetry_breaking, canonical_region_order, profile_jsonl, cprofile_path, encode_only,
+             solve_seconds, prefix_evidence,
              port_certificate, port_certificate_output, provider_level, provider_capacity, solver_name):
     start = perf_counter()
     profile_stream = None
@@ -64,7 +65,10 @@ def evaluate(report, case, budget, preflight, max_excess, proof, lazy, local_int
                   provider_level_mode=("shared_static_ancestry" if provider_level and local_intersection
                                        else "model_cuts" if provider_level else None),
                   provider_capacity=provider_capacity, port_certificate=port_certificate,
-                  solver=solver_name, per_call_seconds=solve_seconds, conflict_limit=conflicts)
+                  canonical_region_order=canonical_region_order,
+                  input_symmetry_breaking=input_symmetry_breaking and not canonical_region_order,
+                  solver=solver_name,
+                  per_call_seconds=solve_seconds, conflict_limit=conflicts)
     stage_start = perf_counter()
     if case.known != full_rows(case.n):
         raise ValueError("expected a complete truth table")
@@ -153,6 +157,8 @@ def evaluate(report, case, budget, preflight, max_excess, proof, lazy, local_int
                                          static_coexistence=static_coexistence,
                                          singleton_prefix_exclusions=prefixes,
                                          closed_set_cofactors=closed_sets,
+                                         input_symmetry_breaking=input_symmetry_breaking,
+                                         canonical_region_order=canonical_region_order,
                                          portcertrank=port_certificate,
                                          portcertoutput=port_certificate_output,
                                          provider_level=provider_level,
@@ -175,6 +181,8 @@ def evaluate(report, case, budget, preflight, max_excess, proof, lazy, local_int
                             coexistence_clauses=stats["coexistence_clauses"],
                             singleton_prefix_clauses=stats["singleton_prefix_clauses"],
                             closed_set_clauses=stats["closed_set_clauses"],
+                            input_symmetry_breaking=input_symmetry_breaking and not canonical_region_order,
+                            canonical_region_order_clauses=stats["canonical_region_order_clauses"],
                             port_static_clauses=stats["port_static_clauses"],
                             provider_static_clauses=stats["provider_static_clauses"],
                             provider_model_cut_clauses=stats["provider_model_cut_clauses"],
@@ -230,6 +238,10 @@ def main():
                         help="Check or load a broader collection of small singleton prefix cofactors")
     parser.add_argument("--closed-sets", action="store_true",
                         help="Apply cofactor cuts to all dependency-closed region sets")
+    parser.add_argument("--no-input-symmetry-breaking", action="store_true",
+                        help="Ablate sound input-automorphism ordering clauses")
+    parser.add_argument("--canonical-region-order", action="store_true",
+                        help="Canonicalize region orders for unique primaries; disables input-automorphism clauses")
     parser.add_argument("--profile-jsonl", help="Write a flushed timing record for each completed stage")
     parser.add_argument("--cprofile", help="Write a Python call profile for the decomposition")
     parser.add_argument("--encode-only", action="store_true",
@@ -259,6 +271,11 @@ def main():
     if (args.static_coexistence or args.prefix_cofactors or args.prefix_oracle or args.closed_sets) \
             and not local_intersection:
         parser.error("static and cofactor region restrictions require local intersections")
+    if args.canonical_region_order and (not local_intersection or not args.static_coexistence):
+        parser.error("--canonical-region-order requires local intersections and --static-coexistence")
+    if args.canonical_region_order and (args.port_certificate or args.provider_level or args.provider_capacity):
+        parser.error("--canonical-region-order is not enabled with provider or port bounds")
+    input_symmetry_breaking = not args.no_input_symmetry_breaking and not args.canonical_region_order
     if args.closed_sets and not (args.prefix_cofactors or args.prefix_oracle):
         parser.error("--closed-sets requires a cofactor screen")
     if args.prefix_evidence and not args.prefix_oracle:
@@ -276,6 +293,8 @@ def main():
     job = Job(case.name, (case, args.budget, args.preflight, args.max_excess, args.proof,
                           args.lazy, local_intersection, args.preflight_only, args.conflicts, args.static_coexistence,
                           args.max_cells, args.prefix_cofactors, args.prefix_oracle, args.closed_sets,
+                          input_symmetry_breaking,
+                          args.canonical_region_order,
                           args.profile_jsonl, args.cprofile, args.encode_only, args.solve_seconds,
                           args.prefix_evidence, args.port_certificate, args.port_certificate_output,
                           args.provider_level, args.provider_capacity, args.solver),
@@ -284,7 +303,9 @@ def main():
                    conflicts=args.conflicts,
                    static_coexistence=args.static_coexistence, max_cells=args.max_cells,
                    prefix_cofactors=args.prefix_cofactors, prefix_oracle=args.prefix_oracle,
-                   closed_sets=args.closed_sets, encode_only=args.encode_only,
+                   closed_sets=args.closed_sets, canonical_region_order=args.canonical_region_order,
+                   input_symmetry_breaking=input_symmetry_breaking,
+                   encode_only=args.encode_only,
                    solve_seconds=args.solve_seconds, prefix_evidence=args.prefix_evidence,
                    port_certificate=args.port_certificate, port_certificate_output=args.port_certificate_output,
                    provider_level=args.provider_level, provider_capacity=args.provider_capacity,

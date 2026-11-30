@@ -1,0 +1,54 @@
+{
+  "schema": "synsat-npn4-screen/1",
+  "status": "INVALID_COMPARISON_MODEL_MISMATCH",
+  "reason": "The hard_npn4 minima are free-NOT AIG minima, but this pilot queried reference.sat_exists with basis=general where every NOT is a counted gate. The G=8 disagreement for npn4-016a is not solver evidence and no timing from this pilot is comparable.",
+  "replacement": "../synsat_aig_dev_20261128/manifest.json",
+  "question": "At matched clause permutations, does SynSat's LBD, size, or scope reduction policy solve the same exact-synthesis CNFs faster than MapleChrono?",
+  "decision": "Development screen only; do not change cube_search defaults or claim general superiority.",
+  "corpus_status": "development data, not held out; these hard NPN4 targets have prior repository measurements",
+  "targets": [
+    {
+      "name": "npn4-0116",
+      "n": 4,
+      "tt_hex": "0116",
+      "minimum": 9
+    },
+    {
+      "name": "npn4-0168",
+      "n": 4,
+      "tt_hex": "0168",
+      "minimum": 9
+    },
+    {
+      "name": "npn4-016a",
+      "n": 4,
+      "tt_hex": "016a",
+      "minimum": 8
+    }
+  ],
+  "budgets": "minimum - 1 (expected UNSAT) and minimum (expected SAT)",
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "clause_order": "random.Random(seed).shuffle over the same reference CNF clause list",
+  "baseline": "PySAT MapleChrono, selected by SEARCH_WORKFLOW.md for pysat drivers",
+  "challengers": [
+    "SynSat-lbd",
+    "SynSat-size",
+    "SynSat-scope"
+  ],
+  "caps_seconds": {
+    "timed_samples": 10.0,
+    "proof_check": 30.0
+  },
+  "validation": "Every SAT circuit is checked with reference.check_witness. Optional UNSAT proof runs generate and RUP-check a fresh SynSat DRUP proof per target and reduction policy; those times are excluded from timing samples.",
+  "inputs_sha256": {
+    "hard_npn4.jsonl": "f9b4309493c0964fc1f837d07561cf33cee1c9df5d81012482a8a7bcfa446367",
+    "screen_npn4_clean.jsonl": "d3e18e14c3ba4914beef8a982f88641948bf74d1da69384a53f4c1a784e51924",
+    "reference.py": "64b5590a490ef41c0239c9cb49d4b17d66ff70189335fa68d465eee96358769a",
+    "synsat.cpp": "fa96dd7ad89496b2bebad7cd26d5bb532250568662e5971ce56fe0b558b9c335",
+    "synsat.dll": "8c6583c7039f13e6fbc7eee8e375aaa716ae2ff71cf05eab390dbc374762ddf8"
+  }
+}

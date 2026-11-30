@@ -71,3 +71,16 @@ Detailed per-stage JSONL, cProfile dumps, wrapper heartbeats, and full stdout lo
 Python compilation passed. The cofactor crossing check matched 12,096 encodings; rank checks passed 10 tests and checked 360 cones; lazy-certificate checks passed 4 tests and checked 1,800 compatibility queries. Provider checks passed 5 tests with 240 independent provider-table comparisons; capacity checks passed 7 tests, including 400 global-oracle comparisons. CLI checks rejected aggregate mode without `--lazy` and rejected local-only cofactor flags in aggregate mode. The target solver result remains `UNKNOWN`; no Lean or axiom audit was run.
 
 Next, stop spending comparator-05 runs on aggregate mode unless a stronger reason predicts a quick model. Focus on a topology or branching restriction compatible with local intersections, and use the existing small tests before exposing it in the solver. Keep provider ancestry and port constraints disabled by default until repeated matched runs demonstrate a benefit.
+
+## Follow-up: region-order symmetry
+
+The next topology-restriction experiment is recorded in
+[REGION_ORDER_SYMMETRY.md](REGION_ORDER_SYMMETRY.md). It adds an opt-in
+canonical order for uniquely colored regions, while preserving the checked
+prefix cuts and disabling input-automorphism clauses in that mode. On the
+matched three-second comparator runs it added 168 clauses and did not
+improve solve time: both configurations remained `UNKNOWN`. A feasible
+hypergraph control returned a checked 8-gate witness, but the canonical
+configuration took about twice as long as the matched no-input-symmetry
+baseline. Keep this rule experimental and disabled by default; the next
+useful symmetry direction is a joint analysis of input and region actions.

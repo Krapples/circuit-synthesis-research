@@ -1,0 +1,184 @@
+{
+  "schema": "l1343-case-b-alternative-solvers/1",
+  "decision": "Screen CaDiCaL and Glucose on the exact case-B cube not directly tried in prior records.",
+  "scope": {
+    "problem": "L-meta-1343 shard 2, size-19 case B",
+    "piece": "b:1-1-4",
+    "input_count": 11,
+    "edges": [
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "exact_gate_budget": 18,
+    "basis": "monotone fan-in-two AND/OR",
+    "pinned_prefix": [
+      [
+        1,
+        6,
+        9
+      ],
+      [
+        1,
+        7,
+        10
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        6,
+        7
+      ]
+    ],
+    "extra_fixgates_with_offsets": [
+      [
+        3,
+        1,
+        6,
+        7
+      ]
+    ],
+    "active_fast_rules": [
+      "bypass",
+      "colorbounds",
+      "colorbudget",
+      "elim",
+      "elimclosure",
+      "fanoutelim",
+      "identifybounds",
+      "nonot",
+      "notbypass",
+      "pairro",
+      "recclosure",
+      "recdepth",
+      "recursivebounds",
+      "sens",
+      "sharecolor",
+      "signeddom",
+      "units",
+      "usens"
+    ]
+  },
+  "settings": {
+    "conflicts_per_solve_call": 100000,
+    "worker_wall_cap_seconds": 15.0,
+    "external_grace_seconds": 0.5,
+    "parallel_solver_jobs": 1,
+    "process_isolation": true
+  },
+  "sources": {
+    "experiments/l1343_case_b_solver_probe.py": "8cca139ec7ca51ed7c75ae2bb715003790621c847467bca9b6f6cde39557ed81",
+    "experiments/l1343_case_b_other_solvers.py": "db89a12d84cce0107a95ec5d870bf0394b7e10bd3c1bb36d4667c6910d0ee65d",
+    "l1343_full.py": "03a656e3857f6586b8c8ba1377ee5be1f78f8cd122e72a5b89fb99fe05dd3faa",
+    "cube_search.py": "5225a4ccb37426b7b27ea482141ee59fa89a54b7ae525d5c86f5cb4b2fbc10b9",
+    "rulesets.py": "9133fddaeadfe1cc26b312d4b347873934fa384c4ae393b9dc5959b1ae93c79b"
+  },
+  "results": [
+    {
+      "solver": "maplechrono",
+      "conflicts_per_solve_call": 100000,
+      "wall_cap_seconds": 15.0,
+      "status": "TIMEOUT",
+      "raw_solver_status": "STOPPED",
+      "wall_seconds": 15.0206,
+      "run_cube_seconds": 15.0063,
+      "solve_calls": 1,
+      "direct_interrupt": {
+        "called": true,
+        "error": null
+      },
+      "stats": "solve=14.2s iters=1 vars=20999 clauses=93315 rows=53 conflicts=89143 decisions=2046706 propagations=41132885",
+      "full_function_witness_check": null,
+      "circuit": null,
+      "telemetry": "sat-search\\results\\l1343_case_b_deeper_prefix\\sat_maplechrono_telemetry.jsonl",
+      "external_wall_seconds": 15.3504,
+      "external_termination": "worker_returned"
+    },
+    {
+      "solver": "glucose42",
+      "conflicts_per_solve_call": 100000,
+      "wall_cap_seconds": 15.0,
+      "status": "STOPPED",
+      "raw_solver_status": "STOPPED",
+      "wall_seconds": 9.0754,
+      "run_cube_seconds": 9.0593,
+      "solve_calls": 1,
+      "direct_interrupt": {
+        "called": false,
+        "error": null
+      },
+      "stats": "solve=8.2s iters=1 vars=20999 clauses=93889 rows=53 conflicts=100000 decisions=209905 propagations=53915976",
+      "full_function_witness_check": null,
+      "circuit": null,
+      "telemetry": "sat-search\\results\\l1343_case_b_deeper_prefix\\sat_glucose42_telemetry.jsonl",
+      "external_wall_seconds": 9.4034,
+      "external_termination": "worker_returned"
+    }
+  ],
+  "interpretation": "A wall timeout or worker kill is unknown. A witness is checked over all 2^11 inputs; UNSAT covers only this cube."
+}

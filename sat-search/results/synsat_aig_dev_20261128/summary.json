@@ -1,0 +1,195 @@
+{
+  "schema": "synsat-aig-npn4-summary/1",
+  "grade": "computationally tested development screen; no held-out claim",
+  "targets": [
+    "npn4-0116",
+    "npn4-0168",
+    "npn4-016a"
+  ],
+  "seed_count": 3,
+  "timeout_policy": "MapleChrono baseline: 10 s; SynSat: max(10 s, 1.5 x the matched baseline wall time), selecting the most generous rerun for each case",
+  "raw_runs": 126,
+  "selected_runs": 72,
+  "aggregate": {
+    "maplechrono": {
+      "below_minimum": {
+        "runs": 9,
+        "sat": 0,
+        "unsat": 3,
+        "unknown": 6,
+        "median_wall_seconds_resolved": 9.410875500179827,
+        "median_solve_seconds_resolved": 9.348996700020507
+      },
+      "at_minimum": {
+        "runs": 9,
+        "sat": 6,
+        "unsat": 0,
+        "unknown": 3,
+        "median_wall_seconds_resolved": 4.077782199950889,
+        "median_solve_seconds_resolved": 3.9723702501505613
+      }
+    },
+    "synsat-lbd": {
+      "below_minimum": {
+        "runs": 9,
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 9,
+        "median_wall_seconds_resolved": null,
+        "median_solve_seconds_resolved": null
+      },
+      "at_minimum": {
+        "runs": 9,
+        "sat": 6,
+        "unsat": 0,
+        "unknown": 3,
+        "median_wall_seconds_resolved": 2.016181400162168,
+        "median_solve_seconds_resolved": 1.8060293000889942
+      }
+    },
+    "synsat-size": {
+      "below_minimum": {
+        "runs": 9,
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 9,
+        "median_wall_seconds_resolved": null,
+        "median_solve_seconds_resolved": null
+      },
+      "at_minimum": {
+        "runs": 9,
+        "sat": 7,
+        "unsat": 0,
+        "unknown": 2,
+        "median_wall_seconds_resolved": 1.875741100171581,
+        "median_solve_seconds_resolved": 1.6390119998250157
+      }
+    },
+    "synsat-scope": {
+      "below_minimum": {
+        "runs": 9,
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 9,
+        "median_wall_seconds_resolved": null,
+        "median_solve_seconds_resolved": null
+      },
+      "at_minimum": {
+        "runs": 9,
+        "sat": 4,
+        "unsat": 0,
+        "unknown": 5,
+        "median_wall_seconds_resolved": 1.9823544499231502,
+        "median_solve_seconds_resolved": 1.7772546499036252
+      }
+    }
+  },
+  "paired_sat_vs_maplechrono": {
+    "synsat-lbd": {
+      "paired_sat_runs": 5,
+      "median_speed_ratio_challenger_over_baseline": 0.45499786930913355,
+      "pairs": [
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 11,
+          "baseline_seconds": 3.5085181000176817,
+          "challenger_seconds": 0.38006140012294054,
+          "speed_ratio_challenger_over_baseline": 0.10832533545174676
+        },
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 23,
+          "baseline_seconds": 3.9694578999187797,
+          "challenger_seconds": 0.4869190000463277,
+          "speed_ratio_challenger_over_baseline": 0.1226663721654009
+        },
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 37,
+          "baseline_seconds": 3.637712199939415,
+          "challenger_seconds": 1.6551513001322746,
+          "speed_ratio_challenger_over_baseline": 0.45499786930913355
+        },
+        {
+          "target": "npn4-0168",
+          "budget": 9,
+          "seed": 23,
+          "baseline_seconds": 4.186106499982998,
+          "challenger_seconds": 3.6279279000591487,
+          "speed_ratio_challenger_over_baseline": 0.8666592453091874
+        },
+        {
+          "target": "npn4-016a",
+          "budget": 8,
+          "seed": 11,
+          "baseline_seconds": 4.305999000091106,
+          "challenger_seconds": 2.377211500192061,
+          "speed_ratio_challenger_over_baseline": 0.5520696823528674
+        }
+      ]
+    },
+    "synsat-size": {
+      "paired_sat_runs": 4,
+      "median_speed_ratio_challenger_over_baseline": 0.16430219997936135,
+      "pairs": [
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 11,
+          "baseline_seconds": 3.5085181000176817,
+          "challenger_seconds": 0.3637679999228567,
+          "speed_ratio_challenger_over_baseline": 0.10368138044407507
+        },
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 23,
+          "baseline_seconds": 3.9694578999187797,
+          "challenger_seconds": 0.6904883000534028,
+          "speed_ratio_challenger_over_baseline": 0.17395027670340857
+        },
+        {
+          "target": "npn4-0168",
+          "budget": 9,
+          "seed": 23,
+          "baseline_seconds": 4.186106499982998,
+          "challenger_seconds": 1.875741100171581,
+          "speed_ratio_challenger_over_baseline": 0.4480872859252863
+        },
+        {
+          "target": "npn4-016a",
+          "budget": 8,
+          "seed": 11,
+          "baseline_seconds": 4.305999000091106,
+          "challenger_seconds": 0.6659405000973493,
+          "speed_ratio_challenger_over_baseline": 0.15465412325531414
+        }
+      ]
+    },
+    "synsat-scope": {
+      "paired_sat_runs": 2,
+      "median_speed_ratio_challenger_over_baseline": 0.30642453534032327,
+      "pairs": [
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 11,
+          "baseline_seconds": 3.5085181000176817,
+          "challenger_seconds": 0.39084200002253056,
+          "speed_ratio_challenger_over_baseline": 0.1113980287063535
+        },
+        {
+          "target": "npn4-0116",
+          "budget": 9,
+          "seed": 23,
+          "baseline_seconds": 3.9694578999187797,
+          "challenger_seconds": 1.9904887999873608,
+          "speed_ratio_challenger_over_baseline": 0.501451041974293
+        }
+      ]
+    }
+  }
+}
