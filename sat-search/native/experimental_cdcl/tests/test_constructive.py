@@ -33,6 +33,8 @@ assert r[-1]['final']=='UNSAT_WITHIN_RANGE' and not any('k' in x for x in r)
 r=invoke(4,0x6996,['--construct-only'])[-1];assert r['final']=='WITNESS' and r['steps']>=r['lower_bound']
 r=invoke(5,0xfffefef8,['--construct-only','--recursive-constructive'],k=8)[-1]
 assert r['final']=='WITNESS' and r['steps']==8 and r['method']=='recursive-cofactor-implication'
+r=invoke(5,0xca00ff35,['--construct-only','--recursive-constructive'],k=8)[-1]
+assert r['final']=='WITNESS' and r['steps']==6 and r['method']=='recursive-ternary-decomposition'
 r=invoke(5,0xfffefef8,['--construct-only','--recursive-constructive','--constructive-attempts','1'],k=8,ok=False)
 assert r.returncode==1 and json.loads(r.stdout)=={'final':'NO_WITNESS','attempts':1}
 r=invoke(4,0x6996,['--construct-only','--recursive-constructive','--constructive-attempts','1'],k=9)[-1]

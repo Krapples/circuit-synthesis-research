@@ -147,13 +147,71 @@ class Search {
     if (out.size() > beam) out.pop_back();
   }
 
+  void decompose_block(Alternatives& out, int n, U f, U c, int k,
+                       unsigned block, int width, int goal) {
+    std::vector<Sig> selected, outside;
+    for (int axis = 0; axis < n; ++axis)
+      (block & (1u << axis) ? selected : outside).push_back({axis, false});
+    struct Slice { U zero = 0; U one = 0; };
+    std::array<Slice, 16> slices{};
+    const int slice_count = 1 << (n - width);
+    for (int row = 0; row < (1 << n); ++row) {
+      if (!((c >> row) & 1)) continue;
+      int inner = 0, outer = 0;
+      for (std::size_t i = 0; i < selected.size(); ++i)
+        inner |= ((row >> selected[i].node) & 1) << i;
+      for (std::size_t i = 0; i < outside.size(); ++i)
+        outer |= ((row >> outside[i].node) & 1) << i;
+      U& rows = (f >> row) & 1 ? slices[outer].one : slices[outer].zero;
+      rows |= U(1) << inner;
+    }
+    if (std::none_of(slices.begin(), slices.begin() + slice_count,
+                     [](const Slice& slice) { return slice.zero && slice.one; })) return;
+
+    for (U signal = 2; signal <= mask(width) && tick(); signal += 2) {
+      U residual_truth = 0, residual_care = 0;
+      bool consistent = true;
+      for (int i = 0; i < slice_count; ++i) {
+        const auto [zero, one] = slices[i];
+        // Within a fixed outside assignment, each output fiber of the
+        // block function must be uniform over cared rows.
+        if (((zero & signal) && (one & signal)) ||
+            ((zero & ~signal) && (one & ~signal))) {
+          consistent = false;
+          break;
+        }
+        if ((zero | one) & ~signal) residual_care |= U(1) << (2 * i);
+        if ((zero | one) & signal) residual_care |= U(1) << (2 * i + 1);
+        if (one & ~signal) residual_truth |= U(1) << (2 * i);
+        if (one & signal) residual_truth |= U(1) << (2 * i + 1);
+      }
+      if (!consistent) continue;
+      const W implementation = lookup_complete(width, signal);
+      const int cost = static_cast<int>(implementation.gates.size());
+      if (!implementation.found || cost == 0 || cost > k) continue;
+      const auto& residual = recursive(n - width + 1, residual_truth, residual_care, k - cost);
+      for (const auto& realization : residual) {
+        if (!tick()) return;
+        Builder builder(n);
+        const Sig block_signal = embed(builder, implementation, selected);
+        std::vector<Sig> inputs{block_signal};
+        inputs.insert(inputs.end(), outside.begin(), outside.end());
+        const Sig output = embed(builder, realization.witness, std::move(inputs));
+        const char* method = width == 2 ? "recursive-pair-decomposition" :
+                                          "recursive-ternary-decomposition";
+        retain(out, builder.finish(output, method), k, n, f, c);
+        if (!out.empty() && done(out.front().witness, goal)) return;
+      }
+    }
+  }
+
   const Alternatives& recursive(int n, U f, U c, int k, int goal = -1) {
     const auto key = std::make_tuple(n, f & c, c, k);
     auto [entry, fresh] = recursive_cache_.try_emplace(key);
     auto& out = entry->second;
     if (!fresh || k < 0 || !tick()) return out;
     retain(out, n <= 3 ? lookup(n, f & c, c, k) : zero_witness(n, f, c), k, n, f, c);
-    if (n < 2 || (!out.empty() && out.front().witness.gates.empty())) return out;
+    if (n < 2 || k == 0 || (!out.empty() && out.front().witness.gates.empty())) return out;
     const auto reached_goal = [&] { return !out.empty() && done(out.front().witness, goal); };
     for (int axis = 0; axis < n && !reached_goal() && tick(); ++axis) {
       U f0, f1, c0, c1;
@@ -200,6 +258,15 @@ class Search {
         }
       }
     }
+    for (int width : {2, 3}) {
+      if (width >= n || reached_goal()) break;
+      for (unsigned block = 1; block < (1u << n) && !reached_goal() && used_ < limit_; ++block) {
+        unsigned bits = block;
+        int count = 0;
+        for (; bits; bits &= bits - 1) ++count;
+        if (count == width && tick()) decompose_block(out, n, f, c, k, block, width, goal);
+      }
+    }
     return out;
   }
   // Insert one gate controlled by x on any nonempty subset of uses of a
@@ -233,12 +300,19 @@ class Search {
 public:
   Search(const AigOptions& o):options_(o),cache_(load_cache(o.witness_cache)),limit_(o.constructive_attempts){}
   W run_recursive(int n, U f, U c, int k, int stop) {
+    const auto total_limit = limit_;
+    // Preserve a share for the established Davio, insertion and suffix
+    // methods when the recursive phase cannot reach the target bound.
+    limit_ -= limit_ / 4;
     const auto& alternatives = recursive(n, f, c, k, stop);
+    limit_ = total_limit;
     W best = alternatives.empty() ? W{} : alternatives.front().witness;
     // Preserve the known witness upper bound, including when the attempt
     // budget interrupts a recursive subproblem.
     if (!done(best, stop))
       consider(best, lookup(n, f & c, c, k), k, n, f, c);
+    if (!done(best, stop) && used_ < limit_)
+      consider(best, run(n, f, c, k, stop), k, n, f, c);
     return best;
   }
   W run(int n,U f,U c,int k,int stop,int recursion=0){
