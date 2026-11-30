@@ -13,6 +13,10 @@ Circuit formats (gate j writes wire n + j; output defaults to the last gate):
   --gates '[["or",[1,2]],["not",[7]]]'           template_synth tuples
   --record file.jsonl                             first SAT record with "gates" (and "output")
   --multi-output --record file.jsonl              native multi-output SAT witness
+  --multi-output --record file.jsonl --eliminate SOLVER
+                                                   search for a smaller equivalent local circuit
+  --multi-output --record file.jsonl --rewrite-with replacement.jsonl
+                                                   check a proposed smaller equivalent circuit
 
 Usage:
   python desk_lean_emit.py --gaps gaps.json --id L-meta-21782 --gates "OR(0,4), ..." [--output 17] \
@@ -20,6 +24,7 @@ Usage:
 Without --out the file is printed. Exit status 1 and no file if the circuit is wrong.
 """
 import argparse, json, re, sys
+import subprocess
 from pathlib import Path
 
 OPS = {0: 'and', 1: 'or', 2: 'not', 'and': 'and', 'or': 'or', 'not': 'not'}
@@ -96,10 +101,8 @@ end MultiOutputWitness
 """
 
 
-def multi_lean_file(name, record):
-    """Check native witness structure and simulate independently before emitting Lean."""
-    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', name):
-        raise ValueError('invalid multi-output theorem name')
+def native_tables(record):
+    """Validate a native witness and return its complete output truth tables."""
     n, basis = record['n'], record['basis']
     gates, outputs, targets = record['gates'], record['outputs'], record['targets']
     if type(n) is not int or not 0 <= n <= 6 or basis not in ('free-complement', 'counted-not'):
@@ -124,6 +127,7 @@ def multi_lean_file(name, record):
     if not all(wire_ok(wire, n + 1 + len(gates)) for wire in outputs):
         raise ValueError('invalid output wire')
 
+    tables = [0] * len(outputs)
     for row in range(rows):
         values = [False] + [bool((row >> axis) & 1) for axis in range(n)]
 
@@ -133,13 +137,29 @@ def multi_lean_file(name, record):
         for left, right in gates:
             values.append(read(left) and read(right) if right else not read(left))
         for i, (wire, (truth, care)) in enumerate(zip(outputs, target_bits)):
-            if (care >> row) & 1 and read(wire) != bool((truth >> row) & 1):
+            actual = read(wire)
+            tables[i] |= int(actual) << row
+            if (care >> row) & 1 and actual != bool((truth >> row) & 1):
                 raise ValueError(f'incorrect output {i} on row {row}')
+    return tables, target_bits
 
+
+def multi_namespace(name):
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', name):
+        raise ValueError('invalid multi-output theorem name')
+    return 'multi_' + name.replace('-', '_')
+
+
+def multi_lean_file(name, record):
+    """Check native witness structure and simulate independently before emitting Lean."""
+    _, target_bits = native_tables(record)
+    n = record['n']
+    counted = record['basis'] == 'counted-not'
+    gates, outputs = record['gates'], record['outputs']
     gate_text = ', '.join(f'({left}, {right})' for left, right in gates)
     output_text = ', '.join(map(str, outputs))
     target_text = ', '.join(f'({truth}, {care})' for truth, care in target_bits)
-    prefix = 'multi_' + name.replace('-', '_')
+    prefix = multi_namespace(name)
     return MULTI_LEAN + f"""
 namespace {prefix}
 
@@ -151,8 +171,79 @@ theorem witness :
     gates.length = {len(gates)} ∧
     MultiOutputWitness.gatesOK {n + 1} {str(counted).lower()} gates = true ∧
     (outputs.all (MultiOutputWitness.wireOK {n + 1 + len(gates)} {str(counted).lower()})) = true ∧
-    ∀ row : Fin {rows},
+    ∀ row : Fin {1 << n},
       MultiOutputWitness.agreesOnRow row.val (MultiOutputWitness.eval {n} row.val gates outputs) targets = true := by
+  decide +kernel
+
+end {prefix}
+"""
+
+
+def read_multi_record(path):
+    with open(path, encoding='utf-8-sig') as stream:
+        for line in stream:
+            if line.strip():
+                record = json.loads(line)
+                if record.get('final') == 'SAT' and 'outputs' in record:
+                    return record
+    raise ValueError('no native multi-output SAT witness in record')
+
+
+def find_replacement(solver, original, tables, timeout):
+    n = original['n']
+    if not original['gates']:
+        raise ValueError('a circuit with zero gates cannot shrink')
+    command = [str(solver.resolve()), '--multi-output', '--n', str(n), '--basis',
+               original['basis'], '--max', str(len(original['gates']) - 1)]
+    for truth in tables:
+        command.extend(('--target', f'{truth:x}'))
+    result = subprocess.run(command, text=True, capture_output=True, timeout=timeout)
+    if result.returncode:
+        raise ValueError(f'native solver exited {result.returncode}: {result.stderr.strip()}')
+    record = json.loads(result.stdout)
+    if record.get('final') != 'SAT':
+        raise ValueError(f'rewrite search ended with {record.get("final")} at the smaller budget')
+    return record
+
+
+def rewrite_lean_file(name, original, replacement):
+    n = original['n']
+    basis = original['basis']
+    if n != replacement['n'] or basis != replacement['basis']:
+        raise ValueError('replacement must use the original input count and basis')
+    ours, _ = native_tables(original)
+    theirs, _ = native_tables(replacement)
+    if len(ours) != len(theirs):
+        raise ValueError('replacement changed the output interface')
+    for i, (before, after) in enumerate(zip(ours, theirs)):
+        difference = before ^ after
+        if difference:
+            row = (difference & -difference).bit_length() - 1
+            raise ValueError(f'counterexample at output {i}, row {row}, '
+                             f'original {(before >> row) & 1}, replacement {(after >> row) & 1}')
+    if len(replacement['gates']) >= len(original['gates']):
+        raise ValueError('replacement does not reduce the gate count')
+
+    prefix = multi_namespace(name)
+    result = MULTI_LEAN + f'\nnamespace {prefix}\n'
+    for tag, model in (('original', original), ('replacement', replacement)):
+        gates = ', '.join(f'({left}, {right})' for left, right in model['gates'])
+        outputs = ', '.join(map(str, model['outputs']))
+        result += f'\ndef {tag}Gates : List (Int × Int) := [{gates}]\n'
+        result += f'def {tag}Outputs : List Int := [{outputs}]\n'
+    counted = str(basis == 'counted-not').lower()
+    return result + f"""
+open MultiOutputWitness
+
+theorem rewrite :
+    replacementGates.length < originalGates.length ∧
+    gatesOK {n + 1} {counted} originalGates = true ∧
+    gatesOK {n + 1} {counted} replacementGates = true ∧
+    (originalOutputs.all (wireOK {n + 1 + len(original['gates'])} {counted})) = true ∧
+    (replacementOutputs.all (wireOK {n + 1 + len(replacement['gates'])} {counted})) = true ∧
+    ∀ row : Fin {1 << n},
+      eval {n} row.val originalGates originalOutputs =
+        eval {n} row.val replacementGates replacementOutputs := by
   decide +kernel
 
 end {prefix}
@@ -163,14 +254,16 @@ def emit_multi(args, parser):
     if not args.record or args.output is not None or args.statement or args.gaps:
         parser.error('--multi-output requires --record and takes targets from that record')
     try:
-        with open(args.record, encoding='utf-8-sig') as stream:
-            record = next((row for line in stream if line.strip()
-                           if (row := json.loads(line)).get('final') == 'SAT'
-                           and 'outputs' in row), None)
-        if record is None:
-            raise ValueError('no native multi-output SAT witness in record')
-        text = multi_lean_file(args.id, record)
-    except (KeyError, ValueError, TypeError) as error:
+        record = read_multi_record(args.record)
+        if args.eliminate:
+            tables, _ = native_tables(record)
+            replacement = find_replacement(args.eliminate, record, tables, args.timeout)
+            text = rewrite_lean_file(args.id, record, replacement)
+        elif args.rewrite_with:
+            text = rewrite_lean_file(args.id, record, read_multi_record(args.rewrite_with))
+        else:
+            text = multi_lean_file(args.id, record)
+    except (KeyError, ValueError, TypeError, OSError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f'REFUSED {args.id}: {error}\n')
     if args.out:
         Path(args.out).write_text(text, encoding='utf-8', newline='\n')
@@ -188,8 +281,18 @@ def main():
     g.add_argument('--record')
     ap.add_argument('--output', type=int)
     ap.add_argument('--multi-output', action='store_true')
+    rewrite = ap.add_mutually_exclusive_group()
+    rewrite.add_argument('--eliminate', type=Path, metavar='SOLVER',
+                         help='find a smaller network with the native multi-output solver')
+    rewrite.add_argument('--rewrite-with', metavar='RECORD',
+                         help='check a proposed replacement or print a counterexample')
+    ap.add_argument('--timeout', type=float, default=30, help='limit rewrite search in seconds')
     ap.add_argument('--out')
     a = ap.parse_args()
+    if (a.eliminate or a.rewrite_with) and not a.multi_output:
+        ap.error('rewrite options require --multi-output')
+    if a.timeout <= 0:
+        ap.error('--timeout must be positive')
     if a.multi_output:
         emit_multi(a, ap)
         return
