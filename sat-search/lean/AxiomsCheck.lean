@@ -6,6 +6,7 @@ open CircuitLemmas
 #print axioms peel_contraction
 #print axioms module_sizeLE
 #print axioms peel_sizeLE
+#print axioms essential_card_le_sizeLE
 #print axioms restrict_const
 #print axioms minSize_perm
 #print axioms Circuit.excess_identity

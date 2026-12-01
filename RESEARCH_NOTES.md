@@ -42,6 +42,32 @@ Full statements: [desk step results](sat-search/NOTES_DESK_STEPS.md).
 [audit and endpoint follow-up](sat-search/NOTES_SYNTHESIS_FOLLOWUP.md),
 [legacy graph results](README.md#results-so-far).
 
+## Verified reusable bound
+
+The local Lean model now proves that a function computed by a circuit of at most `k` AND/OR/NOT
+gates has at most `k + 1` essential inputs, in both counted-NOT and monotone bases. The proof uses
+backward support propagation over the output frontier. This is a local formal bridge for the known
+support-minus-one lower bound; it adds no new runtime pruning claim. See
+[the essential-input support note](sat-search/NOTES_ESSENTIAL_SUPPORT_BOUND.md).
+
+## Prioritized improvement backlog
+
+1. **General mathematics:** strengthen the support theorem to charge only gates that can add new
+   support, then assess weighted fan-in and multi-output versions. Expected benefit: sharper,
+   reusable lower-bound preflights across bases and PEqualNP statement families.
+2. **SynSat search and synthesis:** extend exact recognition and constructive synthesis beyond the
+   current seven rectangle/two-literal fixtures and minima zero and one. The dispatcher record
+   reports 32 tiny direct-enumeration agreements; multi-output and larger minima remain open.
+3. **Lean and certificates:** connect certified SAT lower-bound artifacts to reusable Lean
+   checkers, keeping solver verdicts distinct from checked witnesses and proofs.
+4. **PEqualNP family automation:** add sound handlers for problem families not covered by the
+   current small synthetic dispatcher, using the structural bounds and constructive transforms
+   above as independent preflights.
+5. **Workflow:** acquisition is currently paused by the official desk while submitted proofs are
+   merged, with a 1,800-second retry interval. On this Windows host, the `bash` command resolves to
+   unavailable WSL; the installed Git for Windows Bash successfully runs the official script. Keep
+   the fork synchronized and use that supported shell when the queue reopens.
+
 ## Topic notes
 
 Each note ends with a "Quick-reference summary" table of its headline results.
@@ -60,6 +86,7 @@ Each note ends with a "Quick-reference summary" table of its headline results.
 | [NOTES_COFACTOR_WITNESS](sat-search/NOTES_COFACTOR_WITNESS.md), [NOTES_ORIENTATION_QUOTIENT](sat-search/NOTES_ORIENTATION_QUOTIENT.md), [NOTES_SAT_ENCODING_BOUNDS](sat-search/NOTES_SAT_ENCODING_BOUNDS.md) | Cofactor upper bounds, target-directed orientations, SAT-encoding bound review. |
 | [NOTES_L1343](sat-search/NOTES_L1343.md) | Fixed-prefix and cube-search work with exact shard scope. |
 | [NOTES_PEQUALNP_PROOFS](sat-search/NOTES_PEQUALNP_PROOFS.md) | Comparison with the pequalnp-proofs counted-NOT model. |
+| [NOTES_ESSENTIAL_SUPPORT_BOUND](sat-search/NOTES_ESSENTIAL_SUPPORT_BOUND.md) | Local Lean proof of the essential-input support bound, scope, baseline and next generalizations. |
 | [Verification audit](sat-search/verify/AUDIT.md) | Reference solver, differential harnesses, evidence manifests, historical gaps. |
 | [Techniques and reproduction](sat-search/RESEARCH_TECHNIQUES.md) | Search techniques, how to read the benchmarks, reproduction commands. |
 | [Research direction](sat-search/workflow/DIRECTION.md) | Priorities, effort split, closed directions. |

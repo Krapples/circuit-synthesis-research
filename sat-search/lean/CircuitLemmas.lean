@@ -1,5 +1,6 @@
 import CircuitLemmas.Basic
 import CircuitLemmas.Module
+import CircuitLemmas.EssentialBound
 import CircuitLemmas.GateElim
 import CircuitLemmas.FirstGate
 import CircuitLemmas.XnorConj
