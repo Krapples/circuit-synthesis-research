@@ -131,8 +131,8 @@
       ],
       "status": "partial",
       "owner": "Luna High",
-      "artifact": "papers/lean-formalization.md",
-      "source_coverage": "Wesonga paper/source audit, Empirical project source scan, LRAT-Catcher README/source scan, and Kaufmann–Saccomani paper reviewed; independent builds and incomplete metadata/theorem maps remain open."
+      "artifact": "papers/lean-formalization.md; reviews/lean-reusable-circuit-infrastructure-luna-third-pass.md",
+      "source_coverage": "Wesonga paper/source audit, Empirical project source scan, LRAT-Catcher README/source scan, and Kaufmann–Saccomani paper reviewed; independent builds and incomplete metadata/theorem maps remain open. Luna pinned-source review adds a one-way conditionalGateComplexity-to-Boolean-Synthesis bridge, with no local build/axiom audit or PEqualNP cost transfer."
     },
     {
       "id": "pequalnp-prior-art",
@@ -205,8 +205,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High / foundations review",
-      "artifact": "papers/foundations.md",
-      "source_coverage": "Selected full-text sources through CCC 2025; Carmosino–Dang–Jackman preprint full-text reviewed. Read-k transfer, original Schnorr/Baker–Gill–Solovay and general DAG shrinkage remain open."
+      "artifact": "papers/foundations.md; reviews/pich-localizability-fulltext-luna-followup.md",
+      "source_coverage": "Selected full-text sources through CCC 2025; Carmosino–Dang–Jackman preprint full-text reviewed. Read-k transfer, original Schnorr/Baker–Gill–Solovay and general DAG shrinkage remain open. Luna full-text follow-up covers Pich Definitions 1–6 and Theorems 2–5; publication remains preprint, and locality conclusions are method/model-specific."
     },
     {
       "id": "certificates-batch2-signed-rank-readk",
@@ -966,8 +966,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "reviews/barriers-second-pass.md",
-      "source_coverage": "Ren–Santhanam and Mazor–Pass source-reviewed; relativized and cryptographic reduction scopes retained."
+      "artifact": "reviews/barriers-second-pass.md; reviews/pich-localizability-fulltext-luna-followup.md",
+      "source_coverage": "Ren–Santhanam and Mazor–Pass source-reviewed; relativized and cryptographic reduction scopes retained. Luna full-text follow-up covers Pich Definitions 1–6 and Theorems 2–5; publication remains preprint, and locality conclusions are method/model-specific."
     },
     {
       "id": "multioutput-boundedfanout-second-pass",
@@ -1166,8 +1166,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High / Lean formalization literature review",
-      "artifact": "reviews/lean-circuit-literature-luna-followup.md",
-      "source_coverage": "Source/API review covers Cslib Shannon and Boolean synthesis, current Complexitylib project status, and formalcs ACC[p] reading guide/endpoint; OpenAI depth-three item is note/abstract-level only. Source commits, builds, theorem axiom closures and several exact declaration bodies remain uninspected; no local model transfer or build claimed."
+      "artifact": "reviews/lean-circuit-literature-luna-followup.md; reviews/lean-reusable-circuit-infrastructure-luna-third-pass.md",
+      "source_coverage": "Source/API review covers Cslib Shannon and Boolean synthesis, current Complexitylib project status, and formalcs ACC[p] reading guide/endpoint; OpenAI depth-three item is note/abstract-level only. Source commits, builds, theorem axiom closures and several exact declaration bodies remain uninspected; no local model transfer or build claimed. Luna pinned-source review adds a one-way conditionalGateComplexity-to-Boolean-Synthesis bridge, with no local build/axiom audit or PEqualNP cost transfer."
     },
     {
       "id": "distinction-deficit-parameter-equivalence-luna-followup",

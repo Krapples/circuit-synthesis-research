@@ -2,8 +2,8 @@
 
 **Review date:** 2026-12-01. **Status:** targeted full-text review of Alon–Boppana (1987),
 Cavalar–Kumar–Rossman (2020 conference / 2022 journal), Błasiok–Meierhöfer (CCC 2025), and
-Cavalar et al. (ECCC Rev. 1, 2025; STOC 2026). Abstract/metadata only for de Rezende–Vinyals
-(CCC 2025) and Pich (arXiv 2022). Source IDs and review scope are recorded in the adjacent
+Cavalar et al. (ECCC Rev. 1, 2025; STOC 2026). At the time of this pass, de Rezende–Vinyals
+(CCC 2025) and Pich (arXiv 2022) were abstract/metadata-only; later full-text reviews are linked below. Source IDs and review scope are recorded in the adjacent
 `.sources.jsonl`. This pass supplements, rather than replaces, the selected-source account in
 [`../papers/foundations.md`](../papers/foundations.md) and the read-k model audit.
 
@@ -143,5 +143,7 @@ followed Razborov → Alon–Boppana → Cavalar–Kumar–Rossman and current r
 Full mathematical text was inspected for Alon–Boppana, Cavalar–Kumar–Rossman, Błasiok–Meierhöfer,
 and Cavalar et al. The original 1985 Russian publication and Razborov 1989 STOC exposition were
 not directly reviewed here; their roles are attributed from primary later papers and bibliographic
-records. Pich and de Rezende–Vinyals are abstract/metadata comparisons only. No independent proof
-reconstruction was performed.
+records. A subsequent Luna review now covers Pich’s complete 30-page arXiv v1, Definitions 1–6 and
+Theorems 2–5; see [`Pich localizability full-text review`](pich-localizability-fulltext-luna-followup.md).
+The separate de Rezende–Vinyals rectangle-DAG review also supersedes its former abstract-only label.
+No independent proof reconstruction was performed.
