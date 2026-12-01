@@ -1103,10 +1103,10 @@
         14,
         15
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "partial synthesis review",
       "artifact": "reviews/partial-synthesis-literature-batch.md",
-      "source_coverage": "Source sweep active: care-set/partial-function MCSP parameterized complexity and input-size distinctions."
+      "source_coverage": "Ilango 2020 partial-MCSP ETH hardness and sparse-list/input-model distinctions already reviewed; this pass full-text reviewed Ilango 2021 Lemma 9 exact partial-to-total formula-size identity and its leaf-weighting proof. Formula-to-DAG and exact local parameter transfers remain open."
     },
     {
       "id": "readk-bounded-occurrence-third-pass",

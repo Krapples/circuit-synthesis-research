@@ -128,6 +128,15 @@ hitting-number refinements. It validates reverse gate elimination as a useful st
 eliminate gates under a restriction, then infer a canonical core that every near-optimal original
 circuit must contain. Potentially reusable for lower bounds on bounded-excess circuits.
 
+**Partial-to-total formula bridge (follow-up).** Ilango's later MFSP paper gives a sharper tool for
+formula questions: for a partial function `γ` and the star-indicator `g*`, its weighted total
+extension satisfies `L(Extend[γ,s]) = L(γ)+L(g*)+2s` provided no constant completion agrees with `γ`
+and `s >= min{L(γ),L(g*)}` (Lemma 9, full version PDF pp. 7–11). The extension uses `2s` fresh
+variables, and the proof depends on De Morgan formula leaf counting and weighted-variable
+occurrences. It enables a total-MFSP oracle to recover partial formula complexity, but the
+truth-table dimension increases by `2s`; it supplies no gate-count-preserving map to shared DAGs or
+the local excess parameter. See the [full second-pass review](../reviews/partial-function-lifting-formula-second-pass.md).
+
 ### 2. Multi-output minimization versus single-output MCSP
 
 **Rahul Ilango, Bruno Loff, Igor C. Oliveira**, “NP-Hardness of Circuit Minimization for Multi-Output

@@ -27,8 +27,10 @@ remain explicitly separate in the notes and bibliography.
    Complete truth-table FPT and partial-specification hardness are compatible because their input
    semantics differ. The repository's excess-parameterized complete-frontier algorithm and
    low-excess ladder have no matching source identified in this selected review; novelty remains
-   open. The phrase “distinction-deficit FPT” is ambiguous locally: separate cofactor-diversity
-   frontier state and affine certificate-space deficit until an exact reduction is pinned.
+   open. Ilango's exact partial-to-total formula-size identity gives a useful completion pattern, but
+   its De Morgan leaf measure and added variables do not transfer to shared-DAG excess. The phrase
+   “distinction-deficit FPT” is ambiguous locally: separate cofactor-diversity frontier state and
+   affine certificate-space deficit until an exact reduction is pinned.
 4. **SAT proof and formalization.** See
    [`topics/sat-proof-formalization.md`](topics/sat-proof-formalization.md). Selected reviews cover
    LRAT, GRAT, resolution width/size, a clause-learning paper, a Lean PARITY preprint, and local
