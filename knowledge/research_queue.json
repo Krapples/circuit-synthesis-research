@@ -1168,6 +1168,21 @@
       "owner": "Luna High / Lean formalization literature review",
       "artifact": "reviews/lean-circuit-literature-luna-followup.md",
       "source_coverage": "Source/API review covers Cslib Shannon and Boolean synthesis, current Complexitylib project status, and formalcs ACC[p] reading guide/endpoint; OpenAI depth-three item is note/abstract-level only. Source commits, builds, theorem axiom closures and several exact declaration bodies remain uninspected; no local model transfer or build claimed."
+    },
+    {
+      "id": "distinction-deficit-parameter-equivalence-luna-followup",
+      "topics": [
+        11,
+        12,
+        13,
+        15,
+        18,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / parameter-equivalence review",
+      "artifact": "reviews/distinction-deficit-literature-luna-followup.md",
+      "source_coverage": "Cross-compares exact total-gate enumeration, fixed-order OBDD width/residual states, partial-table completion hardness, global subfunction aggregates, fixed-base simple extensions, and supplied-circuit treewidth-to-TDD compilation. No external source combines the local complete-table, unknown-topology, fan-in-two AND/OR and additive-excess parameters; this bounded no-hit is not an originality claim. Local runtime/completeness audit remains open."
     }
   ],
   "topic_names": {

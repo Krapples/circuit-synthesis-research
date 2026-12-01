@@ -431,6 +431,13 @@ The next critical-path passes are:
   closure/reduction puts the repository SAT-string `fix_many` target into its class. The theorem
   also does not transfer to free-NOT AIG cost, excess, or certificate-port parameters. See
   [`explicit elimination scope audit`](reviews/explicit-lower-bound-elimination-luna-followup.md).
+- Distinction-deficit comparisons now keep three quantities apart: complete-table gate excess,
+  provider-frontier residual cofactor diversity, and affine certificate-space deficit. Total gate
+  threshold admits an elementary enumeration FPT bound, while substituting `k=m−1+e` does not give
+  a fixed exponent in truth-table length. OBDD width requires an order; supplied-circuit treewidth
+  compilation and global subfunction counts do not imply unknown-topology excess-FPT. The local
+  subset-loop exponent/completeness audit remains open. See
+  [`distinction-deficit literature follow-up`](reviews/distinction-deficit-literature-luna-followup.md).
 
 ## Retrieval and progress protocol
 
