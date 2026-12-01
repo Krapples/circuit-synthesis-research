@@ -60,9 +60,11 @@ Both terms are necessary by parity, so the shrinkage exponent is exactly 2 in th
 
 ### Formula-versus-DAG boundary
 
-Neither shrinkage theorem applies to a circuit DAG. If a gate's output has high fan-out, restriction may simplify one consumer while leaving others, and formula simplification cannot identify a common sub-DAG. Naively unfolding a DAG duplicates shared gates; for depth \(d\) and fan-out at most \(r\), a generic unfolding can multiply size by as much as \(r^d\), so no useful polynomial transfer follows from small excess or modest fan-out alone. A local theorem would need to charge repeated ports or bound the number of live copies after restriction.
+Neither shrinkage theorem applies natively to a circuit DAG. If a gate's output has high fan-out, restriction may simplify one consumer while leaving others, and formula simplification cannot identify a common sub-DAG. A generic depth-\(d\), fan-out-\(r\) unfolding bound can grow like \(r^d\). Under the repository's more specific connected, trimmed, single-output, fan-in-two multigraph convention, however, cycle rank \(e=B-m+1\) gives at most \(2^e\) directed paths per vertex to the output, hence an explicit \(O((m+B)2^e)\) formula expansion. This permits a formula-paid transfer when \(e\) is small; it is not a native DAG shrinkage theorem.
 
 The repository's Andreev-projection analysis already treats formula shrinkage as a tree-only comparison and identifies unsharing as a gap. Action: use Tal/Håstad only as a formula baseline or for a separately proved formula extraction; seek a restriction theorem parameterized by DAG excess / port occurrences to support shared-circuit arguments. The local regional decomposition may offer a route: restrict each read-once region and charge surviving repeated ports, but a valid amortized estimate across interacting regions is open.
+
+The [Luna bounded-DAG follow-up](../reviews/bounded-dag-shrinkage-luna-followup.md) checked Tal's full theorem alongside Cavalar–Lu's comparator-wire shrinkage. Applying Tal after the excess-specific unfolding gives an expected minimum restricted DAG size bounded by \(O(p^2(m+B)2^e+p\sqrt{(m+B)2^e})\), under the stated local assumptions. Comparator wire bounds rely on a separate gate model and structural lemma; no native arbitrary-DAG excess-sensitive restriction theorem was located.
 
 ## Research comparison and actionable boundaries
 

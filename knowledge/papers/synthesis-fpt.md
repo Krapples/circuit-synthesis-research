@@ -500,6 +500,14 @@ the separate STACS 2026 FPT theorem for simple extensions of a fixed XOR functio
 unrestricted multi-output synthesis FPT in circuit excess; interface width, formula size, and shared
 DAG gate count remain different parameters.
 
+The [excess-FPT prior-art follow-up](../reviews/excess-fpt-priorart-luna-followup.md) adds an exact
+FPT result for Min-AC parameterized by the number `k` of requested positive monomials. Arpe–Manthey
+reduce each variable to its `k`-bit output-incidence type, giving a kernel with at most `2^k`
+variable classes and at most `k·2^k` total monomial incidences (ECCC TR06-045 Rev. 1, Theorem 16,
+§5, pp. 14–15). This is a valuable semantic-signature compression pattern, but the problem is
+AND-only multi-output monomial synthesis; `k` is not the local excess `e=B-m+1`, and the result
+does not imply FPT for complete truth-table Boolean circuits.
+
 - “Distinction-deficit FPT” is not a local theorem name. The parameter audit above resolves the
   phrase into distinct cofactor-state, affine-completion, and edge-excess quantities; any future
   use of the phrase must pin one exact parameter and theorem statement.
