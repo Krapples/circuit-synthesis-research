@@ -402,6 +402,18 @@ and [local PEqualNP theorem/model map](../../sat-search/NOTES_PEQUALNP_PROOFS.md
   truth-table AND/OR(/NOT) circuit minimization parameterized by binary excess (e=B-m+1), or by
   the local affine deficit (d). This is a search result, not an originality proof.
 
+## Second-pass parameter-boundary check (2026-12-01)
+
+See the source-grounded review [`distinction-deficit-second-pass.md`](../reviews/distinction-deficit-second-pass.md).
+The STACS 2026 simple-extension result of Carmosino–Dang–Jackman is a polynomial-time algorithm
+for a promised extension of a fixed XOR base, under hypotheses on enumerating its optimal
+circuits and their fan-out. It supplies a useful gate-elimination and read-once grafting method,
+but does not establish unrestricted complete-table FPT in local excess. Capelli et al.'s SAT 2026
+TDD theorem compiles a supplied bounded-treewidth circuit; the local treewidth bound therefore
+applies after a candidate is known and does not solve unknown-topology synthesis. The audited
+`complete_frontier.py` subset loops and circuit-to-state completeness argument remain open: the
+review does not resolve whether the claimed fixed polynomial exponent in table length holds.
+
 ## Novelty and correctness classifications
 
 | Repository result | Classification after this review | Literature relation |

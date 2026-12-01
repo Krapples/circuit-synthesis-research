@@ -877,6 +877,45 @@
       "owner": "multioutput second pass",
       "artifact": "reviews/multioutput-synthesis-second-pass.md",
       "source_coverage": "Second pass reviews shared symmetric subset gate optimization, QBF multi-output Boolean-chain synthesis/resynthesis, and fixed-grid MINLP. Exact gate counts and model completeness are kept distinct from interface-width and mapped-area results."
+    },
+    {
+      "id": "readk-formula-second-pass",
+      "topics": [
+        5,
+        20,
+        24
+      ],
+      "status": "partially reviewed",
+      "owner": "readk/formula second pass",
+      "artifact": "reviews/readk-formula-second-pass.md",
+      "source_coverage": "Full text reviewed for Kozachinskiy Theorems 1.2–1.3/Corollary 1 and Elbassioni–Makino–Rauf Theorems 3–5; formula-occurrence versus DAG-gate boundaries retained."
+    },
+    {
+      "id": "sat-pruning-second-pass",
+      "topics": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "SAT pruning second pass",
+      "artifact": "reviews/sat-pruning-second-pass.md",
+      "source_coverage": "Full SAT 2026 text reviewed for Theorem 4 and Lemma 5; SAT 2023 symmetry-interface theorem and eSLIM boundary cross-checked. Circuit transfer conditions remain open."
+    },
+    {
+      "id": "monotone-lowerbounds-second-pass",
+      "topics": [
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "status": "partially reviewed",
+      "owner": "monotone lower-bound second pass",
+      "artifact": "reviews/monotone-lowerbounds-second-pass.md",
+      "source_coverage": "Full math text reviewed for Alon–Boppana, Cavalar–Kumar–Rossman, Błasiok–Meierhöfer, and Cavalar et al.; original Razborov texts indirect/not reviewed, de Rezende–Vinyals and Pich metadata/abstract only."
     }
   ],
   "topic_names": {

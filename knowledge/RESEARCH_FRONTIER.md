@@ -252,6 +252,23 @@ remain explicitly separate in the notes and bibliography.
     al. compile a supplied bounded-treewidth circuit to a TDD. Neither result proves synthesis
     from an arbitrary complete table parameterized by local excess. The local frontier runtime
     exponent and circuit-to-state completeness remain unresolved.
+46. **Read-once recognition and readability second pass.** See
+    [`reviews/readk-formula-second-pass.md`](reviews/readk-formula-second-pass.md). Read-once
+    function recognition is coNP-complete for specified depth-three read-two monotone formulas,
+    while a structured read-once CNF/DNF combination with variable coverage is polynomially
+    recognizable. Readability bounds for structured DNF reduce formula leaf occurrences and do
+    not bound shared DAG gate count.
+47. **Proof-producing SAT symmetry second pass.** See
+    [`reviews/sat-pruning-second-pass.md`](reviews/sat-pruning-second-pass.md). Schreier–Sims
+    orbit cuts have equisatisfiability and short sr-proof guarantees for supplied CNF automorphisms.
+    A circuit-synthesis application still needs full encoding symmetry, topology coverage, and a
+    same-function/cost extraction map.
+48. **Monotone lower bounds through 2026.** See
+    [`reviews/monotone-lowerbounds-second-pass.md`](reviews/monotone-lowerbounds-second-pass.md).
+    Robust and matching sunflowers strengthen monotone CLIQUE and bipartite matching lower bounds;
+    the strongest reviewed matching theorem is \(2^{n^{1/3-o(1)}}\) gates for an \(n\times n\)
+    bipartite adjacency matrix. These distributional AND/OR arguments do not prove the local
+    certificate-port rank/excess theorem or transfer to general B₂ circuits.
 
 ## Remaining research queue
 
