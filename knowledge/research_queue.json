@@ -1375,7 +1375,7 @@
     }
   },
   "open_obligations": [
-    "Compare Yianni–Allahyar F_w to local PEqualNP SAT via a length-controlled encoding reduction; none established.",
+    "Independently audit and Lean-formalize the paper-level F_w-to-PEqualNP marker-code reduction; verify exact upstream SAT-string semantics and derive any useful gate-basis conversions.",
     "Reproduce the Yianni–Allahyar Zenodo Lean build and inspect the full axiom closure; source archive checked but no build run.",
     "Map Empirical Circuit Complexity sorry holes to all affected theorem declarations; no independent build run.",
     "Broaden graph excess/fan-out FPT and multi-output functional decomposition source coverage.",

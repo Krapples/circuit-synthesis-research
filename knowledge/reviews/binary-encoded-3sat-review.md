@@ -44,16 +44,36 @@ The paper itself places this result among explicit-function linear lower bounds.
 
 ### Repository SAT results and non-transfer
 
-The checked local record [NOTES_SAT_ENCODING_BOUNDS.md](../../sat-search/NOTES_SAT_ENCODING_BOUNDS.md:1) concerns another total language and model: `PEqualNP.Search.SAT = {x | ∃φ, encodeCNF φ=x ∧ Satisfiable φ}` with marker-coded variable-length CNF strings; its local bounds use free-NOT fan-in-two AND gates (AIG count), plus a model transfer to an external counted AND/OR/NOT circuit. The record reports a 17/12-type bound on all even lengths in that encoding and an end-to-end `4n/3−3` theorem for lengths `6Q`, as well as a robust-identifier `2n−o(n)` result on multiples of six. These slopes are not directly comparable with 17/7: the encoding, the exact Boolean functions at each length, and the gate accounting differ. Although B₂ allows at least the AND/OR/NOT functions as one gate, a function-by-function reduction and length/overhead analysis would still be needed to transfer a theorem between the two languages. No such reduction is in the paper or local record, and none was established in this review.
+The checked local record [NOTES_SAT_ENCODING_BOUNDS.md](../../sat-search/NOTES_SAT_ENCODING_BOUNDS.md:1) concerns another total language and model: `PEqualNP.Search.SAT = {x | ∃φ, encodeCNF φ=x ∧ Satisfiable φ}` with marker-coded variable-length CNF strings; its local bounds use free-NOT fan-in-two AND gates (AIG count), plus a model transfer to an external counted AND/OR/NOT circuit. The record reports a 17/12-type bound on all even lengths in that encoding and an end-to-end `4n/3−3` theorem for lengths `6Q`, as well as a robust-identifier `2n−o(n)` result on multiples of six. A direct fixed-width-to-marker-code map is constructed below. It preserves the semantic function with linear overhead, but the gate models and input lengths still differ, so the 17/7 coefficient cannot be compared directly with the local AIG/AND-OR-NOT coefficients.
 
-The paper’s input consists of exactly `3m` literal fields with fixed-width IDs, one fixed number of clauses and variables for each `w`, and rejects invalid IDs. PEqualNP accepts its marker encoding of arbitrary serialized CNFs; its length is not `3m(w+1)` under the paper’s definition. Neither the fact that both decide satisfiability nor NP-completeness supplies the required size-preserving circuit reduction. Hence this result does not currently invalidate, subsume, or strengthen the local SatBridge theorem. Conversely, local `2n−o(n)` is numerically a larger asymptotic slope than 17/7, but does not subsume the paper result for its distinct `F_w`.
+### Controlled reduction to PEqualNP string lengths
+
+There is a simple encoding map from the paper's `F_w` inputs to the repository's serialized CNFs. Let `m=2^w−1` and let the paper input length be `n=3m(w+1)`. Each of its `3m` literal fields contains a `w`-bit identifier `u` and a sign bit. For each identifier, replace it by `u+2^w`; this has exactly `w+1` significant bits, even when the source identifier contains trailing zeroes. Encode the sign and those bits using the repository's marker code, then retain the paper's three literals per clause.
+
+Let `z` indicate whether any source identifier is zero. If `z=0`, the translated formula is satisfiable exactly when the original formula is, because `u↦u+2^w` is an injective variable renaming. If `z=1`, override the first two clauses by `(x∨x∨x)` and `(¬x∨¬x∨¬x)` for the same fixed variable `x=2^w+1`; this is unsatisfiable and matches `F_w`'s invalid-identifier output 0. This construction uses `m≥31`, so the two clauses exist.
+
+Every output literal has `w+1` identifier bits, so the serialized word has a fixed length
+
+`N_w = m(6w+20) = 2n+14m`.
+
+The map has a `B₂` circuit of size at most `3mw−1+6(w+2)`: compute each of the `3m` zero-ID flags in `w−1` binary gates, OR the flags using `3m−1` gates, then use at most one two-input gate per output bit in the six overridden literal fields. All other output bits are copied or constant. Hence
+
+`C_B₂(F_w) ≤ C_B₂(PEqualNP.SAT_{N_w}) + 3mw−1 + 6(w+2)`.
+
+Combining this with the paper's theorem gives, along this sparse sequence,
+
+`C_B₂(PEqualNP.SAT_{N_w}) ≥ (10/7)n − o(n) = (5/7)N_w − o(N_w)`,
+
+since `3mw=n−3m`, `m=o(n)`, and `N_w=2n+14m`. This is a paper-level reduction argument in this review, not a Lean-checked repository theorem. It establishes a real one-way transfer and updates the previous “no reduction established” finding.
+
+**Effect on local results.** The transfer is in a stronger full-binary-basis `B₂` measure but only yields about `(5/7)N_w` gates and only at the mapped lengths. The repository's larger `4N/3−3` results are for its free-NOT/AIG or counted AND/OR/NOT models; those coefficients cannot be compared to `B₂` without a proved basis conversion. No contradiction follows. This supplies a potential application of the external theorem to the local language, but it does not improve the strongest local lower bounds after model conversion is taken into account, and it does not establish a bound at every length.
 
 ### Classifications
 
 - Mathematical correctness: **paper-proved; Lean source package supplied and statement-level inspected; independent proof/build audit open**.
 - Publication: **arXiv v1 / Zenodo preprint; no peer-reviewed venue identified**.
 - Novelty: **potentially new target-specific application/extension**, with weighted elimination and degree ingredients established prior art; exact-equivalence search incomplete and originality unconfirmed.
-- Repository relation: **complementary and currently incomparable** because target encodings/functions and gate measures differ. No model transfer established.
+- Repository relation: a controlled reduction now transfers the `F_w` lower bound to PEqualNP at the sequence `N_w=2n+14m`, with `B₂` bound `(5/7-o(1))N_w`; the local AIG/AND-OR-NOT bounds remain model-incomparable absent conversion, and the reduction does not establish all-length bounds.
 
 ## Actionable directions for our research
 
