@@ -1,6 +1,6 @@
 # Circuit Synthesis Quick Reference
 
-*Updated November 27, 2026*
+*Updated November 30, 2026*
 
 The project uses exact synthesis and analytical lower bounds to study small Boolean circuits. The
 latest cross-family benchmark shows that frontier bounds transfer beyond graph functions, including
@@ -52,14 +52,20 @@ essential inputs is at most `r` plus the binary-gate count. The proof uses backw
 propagation over the output frontier. This is a local formal bridge for the known support-minus-one
 lower bound. A weighted-cost corollary now multiplies each support deficit by any common lower cost
 for binary gates, allowing unequal AND and OR costs and arbitrary nonnegative NOT costs. This is a
-formal lower bound; it has not been integrated into SynSat pruning. See
+formal lower bound; it has not been integrated into SynSat pruning. A read-closed wire-set theorem
+further bounds the essential-input union of designated outputs by their number of distinct wires
+plus only the AND/OR gate outputs in their dependency-closed set; the former global multi-output
+bound follows by taking all wires. Its replay found zero violations over 709,025 two- and
+three-output sets, and its added validation pass costs 10.8% median wall time on the 683-circuit
+corpus. This is checker overhead, not solver speedup. See
 [the essential-input support note](sat-search/NOTES_ESSENTIAL_SUPPORT_BOUND.md).
 
 ## Prioritized improvement backlog
 
 1. **General mathematics:** extend the frontier invariant to weighted fan-in or gate-specific
-   support contributions. The uniform per-binary-gate cost floor is now proved; broader gate models
-   remain open. Expected benefit: reusable lower-bound preflights across bases and PEqualNP families.
+   support contributions. The read-closed localization and uniform per-binary-gate cost floor are
+   now proved; broader gate models remain open. Expected benefit: reusable lower-bound preflights
+   across bases and PEqualNP families.
 2. **SynSat search and synthesis:** extend exact recognition and constructive synthesis beyond the
    current seven rectangle/two-literal fixtures and minima zero and one. The dispatcher record
    reports 32 tiny direct-enumeration agreements; multi-output and larger minima remain open.

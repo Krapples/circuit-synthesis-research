@@ -1,6 +1,6 @@
 {
-  "schema": "essential-binary-bound-manifest/3",
-  "question": "Do stored verified synthesis circuits satisfy the single-output, shared-output and weighted-cost essential-support bounds?",
+  "schema": "essential-binary-bound-manifest/4",
+  "question": "Do stored verified synthesis circuits satisfy the global, closed-set and weighted-cost essential-support bounds?",
   "command": "python -B sat-search/experiments/essential_binary_bound_check.py",
   "inputs": [
     "sat-search/results/synthesis_ablation.jsonl",
@@ -29,16 +29,20 @@
     "check every binary gate has strictly ordered prior operands and every NOT has one prior operand",
     "check partial-label essential inputs are included in full circuit support",
     "check multi-output support for all two- and three-wire subsets under each cost schedule",
-    "include NOT-only, mixed NOT/binary, and tight multi-output controls"
+    "check each output dependency cone is read-closed and each selected cone union satisfies the local bound",
+    "include NOT-only, mixed NOT/binary, tight multi-output, and strict closed-set controls"
   ],
   "expected_checks": {
     "single_output_per_schedule": 683,
     "partial_support_inclusion_checks": 683,
     "multi_output_pairs_per_schedule": 89882,
     "multi_output_triples_per_schedule": 619143,
-    "weighted_schedules": 3
+    "weighted_schedules": 3,
+    "closed_set_pairs": 89882,
+    "closed_set_triples": 619143,
+    "circuit_instances_with_closed_cone_checks": 683
   },
-  "quick_timing_check": {
+  "weighted_cost_timing_check": {
     "baseline": "committed pre-cost replay from HEAD",
     "repetitions": 3,
     "baseline_wall_seconds": [1.844, 1.751, 1.725],
@@ -46,6 +50,16 @@
     "baseline_median_seconds": 1.751,
     "expanded_median_seconds": 2.485,
     "relative_change_percent": 41.9,
-    "interpretation": "Added validation work costs about 0.73 seconds on this run; the theorem is not integrated into a solver path, so this is not a SynSat runtime comparison."
+    "interpretation": "The weighted-cost replay added about 0.73 seconds; the theorem is not integrated into a solver path, so this is not a SynSat runtime comparison."
+  },
+  "closed_set_timing_check": {
+    "baseline": "committed pre-closed-set replay from HEAD, which includes weighted-cost validation",
+    "repetitions": 3,
+    "baseline_wall_seconds": [2.614, 2.503, 2.522],
+    "expanded_wall_seconds": [2.852, 2.794, 2.717],
+    "baseline_median_seconds": 2.522,
+    "expanded_median_seconds": 2.794,
+    "relative_change_percent": 10.8,
+    "interpretation": "The closed-set replay adds about 0.27 seconds over the weighted-cost replay on this corpus. This measures checker overhead, not a SynSat search speedup; no solver path changed."
   }
 }

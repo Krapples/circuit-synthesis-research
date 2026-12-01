@@ -38,6 +38,40 @@ def wire_tables(n, witness):
     return wires
 
 
+def dependency_cone_mask(n, witness, output):
+    cone = 1 << output
+    pending = [output]
+    while pending:
+        wire = pending.pop()
+        if wire < n:
+            continue
+        op, left, right = witness.gates[wire - n]
+        reads = (left,) if op == 2 else (left, right)
+        for read in reads:
+            bit = 1 << read
+            if not cone & bit:
+                cone |= bit
+                pending.append(read)
+    return cone
+
+
+def binary_gate_output_mask(n, witness):
+    return sum(
+        (1 << (n + slot)) if op != 2 else 0
+        for slot, (op, _, _) in enumerate(witness.gates)
+    )
+
+
+def cone_is_read_closed(n, witness, cone):
+    for slot, (op, left, right) in enumerate(witness.gates):
+        if not (cone >> (n + slot) & 1):
+            continue
+        reads = (left,) if op == 2 else (left, right)
+        if any(not (cone >> read & 1) for read in reads):
+            return False
+    return True
+
+
 def essential_mask(n, table):
     support = 0
     for bit in range(n):
@@ -84,6 +118,32 @@ def multi_output_control(n, witness, outputs):
     }
 
 
+def closed_set_control():
+    n = 3
+    witness = Witness(((0, 0, 1), (1, 0, 2)), 3)
+    table = truth_table(n, witness)
+    cone = dependency_cone_mask(n, witness, witness.output)
+    if not cone_is_read_closed(n, witness, cone):
+        raise AssertionError("closed-set control cone omits a gate operand")
+    support = essential_mask(n, table).bit_count()
+    local_binary_gates = (binary_gate_output_mask(n, witness) & cone).bit_count()
+    global_binary_gates = sum(op != 2 for op, _, _ in witness.gates)
+    local_bound = 1 + local_binary_gates
+    global_bound = 1 + global_binary_gates
+    if support > local_bound or local_bound >= global_bound:
+        raise AssertionError("closed-set control did not give a strict sound bound")
+    return {
+        "output_wire": witness.output,
+        "closed_wires": [wire for wire in range(n + len(witness.gates)) if cone >> wire & 1],
+        "essential_inputs": support,
+        "binary_gates_in_closed_set": local_binary_gates,
+        "global_binary_gates": global_binary_gates,
+        "local_bound": local_bound,
+        "global_bound": global_bound,
+        "strict_improvement": global_bound - local_bound,
+    }
+
+
 def main():
     started = perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -107,7 +167,17 @@ def main():
     basis_stats = defaultdict(lambda: {"witnesses": 0, "tight": 0, "min_slack": None,
                                        "binary_gates": 0, "not_gates": 0})
     multi_stats = {
-        output_count: {"circuits": 0, "output_sets": 0, "tight": 0, "min_slack": None}
+        output_count: {
+            "circuits": 0,
+            "output_sets": 0,
+            "tight": 0,
+            "min_slack": None,
+            "closed_set_checks": 0,
+            "closed_set_tight": 0,
+            "closed_set_min_slack": None,
+            "strict_improvements": 0,
+            "binary_gates_excluded": 0,
+        }
         for output_count in (2, 3)
     }
     weighted_stats = {
@@ -126,6 +196,13 @@ def main():
 
     def check_multi_output(case, witness, binary_gates, gate_costs):
         supports = [essential_mask(case.n, table) for table in wire_tables(case.n, witness)]
+        cones = [
+            dependency_cone_mask(case.n, witness, output)
+            for output in range(len(supports))
+        ]
+        if any(not cone_is_read_closed(case.n, witness, cone) for cone in cones):
+            raise AssertionError(f"a dependency cone is not read-closed for {case.name}")
+        binary_output_mask = binary_gate_output_mask(case.n, witness)
         for output_count, values in multi_stats.items():
             if len(supports) < output_count:
                 continue
@@ -143,6 +220,26 @@ def main():
                 values["output_sets"] += 1
                 values["tight"] += int(slack == 0)
                 values["min_slack"] = slack if values["min_slack"] is None else min(values["min_slack"], slack)
+                cone = 0
+                for output in selected:
+                    cone |= cones[output]
+                # A union of individually read-closed cones remains read-closed.
+                local_binary_gates = (binary_output_mask & cone).bit_count()
+                local_slack = output_count + local_binary_gates - union_support.bit_count()
+                if local_slack < 0:
+                    raise AssertionError(
+                        f"closed-set support violation for {case.name}: {output_count} outputs, "
+                        f"{union_support.bit_count()} essential inputs, {local_binary_gates} "
+                        "binary gates in dependency cone"
+                    )
+                values["closed_set_checks"] += 1
+                values["closed_set_tight"] += int(local_slack == 0)
+                values["closed_set_min_slack"] = (
+                    local_slack if values["closed_set_min_slack"] is None
+                    else min(values["closed_set_min_slack"], local_slack)
+                )
+                values["strict_improvements"] += int(local_binary_gates < binary_gates)
+                values["binary_gates_excluded"] += binary_gates - local_binary_gates
                 for name, schedule in WEIGHTED_SCHEDULES.items():
                     weighted_slack = gate_costs[name] - schedule["binary_floor"] * max(
                         0, union_support.bit_count() - output_count
@@ -313,7 +410,7 @@ def main():
     ]
 
     result = {
-        "schema": "essential-binary-bound-check/3",
+        "schema": "essential-binary-bound-check/4",
         "input": input_label,
         "cases": len(cases),
         "stored_support_records": len(support),
@@ -325,6 +422,7 @@ def main():
         "multi_output_subsets": {str(r): values for r, values in multi_stats.items()},
         "synthetic_NOT_controls": checked_controls,
         "synthetic_multi_output_controls": multi_controls,
+        "synthetic_closed_set_control": closed_set_control(),
         "weighted_cost_schedules": {
             name: {"costs": schedule, **weighted_stats[name]}
             for name, schedule in WEIGHTED_SCHEDULES.items()

@@ -20,6 +20,14 @@ For `r` outputs computed by the same circuit,
 inputs has cardinality at most `r + binaryGateCount c m`. This covers repeated output wires and
 input-wire outputs, providing a reusable support bound for shared multi-output circuits.
 
+The refinement `CircuitLemmas.essential_outputs_card_le_binaryGateCountInW` localizes the count.
+For any finite wire set `W` closed under the reads of every gate output it contains, and containing
+all designated outputs, the union of essential inputs is at most the number of distinct output
+wires plus the number of AND/OR gate outputs in `W`. Taking `W` to be the union of output dependency
+cones excludes unrelated gates. The previous global multi-output theorem is now a corollary using
+the set of all valid circuit wires. This is useful when several outputs share a circuit with large
+unused regions; shared gates are counted only once.
+
 The cost-weighted corollaries cover arbitrary nonnegative per-gate costs provided every non-NOT
 gate costs at least `costFloor`; NOT gates may cost any natural number.
 `CircuitLemmas.essential_card_weighted_cost_lower_bound` gives
@@ -92,10 +100,16 @@ replay computes support directly from the deterministic corpus labels for those 
 additional controls test the unary accounting directly: a five-NOT chain has one essential input
 and zero binary gates, and a three-input circuit with two NOTs and two binary gates is tight.
 
-The replay also checks the multi-output theorem over every set of two and three distinct wires in
-each circuit. It covers 89,882 two-wire sets and 619,143 three-wire sets with zero violations; the
-minimum slack is one and two, respectively. Tight controls cover two input outputs with no gates,
-an AND output paired with an independent third input, and three input outputs with no gates.
+The replay also checks the global multi-output theorem over every set of two and three distinct
+wires in each circuit. It covers 89,882 two-wire sets and 619,143 three-wire sets with zero
+violations; the minimum slack is one and two, respectively. Tight controls cover two input outputs
+with no gates, an AND output paired with an independent third input, and three input outputs with
+no gates. For the local theorem, it forms the union of each selected outputs' dependency cones,
+checks that each cone is read-closed, then counts only binary gate outputs in that union. Across
+the same pair and triple sets, the local bound has zero violations and is strictly sharper for
+80,367 pairs and 538,776 triples, excluding 5,631,234 binary gate slots in aggregate. A synthetic
+control uses one output's cone `{0, 1, 3}`: two essential inputs need a local bound of 2, while the
+global circuit bound is 3 because it includes one unrelated binary gate.
 
 The same replay now checks three cost schedules on all 683 circuits and those 709,025 output sets:
 unit-cost binary gates with free NOTs, asymmetric AND/OR costs (2/3, with free NOTs), and counted
@@ -103,21 +117,24 @@ unit-cost NOTs. This gives 2,049 single-output checks and 2,127,075 multi-output
 violations. The asymmetric schedule has 35 tight single-output cases; the two unit-floor schedules
 have 271. Five synthetic NOT and multi-output controls also satisfy every schedule.
 
-A three-run timing comparison used the same stored corpus and the committed pre-cost replay as the
-baseline. Median wall time was 1.751 s for the old replay and 2.485 s for the expanded replay
-(about 42% more), reflecting the additional support and schedule checks. This is validation
-overhead, not a SynSat search speedup: no solver or dispatcher path has changed. The expanded
-replay itself reports 1.809 s of work on its recorded run, excluding some interpreter and process
+A three-run timing comparison for the weighted-cost step used the same stored corpus and the
+committed pre-cost replay as the baseline. Median wall time was 1.751 s for the old replay and
+2.485 s for the expanded replay (about 42% more), reflecting the additional support and schedule
+checks. A separate three-run comparison against the committed weighted-cost replay measured 2.522
+s median before and 2.794 s after adding closed-set checks (about 10.8% more). These are validation
+overheads, not SynSat search speedups: no solver or dispatcher path has changed. The current
+expanded replay reports 2.037 s of work on its recorded run, excluding some interpreter and process
 overhead.
 
 ## Verification
 
 - `lake build CircuitLemmas` completed successfully (18,274 jobs).
 - `lake env lean AxiomsCheck.lean` reports exactly `[propext, Classical.choice, Quot.sound]` for
-  all five essential-input and weighted-cost theorems.
+  all six essential-input and weighted-cost theorems.
 - The new Lean file contains no `sorry` or `admit`.
 - `python -B sat-search/experiments/essential_binary_bound_check.py` replayed all 683 circuits and
-  checked the weighted schedules over 2,127,075 multi-output sets with zero violations.
+  checked the weighted schedules over 2,127,075 multi-output sets and the closed-set theorem over
+  709,025 two- and three-output sets with zero violations.
 - Sol reviewed the frontier invariant and both weighted-cost compositions, including subtraction,
   zero-floor and arbitrary NOT-cost cases, and approved the mathematical argument.
 
