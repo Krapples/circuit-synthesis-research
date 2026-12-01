@@ -178,12 +178,30 @@ remain explicitly separate in the notes and bibliography.
     `fix_many` requires quantified prefix-pivotality hypotheses, and external L-clb-041/L037 must
     not be confused with similarly named `MetaComplexity` declarations. The 4q−1 local equality
     bound matches Wegener's published U₂ theorem, subject to a local model correspondence.
-33. **Local PEqualNP 6Q proof chain.** See
+33. **Focused 2024–2026 explicit lower-bound census.** See
+    [`reviews/2024-2026-explicit-circuit-lower-bound-census.md`](reviews/2024-2026-explicit-circuit-lower-bound-census.md).
+    The latest reviewed full-B₂ explicit P-function result is ECCC TR26-260 Rev. 1 at
+    `4n−O(log n)`; the census separately records encoding-specific binary 3-SAT, counted-NOT,
+    monotone, depth/wire, high-complexity-class, conditional, and disjunctive results. It is a
+    focused—not exhaustive—recent-work pass, and source-level theorem review is not an independent
+    proof audit.
+34. **Local PEqualNP 6Q proof chain.** See
     [`reviews/pequalnp-local-sat-string-proof-audit.md`](reviews/pequalnp-local-sat-string-proof-audit.md).
     The source trace connects the exact parser identity, external counted-NOT to local free-NOT
     translation, L037 full-support premise, and 6Q restriction arithmetic. Build/axiom evidence is
     transcribed from repository notes and was not rerun; the external theorem and local composition
     remain separate claims.
+35. **Lean circuit-complexity project provenance.** See
+    [`reviews/lean-circuit-formalization-provenance-audit.md`](reviews/lean-circuit-formalization-provenance-audit.md).
+    Wesonga's arXiv v1 and source SHA provenance were refreshed; paper-reported checking is still
+    distinct from an independent build or axiom closure. Empirical Circuit Complexity metadata and
+    the theorem dependency of five reported `sorry` holes remain unresolved.
+36. **SynSat full no-reapplication model audit.** See
+    [`reviews/synsat-no-reapplication-model-audit.md`](reviews/synsat-no-reapplication-model-audit.md).
+    Under the four-operation model, reusing one input of an earlier gate composes to a supported
+    operation on the original pair, a projection, or zero. This supports a derived minimum-search
+    normal form; exact-budget preservation, `symvar` proof compatibility, and the monotone/full
+    option path remain separate open obligations.
 
 ## Remaining research queue
 

@@ -776,9 +776,10 @@
         19,
         22
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "synthesis review",
       "artifact": "reviews/2024-2026-explicit-circuit-lower-bound-census.md",
+      "source_coverage": "Focused 2024–2026 census: theorem-level full-text review for main candidates and metadata-only recheck for Kardeş; prominent B2, monotone, depth, threshold-wire and high-class results included. Not exhaustive across all restricted bases; independent proof audits remain open.",
       "depends_on": [
         "recent-explicit-lower-bounds",
         "barriers-batch"
@@ -795,6 +796,35 @@
       "owner": "Luna High / local source audit",
       "artifact": "reviews/pequalnp-local-sat-string-proof-audit.md",
       "source_coverage": "Source trace only; no rebuild or external citation comparison."
+    },
+    {
+      "id": "lean-circuit-formalization-provenance-audit",
+      "topics": [
+        27
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/lean-circuit-formalization-provenance-audit.md",
+      "depends_on": [
+        "formalization-and-proof-replay-audit"
+      ],
+      "source_coverage": "Metadata/source provenance refreshed; Wesonga arXiv and SHA reachability checked; Empirical paper metadata and dependency impact of five reported sorry holes remain open; no builds."
+    },
+    {
+      "id": "synsat-no-reapplication-model-audit",
+      "topics": [
+        3,
+        15,
+        23,
+        24
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/synsat-no-reapplication-model-audit.md",
+      "depends_on": [
+        "synthesis-pruning-propagation-prior-art"
+      ],
+      "source_coverage": "Four-operation composition table supports a derived minimum-search rewrite/deletion argument; exact-budget API rejects flag; symvar compatibility and monotone-option path remain open; no tests/builds."
     }
   ],
   "topic_names": {
