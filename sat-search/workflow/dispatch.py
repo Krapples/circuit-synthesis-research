@@ -10,6 +10,7 @@ import time
 from cascade import Witness, check_witness, construct, monotone_conflict
 from classify import CircuitSpec, FiniteEquality, KINDS, classify, classify_value
 from common import ROOT, atomic_text, file_hash, read_json, run_logged, write_json
+from handoff import make_packet
 from knowledge import recall, remember
 from lean_bridge import counterexample, render
 from pnp_adapter import Desk, DeskError, UNIT, Unit, succeeded
@@ -85,6 +86,11 @@ def attempt(args, state, folder, unit, desk=None, previous_files=(), heartbeat=N
         reason = ("official reduction workflow and a sound decomposition are required"
                   if unit.kind == "cut" else "unrecognized mathematical statement")
         return {**result, "status": "unsupported", "reason": reason}, unit
+    if isinstance(spec, CircuitSpec):
+        result["scope"] = {"shape": spec.shape, "inputs": spec.inputs, "budget": spec.budget,
+                           "basis": spec.basis, "cared_rows": len(spec.rows)}
+    elif isinstance(spec, FiniteEquality):
+        result["scope"] = {"shape": "finite-equality", "size": spec.size}
     if desk and isinstance(spec, CircuitSpec) and not model_matches(desk.root):
         return {**result, "status": "unsupported", "reason": "upstream circuit definitions differ from the audited model"}, unit
     cancel = heartbeat.stop_work if heartbeat else None
@@ -94,6 +100,7 @@ def attempt(args, state, folder, unit, desk=None, previous_files=(), heartbeat=N
         return result, unit
     if "value" in verdict:
         spec = replace(spec, budget=verdict["value"])
+        result["scope"]["budget"] = spec.budget
     if isinstance(spec, CircuitSpec):
         evidence = Witness.decode(verdict["witness"])
         if not check_witness(spec, evidence):
@@ -223,12 +230,23 @@ def run(args, state):
             result, unit = attempt(args, state, folder, unit)
         output = folder / "result.json"
         write_json(output, result)
+        handoff = folder / "handoff.json"
+        artifacts = [str(output)]
+        next_action = None
+        try:
+            packet = make_packet(output)
+            write_json(handoff, packet)
+            artifacts.append(str(handoff))
+            next_action = f"{packet['role']}: {packet['next']}"
+        except (OSError, ValueError, TypeError) as exc:
+            # Do not discard the original proof/search result if handoff generation fails.
+            print(f"{unit.id} handoff-open: {type(exc).__name__}", file=sys.stderr, flush=True)
         status = result["status"]
         record_progress(state, unit.id, "lean_checked" if status == "verified" else "open",
                         f"SynSat desk dispatch: {status}", scope=f"{unit.kind}; {unit.mode}; {revision or 'offline'}",
                         obligation=None if status == "verified" else result.get("reason", "official verification remains open"),
-                        artifacts=[str(output)], lease_state=result.get("lease"),
-                        next_action="Sol review and official submission" if status == "verified" else None,
+                        artifacts=artifacts, lease_state=result.get("lease"),
+                        next_action=next_action,
                         metrics={"solver_worker_seconds": result.get("run", {}).get("seconds", 0),
                                  "submitted": 0})
         print(f"{unit.id} {status} {output}", flush=True)

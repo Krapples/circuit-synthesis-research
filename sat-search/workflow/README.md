@@ -47,7 +47,10 @@ its negation. Windows Node cannot spawn the official checker's POSIX
 verification. The offline mode works with Windows Python and SynSat.
 
 Packages, evidence, checker logs, and SAT worker time are under
-`.research/dispatch`. The runner's `status --task <unit>` shows the associated
+`.research/dispatch`. Each completed attempt also writes a compact
+`handoff.json` with the suggested next role, pinned target reference and
+evidence status. Use [AGENT_HANDOFF.md](AGENT_HANDOFF.md) to prepare a bounded
+Luna report for Sol; this does not launch agents or change lease behavior. The runner's `status --task <unit>` shows the associated
 progress record. Verified circuit witnesses can be reused under another
 compatible budget and still pass independent simulation and the official
 checker. On a verified package, the dispatcher leaves the checked proof in
