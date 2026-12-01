@@ -1,0 +1,24 @@
+{
+  "schema": "essential-binary-bound-manifest/1",
+  "question": "Do stored verified synthesis circuits satisfy the bound that binary gate count is at least essential input count minus one?",
+  "command": "python -B sat-search/experiments/essential_binary_bound_check.py",
+  "inputs": [
+    "sat-search/results/synthesis_ablation.jsonl",
+    "sat-search/experiments/synthesis_cases.py"
+  ],
+  "output": "sat-search/results/essential_binary_bound_check.json",
+  "scope": {
+    "deterministic_corpus_cases": 100,
+    "stored_verified_witnesses": 583,
+    "synthetic_NOT_controls": 2,
+    "families": 8,
+    "witness_semantics": "complete truth tables and declared partial truth-table domains"
+  },
+  "checks": [
+    "replay every corpus construction and stored verified witness",
+    "recompute essential-input counts from corpus labels",
+    "verify serialized gate and NOT counts",
+    "check binary_gate_count >= essential_inputs - 1",
+    "include a NOT-only chain and a mixed NOT/binary control"
+  ]
+}

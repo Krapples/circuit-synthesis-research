@@ -1,0 +1,126 @@
+{
+  "all_witnesses_replayed": 683,
+  "bases": {
+    "mono": {
+      "binary_gates": 6173,
+      "min_slack": 0,
+      "not_gates": 0,
+      "tight": 247,
+      "witnesses": 652
+    },
+    "not": {
+      "binary_gates": 111,
+      "min_slack": 0,
+      "not_gates": 0,
+      "tight": 24,
+      "witnesses": 31
+    }
+  },
+  "cases": 100,
+  "corpus_constructions_replayed": 100,
+  "families": {
+    "comparator": {
+      "binary_gates": 921,
+      "cases": 10,
+      "corpus_constructions": 10,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 55,
+      "tight": 23,
+      "witnesses": 65
+    },
+    "generated": {
+      "binary_gates": 871,
+      "cases": 12,
+      "corpus_constructions": 12,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 100,
+      "tight": 51,
+      "witnesses": 112
+    },
+    "graph": {
+      "binary_gates": 639,
+      "cases": 14,
+      "corpus_constructions": 14,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 70,
+      "tight": 34,
+      "witnesses": 84
+    },
+    "hypergraph": {
+      "binary_gates": 1817,
+      "cases": 24,
+      "corpus_constructions": 24,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 128,
+      "tight": 21,
+      "witnesses": 152
+    },
+    "partial": {
+      "binary_gates": 708,
+      "cases": 10,
+      "corpus_constructions": 10,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 76,
+      "tight": 26,
+      "witnesses": 86
+    },
+    "random-monotone": {
+      "binary_gates": 684,
+      "cases": 10,
+      "corpus_constructions": 10,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 56,
+      "tight": 8,
+      "witnesses": 66
+    },
+    "read-once": {
+      "binary_gates": 349,
+      "cases": 10,
+      "corpus_constructions": 10,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 63,
+      "tight": 73,
+      "witnesses": 73
+    },
+    "threshold": {
+      "binary_gates": 295,
+      "cases": 10,
+      "corpus_constructions": 10,
+      "min_slack": 0,
+      "not_gates": 0,
+      "stored_witnesses": 35,
+      "tight": 35,
+      "witnesses": 45
+    }
+  },
+  "input": "sat-search/results/synthesis_ablation.jsonl",
+  "schema": "essential-binary-bound-check/1",
+  "stored_support_records": 98,
+  "stored_verified_witnesses_replayed": 583,
+  "synthetic_NOT_controls": [
+    {
+      "binary_gates": 0,
+      "essential_inputs": 1,
+      "gates": 5,
+      "name": "five_NOT_chain",
+      "not_gates": 5,
+      "slack": 0
+    },
+    {
+      "binary_gates": 2,
+      "essential_inputs": 3,
+      "gates": 4,
+      "name": "two_NOTs_between_binary_gates",
+      "not_gates": 2,
+      "slack": 0
+    }
+  ],
+  "violations": 0
+}
