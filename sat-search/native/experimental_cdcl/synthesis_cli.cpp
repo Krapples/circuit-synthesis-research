@@ -103,6 +103,7 @@ void print_usage() {
          "[--all-steps-used|--no-all-steps-used] [--colex-fanins|--no-colex-fanins] "
          "[--operator-order native|percy|none] [--no-basic-noreapply] "
          "[--no-basic-and-absorption] [--no-basic-or-absorption] [--full-noreapply] "
+         "[--signed-reconvergence-noreapply] "
          "[--cegar-replay ROW,ROW,...] [--trace-cnf PREFIX] "
          "[--component-support-bound true] "
          "[--preallocate-simulation-vars|--dynamic-simulation-vars] "
@@ -437,6 +438,8 @@ int main(int argc, char** argv) {
         options.cube_reuse = false;
       } else if (arg == "--full-noreapply") {
         options.full_no_reapplication = true;
+      } else if (arg == "--signed-reconvergence-noreapply") {
+        options.signed_reconvergence_no_reapplication = true;
       } else if (arg == "--initial-variable-order") {
         const std::string order = take_value("--initial-variable-order");
         if (order == "creation") options.initial_variable_order = synsat::InitialVariableOrder::Creation;

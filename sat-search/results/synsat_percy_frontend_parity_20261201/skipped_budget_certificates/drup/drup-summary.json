@@ -1,0 +1,11 @@
+{
+  "schema": "synsat-skipped-budget-drup-audit/1",
+  "audit": "sat-search\\results\\synsat_percy_frontend_parity_20261201\\skipped_budget_certificates\\audit.json",
+  "basis": "free-NOT two-input AND/OR AIG",
+  "requested_open_budgets": 85,
+  "certified_unsat": 85,
+  "open_or_failed": 0,
+  "workers": 4,
+  "seconds_per_process": 120.0,
+  "results_file": "drup-results.jsonl"
+}

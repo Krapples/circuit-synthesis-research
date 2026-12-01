@@ -30,6 +30,59 @@ static bool same_set(std::vector<int> left, std::vector<int> right) {
 
 int main() try {
   {
+    // Exhaustively validate the six scalar signed-product rewrites.
+    const auto product = [](int shared_phase, int side_phase, bool x, bool y) {
+      return (shared_phase ? !x : x) && (side_phase ? !y : y);
+    };
+    for (int opposite = 0; opposite < 2; ++opposite)
+      for (int phase_a = 0; phase_a < 2; ++phase_a)
+        for (int phase_bside = 0; phase_bside < 2; ++phase_bside)
+          for (int phase_aside = 0; phase_aside < 2; ++phase_aside)
+            for (int consumer = 0; consumer < 4; ++consumer) {
+              const int ra = consumer & 1, rb = (consumer >> 1) & 1;
+              const bool same_shared_literal = opposite == 0;
+              if (same_shared_literal ? (ra != 0 || rb != 0) : (ra && rb)) continue;
+              const int phase_b = phase_a ^ opposite;
+              for (int assignment = 0; assignment < 8; ++assignment) {
+                const bool x = assignment & 1, a = assignment & 2, b = assignment & 4;
+                const bool g = product(phase_a, phase_aside, x, a);
+                const bool h = product(phase_b, phase_bside, x, b);
+                const bool lhs = (ra ? !g : g) && (rb ? !h : h);
+                bool rhs = false;
+                if (same_shared_literal) {
+                  rhs = g && (phase_bside ? !b : b);
+                } else if (!ra && !rb) {
+                  rhs = false;
+                } else if (!ra) {
+                  rhs = g;
+                } else {
+                  rhs = h;
+                }
+                require(lhs == rhs, "signed reconvergence scalar rewrite changed truth table");
+              }
+            }
+  }
+  {
+    std::vector<std::uint8_t> truth(8), care(8, 1);
+    for (int row = 0; row < 8; ++row)
+      truth[row] = (row ^ (row >> 1) ^ (row >> 2)) & 1;
+    synsat::AigOptions options;
+    options.signed_reconvergence_no_reapplication = true;
+    options.cegar = false;
+    options.cube_workers = 0;
+    const auto minimum = synsat::minimum_aig(3, truth, care, 0, 6, options);
+    require(minimum.status == synsat::AigStatus::Sat,
+            "signed reconvergence must preserve increasing-minimum synthesis");
+    bool rejected = false;
+    try { (void)synsat::solve_aig_minimum_budget(3, truth, care, 5, options); }
+    catch (const std::invalid_argument&) { rejected = true; }
+    require(rejected, "signed reconvergence must reject fixed-budget synthesis");
+    options.truth_table_operators = true;
+    const auto truth_ops = synsat::minimum_aig(3, truth, care, 0, 6, options);
+    require(truth_ops.status == synsat::AigStatus::Sat,
+            "signed reconvergence must preserve truth-table operator synthesis");
+  }
+  {
     const std::vector<std::vector<int>> cnf{{-1, 2}, {-1, -2}, {4}};
     Solver solver;
     solver.enable_lrup();

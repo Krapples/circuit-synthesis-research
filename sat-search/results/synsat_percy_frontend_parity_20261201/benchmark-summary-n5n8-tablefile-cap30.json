@@ -1,0 +1,759 @@
+{
+  "schema": "synsat-percy-n5n8-summary/1",
+  "target_count": 72,
+  "target_names": [
+    "bipartite-2-3",
+    "bipartite-3-3",
+    "bipartite-4-4",
+    "comparator-02",
+    "comparator-03",
+    "comparator-04",
+    "comparator-05",
+    "comparator-07",
+    "comparator-08",
+    "comparator-09",
+    "comparator-10",
+    "complete-5",
+    "complete-6",
+    "complete-7",
+    "cycle-5",
+    "generated-02",
+    "generated-03",
+    "generated-04",
+    "generated-05",
+    "generated-07",
+    "generated-08",
+    "generated-09",
+    "generated-10",
+    "generated-11",
+    "generated-12",
+    "graph-01",
+    "graph-02",
+    "graph-03",
+    "hypergraph-02",
+    "hypergraph-03",
+    "hypergraph-04",
+    "hypergraph-05",
+    "hypergraph-07",
+    "hypergraph-08",
+    "hypergraph-09",
+    "hypergraph-10",
+    "hypergraph-12",
+    "hypergraph-13",
+    "hypergraph-14",
+    "hypergraph-15",
+    "hypergraph-17",
+    "hypergraph-18",
+    "hypergraph-19",
+    "hypergraph-20",
+    "hypergraph-21",
+    "hypergraph-22",
+    "hypergraph-23",
+    "hypergraph-24",
+    "random-monotone-02",
+    "random-monotone-03",
+    "random-monotone-04",
+    "random-monotone-05",
+    "random-monotone-07",
+    "random-monotone-08",
+    "random-monotone-09",
+    "random-monotone-10",
+    "read-once-02",
+    "read-once-03",
+    "read-once-04",
+    "read-once-05",
+    "read-once-07",
+    "read-once-08",
+    "read-once-09",
+    "read-once-10",
+    "threshold-5-3",
+    "threshold-5-5",
+    "threshold-6-4",
+    "threshold-6-6",
+    "threshold-7-4",
+    "threshold-7-7",
+    "threshold-8-5",
+    "threshold-8-8"
+  ],
+  "cap_policy": {
+    "synsat": "strict external timeout at the manifest cap",
+    "percy": "internal cap with up to 5 seconds wrapper cleanup grace",
+    "matched_algorithm_cap_seconds": 30.0,
+    "caveat": "process-time sums are not elapsed wall time; the Percy wrapper allows cleanup grace"
+  },
+  "unsat_certification": "UNSAT budget verdicts in these benchmark files are solver statuses only; no DRUP batch was run for them",
+  "full_noreapply_scope": "--full-noreapply is evaluated only within increasing minimum search; these UNSAT budget verdicts are not DRUP-certified",
+  "runs": {
+    "baseline": {
+      "synsat": {
+        "targets": 72,
+        "final_statuses": {
+          "SAT": 40,
+          "UNKNOWN": 32
+        },
+        "final_statuses_by_input_count": {
+          "5": {
+            "SAT": 16,
+            "UNKNOWN": 4
+          },
+          "6": {
+            "SAT": 13,
+            "UNKNOWN": 6
+          },
+          "7": {
+            "SAT": 4,
+            "UNKNOWN": 13
+          },
+          "8": {
+            "SAT": 7,
+            "UNKNOWN": 9
+          }
+        },
+        "final_statuses_by_family": {
+          "comparator": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "generated": {
+            "SAT": 9,
+            "UNKNOWN": 1
+          },
+          "graph": {
+            "SAT": 6,
+            "UNKNOWN": 4
+          },
+          "hypergraph": {
+            "SAT": 7,
+            "UNKNOWN": 13
+          },
+          "random-monotone": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "read-once": {
+            "SAT": 8
+          },
+          "threshold": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          }
+        },
+        "process_seconds_sum_not_wall_time": 1091.565448,
+        "independently_verified_witnesses": 40,
+        "witness_gate_counts": {
+          "count": 40,
+          "sum": 243,
+          "median": 6.0,
+          "minimum": 4,
+          "maximum": 9
+        },
+        "budget_statuses": {
+          "SAT": 40,
+          "UNSAT": 110
+        },
+        "budget_solver_seconds_by_status": {
+          "SAT": 52.654216,
+          "UNSAT": 527.326607
+        },
+        "conflicts_by_status": {
+          "SAT": 1458525,
+          "UNSAT": 11763221
+        },
+        "propagations_by_status": {
+          "SAT": 99362320,
+          "UNSAT": 887828421
+        }
+      }
+    },
+    "constructive": {
+      "synsat": {
+        "targets": 72,
+        "final_statuses": {
+          "SAT": 41,
+          "UNKNOWN": 31
+        },
+        "final_statuses_by_input_count": {
+          "5": {
+            "SAT": 16,
+            "UNKNOWN": 4
+          },
+          "6": {
+            "SAT": 14,
+            "UNKNOWN": 5
+          },
+          "7": {
+            "SAT": 4,
+            "UNKNOWN": 13
+          },
+          "8": {
+            "SAT": 7,
+            "UNKNOWN": 9
+          }
+        },
+        "final_statuses_by_family": {
+          "comparator": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "generated": {
+            "SAT": 9,
+            "UNKNOWN": 1
+          },
+          "graph": {
+            "SAT": 6,
+            "UNKNOWN": 4
+          },
+          "hypergraph": {
+            "SAT": 7,
+            "UNKNOWN": 13
+          },
+          "random-monotone": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          },
+          "read-once": {
+            "SAT": 8
+          },
+          "threshold": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          }
+        },
+        "process_seconds_sum_not_wall_time": 986.882744,
+        "independently_verified_witnesses": 41,
+        "witness_gate_counts": {
+          "count": 41,
+          "sum": 252,
+          "median": 6,
+          "minimum": 4,
+          "maximum": 9
+        },
+        "budget_statuses": {
+          "SAT": 41,
+          "UNSAT": 43
+        },
+        "budget_solver_seconds_by_status": {
+          "SAT": 25.396653,
+          "UNSAT": 443.138485
+        },
+        "conflicts_by_status": {
+          "SAT": 734069,
+          "UNSAT": 9863658
+        },
+        "propagations_by_status": {
+          "SAT": 55418815,
+          "UNSAT": 800836390
+        }
+      }
+    },
+    "recursive-constructive": {
+      "synsat": {
+        "targets": 72,
+        "final_statuses": {
+          "SAT": 42,
+          "UNKNOWN": 30
+        },
+        "final_statuses_by_input_count": {
+          "5": {
+            "SAT": 16,
+            "UNKNOWN": 4
+          },
+          "6": {
+            "SAT": 15,
+            "UNKNOWN": 4
+          },
+          "7": {
+            "SAT": 4,
+            "UNKNOWN": 13
+          },
+          "8": {
+            "SAT": 7,
+            "UNKNOWN": 9
+          }
+        },
+        "final_statuses_by_family": {
+          "comparator": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "generated": {
+            "SAT": 9,
+            "UNKNOWN": 1
+          },
+          "graph": {
+            "SAT": 6,
+            "UNKNOWN": 4
+          },
+          "hypergraph": {
+            "SAT": 8,
+            "UNKNOWN": 12
+          },
+          "random-monotone": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          },
+          "read-once": {
+            "SAT": 8
+          },
+          "threshold": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          }
+        },
+        "process_seconds_sum_not_wall_time": 955.602495,
+        "independently_verified_witnesses": 42,
+        "witness_gate_counts": {
+          "count": 42,
+          "sum": 261,
+          "median": 6.0,
+          "minimum": 4,
+          "maximum": 9
+        },
+        "budget_statuses": {
+          "SAT": 42,
+          "UNSAT": 39
+        },
+        "budget_solver_seconds_by_status": {
+          "SAT": 21.382287,
+          "UNSAT": 370.330223
+        },
+        "conflicts_by_status": {
+          "SAT": 533261,
+          "UNSAT": 7732777
+        },
+        "propagations_by_status": {
+          "SAT": 42420424,
+          "UNSAT": 619666735
+        }
+      }
+    },
+    "full-noreapply-minimum": {
+      "synsat": {
+        "targets": 72,
+        "final_statuses": {
+          "SAT": 39,
+          "UNKNOWN": 33
+        },
+        "final_statuses_by_input_count": {
+          "5": {
+            "SAT": 17,
+            "UNKNOWN": 3
+          },
+          "6": {
+            "SAT": 11,
+            "UNKNOWN": 8
+          },
+          "7": {
+            "SAT": 4,
+            "UNKNOWN": 13
+          },
+          "8": {
+            "SAT": 7,
+            "UNKNOWN": 9
+          }
+        },
+        "final_statuses_by_family": {
+          "comparator": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "generated": {
+            "SAT": 9,
+            "UNKNOWN": 1
+          },
+          "graph": {
+            "SAT": 5,
+            "UNKNOWN": 5
+          },
+          "hypergraph": {
+            "SAT": 7,
+            "UNKNOWN": 13
+          },
+          "random-monotone": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "read-once": {
+            "SAT": 8
+          },
+          "threshold": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          }
+        },
+        "process_seconds_sum_not_wall_time": 1089.93798,
+        "independently_verified_witnesses": 39,
+        "witness_gate_counts": {
+          "count": 39,
+          "sum": 235,
+          "median": 6,
+          "minimum": 4,
+          "maximum": 9
+        },
+        "budget_statuses": {
+          "SAT": 39,
+          "UNSAT": 115
+        },
+        "budget_solver_seconds_by_status": {
+          "SAT": 45.218545,
+          "UNSAT": 535.630463
+        },
+        "conflicts_by_status": {
+          "SAT": 1020025,
+          "UNSAT": 11290298
+        },
+        "propagations_by_status": {
+          "SAT": 81817416,
+          "UNSAT": 874134850
+        }
+      }
+    },
+    "signed-noreapply-minimum": {
+      "synsat": {
+        "targets": 72,
+        "final_statuses": {
+          "SAT": 34,
+          "UNKNOWN": 38
+        },
+        "final_statuses_by_input_count": {
+          "5": {
+            "SAT": 14,
+            "UNKNOWN": 6
+          },
+          "6": {
+            "SAT": 11,
+            "UNKNOWN": 8
+          },
+          "7": {
+            "SAT": 4,
+            "UNKNOWN": 13
+          },
+          "8": {
+            "SAT": 5,
+            "UNKNOWN": 11
+          }
+        },
+        "final_statuses_by_family": {
+          "comparator": {
+            "SAT": 2,
+            "UNKNOWN": 6
+          },
+          "generated": {
+            "SAT": 8,
+            "UNKNOWN": 2
+          },
+          "graph": {
+            "SAT": 4,
+            "UNKNOWN": 6
+          },
+          "hypergraph": {
+            "SAT": 5,
+            "UNKNOWN": 15
+          },
+          "random-monotone": {
+            "SAT": 3,
+            "UNKNOWN": 5
+          },
+          "read-once": {
+            "SAT": 8
+          },
+          "threshold": {
+            "SAT": 4,
+            "UNKNOWN": 4
+          }
+        },
+        "process_seconds_sum_not_wall_time": 1270.341184,
+        "independently_verified_witnesses": 34,
+        "witness_gate_counts": {
+          "count": 34,
+          "sum": 195,
+          "median": 6.0,
+          "minimum": 4,
+          "maximum": 8
+        },
+        "budget_statuses": {
+          "SAT": 34,
+          "UNSAT": 81
+        },
+        "budget_solver_seconds_by_status": {
+          "SAT": 95.969593,
+          "UNSAT": 333.224507
+        },
+        "conflicts_by_status": {
+          "SAT": 342747,
+          "UNSAT": 1826285
+        },
+        "propagations_by_status": {
+          "SAT": 20453630,
+          "UNSAT": 109703903
+        }
+      }
+    },
+    "baseline-percy": {
+      "percy": {
+        "targets": 72,
+        "final_statuses": {
+          "SAT": 41,
+          "TIMEOUT": 31
+        },
+        "final_statuses_by_input_count": {
+          "5": {
+            "SAT": 17,
+            "TIMEOUT": 3
+          },
+          "6": {
+            "SAT": 12,
+            "TIMEOUT": 7
+          },
+          "7": {
+            "SAT": 5,
+            "TIMEOUT": 12
+          },
+          "8": {
+            "SAT": 7,
+            "TIMEOUT": 9
+          }
+        },
+        "final_statuses_by_family": {
+          "comparator": {
+            "SAT": 3,
+            "TIMEOUT": 5
+          },
+          "generated": {
+            "SAT": 10
+          },
+          "graph": {
+            "SAT": 6,
+            "TIMEOUT": 4
+          },
+          "hypergraph": {
+            "SAT": 7,
+            "TIMEOUT": 13
+          },
+          "random-monotone": {
+            "SAT": 3,
+            "TIMEOUT": 5
+          },
+          "read-once": {
+            "SAT": 8
+          },
+          "threshold": {
+            "SAT": 4,
+            "TIMEOUT": 4
+          }
+        },
+        "process_seconds_sum_not_wall_time": 1048.49504,
+        "independently_verified_witnesses": 41,
+        "witness_gate_counts": {
+          "count": 41,
+          "sum": 251,
+          "median": 6,
+          "minimum": 4,
+          "maximum": 9
+        },
+        "budget_statuses": {
+          "SAT": 41,
+          "TIMEOUT": 31,
+          "UNSAT": 431
+        },
+        "budget_solver_seconds_by_status": {
+          "SAT": 29.911215,
+          "TIMEOUT": 499.266529,
+          "UNSAT": 518.445265
+        },
+        "conflicts_by_status": {
+          "SAT": 1073883,
+          "TIMEOUT": 11310239,
+          "UNSAT": 14267610
+        },
+        "propagations_by_status": {
+          "SAT": 52650100,
+          "TIMEOUT": 603268247,
+          "UNSAT": 717983524
+        }
+      }
+    }
+  },
+  "comparisons_vs_frozen_v1": {
+    "constructive": {
+      "common_targets": 72,
+      "newly_solved_vs_baseline": 1,
+      "baseline_solved_but_variant_not": 0,
+      "gate_count_comparison_on_jointly_solved": {
+        "targets": 40,
+        "variant_better": 0,
+        "same": 40,
+        "worse": 0,
+        "mean_delta_variant_minus_baseline": 0.0
+      },
+      "process_time_ratio_variant_over_baseline": {
+        "paired_targets": 72,
+        "median": 0.999626461641389,
+        "geometric_mean": 0.44134215594861037
+      },
+      "per_target_process_time_is_summed_across_runs": true
+    },
+    "recursive-constructive": {
+      "common_targets": 72,
+      "newly_solved_vs_baseline": 2,
+      "baseline_solved_but_variant_not": 0,
+      "gate_count_comparison_on_jointly_solved": {
+        "targets": 40,
+        "variant_better": 0,
+        "same": 40,
+        "worse": 0,
+        "mean_delta_variant_minus_baseline": 0.0
+      },
+      "process_time_ratio_variant_over_baseline": {
+        "paired_targets": 72,
+        "median": 0.999733176478273,
+        "geometric_mean": 0.37482330035411104
+      },
+      "per_target_process_time_is_summed_across_runs": true
+    },
+    "full-noreapply-minimum": {
+      "common_targets": 72,
+      "newly_solved_vs_baseline": 1,
+      "baseline_solved_but_variant_not": 2,
+      "gate_count_comparison_on_jointly_solved": {
+        "targets": 38,
+        "variant_better": 0,
+        "same": 38,
+        "worse": 0,
+        "mean_delta_variant_minus_baseline": 0.0
+      },
+      "process_time_ratio_variant_over_baseline": {
+        "paired_targets": 72,
+        "median": 0.999851623790976,
+        "geometric_mean": 0.9697051672146366
+      },
+      "per_target_process_time_is_summed_across_runs": true
+    },
+    "signed-noreapply-minimum": {
+      "common_targets": 72,
+      "newly_solved_vs_baseline": 0,
+      "baseline_solved_but_variant_not": 6,
+      "gate_count_comparison_on_jointly_solved": {
+        "targets": 34,
+        "variant_better": 0,
+        "same": 34,
+        "worse": 0,
+        "mean_delta_variant_minus_baseline": 0.0
+      },
+      "process_time_ratio_variant_over_baseline": {
+        "paired_targets": 72,
+        "median": 1.3695911673929917,
+        "geometric_mean": 2.3695647291923456
+      },
+      "per_target_process_time_is_summed_across_runs": true
+    }
+  },
+  "small_controls": {
+    "baseline_hypergraph_07": {
+      "source": "paired-n5n6-baseline.jsonl",
+      "note": "small v1 control from the earlier five/six-input paired sweep; its cap differs from the 30-second full corpus",
+      "n": 5,
+      "synsat_final": {
+        "final": "SAT",
+        "gates": [
+          [
+            14,
+            0,
+            1
+          ],
+          [
+            8,
+            2,
+            5
+          ],
+          [
+            8,
+            3,
+            6
+          ],
+          [
+            14,
+            3,
+            6
+          ],
+          [
+            8,
+            4,
+            8
+          ],
+          [
+            8,
+            1,
+            9
+          ],
+          [
+            14,
+            7,
+            10
+          ]
+        ],
+        "out": [
+          11,
+          0
+        ],
+        "steps": 7
+      },
+      "synsat_process_seconds": 5.332027600001311,
+      "synsat_witness_independently_verified": true,
+      "percy_final": {
+        "aig": true,
+        "chain": [
+          [
+            14,
+            0,
+            1
+          ],
+          [
+            8,
+            2,
+            3
+          ],
+          [
+            14,
+            2,
+            3
+          ],
+          [
+            8,
+            1,
+            4
+          ],
+          [
+            8,
+            7,
+            8
+          ],
+          [
+            14,
+            6,
+            9
+          ],
+          [
+            8,
+            5,
+            10
+          ]
+        ],
+        "distinction_clauses": 0,
+        "final": "SAT",
+        "last_k": 7,
+        "out": [
+          12,
+          0
+        ],
+        "reason": "sat",
+        "seconds": 3.077733,
+        "steps": 7,
+        "target_constraints_seconds": 1e-06,
+        "verified": true
+      },
+      "percy_process_seconds": 3.0854521000001114,
+      "percy_witness_independently_verified": true
+    }
+  }
+}

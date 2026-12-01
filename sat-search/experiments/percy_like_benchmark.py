@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Paired Percy CEGAR vs the frozen Percy-like SynSat synthesis profile.
 
-Benchmarks the 165 essential four-input NPN classes from the clean baseline
-corpus and a selected diverse five/six-input corpus. One worker owns one target
+Benchmarks the 165 essential four-input NPN classes, a selected diverse
+five/six-input corpus, and a complete cross-family five/eight-input corpus. One worker owns one target
 and runs the two solvers serially under matched wall caps. SynSat's predictive
 time limit is intentionally omitted; only the outer hard timeout applies.
 """
@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -30,6 +31,11 @@ VARIANTS = {
     "baseline": [],
     "complexity-bounds": ["--complexity-bounds"],
     "cofactor-reader-caps": ["--cofactor-reader-caps", "--reader-subsets", "2"],
+    # Minimum-preserving only; this may not be used for fixed-budget or
+    # pinned-prefix claims. It remains an experimental comparison variant.
+    "full-noreapply-minimum": ["--full-noreapply"],
+    # Sol-reviewed signed reconvergence exclusions; minimum search only.
+    "signed-noreapply-minimum": ["--signed-reconvergence-noreapply"],
     "constructive": ["--constructive"],
     "recursive-constructive": ["--recursive-constructive"],
 }
@@ -62,6 +68,49 @@ def load_targets(kind: str) -> list[dict]:
         if len(targets) != 165:
             raise RuntimeError(f"expected 165 nonconstant NPN4 classes, found {len(targets)}")
         return list(targets.values())
+    if kind == "n5n8":
+        path = SAT / "results" / "synthesis_cases.json"
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        targets = []
+        for row in rows:
+            n = int(row["n"])
+            if not 5 <= n <= 8 or int(row["known"]) != (1 << (1 << n)) - 1:
+                continue
+            truth = int(row["truth"])
+            # Preserve source-corpus provenance only after checking its supplied
+            # construction independently over the complete truth table.
+            values = [sum(((assignment >> i) & 1) << assignment
+                          for assignment in range(1 << n)) for i in range(n)]
+            source_witness = row["witness"]
+            for op, a, b in source_witness["gates"]:
+                if op == 0:
+                    values.append(values[a] & values[b])
+                elif op == 1:
+                    values.append(values[a] | values[b])
+                elif op == 2 and a == b:
+                    values.append(((1 << (1 << n)) - 1) ^ values[a])
+                else:
+                    raise ValueError(f"invalid corpus witness gate for {row['name']}: {(op, a, b)}")
+            if values[int(source_witness["output"])] != truth:
+                raise ValueError(f"corpus witness failed full-table verification: {row['name']}")
+            support = 0
+            for i in range(n):
+                if any(((truth >> assignment) & 1) !=
+                       ((truth >> (assignment | (1 << i))) & 1)
+                       for assignment in range(1 << n) if not (assignment & (1 << i))):
+                    support += 1
+            width = (1 << n) // 4
+            targets.append({"name": row["name"], "family": row["family"], "n": n,
+                            "essential_inputs": support,
+                            "tt": f"{truth:0{width}x}", "known": f"{int(row['known']):0{width}x}",
+                            "source": path.name,
+                            "source_witness_gates": len(source_witness["gates"]),
+                            "source_witness_verified": True,
+                            "source_witness": source_witness})
+        expected = 72
+        if len(targets) != expected:
+            raise RuntimeError(f"expected {expected} complete n=5..8 targets, found {len(targets)}")
+        return targets
     path = SAT / "results" / "baselines" / "corpus_sample.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     # This frozen cross-family sample includes five- and six-input targets across
@@ -132,17 +181,32 @@ def run(binary: Path, argv: list[str], cap: float, *, strict_external_cap: bool 
 def one(target: dict, percy_bin: Path, synsat_bin: Path, cap: float, seed: int,
         variant: str, skip_percy: bool) -> dict:
     n, tt = target["n"], target["tt"]
-    max_gates = 12 if n == 4 else 16 if n == 5 else 24
+    max_gates = {4: 12, 5: 16, 6: 24, 7: 32, 8: 40}[n]
     # A sound universal lower bound for a nonconstant function with d essential
     # inputs is d-1 binary gates. For this benchmark use 1 to keep all gate
     # budgets visibly represented and avoid injecting mathematical cuts.
     percy_tt = tt.rjust((1 << n) // 4, "0")
     percy_args = ["--n", str(n), "--tt", percy_tt, "--solver", "satoko", "--method", "cegar",
                   "--start", "1", "--max", str(max_gates), "--seconds", str(cap)]
-    synsat_args = ["--n", str(n), "--tt", "0x" + tt, "--start", "1", "--max", str(max_gates),
-                   "--seed", str(seed), *PROFILE, *VARIANTS[variant]]
-    p = None if skip_percy else run(percy_bin, percy_args, cap)
-    s = run(synsat_bin, synsat_args, cap, strict_external_cap=True)
+    if n <= 6:
+        synsat_args = ["--n", str(n), "--tt", "0x" + tt, "--start", "1", "--max", str(max_gates),
+                       "--seed", str(seed), *PROFILE, *VARIANTS[variant]]
+        p = None if skip_percy else run(percy_bin, percy_args, cap)
+        s = run(synsat_bin, synsat_args, cap, strict_external_cap=True)
+    else:
+        # The hexadecimal --tt option is uint64-limited. Use the exact complete
+        # row table for n=7/8 so truth bits cannot be truncated or rejected.
+        truth = int(tt, 16)
+        with tempfile.TemporaryDirectory(prefix="synsat-percy-benchmark-") as td:
+            table_path = Path(td) / "truth.table"
+            table_path.write_text("".join(
+                f"{row} {(truth >> row) & 1}\n" for row in range(1 << n)),
+                encoding="ascii")
+            synsat_args = ["--n", str(n), "--table-file", str(table_path),
+                           "--start", "1", "--max", str(max_gates),
+                           "--seed", str(seed), *PROFILE, *VARIANTS[variant]]
+            p = None if skip_percy else run(percy_bin, percy_args, cap)
+            s = run(synsat_bin, synsat_args, cap, strict_external_cap=True)
     if p is not None:
         p["witness_independently_verified"] = independently_verify(target, p["final"], True)
     s["witness_independently_verified"] = independently_verify(target, s["final"], False)
@@ -157,7 +221,7 @@ def one(target: dict, percy_bin: Path, synsat_bin: Path, cap: float, seed: int,
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=("npn4", "n5n6"), required=True)
+    ap.add_argument("--kind", choices=("npn4", "n5n6", "n5n8"), required=True)
     ap.add_argument("--percy", type=Path, required=True)
     ap.add_argument("--synsat", type=Path, required=True)
     ap.add_argument("--cap", type=float, default=60.0)
@@ -192,7 +256,9 @@ def main() -> None:
                 "synsat_strict_outer_hard_cap_seconds": args.cap,
                 "workers": args.workers, "max_workers_policy": "<=16 and <=logical CPU count",
                 "predictive_stop": "disabled; SynSat receives no --time-limit",
+                "synsat_input_encoding": "--tt HEX for n<=6; complete --table-file rows for n>=7",
                 "synsat_profile": PROFILE,
+                "max_gates_by_input_count": {"4": 12, "5": 16, "6": 24, "7": 32, "8": 40},
                 "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
                 "files_sha256": {}}
     for name, path in (("percy", args.percy.resolve()), ("synsat", args.synsat.resolve())):
