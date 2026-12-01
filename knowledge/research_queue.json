@@ -64,8 +64,8 @@
       ],
       "status": "partial",
       "owner": "Luna High",
-      "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md; papers/sat-encoding-pruning.md",
-      "source_coverage": "Selected SAT encoding, pruning, CDCL, LRAT/GRAT, FRAT, VeriPB/CakePB, PBLean, and Lean papers/source reviews; local encoding-to-semantics and dependency-closure audits remain open."
+      "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md; papers/sat-encoding-pruning.md; reviews/sat-certificates-exact-synthesis-luna-third-pass.md",
+      "source_coverage": "Selected SAT encoding, pruning, CDCL, LRAT/GRAT, FRAT, VeriPB/CakePB, PBLean, and Lean papers/source reviews; local encoding-to-semantics and dependency-closure audits remain open. Luna review of Reichl 2024 dissertation records normal-target-only size preservation, SAT/QBF encodings, two-way exact-CNF adequacy, and one-way counterexample-miter UNSAT obligation; checker soundness remains separate."
     },
     {
       "id": "cross-topic-novelty-and-coverage-audit",
@@ -177,8 +177,8 @@
       ],
       "status": "partial",
       "owner": "Luna High",
-      "artifact": "papers/synthesis-fpt.md",
-      "source_coverage": "Selected sources reviewed; expand backward and forward citation search."
+      "artifact": "papers/synthesis-fpt.md; reviews/multioutput-sharing-luna-third-pass.md",
+      "source_coverage": "Selected sources reviewed; expand backward and forward citation search. Luna third pass full-text reviewed Boyar–Matthews–Peralta shared linear-SLP hardness and classified planar arithmetic/bounded-fanout boundaries; no transfer to arbitrary Boolean DAG excess."
     },
     {
       "id": "sat-encodings-symmetry-proof-standards",
@@ -191,8 +191,8 @@
       ],
       "status": "partial",
       "owner": "Luna High",
-      "artifact": "topics/sat-proof-formalization.md",
-      "source_coverage": "Haaswijk et al., LRAT/GRAT and selected proof-complexity sources reviewed; broader propagation/pruning and proof-logging standards pending."
+      "artifact": "topics/sat-proof-formalization.md; reviews/sat-certificates-exact-synthesis-luna-third-pass.md",
+      "source_coverage": "Haaswijk et al., LRAT/GRAT and selected proof-complexity sources reviewed; broader propagation/pruning and proof-logging standards pending. Luna review of Reichl 2024 dissertation records normal-target-only size preservation, SAT/QBF encodings, two-way exact-CNF adequacy, and one-way counterexample-miter UNSAT obligation; checker soundness remains separate."
     },
     {
       "id": "foundations-batch2-monotone-readk-algebraic-barriers",
@@ -289,8 +289,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High / synthesis review",
-      "artifact": "papers/multioutput-dag-decomposition.md",
-      "source_coverage": "Full original Ashenhurst scan reviewed and Part I vol. 29 citation reconciled in reviews/ashenhurst-primary-source-audit.md; Curtis, BDD-cut, multi-output CDF, Wurth et al. expanded 1999 paper and fanout-free enumeration review. Some proceedings-source provenance and broader bounded-fanout citations remain open."
+      "artifact": "papers/multioutput-dag-decomposition.md; reviews/multioutput-sharing-luna-third-pass.md",
+      "source_coverage": "Full original Ashenhurst scan reviewed and Part I vol. 29 citation reconciled in reviews/ashenhurst-primary-source-audit.md; Curtis, BDD-cut, multi-output CDF, Wurth et al. expanded 1999 paper and fanout-free enumeration review. Some proceedings-source provenance and broader bounded-fanout citations remain open. Luna third pass full-text reviewed Boyar–Matthews–Peralta shared linear-SLP hardness and classified planar arithmetic/bounded-fanout boundaries; no transfer to arbitrary Boolean DAG excess."
     },
     {
       "id": "pequalnp-structural-prior-art-expanded",
@@ -955,8 +955,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "reviews/proof-sat-verification-literature-batch.md",
-      "source_coverage": "FRAT and DRAT primary mathematical sections reviewed; one related EPiC source abstract/metadata only. No local certificate replay or checker build."
+      "artifact": "reviews/proof-sat-verification-literature-batch.md; reviews/sat-certificates-exact-synthesis-luna-third-pass.md",
+      "source_coverage": "FRAT and DRAT primary mathematical sections reviewed; one related EPiC source abstract/metadata only. No local certificate replay or checker build. Luna review of Reichl 2024 dissertation records normal-target-only size preservation, SAT/QBF encodings, two-way exact-CNF adequacy, and one-way counterexample-miter UNSAT obligation; checker soundness remains separate."
     },
     {
       "id": "barriers-second-pass",
@@ -1093,8 +1093,8 @@
       ],
       "status": "partially reviewed",
       "owner": "multi-output sharing review",
-      "artifact": "reviews/multioutput-sharing-literature-batch.md; reviews/shared-synthesis-luna-followup.md",
-      "source_coverage": "Armbruster shared symmetric-subset gate minimization and Reichl–Slivovsky–Szeider exact Boolean-chain/QBF work were already reviewed; this pass full-text reviewed the expanded IWLS 2023 SAT care-relation/window method and Proposition 1. Luna follow-up adds fixed-partition decomposition, randomized multi-output MCSP hardness, bounded-fanout encoding scope, and XOR simple-extension FPT. Wider implementation/model-transfer search remains open; no excess-FPT theorem found."
+      "artifact": "reviews/multioutput-sharing-literature-batch.md; reviews/shared-synthesis-luna-followup.md; reviews/multioutput-sharing-luna-third-pass.md",
+      "source_coverage": "Armbruster shared symmetric-subset gate minimization and Reichl–Slivovsky–Szeider exact Boolean-chain/QBF work were already reviewed; this pass full-text reviewed the expanded IWLS 2023 SAT care-relation/window method and Proposition 1. Luna follow-up adds fixed-partition decomposition, randomized multi-output MCSP hardness, bounded-fanout encoding scope, and XOR simple-extension FPT. Wider implementation/model-transfer search remains open; no excess-FPT theorem found. Luna third pass full-text reviewed Boyar–Matthews–Peralta shared linear-SLP hardness and classified planar arithmetic/bounded-fanout boundaries; no transfer to arbitrary Boolean DAG excess."
     },
     {
       "id": "partial-synthesis-literature-batch",

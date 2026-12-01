@@ -47,6 +47,18 @@ the repo's exact target/model. Any omitted topology class requires a completenes
 search must remain a witness-finding subroutine. It is complementary to the repository's analytical
 support, port and excess bounds.
 
+### Exact encoding adequacy and normal-form scope (Reichl, 2024 dissertation)
+
+Reichl’s full-text thesis (Part II §§8.1.3, 9.1–9.3; printed pp. 67, 75–83) gives a topologically ordered labeled-DAG SAT encoding and an alternate QBF encoding. Lemma 9.1 and Corollary 9.1 (p. 76) show size-preserving polarity normalization **for normal targets** (f(0^n)=0^m) in its fixed-fanin arbitrary-operation gate-count model. This does not automatically preserve size for arbitrary target output polarity, charged NOT gates, free signed wires, or other constants/output conventions.
+
+The encoding trust boundary is separate from proof-checker correctness:
+
+- For a faithful exact-synthesis CNF, prove both directions: every legal candidate circuit has an assignment, and every satisfying assignment decodes to a legal circuit computing the target. If symmetries or cardinality auxiliaries are used, their completeness and interpretation need corresponding lemmas.
+- For a fixed-circuit counterexample miter, the UNSAT-to-equivalence direction only needs every real counterexample to induce a satisfying miter assignment. A checked UNSAT proof then excludes all counterexamples. The reverse decoding direction helps establish a faithful miter but is not needed for that implication alone.
+- DRAT/LRAT/GRAT/VeriPB checking certifies the exact parsed formula; it does not prove the generator emitted the intended synthesis relation. QBF encodings require an appropriate QBF proof/certificate path.
+
+See the [Luna exact-adequacy review](../reviews/sat-certificates-exact-synthesis-luna-third-pass.md) for source history, full statements, SAT/QBF quantifier structure, page references, and transfer limits. The thesis recaps an encoding due to earlier work; it is not treated here as introducing that SAT encoding.
+
 ## Proof-producing SAT and checked exclusions
 
 ### Additional verified-checker source pass
