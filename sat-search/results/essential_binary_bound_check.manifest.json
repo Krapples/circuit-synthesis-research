@@ -1,0 +1,65 @@
+{
+  "schema": "essential-binary-bound-manifest/4",
+  "question": "Do stored verified synthesis circuits satisfy the global, closed-set and weighted-cost essential-support bounds?",
+  "command": "python -B sat-search/experiments/essential_binary_bound_check.py",
+  "inputs": [
+    "sat-search/results/synthesis_ablation.jsonl",
+    "sat-search/experiments/synthesis_cases.py"
+  ],
+  "output": "sat-search/results/essential_binary_bound_check.json",
+  "scope": {
+    "deterministic_corpus_cases": 100,
+    "stored_verified_witnesses": 583,
+    "synthetic_NOT_controls": 2,
+    "synthetic_multi_output_controls": 3,
+    "weighted_cost_schedules": {
+      "unit_binary_free_not": {"and": 1, "or": 1, "not": 0, "binary_floor": 1},
+      "asymmetric_binary": {"and": 2, "or": 3, "not": 0, "binary_floor": 2},
+      "counted_not": {"and": 1, "or": 1, "not": 1, "binary_floor": 1}
+    },
+    "families": 8,
+    "witness_semantics": "complete truth tables and declared partial truth-table domains"
+  },
+  "checks": [
+    "replay every corpus construction and stored verified witness",
+    "recompute essential-input counts from corpus labels",
+    "verify serialized gate and NOT counts",
+    "check binary_gate_count >= essential_inputs - 1",
+    "check weighted_gate_cost >= binary_cost_floor * max(essential_inputs - 1, 0)",
+    "check every binary gate has strictly ordered prior operands and every NOT has one prior operand",
+    "check partial-label essential inputs are included in full circuit support",
+    "check multi-output support for all two- and three-wire subsets under each cost schedule",
+    "check each output dependency cone is read-closed and each selected cone union satisfies the local bound",
+    "include NOT-only, mixed NOT/binary, tight multi-output, and strict closed-set controls"
+  ],
+  "expected_checks": {
+    "single_output_per_schedule": 683,
+    "partial_support_inclusion_checks": 683,
+    "multi_output_pairs_per_schedule": 89882,
+    "multi_output_triples_per_schedule": 619143,
+    "weighted_schedules": 3,
+    "closed_set_pairs": 89882,
+    "closed_set_triples": 619143,
+    "circuit_instances_with_closed_cone_checks": 683
+  },
+  "weighted_cost_timing_check": {
+    "baseline": "committed pre-cost replay from HEAD",
+    "repetitions": 3,
+    "baseline_wall_seconds": [1.844, 1.751, 1.725],
+    "expanded_wall_seconds": [2.485, 2.476, 2.511],
+    "baseline_median_seconds": 1.751,
+    "expanded_median_seconds": 2.485,
+    "relative_change_percent": 41.9,
+    "interpretation": "The weighted-cost replay added about 0.73 seconds; the theorem is not integrated into a solver path, so this is not a SynSat runtime comparison."
+  },
+  "closed_set_timing_check": {
+    "baseline": "committed pre-closed-set replay from HEAD, which includes weighted-cost validation",
+    "repetitions": 3,
+    "baseline_wall_seconds": [2.614, 2.503, 2.522],
+    "expanded_wall_seconds": [2.852, 2.794, 2.717],
+    "baseline_median_seconds": 2.522,
+    "expanded_median_seconds": 2.794,
+    "relative_change_percent": 10.8,
+    "interpretation": "The closed-set replay adds about 0.27 seconds over the weighted-cost replay on this corpus. This measures checker overhead, not a SynSat search speedup; no solver path changed."
+  }
+}

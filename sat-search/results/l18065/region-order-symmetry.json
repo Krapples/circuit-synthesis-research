@@ -1,0 +1,83 @@
+{
+  "schema": "l18065-region-order-symmetry/1",
+  "target": "comparator-05",
+  "basis": "complete monotone truth table; binary AND/OR gates",
+  "budget": 14,
+  "hypothesis": "Canonicalize topological region assignments by unique primary labels within equal-reader-degree and prefix-invariant position blocks.",
+  "grade": "computationally tested; abstract criterion has a paper proof; full formula preservation is not Lean-verified",
+  "defaults_changed": false,
+  "checks": {
+    "small_dag_checker": "sat-search/experiments/region_order_symmetry_check.py",
+    "uniform_degree_assignments": [1, 6, 108, 4320],
+    "mixed_degree_pattern": [3, 2, 2],
+    "prefix_block_pattern": [2, 2, 2, 2],
+    "prefix_block_assignments": 21600,
+    "prefix_truth_invariance": true,
+    "lean": "not run",
+    "axiom_audit": "not run"
+  },
+  "comparator_runs": {
+    "baseline": {
+      "input_symmetry_breaking": false,
+      "variables": 76995,
+      "clauses": 234936,
+      "encoding_seconds": 0.29960429994389415,
+      "solver_initialization_seconds": 0.3655267001595348,
+      "solver_seconds": 3.03200350003317,
+      "conflicts": 1966,
+      "decisions": 182840,
+      "propagations": 7776197,
+      "status": "UNKNOWN",
+      "profile": "sat-search/logs/l18065/profile-comparator05-region-order-nosym-baseline.jsonl",
+      "cprofile": "sat-search/logs/l18065/profile-comparator05-region-order-nosym-baseline.pstats"
+    },
+    "canonical_region_order": {
+      "input_symmetry_breaking": false,
+      "variables": 76995,
+      "clauses": 235104,
+      "added_region_order_clauses": 168,
+      "encoding_seconds": 0.30360940005630255,
+      "solver_initialization_seconds": 0.3726439999882132,
+      "solver_seconds": 3.030364800011739,
+      "conflicts": 2086,
+      "decisions": 170835,
+      "propagations": 8500985,
+      "status": "UNKNOWN",
+      "profile": "sat-search/logs/l18065/profile-comparator05-region-order-nosym-canonical.jsonl",
+      "cprofile": "sat-search/logs/l18065/profile-comparator05-region-order-nosym-canonical.pstats"
+    }
+  },
+  "held_out_control": {
+    "target": "hypergraph-21",
+    "budget": 8,
+    "reader_pattern": [2, 2, 2, 2],
+    "baseline_no_input_symmetry": {
+      "clauses": 6569,
+      "solver_seconds": 0.11738020018674433,
+      "conflicts": 3036,
+      "decisions": 41734,
+      "propagations": 747805,
+      "status": "SAT",
+      "checked_gates": 8,
+      "profile": "sat-search/logs/l18065/profile-hypergraph21-region-order-nosym-baseline.jsonl"
+    },
+    "canonical_region_order": {
+      "clauses": 6629,
+      "added_region_order_clauses": 60,
+      "solver_seconds": 0.23570259986445308,
+      "conflicts": 4743,
+      "decisions": 71912,
+      "propagations": 1251136,
+      "status": "SAT",
+      "checked_gates": 8,
+      "profile": "sat-search/logs/l18065/profile-hypergraph21-region-order-nosym-canonical.jsonl"
+    }
+  },
+  "invalidated_combination": {
+    "description": "Region-order clauses plus input-automorphism ordering clauses returned UNSAT on hypergraph-21 despite the checked baseline witness.",
+    "action": "Canonical mode disables input-automorphism ordering clauses; default runs retain them.",
+    "raw_profile": "sat-search/logs/l18065/profile-hypergraph21-region-order-canonical.jsonl"
+  },
+  "conclusion": "No reliable speedup on comparator-05. Both 3-second runs remain UNKNOWN; decision reduction was offset by higher conflicts and propagations. Keep experimental and opt-in.",
+  "next": "Study the joint automorphism action on primary labels and region incidence rather than stacking independent symmetry breakers."
+}

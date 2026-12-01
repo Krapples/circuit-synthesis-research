@@ -1,0 +1,300 @@
+{"f": "trial0", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial1", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial2", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial3", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial4", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial5", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial6", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial7", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial8", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial9", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial10", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial11", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 4}
+{"f": "trial12", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial13", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial14", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial15", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial16", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial17", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial18", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial19", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial20", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial21", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial22", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial23", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial24", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial25", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial26", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial27", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial28", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial29", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial30", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial31", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial32", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial33", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial34", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial35", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial36", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial37", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial38", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial39", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial40", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial41", "exact": 6, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial42", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial43", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial44", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial45", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial46", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial47", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial48", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial49", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial50", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial51", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial52", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial53", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 7}
+{"f": "trial54", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial55", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial56", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial57", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial58", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial59", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial60", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial61", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 4}
+{"f": "trial62", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial63", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial64", "exact": 8, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 6}
+{"f": "trial65", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial66", "exact": 4, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial67", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial68", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial69", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial70", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial71", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial72", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 4}
+{"f": "trial73", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial74", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial75", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial76", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial77", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial78", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial79", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial80", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial81", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial82", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial83", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial84", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial85", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial86", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial87", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial88", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial89", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial90", "exact": 8, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 6}
+{"f": "trial91", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial92", "exact": 4, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial93", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial94", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial95", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial96", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial97", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial98", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial99", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial100", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial101", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial102", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial103", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial104", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial105", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial106", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial107", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial108", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial109", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial110", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial111", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial112", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial113", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial114", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial115", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial116", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial117", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial118", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial119", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial120", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial121", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial122", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial123", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial124", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial125", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial126", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial127", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial128", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial129", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial130", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial131", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial132", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial133", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial134", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial135", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial136", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial137", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial138", "exact": 7, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 5}
+{"f": "trial139", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial140", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial141", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial142", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial143", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial144", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial145", "exact": 4, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial146", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial147", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial148", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial149", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial150", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial151", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial152", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial153", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial154", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial155", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial156", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 7}
+{"f": "trial157", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial158", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial159", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial160", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial161", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial162", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial163", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial164", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial165", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial166", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial167", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial168", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial169", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial170", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial171", "exact": 4, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial172", "exact": 4, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial173", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial174", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial175", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial176", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial177", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial178", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial179", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial180", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial181", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial182", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial183", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial184", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial185", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial186", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial187", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial188", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial189", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial190", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial191", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial192", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial193", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial194", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 4}
+{"f": "trial195", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial196", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial197", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial198", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial199", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial200", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial201", "exact": 4, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial202", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial203", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial204", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial205", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 7}
+{"f": "trial206", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial207", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial208", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial209", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial210", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial211", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial212", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial213", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial214", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial215", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial216", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial217", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial218", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial219", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 4}
+{"f": "trial220", "exact": 8, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 7}
+{"f": "trial221", "exact": 8, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 6}
+{"f": "trial222", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial223", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial224", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial225", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial226", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial227", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial228", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial229", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial230", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial231", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial232", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial233", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial234", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial235", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial236", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial237", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial238", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial239", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial240", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial241", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial242", "exact": 4, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial243", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial244", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial245", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial246", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial247", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial248", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 4}
+{"f": "trial249", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial250", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial251", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 1, "rule_exact": 2}
+{"f": "trial252", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial253", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial254", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial255", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial256", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial257", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial258", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial259", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial260", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial261", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial262", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial263", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial264", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial265", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial266", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial267", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial268", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial269", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial270", "exact": 8, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 6}
+{"f": "trial271", "exact": 8, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 7}
+{"f": "trial272", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial273", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial274", "exact": 5, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 5}
+{"f": "trial275", "exact": 7, "exact_ok": true, "ge": 5, "read_set": 3, "rule_exact": 5}
+{"f": "trial276", "exact": 1, "exact_ok": true, "ge": 1, "read_set": 1, "rule_exact": 1}
+{"f": "trial277", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial278", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial279", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial280", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial281", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial282", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial283", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial284", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 4}
+{"f": "trial285", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial286", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial287", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial288", "exact": 2, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial289", "exact": 6, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 4}
+{"f": "trial290", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 7}
+{"f": "trial291", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial292", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial293", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 3, "rule_exact": 3}
+{"f": "trial294", "exact": 4, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}
+{"f": "trial295", "exact": 0, "exact_ok": true, "ge": 0, "read_set": 0}
+{"f": "trial296", "exact": 5, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial297", "exact": 7, "exact_ok": true, "ge": 4, "read_set": 3, "rule_exact": 5}
+{"f": "trial298", "exact": 3, "exact_ok": true, "ge": 2, "read_set": 2, "rule_exact": 2}
+{"f": "trial299", "exact": 3, "exact_ok": true, "ge": 3, "read_set": 2, "rule_exact": 3}

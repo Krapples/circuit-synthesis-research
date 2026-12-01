@@ -1,0 +1,85 @@
+{
+  "schema": "synsat-cpp-percy-screen/1",
+  "question": "Does the in-house C++ SSV/CEGAR engine improve minimum free-NOT AIG synthesis on two previously measured hard NPN4 targets, and does full no-reapplication help over adjacent no-reapplication?",
+  "decision": "Development screen only; preserve defaults and do not claim held-out superiority.",
+  "corpus_status": "Two previously measured hard targets; not held out.",
+  "basis": "Complete functions; exactly k two-input AND/OR gates with free NOT/complemented edges; no XOR.",
+  "targets": [
+    {
+      "name": "npn4-0116",
+      "prior_percy_status": "OPTIMAL",
+      "n": 4,
+      "minimum": 9,
+      "prior_percy_seconds": 6.3998,
+      "challenger_cap_seconds": 10,
+      "tt_hex": "0116"
+    },
+    {
+      "name": "npn4-016a",
+      "prior_percy_status": "OPTIMAL",
+      "n": 4,
+      "minimum": 8,
+      "prior_percy_seconds": 50.6399,
+      "challenger_cap_seconds": 76,
+      "tt_hex": "016a"
+    }
+  ],
+  "baseline": {
+    "source": "sat-search/results/baselines/screen_npn4_clean.jsonl",
+    "tool": "percy-cegar-satoko",
+    "basis": "same free-NOT AIG count",
+    "cap_seconds": 60
+  },
+  "challengers": [
+    "synsat-ssv",
+    "synsat-ssv-full"
+  ],
+  "seed": 11,
+  "workers": 1,
+  "seed_mechanism": "SYNSAT_SYNTH_SEED randomizes initial CEGAR care-row order and selects among violated rows",
+  "verification": "Harness independently re-simulates full truth tables; separate CEGAR XOR regression checks DRUP for below-minimum budgets.",
+  "operator_encoding_experiment": {
+    "question": "Does using three normalized operator truth bits reduce the SSV CNF and improve the hard below-minimum query?",
+    "tool": "synsat-ssv-truth-table-ops",
+    "flag": "--truth-table-ops",
+    "encoding": "Three gate output bits on local input rows 1, 2, and 3; four clauses constrain them to the same four normalized AIG operators.",
+    "baseline": "One-hot encoding with four operator selectors and sequential AMO auxiliaries.",
+    "target": "npn4-0116",
+    "held_out": false,
+    "seed": 11,
+    "initial_rows": 4,
+    "cap_seconds_per_process": 10,
+    "result_file": "sat-search/results/synsat_cpp_percy_screen_20261128/operator_encoding_seed11.jsonl",
+    "outcome": "Both encodings prove UNSAT at k=3..7, then time out during k=8; both use 13 CEGAR rows at k=7.",
+    "k7": {
+      "one_hot": {"seconds": 7.0703511, "variables": 456, "clauses": 18005, "conflicts": 100267},
+      "truth_table_bits": {"seconds": 5.0805301, "variables": 428, "clauses": 10817, "conflicts": 85005}
+    },
+    "whole_run_peak_working_set_bytes": {"one_hot": 62459904, "truth_table_bits": 60358656},
+    "scope_note": "Single non-held-out target; the clause and time reductions are encouraging but do not show the minimum is found sooner or establish a general speedup."
+  },
+  "prefix_colex_experiment": {
+    "question": "Can pairwise colex ordering clauses be replaced by threshold implications over the existing exactly-one fanin prefixes?",
+    "tool": "synsat-ssv-truth-table-ops-prefix-colex",
+    "flags": ["--truth-table-ops", "--prefix-colex"],
+    "baseline": "same truth-bit operator encoding and pairwise colex clauses; prefix option is the only treatment change",
+    "target": "npn4-0116",
+    "held_out": false,
+    "seed": 11,
+    "cap_seconds_per_process": 10,
+    "results": {
+      "pairwise": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_direct_seed11.jsonl",
+      "prefix": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_prefix_seed11.jsonl",
+      "pairwise_metadata": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_direct_seed11_metadata.json",
+      "prefix_metadata": "sat-search/results/synsat_cpp_percy_screen_20261128/prefix_colex_prefix_seed11_metadata.json"
+    },
+    "outcome": "Both encodings prove UNSAT at k=3..7 and time out during k=8; both use 13 CEGAR rows at k=7.",
+    "k7": {
+      "pairwise": {"seconds": 4.4524103, "variables": 428, "clauses": 10817, "conflicts": 85005},
+      "prefix": {"seconds": 4.2146624, "variables": 428, "clauses": 9523, "conflicts": 80286}
+    },
+    "whole_run_peak_working_set_bytes": {"pairwise": 65056768, "prefix": 69922816},
+    "scope_note": "Single non-held-out target and seed. Total clause counts and conflicts fell, but the encodings can follow different CEGAR row sets even when row counts match; the fixed-row majority regression isolates the structural clause reduction. Time difference is small, peak memory increased, and general performance is open."
+  },
+  "next": "Repeat the operator and prefix-colex screens on held-out targets and seeds 23 and 37; retain both encodings as opt-in until budget 8 and broader runtime/memory effects are checked."
+}

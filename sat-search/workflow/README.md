@@ -1,5 +1,65 @@
 # Research workflow
 
+## PEqualNP dispatcher
+
+`dispatch.py` is a bounded solving backend for a configured PEqualNP checkout.
+The same command is available as `research.py dispatch`. Run live dispatch in
+the environment supported by the official PEqualNP scripts, with the pinned
+Lean toolchain, authenticated `gh`, Node, Bash, Python, and the SynSat shared
+library. The SAT stage uses the existing ctypes adapter and the PySAT formula
+utilities. See [SynSat build instructions](../native/experimental_cdcl/README.md).
+
+```text
+python -B sat-search/workflow/dispatch.py --desk ../pequalnp-proofs --kind search --workers 22 --seconds 60
+python -B sat-search/workflow/research.py dispatch --record local-desk-record.json --kind refute
+```
+
+The first command fast-forwards the desk checkout and runs the official
+`pnp.sh next --another`. Use `--unit` for a specific unit or `--limit` for a
+bounded series of acquisitions. A run stops at the first verified package,
+when the desk has no work, or when lease ownership or release is uncertain.
+The worker argument is a ceiling. The current backend uses one SynSat
+worker, with a separate cap for the SAT stage, the local build, and the
+official verifier. The second command reads the same JSON shape the official
+tool writes. It can generate a candidate offline with status
+`prepared-unchecked`.
+
+| Desk kind | Current automated statement fragment |
+|---|---|
+| `search` | Single-output one-hot rectangle and one/two-lit existence templates, with the exact upstream `Monotone2` or `FanInTwo` model. |
+| `value` | The same upper-bound templates with one bound placeholder support zero. A rectangle bound also supports one when a construction succeeds and Lean rules out zero gates. Higher minima require additional formal lower-bound evidence. |
+| `refute` | Universal equality of literal masks over a concrete `Fin` domain. A differing bit gives a Lean proof of the recorded proposition's negation. |
+| `prove` | The supported existence templates and universal finite mask equalities. |
+| `cut` | Recognized as a desk category. Generation requires a supported official reduction workflow and a proof of the decomposition. |
+
+For circuits, the dispatcher tries a previously verified witness, projections,
+constants, and a construction on the promise rows before invoking SynSat.
+Every candidate is simulated independently on all those rows. The SAT encoding
+uses one gate per slot and the upstream interpretations of missing wires and
+constants. A solver UNSAT result leaves the formal obligation open. The live
+circuit bridge checks definition source hashes against the audited upstream
+revision `bbfe488b0803a516339933705139477f5168475b` before solving.
+
+Live verification requires the `pnp.sh check` receipt for the candidate's bytes
+and an acceptance from `check-lean.mjs` for the exact recorded proposition or
+its negation. Windows Node cannot spawn the official checker's POSIX
+`tools/bin/lake` launcher directly. Use a supported POSIX runtime for live
+verification. The offline mode works with Windows Python and SynSat.
+
+Packages, evidence, checker logs, and SAT worker time are under
+`.research/dispatch`. Each completed attempt also writes a compact
+`handoff.json` with the suggested next role, pinned target reference and
+evidence status. Use [AGENT_HANDOFF.md](AGENT_HANDOFF.md) to prepare a bounded
+Luna report for Sol; this does not launch agents or change lease behavior. The runner's `status --task <unit>` shows the associated
+progress record. Verified circuit witnesses can be reused under another
+compatible budget and still pass independent simulation and the official
+checker. On a verified package, the dispatcher leaves the checked proof in
+the desk checkout and returns the lease. Sol reviews the package before
+running the official `pnp.sh submit <unit>`, which manages lease acquisition
+and the upstream merge check. Submit from a desk checkout with only the
+packaged proof changed. The dispatcher reports zero submissions in its own
+metrics. Submission throughput requires subsequent official submission data.
+
 Run commands from the repository root with Python 3.11 or later. The SAT adapter uses the
 existing `cube_search.py` and independent `verify/manifest.py`. The administrative commands use
 the existing authenticated `gh`, Git, and pinned Lean installations.
@@ -20,6 +80,36 @@ baseline and leave unavailable fields empty or null. Record the scope and strong
 result at meaningful milestones and link durable evidence from `RESEARCH_NOTES.md`. Local
 `.research` survives context compaction. Keep archival proofs and reproducible records under
 `sat-search/results` for handoffs to other machines.
+
+## Environment
+
+Facts about this Windows machine, carried over from the archived
+[2026-11-24 handoff](archive/HANDOFF_2026-11-24.md).
+
+- **Remote:** `https://github.com/Krapples/circuit-synthesis-research` (private), branch `master`.
+  The desk clone `pequalnp-proofs/` is a separate repository with its own remotes.
+- **Python:** python-sat is vendored in `.scratch-sat/`, which `cube_search.py` and
+  `verify/reference.py` add to `sys.path`. Run scripts with plain `python`.
+- **Concurrent edits:** other agents may leave uncommitted edits in the tree. Stage only your own
+  files. When a file has someone else's edits, patch the index (`git apply --cached`) and test the
+  staged state in a clean `git worktree` before committing.
+- **Lean in `sat-search/lean`:** Mathlib v4.36.0 is built in `pequalnp-proofs/lean/.lake/packages`.
+  `lake env` hangs here, so call `lean` directly:
+  `LEAN_PATH="$(cat .leanpath)" ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe CircuitLemmas/Basic.lean`.
+  For a file that imports `Basic`, first compile `Basic` with `-o .lake/build/lib/lean/CircuitLemmas/Basic.olean`,
+  then append `;.lake/build/lib/lean` to `LEAN_PATH`. Expect about 30 s per file.
+- **Desk keepalive:** `pequalnp-proofs/.pnp/keepalive.sh`, run from `pequalnp-proofs/` as
+  `bash .pnp/keepalive.sh <step> 300 6`.
+- **Workers:** the CPU has 24 threads. Use up to 22 worker threads in total, with one CPU-heavy
+  search at a time; split single-threaded work by case or by first gate so the threads stay busy.
+  Launch each job in the background with per-item progress in `sat-search/logs/`.
+- **Stopping jobs on Windows:** never wrap a Python Pool in `timeout`, which orphans workers. Stop a
+  job by its task ID, then list Python processes and kill your own leftover `spawn_main` workers by
+  explicit PID. Strip `\r` from PowerShell output before piping PIDs to `taskkill`.
+- **Coverage guard:** `cube_search.py` refuses rule combinations without coverage unless given
+  `--allow-unverified`. The verification harnesses pass it in order to test new combinations;
+  research runs stay on the allowlist. After adding coverage, regenerate it with
+  `python verify/inventory.py && python verify/make_allowlist.py`.
 
 ## Run a bounded experiment
 
@@ -71,6 +161,43 @@ grades. The runner does not import historical experiments. Consult their documen
 before scheduling fresh experiments. Partial output is retained, with no automatic carry-over
 of cube exclusions. For long studies use individually bounded, independently checked shards.
 
+### Observe phases inside a search
+
+Use [supervise.py](supervise.py) for an in-process Python or native-library
+search whose call can block past its internal checks. Pass independent
+`Job` records and a module-level worker to `run_jobs` from a guarded
+`__main__` entry point. The worker accepts `report`, returns a result
+dictionary, and can publish phase snapshots before blocking calls.
+The parent emits case starts, flushed heartbeats, results, and separate
+wall-limit and worker-error events. It terminates only the worker it
+started. Use [run_logged](common.py) when the command starts a subprocess
+tree. [L18065](../results/l18065/README.md) shows an integration.
+
+With `sat-search` on the import path:
+
+```python
+from workflow.supervise import Job, run_jobs
+
+
+def worker(report, instance):
+    report("encoding", phase={"name": "encoding"})
+    encoding = build_encoding(instance)
+    report("solving", phase={"name": "solving"})
+    return {"verdict": solve(encoding)}
+
+
+if __name__ == "__main__":
+    jobs = [Job("pilot", (instance,), {})]
+    raise SystemExit(run_jobs(jobs, worker, workers=1, wall=20, heartbeat=2))
+```
+
+Record budget, phase, row and round counts, and the last available
+solver counters in the snapshot. A heartbeat confirms the parent is
+responsive and identifies the phase the worker entered. Counters remain
+at their last sampled values during a blocking call. Record encoding,
+solve and witness-evaluation times, and distinguish wall limits, solver
+limits, verdicts, and worker errors in result data.
+
 Run independent jobs in a background terminal or command session and retrieve the summary when
 needed. For PowerShell, from the workspace root:
 
@@ -84,11 +211,14 @@ asks the cube process to stop, and uses a bounded process-tree shutdown when nec
 an abrupt runner exit, `recover <attempt> --reason '…'` can retire a reservation on its original
 host after recorded processes exit. Confirm the old worker tree is gone first. The command
 preserves raw output and records an interrupted attempt.
+Windows process-cleanup diagnostics go to `cleanup.log` beside the job's unchanged command
+streams. A Lean timeout summary identifies the time limit and includes any available tool output.
 
 ## Keep administration separate
 
 ```powershell
 python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/lean/AxiomsCheck.lean --timeout 90
+python -B sat-search/workflow/research.py lean .research/one-junk-upstream/lean --source sat-search/chatgpt_handoff/lean/OneJunkErase.lean --strict --timeout 120
 python -B sat-search/workflow/research.py lean sat-search/lean --module CircuitLemmas --timeout 300
 python -B sat-search/workflow/research.py pr 22538 --watch
 python -B sat-search/workflow/research.py normalize path/to/selected-source.lean
@@ -96,7 +226,12 @@ python -B sat-search/workflow/research.py checkpoint path/to/selected-source.lea
 ```
 
 - `lean` records the toolchain and Lake lockfiles and uses the project's incremental `.lake`
-  dependencies. A source check still runs Lean. Keep Lake's caches in their matching workspace
+  dependencies. `--source --strict` treats warnings as errors, records the source SHA-256, and
+  checks all declarations reported by the source's `#print axioms` commands against
+  `propext`, `Classical.choice`, and `Quot.sound`. Put `#print axioms` on each target theorem.
+  Missing or unexpected axiom reports fail the strict check. `lean-result.json` and
+  `axioms.json` are kept alongside the command logs. Match the reported hash to the staged
+  theorem source before committing. Keep Lake's caches in their matching workspace
   and use the official checker, permitted dependencies, axiom restrictions, and exact submitted
   commit verification for project submissions.
 - Start `heartbeat <private-lease-file>` in a background terminal for a new lease, once per step.
@@ -110,6 +245,28 @@ python -B sat-search/workflow/research.py checkpoint path/to/selected-source.lea
 - `checkpoint` normalizes the explicit text paths to UTF-8 with LF, stages them, and saves the
   staged diff and its whitespace check. Review the diff before using `--message` to create a
   focused local commit. The project submission and push workflow remains explicit.
+
+## Proof checks for promised circuits
+
+- Check the exact evaluator at its boundary. Account for nullary and unary gates,
+  repeated or missing operands, and outputs that name inputs. Compare the definitions
+  in the pinned checker against the local checkout whenever a bridge depends on them.
+- State the reduction from the original circuit model independently of its finite exclusions.
+  On a monotone promise, project required positive and negative rows onto candidate supports.
+  Ordered pairs certify that a support is essential or that a proposed decomposition is
+  impossible. Use explicit witnesses or a small kernel-computed finite check for these facts.
+  The [L-meta-20754 proof packet](../results/promise_5x5_20754/README.md) extends this method
+  to a reverse gate trace and records the exact scope of the finite checks.
+- Audit the submitted theorem's transitive axioms in a separate local replay.
+  In Lean 4.36.0, a successful `bv_decide` incorporates compiled certificate evaluation
+  through a generated axiom. Its LRAT trace remains computational evidence. The
+  kernel replay should report only permitted axioms. Keep the local `#print axioms`
+  commands outside any submitted file.
+- An accepted one-hot example first establishes the evaluator and deletion properties,
+  then uses the instance's small combinatorial checks and a shared-gate charge.
+  An accepted reduction splits out whether the original output is an input wire.
+  [Strict-AND proof](https://github.com/open-goat/pequalnp-proofs/pull/37899)
+  [Output-wire reduction](https://github.com/open-goat/pequalnp-proofs/pull/37153)
 
 Run the workflow regressions with `python -B -m unittest discover -s sat-search/workflow -p 'test_*.py' -v`.
 

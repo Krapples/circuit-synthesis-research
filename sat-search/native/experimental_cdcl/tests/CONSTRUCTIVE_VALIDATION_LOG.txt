@@ -1,0 +1,8 @@
+Linux Release: core, shared library, SAT CLI, synthesis CLI and CTest executable built.
+Exhaustive scalar witness validation: 65814 truth tables; 40252 meet the independent mathematical lower bound.
+233 constructive/profile/cache CLI invocations passed.
+1199 previous mathematical-regression CLI invocations passed.
+Comparator-07: three independent runs return an eight-gate witness by cofactor insertion, zero SAT conflicts; lower bound 8.
+Random-5101-0: existing mathematical bound 9, excludes budgets 4..8 without SAT.
+NPN4 coverage: all 222 class witnesses, 138 exact under independent mathematical bounds, 84 open.
+No additional DRAT checker available; optional proof-checking pipeline syntax checked only. Windows and Percy not rebuilt.

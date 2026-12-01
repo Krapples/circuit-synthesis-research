@@ -1,0 +1,8 @@
+STEP complete3 exit=0 seconds=1 :: {"functions": 14, "timeouts": 0, "zero_gate": 2, "rule_checked": 12, "violations": 0, "ge_beats_read_set": 0, "gap": {"0": 5, "1": 1, "2": 5, "3": 1, "4": 2}, "n": 3, "classes": 14, "exact_instances": 34, "seconds": 0.3}
+STEP complete4 exit=0 seconds=524 :: {"functions": 222, "timeouts": 4, "zero_gate": 2, "rule_checked": 216, "violations": 0, "ge_beats_read_set": 0, "gap": {"0": 10, "1": 6, "2": 28, "3": 29, "4": 63, "5": 45, "6": 36, "7": 1}, "n": 4, "classes": 222, "exact_instances": 427, "seconds": 520.9}
+STEP partial4 exit=0 seconds=18 :: {"functions": 300, "timeouts": 0, "zero_gate": 61, "rule_checked": 239, "violations": 0, "ge_beats_read_set": 0, "gap": {"0": 144, "1": 32, "2": 74, "3": 26, "4": 18, "5": 6}, "n": 4, "trials": 300, "seed": 1, "exact_instances": 1723, "seconds": 16.9}
+STEP partial5 exit=124 seconds=600 :: 
+STEP onehot6 exit=0 seconds=6 :: {"lower_bound": 14, "base_size": 6, "sat_instances": 64, "memo_nodes": 65025, "seconds": 5.0, "grade": "solver verdicts + paper lemma"}
+STEP onehot7 exit=0 seconds=11 :: {"lower_bound": 14, "base_size": 7, "sat_instances": 142, "memo_nodes": 65025, "seconds": 10.3, "grade": "solver verdicts + paper lemma"}
+STEP onehot8 exit=0 seconds=173 :: {"lower_bound": 15, "base_size": 8, "sat_instances": 297, "memo_nodes": 65025, "seconds": 171.5, "grade": "solver verdicts + paper lemma"}
+DONE

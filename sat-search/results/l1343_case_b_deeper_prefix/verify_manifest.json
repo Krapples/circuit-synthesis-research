@@ -1,0 +1,23 @@
+{
+  "schema": "l1343-case-b-deeper-prefix-verify-manifest/1",
+  "question": "Do all 168 optimized case-B threshold decisions agree with the full ordered-prefix bound?",
+  "target": {
+    "task": "L-meta-1343",
+    "parent_size": 19,
+    "case": "b",
+    "parent_gate": [1, 1, 4],
+    "prefix": [[1, 6, 9], [1, 7, 10], [1, 1, 4]],
+    "total_budget": 18,
+    "typed_next_gate_candidates": 168
+  },
+  "decision": "Independently compare the optimized exact decision predicate with cube_search.ordered_prefix_bound on every real candidate before using its exclusions.",
+  "justification": "The threshold screen finished all 168 branches in 1.7945 seconds and excluded 167. This all-branch comparator run is needed to audit those real-instance decisions; no case-B full-bound comparison exists.",
+  "limits": {
+    "workers": 8,
+    "total_wall_seconds": 180,
+    "cpu_heavy_batches_at_once": 1
+  },
+  "command": "python -B sat-search/experiments/l1343_case_b_deeper_prefix.py --output sat-search/results/l1343_case_b_deeper_prefix/verify.jsonl --mode verify --workers 8 --seconds 180",
+  "artifact": "sat-search/results/l1343_case_b_deeper_prefix/verify.jsonl",
+  "interpretation": "Only completed, agreeing comparisons are independently confirmed. Any mismatch or timeout leaves that candidate open pending review."
+}

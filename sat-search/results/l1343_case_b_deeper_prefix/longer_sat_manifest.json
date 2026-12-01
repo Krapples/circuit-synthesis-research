@@ -1,0 +1,25 @@
+{
+  "schema": "l1343-case-b-deeper-prefix-longer-sat-manifest/1",
+  "question": "Does the only case-B continuation surviving the full ordered-bound audit admit an 18-gate monotone circuit?",
+  "target": {
+    "task": "L-meta-1343",
+    "case": "b",
+    "parent_gate": [1, 1, 4],
+    "only_next_gate": [1, 6, 7],
+    "full_prefix": [[1, 6, 9], [1, 7, 10], [1, 1, 4], [1, 6, 7]],
+    "exact_gate_budget": 18,
+    "basis": "monotone fan-in-two AND/OR"
+  },
+  "decision": "Extend the bounded SAT query only on the one branch that passed all 168 ordered-bound comparisons.",
+  "justification": "The 100k Glucose42 run on this exact branch was unknown but reached its conflict cap in 8.2 seconds. The verified structural screen eliminated the other 167 continuations, so this is the sole remaining SAT branch for this prefix.",
+  "limits": {
+    "solver": "glucose42",
+    "conflicts_per_solve_call": 500000,
+    "worker_wall_cap_seconds": 60,
+    "external_grace_seconds": 1,
+    "parallel_solver_jobs": 1
+  },
+  "command": "python -B sat-search/experiments/l1343_case_b_other_solvers.py --output sat-search/results/l1343_case_b_deeper_prefix/glucose_500k.json --solvers glucose42 --conflicts 500000 --wall-cap 60 --external-grace 1 --extra-fixgate 3 1 6 7",
+  "artifact": "sat-search/results/l1343_case_b_deeper_prefix/glucose_500k.json",
+  "interpretation": "Only a full-function witness or UNSAT settles this fixed prefix. Conflict/wall limits remain open."
+}

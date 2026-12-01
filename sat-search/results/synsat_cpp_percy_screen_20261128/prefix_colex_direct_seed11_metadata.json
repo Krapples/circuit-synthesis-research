@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\Carson\\.codex\\worktrees\\synsat-ssv-cegar\\P=NP\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe",
+    "--n",
+    "4",
+    "--tt",
+    "0x116",
+    "--start",
+    "3",
+    "--max",
+    "9",
+    "--seed",
+    "11",
+    "--truth-table-ops"
+  ],
+  "timeout_s": 10,
+  "capped": true,
+  "elapsed_s": 10.012939899927005,
+  "peak_working_set_bytes": 65056768,
+  "stdout": "C:\\Users\\Carson\\.codex\\visualizations\\2026\\11\\28\\01a2217a-00ec-79b1-9206-292d2769bc16\\prefix_colex_seed11_direct.jsonl",
+  "stderr": "C:\\Users\\Carson\\.codex\\visualizations\\2026\\11\\28\\01a2217a-00ec-79b1-9206-292d2769bc16\\prefix_colex_seed11_direct.stderr",
+  "returncode": 1
+}

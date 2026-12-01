@@ -860,6 +860,9 @@ bool learn_target(int m, const uint64_t* t, bool is_signed, std::vector<int8_t>&
 
 bool prelude(int m, const std::vector<uint8_t>& target_any, const std::vector<uint64_t>& target_words, bool is_signed,
              std::vector<int8_t>& phase, std::vector<uint32_t>& forced_and, std::vector<uint32_t>& forced_or) {
+    if (m < 0 || m > MAX_M) throw std::invalid_argument("m out of native range");
+    if (target_any.size() > MAX_ROWS || target_words.size() != 4 * target_any.size())
+        throw std::invalid_argument("bad targets");
     const int n = int(target_any.size()), N = 1 << m;
     phase.assign(m, -1);
     uint32_t forced[2][MAX_M] = {};

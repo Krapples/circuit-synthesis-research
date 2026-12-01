@@ -3,8 +3,9 @@
 *Started November 24, 2026. Correctness and certification come before new pruning rules and before
 expensive searches.*
 
-New pruning work and expensive synthesis searches resume only after every rule in use has differential
-coverage in all four classes below, and every historical claim listed at the end has a manifest.
+Since November 24, 2026 (see [AGENTS.md](../../AGENTS.md)), remaining gaps are recorded here
+without blocking research. A change gets differential coverage for the components it touches, and
+rule combinations without coverage stay disabled.
 
 ## Status vocabulary
 
@@ -63,6 +64,7 @@ A rule's semantic class says which claims it can support:
 | [shard_split_check.py](shard_split_check.py) | Checks the L-meta-1343 case a/b decomposition, mirrored on small functions. |
 | [evidence.py](evidence.py), [manifest.py](manifest.py) | Evidence grading. Manifests are verified independently (below). |
 | [test_regressions.py](test_regressions.py), [test_theory.py](test_theory.py), [test_constant_simplification.py](test_constant_simplification.py), [test_manifest.py](test_manifest.py), [test_imports.py](test_imports.py), [test_rulesets.py](test_rulesets.py), [test_evidence.py](test_evidence.py) | Regressions with explicit expected verdicts. |
+| [native/experimental_cdcl/test_synsat.py](../native/experimental_cdcl/test_synsat.py) | Finite differential and evidence checks for the experimental C++ CDCL backend. Scope and limits are recorded below. |
 | [inventory.py](inventory.py) → `coverage_inventory.json` | Per-rule coverage in the four classes. Missing coverage is reported as unresolved. |
 
 Reference minima and prefix minima are cached, keyed by the hash of `reference.py`. Each reference call
@@ -164,3 +166,31 @@ recorded in the manifest.
 - drivers that call `run_cube` directly are not guarded by the command-line allowlist and must consult
   the inventory's prefix classes;
 - instances whose minimum is about 10 or more are beyond the unpruned reference.
+
+## Experimental SynSat backend (November 28, 2026)
+
+| Component | Result | Status |
+| --- | --- | --- |
+| C++ CDCL core via `native/experimental_cdcl/test_synsat.py` | Compared with the exhaustive CNF oracle on all 256 CNFs over two variables (all subsets of the 8 nonempty non-tautological clauses), including every incremental clause prefix and all four complete two-variable assumption assignments. Also checked all 2,952 three-variable CNFs with at most three distinct non-tautological clauses and 300 seeded random three-variable CNFs with 4–10 clauses. Models were evaluated independently; every base-formula UNSAT result in these runs had its emitted DRUP additions accepted by `experiments/certify_synthesis.check_proof`. | independently tested on the stated finite scope |
+| Larger CNFs | Differentially checked 160 seeded random five-variable CNFs against exhaustive assignment enumeration. Checked a DRUP proof for PHP(6,5) with 30 variables; at reduction interval 4 it used 150 conflicts, learned 149 clauses, and deleted 85 clauses. | independently tested on the stated finite scope |
+| Incremental interruption | A 500,000-variable SAT instance was interrupted asynchronously; SynSat returned UNKNOWN, then solved it after clearing the interrupt. | independently tested on this instance |
+| Four-input counted-NOT synthesis (AND/OR/NOT each cost one gate) | On graph terms (3, 6, 9), compared exact budgets G=3, 4, and 7 with the independent reference. G=3 was brute-force UNSAT and SynSat's proof from the reference CNF passed RUP; G=4 was brute-force SAT; G=7 was SAT in both the reference Glucose run and SynSat, with a full-table checked witness. Production `cube_search.run_cube` returned UNSAT on all 16 G=3 first-gate cubes and found an independently checked G=4 witness. This is the counted-NOT general basis, not the free-NOT AIG model used by the exact-AIG baselines. | independently tested on these targets and budgets |
+| Exact synthesis witness | `cube_search.run_cube` found the one-gate AND circuit for the two-input edge function through the SynSat backend; `reference.check_witness` accepted the circuit over the full truth table and checked its structure. | independently tested on this instance |
+| Reduction-policy verdicts | LBD, size, and scope policies each returned checked SAT/UNSAT answers on small formulas. | independently tested on this scope |
+| Reduction deletion path | With the interval set to 1, each policy deleted 4 clauses on the five-variable all-blocking CNF (16 conflicts, 15 learned clauses); the scope run supplied operation, selector, truth-value, and argument metadata. Each UNSAT proof passed RUP checking. | independently tested on this instance and policy configuration |
+| Free-NOT AIG encoding | Exact `phase_budget_cnf.encode` CNFs for 2-input XOR agree with the independent available-function oracle at binary budgets 2 (UNSAT) and 3 (SAT). LBD, size, and scope each returned the expected verdict; all three G=2 DRUP proofs passed RUP, and all G=3 circuits passed the independent full-table AIG checker. | independently tested on this target and budgets |
+| Hard NPN4 development screen | Compared MapleChrono with SynSat LBD, size, and scope on `npn4-0116` (minimum 9), `npn4-0168` (9), and `npn4-016a` (8), using the same free-NOT AIG encoding and three deterministic clause-order seeds, at M-1 and M, with MapleChrono capped at 10 s and SynSat at max(10 s, 1.5 x matched baseline wall time). At M−1, MapleChrono completed 3/9 M-1 UNSAT runs under 10 s; all 27 SynSat M-1 runs remained open under 12.5-15.4 s matched caps. At M, MapleChrono found 6/9 checked witnesses; SynSat found 6/9 with LBD, 7/9 with size, and 4/9 with scope, all independently checked. For paired same-target/seed SAT successes, median SynSat/MapleChrono wall-time ratios were 0.45 (LBD, 5 pairs), 0.16 (size, 4 pairs), and 0.31 (scope, 2 pairs). These are selected pairs from a tiny development set with substantial censoring; they do not establish a speedup. | computationally tested development screen; no held-out claim |
+
+The first test pass exposed an API-model issue: variables occurring only in tautological clauses were omitted from the reported model. The solver now reserves those variables before discarding a tautology; the rerun passed. The initial 80,000-variable interrupt fixture also finished before the interrupt arrived; a 500,000-variable fixture exercised interruption and recovery on rerun. The final focused suite is `sat-search/logs/synsat_final_with_aig_20261128.log`; the intermediate failed and passing logs remain beside it.
+
+An initial benchmark pilot incorrectly transferred minima from the free-NOT AIG corpus to the counted-NOT reference encoder. It produced a contradictory G=8 answer for `npn4-016a`; that comparison is invalid and is preserved, explicitly labeled, under `sat-search/results/synsat_npn4_dev_20261128/`. The replacement screen uses the same `phase_budget_cnf` encoding as the in-house free-NOT baseline. On `npn4-016a`, a separate 30 s proof-enabled SynSat attempt at G=7 timed out; none of the timed SynSat G=M−1 runs completed UNSAT, so no hard-case SynSat exclusion certificate was obtained.
+
+These are finite implementation checks, not a proof of the CDCL algorithm. SynSat currently finds some minimum-size AIG witnesses faster than MapleChrono on the paired successes, but it did not prove any of the three M−1 cases under the matched caps. The selected targets have prior measurements and are not held out; no memory comparison or high-excess corpus result exists. Keep SynSat opt-in. The next useful work is stronger UNSAT performance (restarts, preprocessing/inprocessing, and proof-aware conflict analysis) and a genuinely untouched benchmark split before any policy change.
+
+## Quick-reference summary
+
+Moved word for word from the root RESEARCH_NOTES.md on November 27, 2026.
+
+| Topic | Result |
+| --- | --- |
+| Verification audit | An independent reference solver shares no code with `cube_search` and agrees with brute force on 2,780 cases. Rules were differentially tested through `run_cube` and through the production command line, at M−1, M, M+1, M+2 and M+4 and on pinned and redundant prefixes. Analytical bounds had no violations in 48,130 evaluations. Five defects were found, minimized and fixed or disabled. None affects a recorded result. The rank-tight family closes the universal rank(H) ≤ 2e direction (tested for e ≤ 30). Historical exclusions remain rule-dependent until they have manifests. [Audit, statuses, and revalidation list](AUDIT.md) |

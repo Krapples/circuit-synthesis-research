@@ -1,0 +1,8 @@
+SYNSAT-AIG-BOUND-1
+3 232 255 small 4
+3 254 255 small 2
+4 65256 65535 eliminate 9 8 0 1
+3 255 255 trivial
+4 65534 65535 read 4
+5 4294901480 4294967295 eliminate 17 16 2 4
+root 5

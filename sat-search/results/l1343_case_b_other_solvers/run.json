@@ -1,0 +1,171 @@
+{
+  "schema": "l1343-case-b-alternative-solvers/1",
+  "decision": "Screen CaDiCaL and Glucose on the exact case-B cube not directly tried in prior records.",
+  "scope": {
+    "problem": "L-meta-1343 shard 2, size-19 case B",
+    "piece": "b:1-1-4",
+    "input_count": 11,
+    "edges": [
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "exact_gate_budget": 18,
+    "basis": "monotone fan-in-two AND/OR",
+    "pinned_prefix": [
+      [
+        1,
+        6,
+        9
+      ],
+      [
+        1,
+        7,
+        10
+      ],
+      [
+        1,
+        1,
+        4
+      ]
+    ],
+    "active_fast_rules": [
+      "bypass",
+      "colorbounds",
+      "colorbudget",
+      "elim",
+      "elimclosure",
+      "fanoutelim",
+      "identifybounds",
+      "nonot",
+      "notbypass",
+      "pairro",
+      "recclosure",
+      "recdepth",
+      "recursivebounds",
+      "sens",
+      "sharecolor",
+      "signeddom",
+      "units",
+      "usens"
+    ]
+  },
+  "settings": {
+    "conflicts_per_solve_call": 100000,
+    "worker_wall_cap_seconds": 15.0,
+    "external_grace_seconds": 0.5,
+    "parallel_solver_jobs": 1,
+    "process_isolation": true
+  },
+  "sources": {
+    "experiments/l1343_case_b_solver_probe.py": "19adb3211baba53788bc5b543de3d3eedb1411fd9f53880cfce4587f537875e9",
+    "experiments/l1343_case_b_other_solvers.py": "f3419aa4f295d91fa794640992e420b179c2ce52a89295075de885925ab7a7a2",
+    "l1343_full.py": "03a656e3857f6586b8c8ba1377ee5be1f78f8cd122e72a5b89fb99fe05dd3faa",
+    "cube_search.py": "5225a4ccb37426b7b27ea482141ee59fa89a54b7ae525d5c86f5cb4b2fbc10b9",
+    "rulesets.py": "9133fddaeadfe1cc26b312d4b347873934fa384c4ae393b9dc5959b1ae93c79b"
+  },
+  "results": [
+    {
+      "solver": "cadical195",
+      "conflicts_per_solve_call": 100000,
+      "wall_cap_seconds": 15.0,
+      "status": "STOPPED",
+      "raw_solver_status": "STOPPED",
+      "wall_seconds": 14.9746,
+      "run_cube_seconds": 14.9596,
+      "solve_calls": 1,
+      "direct_interrupt": {
+        "called": false,
+        "error": null
+      },
+      "stats": "solve=13.8s iters=1 vars=20999 clauses=93784 rows=53 conflicts=100001 decisions=457513 propagations=57971710",
+      "full_function_witness_check": null,
+      "circuit": null,
+      "telemetry": "sat-search\\results\\l1343_case_b_other_solvers\\run_cadical195_telemetry.jsonl",
+      "external_wall_seconds": 15.3947,
+      "external_termination": "worker_returned"
+    },
+    {
+      "solver": "glucose42",
+      "conflicts_per_solve_call": 100000,
+      "wall_cap_seconds": 15.0,
+      "status": "STOPPED",
+      "raw_solver_status": "STOPPED",
+      "wall_seconds": 10.3731,
+      "run_cube_seconds": 10.3556,
+      "solve_calls": 1,
+      "direct_interrupt": {
+        "called": false,
+        "error": null
+      },
+      "stats": "solve=9.3s iters=1 vars=20999 clauses=103612 rows=53 conflicts=100000 decisions=223822 propagations=51580281",
+      "full_function_witness_check": null,
+      "circuit": null,
+      "telemetry": "sat-search\\results\\l1343_case_b_other_solvers\\run_glucose42_telemetry.jsonl",
+      "external_wall_seconds": 10.7,
+      "external_termination": "worker_returned"
+    }
+  ],
+  "interpretation": "A wall timeout or worker kill is unknown. A witness is checked over all 2^11 inputs; UNSAT covers only this cube."
+}
