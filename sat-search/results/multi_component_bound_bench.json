@@ -1,0 +1,2841 @@
+{
+  "binary": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe",
+  "conflict_limit_per_sat_call": 200000,
+  "families": [
+    "disjoint_complete",
+    "overlapping_complete",
+    "disjoint_partial",
+    "clique_dominated",
+    "single_component_control"
+  ],
+  "max_gates": 6,
+  "paired_deltas": {
+    "clique_dominated:counted-not": {
+      "conflicts_saved": 0,
+      "excluded_budgets": 0,
+      "runtime_delta_seconds": -0.002307,
+      "sat_calls_saved": 0
+    },
+    "clique_dominated:free-complement": {
+      "conflicts_saved": 0,
+      "excluded_budgets": 0,
+      "runtime_delta_seconds": -0.000154,
+      "sat_calls_saved": 0
+    },
+    "disjoint_complete:counted-not": {
+      "conflicts_saved": 66,
+      "excluded_budgets": 6,
+      "runtime_delta_seconds": 0.020303,
+      "sat_calls_saved": 6
+    },
+    "disjoint_complete:free-complement": {
+      "conflicts_saved": 387,
+      "excluded_budgets": 6,
+      "runtime_delta_seconds": 0.057725,
+      "sat_calls_saved": 6
+    },
+    "disjoint_partial:counted-not": {
+      "conflicts_saved": 228,
+      "excluded_budgets": 6,
+      "runtime_delta_seconds": 0.005881,
+      "sat_calls_saved": 6
+    },
+    "disjoint_partial:free-complement": {
+      "conflicts_saved": 1710,
+      "excluded_budgets": 6,
+      "runtime_delta_seconds": 0.031026,
+      "sat_calls_saved": 6
+    },
+    "overlapping_complete:counted-not": {
+      "conflicts_saved": 234,
+      "excluded_budgets": 6,
+      "runtime_delta_seconds": 0.034086,
+      "sat_calls_saved": 6
+    },
+    "overlapping_complete:free-complement": {
+      "conflicts_saved": 1728,
+      "excluded_budgets": 6,
+      "runtime_delta_seconds": 0.125427,
+      "sat_calls_saved": 6
+    },
+    "single_component_control:counted-not": {
+      "conflicts_saved": 0,
+      "excluded_budgets": 0,
+      "runtime_delta_seconds": -0.001244,
+      "sat_calls_saved": 0
+    },
+    "single_component_control:free-complement": {
+      "conflicts_saved": 0,
+      "excluded_budgets": 0,
+      "runtime_delta_seconds": 0.000135,
+      "sat_calls_saved": 0
+    }
+  },
+  "question": "Does the opt-in essential-support component lower bound reduce native multi-output SAT search?",
+  "repetitions": 3,
+  "runs": [
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 129,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 2,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.0290701000012632
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 0,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009505199999694014
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 22,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 2,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.016670799999701558
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 0,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009627700001146877
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 576,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 3,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 2,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.05336599999645841
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.010458299999299925
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 78,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 3,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 2,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.02158439999766415
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008836500001052627
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 1820,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        11,
+        10
+      ],
+      "sat_calls": 3,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.041915900001185946
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 1250,
+      "excluded_budgets": 2,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        11,
+        10
+      ],
+      "sat_calls": 1,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.031771000001754146
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 233,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        10,
+        11
+      ],
+      "sat_calls": 3,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.012890400001197122
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 157,
+      "excluded_budgets": 2,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        10,
+        11
+      ],
+      "sat_calls": 1,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.012066800001775846
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.007833200001186924
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.007788999999320367
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.007916600003227359
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008617100000265054
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008684000000357628
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008376800000405638
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008051300002989592
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008058999999775551
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 129,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 2,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.02793300000121235
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 0,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008946699999796692
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 22,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 2,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.01544320000175503
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 0,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008758899999520509
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 576,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 3,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 2,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.04920029999993858
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008468500000162749
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 78,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 3,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 2,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.02013979999901494
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008703399998921668
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 1820,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        11,
+        10
+      ],
+      "sat_calls": 3,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.04273060000195983
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 1250,
+      "excluded_budgets": 2,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        11,
+        10
+      ],
+      "sat_calls": 1,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.03228010000020731
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 233,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        10,
+        11
+      ],
+      "sat_calls": 3,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.013141100000211736
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 157,
+      "excluded_budgets": 2,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        10,
+        11
+      ],
+      "sat_calls": 1,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.011199300002772361
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.00828449999971781
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.0076922999978705775
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.00799169999663718
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008292599999549566
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008086800000455696
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.0077848000000813045
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.007677900000999216
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009265000000596046
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 129,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 2,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.02742969999962952
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 0,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008256199998868397
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 22,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 2,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.014951400000427384
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "disjoint_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11
+      ],
+      "sat_calls": 0,
+      "steps": 4,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "ff00000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.00837630000023637
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 576,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 3,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 2,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.05116409999754978
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009376800000609364
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 78,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 3,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 2,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.02017879999766592
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 2,
+      "family": "overlapping_complete",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        9,
+        11,
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8080808080808080",
+          "ffffffffffffffff"
+        ],
+        [
+          "f0000000f0000000",
+          "ffffffffffffffff"
+        ],
+        [
+          "ffff000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.010276900000462774
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 1820,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        11,
+        10
+      ],
+      "sat_calls": 3,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.0439979000002495
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 1250,
+      "excluded_budgets": 2,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        11,
+        10
+      ],
+      "sat_calls": 1,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.03356749999875319
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 233,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "initial_lower_bound": 2,
+      "lower_bound": 4,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        10,
+        11
+      ],
+      "sat_calls": 3,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.014504099999612663
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 157,
+      "excluded_budgets": 2,
+      "family": "disjoint_partial",
+      "final": "SAT",
+      "gates": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "initial_lower_bound": 4,
+      "lower_bound": 4,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        10,
+        11
+      ],
+      "sat_calls": 1,
+      "steps": 4,
+      "targets": [
+        [
+          "80",
+          "ff"
+        ],
+        [
+          "100000000000000",
+          "101010101010101"
+        ]
+      ],
+      "wall_seconds": 0.011388099999749102
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008810300001641735
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009600800000043819
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008693700001458637
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "clique_dominated",
+      "final": "SAT",
+      "gates": [
+        [
+          2,
+          3
+        ]
+      ],
+      "initial_lower_bound": 1,
+      "lower_bound": 1,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        8,
+        2
+      ],
+      "sat_calls": 0,
+      "steps": 1,
+      "targets": [
+        [
+          "8888888888888888",
+          "ffffffffffffffff"
+        ],
+        [
+          "aaaaaaaaaaaaaaaa",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009999099998822203
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008513599997968413
+    },
+    {
+      "basis": "free-complement",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.008987900000647642
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": false,
+      "conflicts": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "baseline",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.00986180000109016
+    },
+    {
+      "basis": "counted-not",
+      "component_support_bound": true,
+      "conflicts": 0,
+      "excluded_budgets": 0,
+      "family": "single_component_control",
+      "final": "SAT",
+      "gates": [
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "initial_lower_bound": 5,
+      "lower_bound": 5,
+      "mode": "component",
+      "n": 6,
+      "outputs": [
+        12
+      ],
+      "sat_calls": 0,
+      "steps": 5,
+      "targets": [
+        [
+          "8000000000000000",
+          "ffffffffffffffff"
+        ]
+      ],
+      "wall_seconds": 0.009511399999610148
+    }
+  ],
+  "schema": "multi-component-bound-bench/1",
+  "summary": {
+    "baseline": {
+      "conflicts": 8574,
+      "instances": 30,
+      "runtime_seconds_median": 0.014728,
+      "runtime_seconds_total": 0.616717,
+      "sat_calls": 42,
+      "solved": 30,
+      "unknown": 0
+    },
+    "component": {
+      "conflicts": 4221,
+      "instances": 30,
+      "runtime_seconds_median": 0.009126,
+      "runtime_seconds_total": 0.34584,
+      "sat_calls": 6,
+      "solved": 30,
+      "unknown": 0
+    }
+  }
+}

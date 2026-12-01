@@ -59,16 +59,23 @@ bound follows by taking all wires. Its replay found zero violations over 709,025
 three-output sets, and its added validation pass costs 10.8% median wall time on the 683-circuit
 corpus. This is checker overhead, not solver speedup. See
 [the essential-input support note](sat-search/NOTES_ESSENTIAL_SUPPORT_BOUND.md).
+The native multi-output synthesizer now has an opt-in essential-support hypergraph component bound
+`|V| - components`, sound for shared fan-in-two circuits by a weak-connectivity edge count. In a
+three-repeat six-input regression across five families and both bases, all 30 cases per mode solved;
+the rule excluded 36 budget calls, reducing SAT calls from 42 to 6 and conflicts from 8,574 to
+4,221. Aggregate process time fell from 0.617 s to 0.346 s, but this small corpus is exploratory.
+See [the component-bound note](sat-search/native/experimental_cdcl/NOTES_ESSENTIAL_COMPONENT_BOUND.md).
 
 ## Prioritized improvement backlog
 
-1. **General mathematics:** extend the frontier invariant to weighted fan-in or gate-specific
-   support contributions. The read-closed localization and uniform per-binary-gate cost floor are
-   now proved; broader gate models remain open. Expected benefit: reusable lower-bound preflights
-   across bases and PEqualNP families.
-2. **SynSat search and synthesis:** extend exact recognition and constructive synthesis beyond the
-   current seven rectangle/two-literal fixtures and minima zero and one. The dispatcher record
-   reports 32 tiny direct-enumeration agreements; multi-output and larger minima remain open.
+1. **SynSat encoding and search:** close the measured frontend gap between SynSat and Percy by
+   establishing a Percy-equivalent encoding and separately comparing identical CNFs, matched CEGAR
+   rows, and full synthesis runs. Isolate operator and fanin encoding, cardinality, symmetry,
+   no-reapplication, row selection, incremental reuse, and propagation before attributing gains to
+   CDCL. Then add certified bounds, constructive uppers and regional decomposition one at a time.
+2. **General mathematics:** use the verified support, weighted-cost and component bounds as
+   preflights; pursue additional generalizations only to address a measured research obstacle or a
+   substantial reusable result.
 3. **Lean and certificates:** connect certified SAT lower-bound artifacts to reusable Lean
    checkers, keeping solver verdicts distinct from checked witnesses and proofs.
 4. **PEqualNP family automation:** add sound handlers for problem families not covered by the

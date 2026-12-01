@@ -15,6 +15,15 @@ Table table_mask(int inputs) {
   return inputs == 6 ? ~Table(0) : (Table(1) << (1 << inputs)) - 1;
 }
 
+int bit_count(Table bits) {
+  int count = 0;
+  while (bits) {
+    bits &= bits - 1;
+    ++count;
+  }
+  return count;
+}
+
 Table input_table(int inputs, int axis) {
   Table bits = 0;
   for (int row = 0; row < (1 << inputs); ++row)
@@ -142,7 +151,8 @@ MultiWitness construct(int inputs, const std::vector<MultiTarget>& targets, Mult
   return best;
 }
 
-int output_lower_bound(int inputs, const std::vector<MultiTarget>& targets, MultiBasis basis) {
+int output_lower_bound(int inputs, const std::vector<MultiTarget>& targets, MultiBasis basis,
+                       bool component_support_bound) {
   const Table full = table_mask(inputs);
   const bool free_complement = basis == MultiBasis::FreeComplement;
   const auto canonical = [=](Table table) {
@@ -158,14 +168,17 @@ int output_lower_bound(int inputs, const std::vector<MultiTarget>& targets, Mult
   std::map<Table, MultiTarget> complete;
   std::vector<MultiTarget> partial;
   int support_bound = 0;
+  std::vector<Table> support_masks;
   for (const auto& target : targets) {
-    int support = 0;
+    Table support_mask = 0;
     for (int i = 0; i < inputs; ++i) {
       const int stride = 1 << i;
       const Table differs = target.truth ^ (target.truth >> stride);
       const Table both_cared = target.care & (target.care >> stride);
-      if (differs & both_cared & ~primary[i]) ++support;
+      if (differs & both_cared & ~primary[i]) support_mask |= Table(1) << i;
     }
+    support_masks.push_back(support_mask);
+    const int support = bit_count(support_mask);
     // The rooted output cone has at most one more distinct input than binary
     // gates, even when edges share subexpressions or pass through unary gates.
     support_bound = std::max(support_bound, support - 1);
@@ -189,6 +202,32 @@ int output_lower_bound(int inputs, const std::vector<MultiTarget>& targets, Mult
     if (std::all_of(clique.begin(), clique.end(), [&](const MultiTarget& existing) {
           return incompatible(target, existing);
         })) clique.push_back(target);
+  if (component_support_bound) {
+    std::vector<int> parent(inputs);
+    for (int i = 0; i < inputs; ++i) parent[i] = i;
+    const auto root = [&](int x) {
+      while (parent[x] != x) x = parent[x];
+      return x;
+    };
+    Table vertices = 0;
+    for (Table support : support_masks) {
+      vertices |= support;
+      int first = -1;
+      for (int i = 0; i < inputs; ++i) {
+        if (!((support >> i) & 1)) continue;
+        if (first < 0) first = i;
+        else {
+          const int a = root(first), b = root(i);
+          if (a != b) parent[b] = a;
+        }
+      }
+    }
+    int components = 0;
+    for (int i = 0; i < inputs; ++i)
+      if (((vertices >> i) & 1) && root(i) == i) ++components;
+    const int connected_support_bound = bit_count(vertices) - components;
+    support_bound = std::max(support_bound, connected_support_bound);
+  }
   return std::max(support_bound, static_cast<int>(clique.size()));
 }
 
@@ -260,6 +299,8 @@ public:
     solver_.set_limits(conflict_limit, 0);
     return solver_.solve();
   }
+
+  std::uint64_t conflicts() const { return solver_.stats().conflicts; }
 
   MultiWitness decode() const {
     MultiWitness witness;
@@ -337,14 +378,16 @@ bool verify_multi(int inputs, const std::vector<MultiTarget>& targets,
 
 MultiSynthesisResult synthesize_multi(int inputs, const std::vector<MultiTarget>& targets,
                                      MultiBasis basis, int max_gates,
-                                     std::uint64_t conflict_limit) {
+                                     std::uint64_t conflict_limit,
+                                     bool component_support_bound) {
   if (!valid_targets(inputs, targets) || max_gates < 0)
     throw std::invalid_argument("multi-output synthesis needs 0–6 inputs, valid targets and a budget");
   MultiSynthesisResult result;
   MultiWitness upper = construct(inputs, targets, basis);
   if (!verify_multi(inputs, targets, basis, upper))
     throw std::logic_error("joint constructive witness failed simulation");
-  result.lower_bound = output_lower_bound(inputs, targets, basis);
+  result.lower_bound = output_lower_bound(inputs, targets, basis, component_support_bound);
+  result.initial_lower_bound = result.lower_bound;
   for (int budget = result.lower_bound; budget <= max_gates; ++budget) {
     if (static_cast<std::size_t>(budget) == upper.gates.size()) {
       result.status = Result::Sat;
@@ -354,6 +397,7 @@ MultiSynthesisResult synthesize_multi(int inputs, const std::vector<MultiTarget>
     Encoding encoding(inputs, basis, budget, targets);
     ++result.sat_calls;
     result.status = encoding.solve(conflict_limit);
+    result.conflicts += encoding.conflicts();
     if (result.status == Result::Unknown) return result;
     if (result.status == Result::Sat) {
       result.witness = encoding.decode();

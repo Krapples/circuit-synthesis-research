@@ -54,12 +54,16 @@ void compare_exhaustive(MultiBasis basis) {
       const std::vector<MultiTarget> targets{specs[a], specs[b]};
       const int expected = minima[a][b];
       const auto result = synthesize_multi(2, targets, basis, limit);
+      const auto component = synthesize_multi(2, targets, basis, limit, 0, true);
       if (expected > limit) {
         require(result.status == Result::Unsat, "decision differs from enumeration");
+        require(component.status == Result::Unsat, "component bound changed exhaustive UNSAT result");
       } else {
         require(result.status == Result::Sat && int(result.witness.gates.size()) == expected,
                 "minimum differs from enumeration");
         require(verify_multi(2, targets, basis, result.witness), "minimum witness fails simulation");
+        require(component.status == Result::Sat && int(component.witness.gates.size()) == expected,
+                "component bound changed exhaustive minimum");
       }
     }
   }
@@ -68,6 +72,28 @@ void compare_exhaustive(MultiBasis basis) {
 int main() try {
   compare_exhaustive(MultiBasis::FreeComplement);
   compare_exhaustive(MultiBasis::CountedNot);
+  const auto conjunction = [](int inputs, unsigned variables) {
+    const int rows = 1 << inputs;
+    std::uint64_t truth = 0;
+    for (int row = 0; row < rows; ++row)
+      if ((static_cast<unsigned>(row) & variables) == variables) truth |= std::uint64_t(1) << row;
+    const std::uint64_t care = inputs == 6 ? ~std::uint64_t(0) :
+        (std::uint64_t(1) << rows) - 1;
+    return MultiTarget{truth, care};
+  };
+  for (MultiBasis basis : {MultiBasis::FreeComplement, MultiBasis::CountedNot}) {
+    const std::vector<MultiTarget> disjoint{conjunction(6, 0b000111), conjunction(6, 0b111000)};
+    const auto baseline = synthesize_multi(6, disjoint, basis, 4);
+    const auto component = synthesize_multi(6, disjoint, basis, 4, 0, true);
+    require(baseline.status == Result::Sat && baseline.initial_lower_bound == 2 &&
+            baseline.lower_bound == 4 &&
+            baseline.sat_calls == 2 && baseline.conflicts > 0 && baseline.witness.gates.size() == 4,
+            "baseline disjoint-support construction changed");
+    require(component.status == Result::Sat && component.initial_lower_bound == 4 &&
+            component.lower_bound == 4 &&
+            component.sat_calls == 0 && component.witness.gates.size() == 4,
+            "component bound did not exclude the two smaller budgets");
+  }
   const std::vector<MultiTarget> sharing{{0x88, 0xff}, {0x80, 0xff}, {0xaa, 0xff},
                                         {0x08, 0x0f}, {0, 0}};
   const auto result = synthesize_multi(3, sharing, MultiBasis::FreeComplement, 2);
