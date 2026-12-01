@@ -34,6 +34,17 @@ Use the role names Sol and Luna in records, reports and messages. Don't mix them
 - When Claude and ChatGPT both work on a question, their Sols split it into theory and
   implementation/independent review, and they hand off through the repository record.
 
+## Context-efficient handoffs
+
+Use the deterministic dispatcher first for supported desk tasks. Follow
+[sat-search/workflow/AGENT_HANDOFF.md](sat-search/workflow/AGENT_HANDOFF.md)
+for routing and compact Luna reports. Sol chooses the scope; Luna retrieves
+the exact target, relevant checked evidence and outstanding obligation before
+escalating. Read handoff.json first, then the pinned target and only necessary
+artifacts. Keep full logs on disk. Do not delegate a task a script or a short
+direct read can complete more cheaply. Preserve evidence grades and Sol's
+submission approval; routing is advisory, not authorization.
+
 ## Modes
 
 - **Desk mode** (a leased pequalnp unit, tools in `pequalnp-proofs/tools/pnp.sh`). The lease
@@ -64,8 +75,9 @@ Use the role names Sol and Luna in records, reports and messages. Don't mix them
    stronger result is already proved or held by another agent. Keep this proportionate to the task.
    On a new step, Luna goes first, in this order: pull the desk clone and this repository
    (fast-forward only), search the repository, then search the internet for evidence, and return
-   one report. Its length follows the evidence and has no fixed word cap; it gives facts with
-   paths, line numbers and URLs, each marked found or open. Sol pins the target only after it.
+   one compact report with facts, paths, line numbers and URLs, each marked found or open.
+   Use the handoff format when available; keep detailed evidence on disk and retrieve it on
+   demand. Sol pins the exact target only after reviewing the report.
 2. Pin the target: exact statement, upstream commit and definitions, circuit model and basis,
    gate counting, complete-function or partial-promise semantics, permitted imports and axioms.
    An alternative formulation needs an explicit reduction to the original.

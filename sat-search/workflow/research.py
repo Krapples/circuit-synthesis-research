@@ -75,16 +75,25 @@ def status(state, task=None):
 
 
 def add_record(state, args):
-    event = {"schema": "research-progress/1", "at": stamp(), "task": args.task, "kind": args.kind,
-             "summary": args.summary, "scope": args.scope, "open": args.open_obligation,
-             "artifacts": args.artifact, "next": args.next, "active_jobs": args.job,
-             "lease_state": args.lease_state, "metrics": read_json(args.metrics) if args.metrics else None}
+    emit(record_progress(state, args.task, args.kind, args.summary, scope=args.scope,
+                         obligation=args.open_obligation, artifacts=args.artifact, next_action=args.next,
+                         jobs=args.job, lease_state=args.lease_state,
+                         metrics=read_json(args.metrics) if args.metrics else None))
+
+
+def record_progress(state, task, kind, summary, *, scope=None, obligation=None,
+                    artifacts=(), next_action=None, jobs=(), lease_state=None, metrics=None):
+    event = {"schema": "research-progress/1", "at": stamp(), "task": task, "kind": kind,
+             "summary": summary, "scope": scope, "open": obligation, "artifacts": list(artifacts),
+             "next": next_action, "active_jobs": list(jobs), "lease_state": lease_state, "metrics": metrics}
     destination = state / "ledger" / f"{time.time_ns()}-{os.getpid()}.json"
     write_json(destination, event)
-    emit({"record": str(destination), **event})
+    return {"record": str(destination), **event}
 
 
 def main():
+    import dispatch
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state-dir", type=Path, default=ROOT / ".research")
     sub = parser.add_subparsers(dest="action", required=True)
@@ -97,6 +106,7 @@ def main():
     run.add_argument("--verbose", action="store_true", help="also emit per-job records")
     status_parser = sub.add_parser("status", help="show active jobs, duplicate counts, and recent research progress")
     status_parser.add_argument("--task")
+    dispatch.add_arguments(sub.add_parser("dispatch", help="solve bounded PEqualNP desk problems with SynSat"))
     recovery = sub.add_parser("recover", help="retire a reservation after its recorded processes exit")
     recovery.add_argument("number", type=int)
     recovery.add_argument("--reason", required=True)
@@ -175,6 +185,8 @@ def main():
         return 130 if summary["interrupted"] else int(bool(failures))
     if args.action == "status":
         emit(status(state, args.task))
+    elif args.action == "dispatch":
+        return dispatch.run(args, state)
     elif args.action == "recover":
         if not args.reason.strip():
             raise ValueError("recovery requires a nonblank reason")
