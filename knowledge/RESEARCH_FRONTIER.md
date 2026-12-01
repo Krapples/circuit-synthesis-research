@@ -49,6 +49,67 @@ remain explicitly separate in the notes and bibliography.
    one-representative-per-orbit, or only search guidance. A checked UNSAT trace remains a theorem
    about the exact CNF; symmetry-group and resolution-width results have specific assumptions and
    do not automatically characterize local synthesis solvers.
+8. **Independent regional-port prior-art review.** See
+   [`reviews/regional-port-bound-prior-art.md`](reviews/regional-port-bound-prior-art.md). Gurvich's
+   read-once characterization and standard rank/rectangle inequalities explain ingredients, but
+   no reviewed source gives the repository's projected matrix plus DAG-excess aggregation. The
+   rank-tight family only shows equality for the selected rank invariant; stronger port constraints
+   remain possible.
+9. **Exact synthesis reference encodings.** See
+   [`papers/exact-synthesis-reference-encodings.md`](papers/exact-synthesis-reference-encodings.md).
+   SAT/SMT encodings, NPN classification, MIG objectives, and topology families are reviewed with
+   completeness boundaries. Restricted-topology UNSAT is not unrestricted lower-bound evidence
+   without a coverage theorem.
+10. **Parameterized circuit structure.** See
+    [`papers/circuit-parameterized-structure.md`](papers/circuit-parameterized-structure.md).
+    Treewidth/pathwidth/clique-width compilation of a given circuit is separated from synthesis
+    parameterized by local edge excess. The frontier cofactor bound remains a local derived state
+    bound.
+11. **MCSP variants and recent conditional hardness.** See
+    [`papers/mcsp-variants-and-hardness.md`](papers/mcsp-variants-and-hardness.md). Partial tables,
+    formula leaves, explicit total tables, implicit samplers, and their ETH/cryptographic reductions
+    are kept distinct. No reviewed result transfers directly to the PEqualNP SAT-string language.
+12. **Recent explicit lower bounds.** See
+    [`papers/recent-explicit-lower-bounds.md`](papers/recent-explicit-lower-bounds.md). Current
+    ECCC reports give a 4n−O(log n) B₂ lower bound by parameterized gate elimination and near-log
+    NOT thresholds for monotone families; both are technical reports, not classified as peer-reviewed.
+13. **Monotone formula and read-k results.** See
+    [`papers/monotone-readk-literature.md`](papers/monotone-readk-literature.md). Formula leaf
+    occurrence, Jukna's semantic shadow degree, and circuit-DAG fan-out/excess must remain separate.
+14. **CDCL proof complexity.** See [`papers/cdcl-proof-complexity.md`](papers/cdcl-proof-complexity.md).
+    Restart-enabled p-simulation, bounded-width algorithms, merge-resolution overhead and
+    resolution size-width apply to proof systems; they do not directly prove circuit-size lower bounds.
+15. **Communication-matrix decompositions.** See
+    [`papers/communication-matrix-decompositions.md`](papers/communication-matrix-decompositions.md).
+    Exact binary rank, rectangle partitions, Boolean/nonnegative/fractional ranks, and signed or
+    approximate factorizations have distinct inequalities. Only valid lower bounds on the exact
+    local partition number transfer to the local port count; communication depth does not.
+16. **Shared multi-output decomposition.** See
+    [`papers/shared-multioutput-decomposition-prior-art.md`](papers/shared-multioutput-decomposition-prior-art.md).
+    Curtis's fixed-partition criterion and Scholl–Molitor/Wurth shared-interface theorems count
+    cofactor codes or subfunctions, not total shared gate-DAG size. Ashenhurst's primary statement
+    remains open because the scan could not be fetched.
+17. **Rank-tight family equivalence search.** See
+    [`reviews/rank-tight-family-equivalence-audit.md`](reviews/rank-tight-family-equivalence-audit.md).
+    Monotone KW rectangle-DAGs characterize circuit size, but no local matrix/excess conversion or
+    family match was found. A close AIG preprint is withdrawn and false and is excluded as evidence.
+18. **Algebraic restrictions and formula shrinkage.** See
+    [`papers/algebraic-restrictions-and-formula-shrinkage.md`](papers/algebraic-restrictions-and-formula-shrinkage.md).
+    Degree-minus-one is a multiplicative-complexity lower bound, affine dispersers are a
+    nontriviality condition for gate elimination, and Håstad/Tal shrinkage is for De Morgan trees;
+    none transfers automatically to shared DAG gate count or the repository's rational hulls.
+19. **Gate-elimination lineage and model-matched prior art.** See
+    [`papers/gate-elimination-lineage.md`](papers/gate-elimination-lineage.md) and
+    [`reviews/pequalnp-prior-art-audit.md`](reviews/pequalnp-prior-art-audit.md). The local
+    XNOR-conjunction bound `4q−1` matches Wegener's established equality-test theorem in `U₂`;
+    its local Lean contribution is a model/formalization result. Recent affine-disperser results
+    improve generic lower-bound coefficients, but no encoding-preserving transfer to the local
+    SAT parser was established.
+20. **Low-excess synthesis prior art.** See
+    [`reviews/low-excess-synthesis-prior-art.md`](reviews/low-excess-synthesis-prior-art.md).
+    Under the stated connected, trimmed, fan-in-two multigraph conventions, `B−m+1` is the
+    undirected cycle rank and total fan-out surplus. This identity does not itself imply an
+    excess-FPT synthesis theorem; the local excess-three classification remains prototype-level.
 
 ## Remaining research queue
 
@@ -72,7 +133,10 @@ The next critical-path passes are:
    definitions/lemmas without importing their results across incompatible circuit models.
 7. Search PEqualNP mathematics by equivalent formulations and citation chains; maintain
    correctness, publication, and novelty classifications separately.
-8. Cross-topic consolidation: check every active theorem against repository models, resolve
+8. Finish the active distinction-deficit equivalence audit and SAT proof/formalization critical
+   review; retain separate cofactor-diversity and affine certificate-space deficit parameters
+   unless an exact reduction is proved.
+9. Cross-topic consolidation: check every active theorem against repository models, resolve
    inconsistent statements, archive superseded notes, add direct theorem references and coverage
    gaps, then perform deterministic-index and bibliography validation.
 

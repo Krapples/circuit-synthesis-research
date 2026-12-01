@@ -93,5 +93,8 @@ literature is complete.
 - Jukna: **partial review**. Springer metadata and DOI verified; exact rank lemma cross-checked in
   IJCAI 2016 Theorem 15; do not claim full textbook review.
 - Gurvich (1977, 1982): **citation-chain identified only**, not full-text reviewed.
-- Schneider et al., SEA 2025, cited by the repository for rectangle methods: **not yet identified
-  and reviewed in this batch**. Follow up before making a comprehensive novelty statement.
+- Historical status at the initial batch: the SEA 2025 citation was not yet identified. A later
+  follow-up identified the linked work as Ghosal and Karrenbauer, “Engineering Insights into
+  Biclique Partitions and Fractional Binary Ranks of Matrices,” DOI `10.4230/LIPIcs.SEA.2025.18`;
+  it is full-text reviewed in `papers/certificates-communication.md` and
+  `reviews/regional-port-bound-prior-art.md`. The repository citation label has been corrected.
