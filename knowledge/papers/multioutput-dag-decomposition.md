@@ -2,6 +2,8 @@
 
 *Research review: 2026-12-01. Full texts reviewed unless labeled otherwise. Scope: classical cofactor decomposition, common sublogic in multi-output functions, DAG cut decomposition, and bounded-fanout enumeration.*
 
+*Second-pass update:* [`multi-output synthesis prior-art review`](../reviews/multioutput-synthesis-second-pass.md) adds direct restricted shared-gate-count hardness (BSTSO), a QBF exact encoding for shared multi-output Boolean chains/local resynthesis, and a fixed-grid MINLP formulation. These strengthen the coverage of synthesis methods but do not establish an unrestricted shared Boolean-DAG theorem parameterized by local excess.
+
 ## Local models and the question
 
 The repository's [signed module note](../../sat-search/NOTES_SIGNED_MODULES.md) proves exact one-input/one-binary-gate reductions for specified AND/OR pair modules and canalizing-input peelings, then uses them as preprocessing for complete-function minimization. Its [complete-frontier note](../../sat-search/NOTES_COMPLETE_FRONTIER.md) cuts a *single-output*, connected, fan-in-two circuit at repeated wires; excess above the read-once floor bounds repeated-provider ports, and complete truth-table cofactors support exact state merging. Neither is a general multi-output area-minimization theorem.

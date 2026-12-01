@@ -389,9 +389,9 @@
       "topics": [
         "all"
       ],
-      "status": "pending",
+      "status": "active",
       "owner": "Luna High",
-      "artifact": "RESEARCH_FRONTIER.md"
+      "artifact": "reviews/cross-topic-novelty-and-coverage-audit.md"
     },
     {
       "id": "cdcl-proof-complexity",
@@ -831,6 +831,52 @@
         "synthesis-pruning-propagation-prior-art"
       ],
       "source_coverage": "Four-operation composition table supports a derived minimum-search rewrite/deletion argument; exact-budget API rejects flag; symvar compatibility and monotone-option path remain open; no tests/builds."
+    },
+    {
+      "id": "certificate-intersection-second-pass",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "certificate second pass",
+      "artifact": "reviews/certificate-intersection-second-pass.md",
+      "depends_on": [
+        "regional-port-bound-independent-prior-art-audit"
+      ],
+      "source_coverage": "Full-text Sokolov Theorem 3.2 reviewed: dag-like Boolean-game size characterizes B2 circuit size and MonBit DAG-game size matches monotone circuit size. It does not supply local residual-D rank/port partition/excess aggregation."
+    },
+    {
+      "id": "distinction-deficit-second-pass",
+      "topics": [
+        12,
+        16,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "fpt_second_pass",
+      "artifact": "reviews/distinction-deficit-second-pass.md",
+      "depends_on": [
+        "distinction-deficit-fpt",
+        "circuit-parameterized-structure-batch"
+      ],
+      "source_coverage": "Full STACS 2026 text reviewed for Carmosino–Dang–Jackman simple-extension XOR theorem and full SAT 2026 text reviewed for Capelli et al. TDD compilation. Neither result equates local deficit, unrestricted complete-table excess-FPT, or unknown-topology synthesis; local runtime exponent/completeness remain open."
+    },
+    {
+      "id": "multioutput-synthesis-second-pass",
+      "topics": [
+        15,
+        16,
+        17
+      ],
+      "status": "partially reviewed",
+      "owner": "multioutput second pass",
+      "artifact": "reviews/multioutput-synthesis-second-pass.md",
+      "source_coverage": "Second pass reviews shared symmetric subset gate optimization, QBF multi-output Boolean-chain synthesis/resynthesis, and fixed-grid MINLP. Exact gate counts and model completeness are kept distinct from interface-width and mapped-area results."
     }
   ],
   "topic_names": {

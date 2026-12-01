@@ -12,10 +12,11 @@ Several different mathematical objects are routinely called an “intersection m
    the *function* (Gurvich; Karchmer–Linial–Newman–Saks–Wigderson), not a theorem about arbitrary
    shared circuits.
 2. **Karchmer–Wigderson search relation:** rows and columns are opposite-value assignments; the
-   parties find a coordinate on which they differ. Protocol depth equals formula/circuit depth.
-   In the monotone version, rows/columns can be minterms/maxterms and the output coordinate lies in
-   their intersection. This is depth/communication structure, not by itself a gate-count lower
-   bound for shared circuits.
+   parties find a coordinate on which they differ. Tree-protocol depth characterizes circuit depth,
+   and protocol-tree size characterizes formula size. A separate dag-like communication-game
+   theorem characterizes Boolean circuit size up to a constant factor. In the monotone version,
+   rows/columns can be minterms/maxterms and the output coordinate lies in their intersection. That
+   size theorem still does not supply the repository's local certificate-port/excess conversion.
 3. **Rectangle partition rank:** if a field-valued matrix is a sum of (q) rectangle indicator
    matrices, each summand has rank at most one, hence ρ(M) ≤ q. This yields a lower bound on a
    rectangle partition number. It does not say that rank equals partition number, and it must not
@@ -122,7 +123,16 @@ intersection game's communication complexity equals minimum monotone-circuit dep
   formula size \(n^{\Omega(\log n)}\); this is an example/application, not a general small-input
   exact-synthesis algorithm.
 
-### C. Khrapchenko's bound, and its scope
+### C. Dag-like KW communication games characterize circuit size
+
+**Sokolov (CSR 2017), Theorem 3.2.** Let \(f:\{0,1\}^n\to\{0,1\}\). There is a Boolean communication game for \(\mathrm{Bit}_f\) of size \(S\) iff there is a Boolean circuit for \(f\) of size \(O(S)\). For the monotone relation \(\mathrm{MonBit}_f\), a Boolean communication game of size \(S\) exists iff a monotone circuit for \(f\) has size \(S\) (ECCC TR16-202 Rev. 1, §3.2, Theorem 3.2; published as *Dag-like Communication and Its Applications*, CSR 2017, LNCS 10304, pp. 294–307, DOI [10.1007/978-3-319-58747-9_26](https://doi.org/10.1007/978-3-319-58747-9_26)).
+
+- **Model:** the communication object is a DAG, not a protocol tree; its vertices carry Boolean local predicates over Alice's and Bob's inputs, and each valid nonterminal node has a valid child. Its size is graph size. The Boolean-game definition and rectangle interpretation are in ECCC §§2.1–2.2; the reduction to circuits is proved in §3.2.
+- **Meaning:** this is the size-sensitive analogue of KW and is the right prior-art reference when comparing monotone circuit size with a certificate-pair communication game. It corrects an overly broad shorthand that all KW correspondences concern depth only.
+- **Limit for the local rank bound:** The theorem does not state that the repository's residual matrix (D[S,T]=1-|S\cap T|) has a rectangle partition whose count is at most (3e-1). It also does not prove that each local DAG region induces exactly the required Boolean game, or aggregate region costs into the local excess. Those projection, port-partition and excess steps remain independent local obligations.
+- **Review status:** full ECCC TR16-202 Rev. 1 text reviewed, especially §§2.1–2.2 and §3.2, Theorem 3.2 (PDF pp. 4–8); ECCC lists the report as revised 2016, with the PDF title-page date 2017-05-03. Peer-reviewed CSR 2017 publication metadata and DOI checked. No independent proof reconstruction.
+
+### D. Khrapchenko's bound, and its scope
 
 **Khrapchenko (1971), formula lower bound.** For any (A\subseteq f^{-1}(1)) and
 \(B\subseteq f^{-1}(0)), let (E(A,B)\) be opposite-output pairs differing in exactly one
@@ -148,7 +158,7 @@ formula construction.
   Neither the Khrapchenko quantity nor formula rank should be plugged into the repository's
   gate-excess formulas without a proved reduction.
 
-### D. Fooling sets, rank gaps, and fractional biclique parameters
+### E. Fooling sets, rank gaps, and fractional biclique parameters
 
 **Shigeta & Amano (2015 proceedings; arXiv version 2013), “Ordered Biclique Partitions and
 Communication Complexity Problems.”** An ordered biclique partition of (K_N) allows each edge
@@ -195,7 +205,7 @@ partition is not multiplicative under Kronecker product.
 fractional cover (bc^*(G)) and partition (bp^*(G)), reports (bc^*\le bp^*\le\beta^*\),
 and states that fractional cover improves the isolated-ones lower bound on Boolean rank. **Correction from batch 2 full-text review:** for a bipartite graph with adjacency matrix `A`, `bc*(G)` is an LP lower bound on Boolean rank `r_B(A)=bc(G)`; Theorem 2.2 proves `bc*(G) ≥ i(A)`, where `i(A)` is the largest set of isolated 1-entries (no all-1 rectangle contains two of them). Its example `T_5` (ones off diagonal) has `r_B=4`, `bc*=10/3`, `i=3`, strictly improving the isolated-ones/fooling-set count (Theorem 2.2, journal p.5; intro p.3). For partitions, `bp*(G)` imposes exact edge coverage and its LP dual permits negative edge weights; `bc* ≤ bp*` (Theorem 3.3, p.7), while `bp*(G) ≤ n/2` (Theorem 3.2, p.6) and can be weaker than eigenvalue bounds on `bp(G)` (discussion p.6). Full paper reviewed, §§1–5, pp.1–14. *Electronic Journal of Combinatorics* 13(1), R74 (published 2006-08-22), DOI [10.37236/1100](https://doi.org/10.37236/1100). These are Boolean cover/partition relaxations, distinct from field rank and signed real rank.
 
-### E. Read-once-on-a-subset versus bounded readability
+### F. Read-once-on-a-subset versus bounded readability
 
 **Hellerstein (1993), “Functions that are read-once on a subset of their inputs.”** This is an
 important semantic distinction: “read-once on Z” asks for an equivalent formula in which members
@@ -215,7 +225,7 @@ from certain depth-three read-2 formulas. These are candidates for the queued re
 concern recognizing a function's formula readability from a formula encoding, not synthesis of
 small shared circuits from truth tables.
 
-### F. A distinct read-k notion based on formal polynomial shadows
+### G. A distinct read-k notion based on formal polynomial shadows
 
 **Jukna (arXiv v3 2023; journal 2025), “Notes on Boolean Read-k and Multilinear Circuits.”** This paper's read-k is an explicitly semantic/syntactic hybrid, not the standard promise that each input has at most k occurrences in a fixed formula or that a wire has bounded fan-out. Given a monotone AND/OR DAG F, replace OR by + and AND by × to obtain its formal polynomial `P_F`. A prime implicant `t=∧_{i∈S}x_i` has a shadow monomial `∏_{i∈S}x_i^{d_i}`. The circuit is read-k iff every prime implicant has at least one shadow with all exponents `d_i≤k`; all other monomials can have arbitrary degrees (paper §2, arXiv HTML lines 71–85; §4). The intuition is limiting how much multiplicative idempotence is needed for each minterm witness.
 

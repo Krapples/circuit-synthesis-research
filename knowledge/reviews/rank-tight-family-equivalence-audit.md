@@ -10,11 +10,15 @@ The sharpness record describes W(v)=b∨(a∧(c∨v)) with fresh triples, an inn
 
 ## Closest equivalent formulations found
 
-### 1. DAG-like monotone Karchmer–Wigderson protocols: close circuit representation, different invariant
+### 1. Dag-like KW circuit-size characterizations: close representation, different invariant
 
-Garg, Göös, Kamath and Sokolov, “Monotone Circuit Lower Bounds from Resolution,” ECCC TR17-175 (2017), later STOC 2018. Full ECCC primary text reviewed. It states that monotone circuit complexity of f equals the least size of a rectangle-DAG solving the monotone KW search problem S_f (ECCC pp. 1–2, §2.2, lines 88–94; the paper cites Pudlák/Sokolov for this characterization). Their mKW inputs are complete positive/negative assignments and an output coordinate i with x_i>y_i (p. 2, lines 60–70). Rectangle-DAG nodes are rectangle predicates and can have DAG reuse; this is a genuine circuit-**size** characterization, unlike the tree protocol-depth KW theorem.
+Sokolov, “Dag-like Communication and Its Applications,” CSR 2017, LNCS 10304, pp. 294–307, DOI `10.1007/978-3-319-58747-9_26` (full version ECCC TR16-202 Rev. 1), Theorem 3.2, gives a Boolean communication-game DAG characterization: `Bit_f` game size `S` iff Boolean circuit size is `O(S)`; for monotone `MonBit_f`, game size and monotone circuit size agree. Definitions 2.1–2.3, Remark 2.1 and Theorem 3.2/proof were reviewed in the ECCC full text, §§2–3 (PDF pp. 4, 8–9). This is the direct correction to any statement suggesting all KW results concern only formula/depth: tree-like KW is depth/formula, while Sokolov's dag-like model captures circuit size.
 
-It is a relevant alternative language for monotone DAG size, and should be included in future regional-certificate searches. It does **not** state the regional D matrix, its port partition, the primary support projection, or the formula e=B−m+1 inequality. The DAG protocol’s node count and transition/feasible-set structure are not the same parameter as the number of port rectangles partitioning D. No reduction from this theorem to the guarded rank-tight family was found. Verdict: **close framework, no demonstrated subsumption**. The cited equivalence is a generic representation theorem, not a theorem that already proves this local matrix lower bound.
+This theorem is a representation equivalence; it does not state the local projected residual matrix, assign one rectangle to each regional port, or convert local game vertices to `e=B−m+1`. It is close prior art that narrows the novelty question, not a proof or refutation of the local rank/excess inequality.
+
+Garg, Göös, Kamath and Sokolov, “Monotone Circuit Lower Bounds from Resolution,” ECCC TR17-175 (2017), later STOC 2018, provide a related rectangle-DAG formulation. Their full text states monotone circuit complexity equals least size of a rectangle-DAG solving monotone KW. This agrees with the size-level message above in a more explicitly monotone rectangle model, but neither theorem supplies the local matrix/excess bridge.
+
+It is a relevant alternative language for monotone DAG size, and should be included in future regional-certificate searches. It does **not** state the regional D matrix, its port partition, the primary support projection, or the formula e=B−m+1 inequality. The DAG protocol’s node count and transition/feasible-set structure are not the same parameter as the number of port rectangles partitioning D. No reduction from either theorem to the guarded rank-tight family was found. Verdict: **close framework, no demonstrated subsumption**. These equivalences characterize monotone circuit size generically; they do not prove the local matrix lower bound.
 
 ### 2. Biclique partitions / binary matrix rank: exact parameter, no circuit-origin result
 
@@ -43,7 +47,7 @@ This negative result is deliberately bounded: the search did not exhaust non-Eng
 | Local item | Closest prior art | Status |
 |---|---|---|
 | Every port yields a rectangle; rank(D)≤p | Rank-one rectangle summation / binary rank=biclique partition | Established ingredient; local structural mapping still repository-specific |
-| Circuit-size viewpoint with DAG sharing | Monotone KW rectangle-DAG characterization (Garg et al.) | Generic equivalent model for monotone circuit size; no D or excess theorem |
+| Circuit-size viewpoint with DAG sharing | Sokolov Boolean game DAG and Garg et al. monotone rectangle-DAG characterizations | Generic equivalent model for Boolean/monotone circuit size; no D or excess theorem |
 | Exact residual matrix D | No source located after targeted formula/communication/biclique terminology search | Potentially original application; unresolved |
 | Global bound from regional port costs to e | No matching region aggregation theorem located | Potential extension/application; proof audit remains open |
 | Guarded 3e−1 rank-tight construction | No matching function family/construction located; withdrawn AIG unit-gap result is model-incompatible and false | Novelty unresolved; local computational evidence preserved |

@@ -234,6 +234,24 @@ remain explicitly separate in the notes and bibliography.
     gate elimination, PEqualNP SAT-string results, and SynSat pruning are classified separately by
     local proof status, nearest prior art, and unresolved novelty. No unproved result is called
     original.
+43. **Certificate-intersection second-pass equivalence search.** See
+    [`reviews/certificate-intersection-second-pass.md`](reviews/certificate-intersection-second-pass.md).
+    Sokolov's CSR 2017 Theorem 3.2 gives a dag-like Boolean communication-game characterization
+    of Boolean circuit size and an exact monotone-game/monotone-circuit size correspondence. This
+    corrects any claim that KW methods have only tree/depth forms. It still does not yield the local
+    projected matrix, port partition, or excess bound.
+44. **Shared multi-output synthesis second pass.** See
+    [`reviews/multioutput-synthesis-second-pass.md`](reviews/multioutput-synthesis-second-pass.md).
+    Restricted BSTSO gate-count hardness, QBF exact Boolean-chain synthesis with shared outputs,
+    and fixed-grid MINLP are prior art for distinct models and objectives. None establishes an
+    unrestricted shared-DAG theorem parameterized by the local excess.
+45. **Distinction-deficit FPT second pass.** See
+    [`reviews/distinction-deficit-second-pass.md`](reviews/distinction-deficit-second-pass.md).
+    Carmosino–Dang–Jackman give polynomial-time solvability for a promised simple extension of
+    XOR under enumerability and bounded-fan-out conditions on optimal base circuits. Capelli et
+    al. compile a supplied bounded-treewidth circuit to a TDD. Neither result proves synthesis
+    from an arbitrary complete table parameterized by local excess. The local frontier runtime
+    exponent and circuit-to-state completeness remain unresolved.
 
 ## Remaining research queue
 
@@ -269,7 +287,9 @@ The next critical-path passes are:
 - Rank is a lower bound on a disjoint rectangle partition because each rectangle indicator has
   rank at most one. It is not an equality in general and should not be swapped with Boolean rank,
   rectangle covers, or signed rank.
-- KW game depth concerns formula/circuit depth; it is not a direct shared-DAG gate-count theorem.
+- Tree-like KW depth concerns formula/circuit depth. Sokolov's dag-like Boolean communication game
+  gives a separate circuit-size characterization, but neither version proves the local residual
+  port-partition or excess aggregation theorem.
 - The repository's regional port/rank/excess argument combines classical facts with a new local
   conversion step. External sources found in the current review do not prove that combination.
 - Explicit lower bounds are basis-sensitive. Keep unrestricted (B_2), (U_2), De Morgan,
