@@ -91,7 +91,7 @@
       "status": "partially reviewed",
       "owner": "Luna High",
       "artifact": "reviews/explicit-sat-lower-bounds-and-encoding.md",
-      "source_coverage": "Focused source review of parity CNF encodings, existential CNF encoding complexity, SAT 2026 cardinality bounds, and BVA; all remain distinct from local semantic B2 size and synthesis CNF proof length. Local reductions remain open."
+      "source_coverage": "Focused source review of parity CNF encodings, existential CNF encoding complexity, SAT 2026 cardinality bounds, and BVA; these remain distinct from semantic circuit size and synthesis proof length. The binary-3SAT-to-PEqualNP semantic reduction is now recorded separately; other reduction/model bridges remain open."
     },
     {
       "id": "encoding-symmetry-and-topology",
@@ -250,7 +250,7 @@
       "status": "partial",
       "owner": "Luna High / synthesis comparison",
       "artifact": "papers/binary-encoded-3sat.md",
-      "source_coverage": "Primary full-text review plus an independent critical source/archive review. Correctness/proof replay and target reduction remain open."
+      "source_coverage": "Primary full-text review plus independent critical source/archive review; paper-level controlled reduction to the PEqualNP marker language now recorded. Correctness/proof replay, Lean formalization of the reduction, and exact upstream semantic audit remain open."
     },
     {
       "id": "binary-3sat-independent-prior-art-audit",
@@ -265,7 +265,7 @@
       "status": "partially reviewed",
       "owner": "Luna High / independent certificates review",
       "artifact": "reviews/binary-encoded-3sat-review.md",
-      "source_coverage": "Full arXiv §§1–8.2 and Zenodo v5 archive metadata/source inspected; archive checksum matched. No Lean build or complete proof audit; exact PEqualNP encoding reduction remains open."
+      "source_coverage": "Full arXiv §§1–8.2 and Zenodo v5 archive metadata/source inspected; archive checksum matched. Paper-level PEqualNP marker-code reduction recorded at N=2n+14m with n+o(n) B2 overhead. No Lean build or complete proof audit; formalization and independent audit remain open."
     },
     {
       "id": "sat-encoding-pruning-batch",

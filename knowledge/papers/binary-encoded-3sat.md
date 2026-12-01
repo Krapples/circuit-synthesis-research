@@ -86,17 +86,23 @@ provenance rather than treating it as an independent theorem.
 **Repository comparison:** this is unusually close to the research program because it proves an
 unrestricted-depth, unrestricted-sharing lower bound for a 3-SAT decision function and formalizes
 the gate-elimination argument. Its target is specifically $F_w$, its full $B_2$ basis counts all
-unary/constant gates, and it uses a specialized binary encoding. Local `SatBridge` results concern
-their separately defined SAT language, length parameter, and counted/free-NOT transfer. They must
-not be equated without a proved encoding reduction and a basis/cost transfer. The paper does,
-however, establish strong prior art for two-level weighted gate elimination, robust cofactors,
-degree-based nonlinear gate accounting, and formalization of a SAT-family lower bound. This should
-guide and challenge local recursive-elimination and SAT lower-bound arguments.
+unary/constant gates, and it uses a specialized binary encoding. A paper-level reduction to the
+repository's marker-coded `PEqualNP.Search.SAT` is recorded in
+[`binary-encoded-3sat-review.md`](../reviews/binary-encoded-3sat-review.md#controlled-reduction-to-pequalnp-string-lengths):
+it maps to lengths $N=2n+14m$ and has at most $3mw-1+6(w+2)=n+o(n)$ B2 gates of overhead, yielding
+$C_{B_2}(PEqualNP.SAT_N)\ge(5/7-o(1))N$ on that sparse sequence. This is a paper-level derivation,
+not Lean-checked. Since counted AND/OR/NOT gates are a subset of unit-cost B2 gates, the same lower
+bound also holds for the local counted model. The local counted lower bound does not directly imply
+a B2 lower bound without a costed simulation of every B2 gate. The reduction does not establish an
+all-length result or compare coefficients in the reverse model direction. The paper remains strong
+prior art for two-level weighted gate elimination, robust cofactors, degree-based nonlinear gate
+accounting, and formalization of a SAT-family lower bound; this should guide and challenge local
+recursive-elimination and SAT lower-bound arguments.
 
-**Classifications:** mathematical correctness is “paper proof reviewed; independent audit/build
-open”; publication is “arXiv/Zenodo preprint, peer review unverified”; novelty is “established
-external theorem for its own encoding; local subsumption or contradiction unresolved until the
-target functions are formally related.”
+**Classifications:** mathematical correctness is “external paper proof reviewed; local reduction
+derived on paper, with independent audit/Lean formalization open”; publication is “arXiv/Zenodo
+preprint, peer review unverified”; novelty is “established external theorem for its own encoding;
+potential new application to the local language, with exact prior art and proof status unresolved.”
 
 ## Review ledger
 

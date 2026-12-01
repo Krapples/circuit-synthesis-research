@@ -66,7 +66,7 @@ Combining this with the paper's theorem gives, along this sparse sequence,
 
 since `3mw=n−3m`, `m=o(n)`, and `N_w=2n+14m`. This is a paper-level reduction argument in this review, not a Lean-checked repository theorem. It establishes a real one-way transfer and updates the previous “no reduction established” finding.
 
-**Effect on local results.** The transfer is in a stronger full-binary-basis `B₂` measure but only yields about `(5/7)N_w` gates and only at the mapped lengths. The repository's larger `4N/3−3` results are for its free-NOT/AIG or counted AND/OR/NOT models; those coefficients cannot be compared to `B₂` without a proved basis conversion. No contradiction follows. This supplies a potential application of the external theorem to the local language, but it does not improve the strongest local lower bounds after model conversion is taken into account, and it does not establish a bound at every length.
+**Effect on local results.** The transfer yields about `(5/7)N_w` B₂ gates only at the mapped lengths. Since each counted AND/OR/NOT gate is itself one allowed B₂ gate, a B₂ lower bound transfers at the same numerical threshold to the counted model. The converse does not follow: a B₂ gate may require multiple counted gates, so local counted bounds cannot be compared back to B₂ without an explicit per-gate simulation. The reduction gives a potentially new application of the external theorem to the local language, but no all-length bound or conclusion about which model has the better lower bound follows from the raw coefficients.
 
 ### Classifications
 
@@ -77,7 +77,7 @@ since `3mw=n−3m`, `m=o(n)`, and `N_w=2n+14m`. This is a paper-level reduction 
 
 ## Actionable directions for our research
 
-1. Record the exact encoding as a separate benchmark target before making any comparison. A useful theorem would explicitly translate the paper’s fixed-width formula words to/from `PEqualNP.Search.SAT` with input-length control and a circuit overhead theorem; absent that, slope comparisons are misleading.
+1. Formalize and independently audit the fixed-width-to-marker-code map and its exact input-length/circuit-overhead theorem. Then state which bound is in B₂ and which is in the counted local basis before comparing slopes.
 2. Inspect the archive’s complete axiom audit and reproduce `lake build Credit` in a clean pinned Lean environment if independent verification is desired; review the exact graph-equation-to-ordered compilation and the two-credit accounting lemmas first.
 3. Reuse the paper’s formal distinction between full-support `PaperE1/E2` and internal conditions with unused ambient coordinates when auditing our own robust elimination arguments. Compare the potential/credit invariant with `Robust.lean` and block-product lemmas, retaining model assumptions explicitly.
 4. For novelty follow-up, check later versions/citations and the exact cited 2026 ECCC manuscript. Current arXiv v1 provides no forward-citation chain, and search results do not establish exhaustive prior-art absence.
