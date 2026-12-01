@@ -441,8 +441,10 @@ The next critical-path passes are:
 - A November 2026 Academia-hosted manuscript attributed to J. A. Wittcop claims a `(2−o(1))N`
   deterministic full-`B₂` lower bound for `MCSP[n−1]` on `N=2^n` table bits. Full text was reviewed;
   author/uploader provenance, publication, attached Lean source, and proof replay remain unverified.
-  Chen–Li–Yang's CCC 2022 paper had explicitly left an unconditional `2N−o(N)` MCSP lower bound
-  open, so this is a high-priority potential advance, not yet an established frontier update. It
+  Chen–Li–Yang's CCC 2022 paper states that an unconditional `2n−o(n)` MCSP circuit lower bound
+  remained open, but the parameter in that sentence has not been reconciled here with the upload's
+  `N=2^n` convention. Treat it as historical context, not a verified same-scale comparison. The upload
+  remains a high-priority potential advance, not an established frontier update. It
   does not transfer to local excess-FPT or PEqualNP without a size-controlled reduction. See
   [`Wittcop source audit`](reviews/wittcop-mcsp-manuscript-source-audit.md) and
   [`MCSP consolidation`](papers/mcsp-variants-and-hardness.md).

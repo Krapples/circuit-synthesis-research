@@ -1194,8 +1194,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High / high-priority manuscript provenance review",
-      "artifact": "reviews/wittcop-mcsp-manuscript-source-audit.md; papers/mcsp-variants-and-hardness.md",
-      "source_coverage": "Full 13-page Academia-hosted text read, including claimed MCSP[n−1] theorem and proof. The source is attributed to J. A. Wittcop but author/upload provenance, refereed publication, Lean archive/build and independent proof verification are absent. The claimed (2−o(1))N B₂ bound would answer the 2N−o(N) MCSP open problem stated in Chen–Li–Yang CCC 2022 if correct. Treat as potentially important, unverified prior art; do not update established frontier yet."
+      "artifact": "reviews/wittcop-mcsp-manuscript-source-audit.md; reviews/wittcop-mcsp-critical-mathematical-audit.md; reviews/wittcop-mcsp-provenance-luna-followup.md; reviews/mcsp-near-2n-lower-bound-frontier-luna-followup.md; papers/mcsp-variants-and-hardness.md",
+      "source_coverage": "Full 13-page Academia-hosted text read and internally audited by Luna; separate provenance review found no author-controlled copy, independent scholarly identifier, or Lean project. A second MCSP frontier review found no matching published unrestricted B₂ predicate-bound in its bounded search, not a novelty proof. Chen–Li–Yang CCC 2022 states an unconditional 2n−o(n) MCSP lower bound was open; its parameter is not yet normalized against this manuscript’s N=2^n convention. Mathematical correctness, publication status, and novelty remain open; do not change established frontier."
     },
     {
       "id": "pequalnp-sat-string-reduction-priorart-luna-followup",
