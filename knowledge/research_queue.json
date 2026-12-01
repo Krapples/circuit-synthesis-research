@@ -290,7 +290,7 @@
       "status": "partially reviewed",
       "owner": "Luna High / synthesis review",
       "artifact": "papers/multioutput-dag-decomposition.md",
-      "source_coverage": "Full Curtis, BDD-cut, multi-output CDF, Wurth et al. expanded 1999 paper and fanout-free enumeration review. Ashenhurst primary PDF retrieval, some proceedings metadata, and fuller bounded-fanout citations remain open."
+      "source_coverage": "Full original Ashenhurst scan reviewed and Part I vol. 29 citation reconciled in reviews/ashenhurst-primary-source-audit.md; Curtis, BDD-cut, multi-output CDF, Wurth et al. expanded 1999 paper and fanout-free enumeration review. Some proceedings-source provenance and broader bounded-fanout citations remain open."
     },
     {
       "id": "pequalnp-structural-prior-art-expanded",
@@ -482,7 +482,7 @@
       "status": "partially reviewed",
       "owner": "synthesis review",
       "artifact": "papers/shared-multioutput-decomposition-prior-art.md",
-      "source_coverage": "Curtis, Scholl–Molitor and Wurth full relevant sections reviewed; fixed-partition interface results separated from shared gate cost. Ashenhurst primary unavailable."
+      "source_coverage": "Curtis, Scholl–Molitor and Wurth full relevant sections reviewed; Ashenhurst original theorem now full-text reviewed in reviews/ashenhurst-primary-source-audit.md; fixed-partition interface results remain separate from shared gate cost."
     },
     {
       "id": "communication-matrix-equivalent-formulation-search",
@@ -1381,7 +1381,6 @@
     "Broaden graph excess/fan-out FPT and multi-output functional decomposition source coverage.",
     "Complete signed/fractional matrix, read-k, and cross-topic certificate-port prior-art audits.",
     "Broaden exact synthesis symmetry, propagation, and proof-producing solver coverage.",
-    "Ashenhurst 1959 primary full-text retrieval and complete proceedings metadata remain open; theorem is cited through Curtis and later full texts.",
     "Review a wider range of mathematically sound synthesis pruning and propagation methods; the current SAT-pruning survey is selected, not exhaustive.",
     "Run the independent regional port/excess prior-art audit; rank and rectangle ingredients are established, while the region-to-global-excess conversion needs closest-equivalent formulation review.",
     "Review proof barriers directly in primary sources and separate structural impossibility results from conditional meta-complexity implications.",
@@ -1389,7 +1388,6 @@
     "Search for exact equivalence of the guarded rank-tight construction under branch-program, rectangle-partition, and read-once DAG terminology.",
     "Review local PEqualNP/SAT-string claims against MCSP reductions with controlled explicit output length, gate basis, and threshold; none established.",
     "Search and compare monotone rectangle-DAG formulations against the local residual-matrix proof; exact theorem correspondence remains open.",
-    "Ashenhurst 1959 primary text remains unread because the hosted scan was unavailable; obtain an accessible copy before relying on its exact theorem wording.",
     "Obtain Schnorr 1989 multiplicative-complexity chapter and Boyar–Peralta–Pochuev theorem text for direct prior-source review.",
     "Compare Håstad/Tal formula shrinkage to a proved fan-out/excess-sensitive restriction theorem; no direct shared-DAG transfer is established.",
     "Independently prove exhaustive completeness of the local excess-three ordered-quotient classification; current status is prototype and finite oracle checks."
