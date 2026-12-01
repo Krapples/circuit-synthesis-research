@@ -1,0 +1,94 @@
+{
+  "schema": "synsat-percy-frontend-control-results/1",
+  "target": {
+    "name": "comparator-07",
+    "n": 5,
+    "truth_table": "0xfffefef8",
+    "basis": "free-NOT two-input AND AIG",
+    "fixed_budget": 7
+  },
+  "percy": {
+    "revision": "3931696479a01d0065c84b3089b4fce52b7731fc",
+    "ordered_cegar_rows": [1, 3, 4, 9, 8, 2, 10, 17, 16, 18, 24],
+    "cnf": "percy-replay.k7.cnf",
+    "cnf_sha256": "11d894b59f52934331f2d70f143797644edb5d2396fd2b62e3f29fb3f4e9f358",
+    "variables": 467,
+    "permanent_clauses": 16020,
+    "active_clauses_reported_by_satoko": 9117,
+    "status": "UNSAT",
+    "sat_calls": 11,
+    "conflicts": 40835,
+    "decisions": 60302,
+    "propagations": 1354764,
+    "matched_row_process_seconds": [1.688950, 1.793091, 1.700311]
+  },
+  "synsat_matched_rows": {
+    "command_profile": [
+      "--cegar-order first",
+      "--initial-rows 1",
+      "--cegar-refine single",
+      "--cardinality sequential",
+      "--operator-order percy",
+      "--truth-table-ops",
+      "--colex-fanins",
+      "--no-basic-noreapply",
+      "--symvar",
+      "--dynamic-simulation-vars",
+      "--cubes 0",
+      "--cegar-replay 1,3,4,9,8,2,10,17,16,18,24"
+    ],
+    "ordered_cegar_rows": [1, 3, 4, 9, 8, 2, 10, 17, 16, 18, 24],
+    "cnf": "synsat-matched.k7.round0011.row24.cnf",
+    "cnf_sha256": "9e2866b6b48090120d14aeada7cbcb46252adcb47571365d907f776be0bc87e5",
+    "variables": 529,
+    "clauses": 12553,
+    "status": "UNSAT",
+    "conflicts": 39830,
+    "decisions": 58428,
+    "propagations": 2170603,
+    "process_seconds": [0.6829932, 0.7012573, 0.7029856]
+  },
+  "identical_cnf_replay": {
+    "script": "../../experiments/identical_cnf_replay.py",
+    "results": "identical-cnf-replay.json",
+    "backend": "SynSat",
+    "percy_formula_process_seconds": [0.9089973, 0.8955758, 0.9020349],
+    "percy_formula_conflicts": 37731,
+    "percy_formula_propagations": 1576831,
+    "synsat_formula_process_seconds": [1.220409, 1.1890206, 1.1628675],
+    "synsat_formula_conflicts": 44046,
+    "synsat_formula_propagations": 2479698,
+    "verdicts": "all UNSAT"
+  },
+  "unforced_frontend_control": {
+    "rows": 12,
+    "variables": 536,
+    "clauses": 13275,
+    "conflicts": 42665,
+    "propagations": 2390367,
+    "process_seconds": 0.79952,
+    "status": "UNSAT"
+  },
+  "complete_minimum_search": {
+    "percy_seconds": 3.252316,
+    "percy_budget_status": {"4": "UNSAT", "5": "UNSAT", "6": "UNSAT", "7": "UNSAT", "8": "SAT"},
+    "percy_witness_verified_by_driver": true,
+    "synsat_sum_of_reported_budget_seconds": 2.0857398,
+    "synsat_budget_status": {"4": "UNSAT", "5": "UNSAT", "6": "UNSAT", "7": "UNSAT", "8": "SAT"},
+    "synsat_witness_independently_checked_all_32_rows": true,
+    "synsat_witness_gates": [[8, 0, 1], [14, 0, 1], [8, 3, 4], [14, 3, 4], [14, 2, 5], [14, 6, 7], [8, 8, 10], [14, 9, 11]]
+  },
+  "proofs": {
+    "synsat_minimum_proofs": "synsat-min-proof.k4.drup through synsat-min-proof.k7.drup",
+    "independent_in_process_rup_checked": true,
+    "symvar_disabled_for_proof_scope": true,
+    "exact_final_cnf_proofs_for_both_k7_frontends": true,
+    "note": "Proof-enabled SynSat control requires native operator ordering for the symvar proof scope, so symvar was disabled for the k=4..7 minimum-proof sweep."
+  },
+  "limitations": [
+    "one five-input target; no held-out target family yet",
+    "SynSat and Percy still use different cardinality encodings and variable layouts",
+    "matched-row process timings compare a single SynSat incremental solver with Percy's 11 solve calls",
+    "full-search timings are one run per arm"
+  ]
+}

@@ -1,0 +1,1528 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "npn4",
+  "baseline": "SynSat Percy-like v1 (frozen flags in PROFILE)",
+  "synsat_variant": "complexity-bounds",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "percy_rerun": false,
+  "target_count": 165,
+  "targets": [
+    {
+      "name": "npn4-0001",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0001",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0003",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "0003",
+      "known_minimum": 2,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0006",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0006",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0007",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0007",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-000f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 2,
+      "tt": "000f",
+      "known_minimum": 1,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0016",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0016",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0017",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0017",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0018",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0018",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0019",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0019",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-001b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "001b",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-001e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "001e",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-001f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "001f",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-003c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "003c",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-003d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "003d",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-003f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "003f",
+      "known_minimum": 2,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0069",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0069",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-006b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "006b",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-006f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "006f",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-007e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "007e",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-007f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "007f",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0116",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0116",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0117",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0117",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0118",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0118",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0119",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0119",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-011a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011a",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-011b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011b",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-011e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011e",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-011f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011f",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-012c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "012c",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-012d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "012d",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-012f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "012f",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-013c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013c",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-013d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013d",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-013e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013e",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-013f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013f",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0169",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0169",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0168",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0168",
+      "known_minimum": null,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-016a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016a",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-016b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016b",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-016e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016e",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-016f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016f",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-017e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "017e",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-017f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "017f",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0180",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0180",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0181",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0181",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0182",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0182",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0183",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0183",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0187",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0187",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0186",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0186",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0189",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0189",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-018b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "018b",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-018f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "018f",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0196",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0196",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0197",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0197",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0198",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0198",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0199",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0199",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-019a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019a",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-019b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019b",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-019e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019e",
+      "known_minimum": null,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-019f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019f",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01a8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01a8",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01a9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01a9",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01aa",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01aa",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ab",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ab",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ac",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ac",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ad",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ae",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ae",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01af",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01af",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01bc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01bc",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01bd",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01bd",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01be",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01be",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01bf",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01bf",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01e8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01e8",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01e9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01e9",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ea",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ea",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01eb",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01eb",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ee",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ee",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01ef",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ef",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-01fe",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01fe",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-033c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "033c",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-033d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "033d",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-033f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "033f",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0356",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0356",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0357",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0357",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0358",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0358",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0359",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0359",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-035a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035a",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-035b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035b",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-035e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035e",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-035f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035f",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0368",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0368",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0369",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0369",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-036a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036a",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-036b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036b",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-036c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036c",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-036d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036d",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-036e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036e",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-036f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036f",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-037c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "037c",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-037d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "037d",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-037e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "037e",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03c0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03c0",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03c1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c1",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03c3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03c3",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03c5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c5",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03c6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c6",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03c7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c7",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03cf",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03cf",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03d4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d4",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03d5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d5",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03d6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d6",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03d7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d7",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03d8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d8",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03d9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d9",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03db",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03db",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03dc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03dc",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03dd",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03dd",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03de",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03de",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-03fc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03fc",
+      "known_minimum": 4,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0660",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0660",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0661",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0661",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0662",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0662",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0663",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0663",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0666",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0666",
+      "known_minimum": 5,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0667",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0667",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0669",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-066b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "066b",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-066f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "066f",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0672",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0672",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0673",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0673",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0676",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0676",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0678",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0678",
+      "known_minimum": null,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0679",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0679",
+      "known_minimum": null,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-067a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "067a",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-067e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "067e",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-067b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "067b",
+      "known_minimum": null,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0690",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0690",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0693",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0693",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0691",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0691",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0696",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0696",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0697",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0697",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-069f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "069f",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b0",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b2",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b2",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b1",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b3",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b4",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b5",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b6",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b7",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06b9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b9",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06bd",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06bd",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06f0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f0",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06f1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f1",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06f2",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f2",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06f6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f6",
+      "known_minimum": 6,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-06f9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f9",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0776",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0776",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0778",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0778",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-0779",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0779",
+      "known_minimum": 9,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-077a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "077a",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-077e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "077e",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-07b0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b0",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-07b4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b4",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-07b5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b5",
+      "known_minimum": 7,
+      "source": "screen_npn4_clean.jsonl"
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "per_arm_wall_cap_seconds": 60.0,
+  "outer_kill_grace_seconds": 5,
+  "workers": 8,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars",
+    "--cubes",
+    "0"
+  ],
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "2a6f204071eb24bff4e2ae4433a50e95f3be690600a7b39d4bba2011c8622504",
+    "synsat": "d141ab813e14a865a094b3cc9754f3ddaa43f3f4bf9859dbec08c2ad71ada9fb"
+  }
+}
