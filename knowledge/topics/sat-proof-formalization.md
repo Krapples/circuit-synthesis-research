@@ -49,6 +49,18 @@ support, port and excess bounds.
 
 ## Proof-producing SAT and checked exclusions
 
+### Additional verified-checker source pass
+
+The [Luna SAT/Lean follow-up](../reviews/sat-proof-formalization-luna-followup.md) adds three
+transferable trust-boundary examples. LeanSAT's bit-blast/AIG/CNF/LRAT chain now lives in
+`Std.Tactic.BVDecide`; Mathlib's `lrat_proof` imports an exact CNF and LRAT trace, while
+`debug.skipKernelTC` explicitly bypasses proof checking and must be absent from evidence runs.
+Codel–Avigad–Heule's Lean LSR checker has a stateful line-soundness theorem under its
+`models R F C` representation invariant; that does not establish SynSat's symmetry-breaking
+soundness. Lammich's Isabelle `lrat_isa` gives an independent LRUP/LLVM checker with an explicit
+DIMACS grammar. For each use, separately record encoding adequacy, certificate validity, checker
+revision/toolchain, and the final semantic conclusion.
+
 ### LRAT: Cruz-Filipe et al. (CADE 2017)
 
 **Source:** Luís Cruz-Filipe, Marijn Heule, Warren Hunt Jr., Matt Kaufmann, Peter Schneider-Kamp,

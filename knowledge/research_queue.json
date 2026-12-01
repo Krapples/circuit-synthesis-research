@@ -220,7 +220,7 @@
       "status": "partially reviewed",
       "owner": "Luna High / certificates review",
       "artifact": "papers/certificates-communication.md",
-      "source_coverage": "Jukna read-k and Watts fractional biclique results full-text reviewed; eight source records captured. Further read-k/certificate-matrix citations and applicability analysis remain open."
+      "source_coverage": "Jukna read-k and Watts fractional biclique results full-text reviewed; Zhang's distinct quantum-query CI(f) parameter and Ambainis-method limitation now separately recorded. Further read-k/certificate-matrix citations and applicability analysis remain open."
     },
     {
       "id": "synthesis-batch2-deficit-low-excess",
@@ -314,8 +314,8 @@
       ],
       "status": "partially reviewed",
       "owner": "proof_replay_formalization",
-      "artifact": "reviews/formalization-proof-replay-prior-art.md",
-      "source_coverage": "Full theorem/trust review of LRAT-Catcher, Lammich GRAT checking, Kaufmann–Saccomani SAT/algebraic Lean composition, and Wesonga PARITY provenance; exact-CNF theorem versus circuit encoding bridge kept separate. No builds/replays."
+      "artifact": "reviews/formalization-proof-replay-prior-art.md; reviews/sat-proof-formalization-luna-followup.md",
+      "source_coverage": "Full theorem/trust review of LRAT-Catcher, Lammich GRAT checking, Kaufmann–Saccomani SAT/algebraic Lean composition, and Wesonga PARITY provenance; Luna follow-up adds LeanSAT/BVDecide, Mathlib LRAT, Lean LSR/SR, and Isabelle LRUP checker boundaries. Exact-CNF theorem versus circuit encoding bridge remains separate; no builds/replays."
     },
     {
       "id": "coverage-audit-all-28-topics",
@@ -337,8 +337,8 @@
       ],
       "status": "partially reviewed",
       "owner": "foundations review",
-      "artifact": "papers/circuit-lower-bound-barriers.md",
-      "source_coverage": "Selected primary-source review complete; ECCC 2026 explicit lower-bound updates recorded."
+      "artifact": "papers/circuit-lower-bound-barriers.md; reviews/barriers-luna-followup.md",
+      "source_coverage": "Selected primary-source review complete; ECCC 2026 explicit lower-bound updates recorded. Luna follow-up adds Wilson's circuit-size oracle worlds, hardness-magnification locality, black-box constructivity, and PRF bootstrapping barriers with review levels separated; none directly blocks finite exact certificates."
     },
     {
       "id": "circuit-parameterized-structure-batch",
@@ -1093,8 +1093,8 @@
       ],
       "status": "partially reviewed",
       "owner": "multi-output sharing review",
-      "artifact": "reviews/multioutput-sharing-literature-batch.md",
-      "source_coverage": "Armbruster shared symmetric-subset gate minimization and Reichl–Slivovsky–Szeider exact Boolean-chain/QBF work were already reviewed; this pass full-text reviewed the expanded IWLS 2023 SAT care-relation/window method and Proposition 1. Wider decomposition, implementation and model-transfer audit remains open."
+      "artifact": "reviews/multioutput-sharing-literature-batch.md; reviews/shared-synthesis-luna-followup.md",
+      "source_coverage": "Armbruster shared symmetric-subset gate minimization and Reichl–Slivovsky–Szeider exact Boolean-chain/QBF work were already reviewed; this pass full-text reviewed the expanded IWLS 2023 SAT care-relation/window method and Proposition 1. Luna follow-up adds fixed-partition decomposition, randomized multi-output MCSP hardness, bounded-fanout encoding scope, and XOR simple-extension FPT. Wider implementation/model-transfer search remains open; no excess-FPT theorem found."
     },
     {
       "id": "partial-synthesis-literature-batch",
@@ -1105,8 +1105,8 @@
       ],
       "status": "partially reviewed",
       "owner": "partial synthesis review",
-      "artifact": "reviews/partial-synthesis-literature-batch.md",
-      "source_coverage": "Ilango 2020 partial-MCSP ETH hardness and sparse-list/input-model distinctions already reviewed; this pass full-text reviewed Ilango 2021 Lemma 9 exact partial-to-total formula-size identity and its leaf-weighting proof. Formula-to-DAG and exact local parameter transfers remain open."
+      "artifact": "reviews/partial-synthesis-literature-batch.md; reviews/partial-synthesis-luna-followup.md",
+      "source_coverage": "Ilango 2020 partial-MCSP ETH hardness and sparse-list/input-model distinctions already reviewed; this pass full-text reviewed Ilango 2021 Lemma 9 exact partial-to-total formula-size identity and its leaf-weighting proof. Luna follow-up adds Sauerhoff–Wegener fixed-order partial-OBDD completion hardness and Oliveira et al.'s binate-cover formulation. Formula/BDD-to-DAG and exact local parameter transfers remain open."
     },
     {
       "id": "readk-bounded-occurrence-third-pass",

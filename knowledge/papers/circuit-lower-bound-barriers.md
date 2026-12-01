@@ -56,6 +56,14 @@ Accordingly, proof-producing SAT can certify an exact finite encoding exclusion 
 
 ### Actionable audit template
 
+The [Luna circuit-barrier follow-up](../reviews/barriers-luna-followup.md) adds Wilson's
+circuit-size oracle worlds, the hardness-magnification locality barrier, Chen–Williams–Yang's
+black-box constructivity theorems, and Fan–Li–Yang's PRF/bootstrapping barrier. These screen
+asymptotic proof routes. They do not block finite exact B2 certificates or imply a result for local
+count-NOT/monotone models without a reduction that preserves the target family, basis, promise, and
+size measure. Wilson and Fan–Li–Yang remain abstract-only in the follow-up; theorem-level claims
+must retain that review grade.
+
 For each proposed asymptotic proof, record:
 1. Exact target: one function, a family, a language, P versus NP, or NP versus P/poly; state gate basis and size.
 2. Relativization test: does the proof remain valid relative to an arbitrary oracle? If yes, it cannot resolve P versus NP in the usual sense by Baker–Gill–Solovay.

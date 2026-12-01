@@ -484,6 +484,22 @@ baseline,” “bounded repeated edges,” “sharing number,” and “feedback
 
 ## Open and incompletely reviewed connections
 
+### Added completion and shared-synthesis boundary sources
+
+The [Luna partial-synthesis follow-up](../reviews/partial-synthesis-luna-followup.md) adds two
+fixed-order BDD results: Sauerhoff–Wegener prove NP-completeness and strong inapproximability for
+completion from compact partial OBDDs; Oliveira et al. give a binate-cover/implicit-enumeration
+formulation for exact fixed-order BDD completion. These are BDD node-minimization results, not
+shared fan-in-two gate-count or excess results. They sharpen the input-representation warning for
+symbolic care sets.
+
+The [shared-synthesis follow-up](../reviews/shared-synthesis-luna-followup.md) records the exact
+scope of Bioch's fixed-partition modular decomposition, randomized NP-hardness for general
+multi-output circuit minimization, bounded-fanout as an exact-synthesis encoding constraint, and
+the separate STACS 2026 FPT theorem for simple extensions of a fixed XOR function. None proves
+unrestricted multi-output synthesis FPT in circuit excess; interface width, formula size, and shared
+DAG gate count remain different parameters.
+
 - “Distinction-deficit FPT” is not a local theorem name. The parameter audit above resolves the
   phrase into distinct cofactor-state, affine-completion, and edge-excess quantities; any future
   use of the phrase must pin one exact parameter and theorem statement.

@@ -26,6 +26,11 @@ Several different mathematical objects are routinely called an “intersection m
    distance-one edges between them gives (L(f) ≥ |E(A,B)|^2/(|A||B|)). Its proof/meaning uses
    formula structure and is not the same as taking algebraic rank of a certificate-intersection
    matrix.
+5. **Quantum-query certificate-intersection complexity:** Zhang's `CI(f)` minimizes, over one
+   valid certificate choice per input of a total Boolean function, the maximum overlap of chosen
+   certificates on opposite-output inputs. It bounds the strength of Ambainis's `Alb_3` method
+   (`Alb_3(f) ≤ √(N·CI(f))`), not circuit size or the rank of the repository's fixed
+   minterm–maxterm matrix. See the [terminology audit](../reviews/certificate-intersection-complexity-terminology.md).
 
 The repository's regional port argument combines pieces 1 and 3 with an additional region
 decomposition and a global excess-counting argument. The sources reviewed here establish the
