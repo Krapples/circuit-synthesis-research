@@ -2,7 +2,7 @@
 
 *Research review: 2026-12-01. Full texts reviewed unless labeled otherwise. Scope: classical cofactor decomposition, common sublogic in multi-output functions, DAG cut decomposition, and bounded-fanout enumeration.*
 
-*Second-pass update:* [`multi-output synthesis prior-art review`](../reviews/multioutput-synthesis-second-pass.md) adds direct restricted shared-gate-count hardness (BSTSO), a QBF exact encoding for shared multi-output Boolean chains/local resynthesis, and a fixed-grid MINLP formulation. These strengthen the coverage of synthesis methods but do not establish an unrestricted shared Boolean-DAG theorem parameterized by local excess.
+*Second-pass update:* [`multi-output synthesis prior-art review`](../reviews/multioutput-synthesis-second-pass.md) adds direct restricted shared-gate-count hardness (BSTSO), QBF exact synthesis for shared Boolean chains, SAT exact resynthesis under Boolean care relations, a window-level acyclicity condition, and a fixed-grid MINLP formulation. These strengthen the coverage of synthesis methods but do not establish an unrestricted shared Boolean-DAG theorem parameterized by local excess.
 
 ## Local models and the question
 
@@ -27,6 +27,12 @@ Stanion and Sechen, “A Method for Finding Good Ashenhurst Decompositions and I
 The closely related Lai–Pan–Pedram paper “OBDD-Based Function Decomposition: Algorithms and Implementation,” *IEEE Transactions on CAD* 15(8), 977–990 (1996), DOI 10.1109/43.511577, presents OBDD algorithms for disjunctive/nondisjunctive decompositions and common subfunction identification. It uses ordered BDDs as the function representation; BDD size and variable order affect practical complexity. Its application is LUT FPGA synthesis. This is direct cofactor/BDD prior art, but not a circuit-DAG treewidth or excess parameter result.
 
 ## Multi-output sharing
+
+### Exact local resynthesis with care relations
+
+Reichl, Slivovsky and Szeider's IWLS 2023 method computes a Boolean relation of permitted replacement-output tuples for each input tuple of a multi-output subcircuit, where permitted means preserving the enclosing circuit's outputs on every global input. SAT blocking clauses enumerate forbidden tuples; the resulting relation feeds an exact bounded replacement encoding. For pairwise disjoint windows, their expanded report's Proposition 1 (AC-TR-24-001, PDF p. 4) proves acyclicity when each replacement is equivalent on its window and satisfies `max level(inputs) <= min level(outputs)`. Window-local equivalence is sound but captures fewer global don't-cares, so it can miss replacements legal in the whole enclosing circuit. This is exact local resynthesis under the chosen gate encoding, not a globally optimal circuit-minimization algorithm: the outer window selection is heuristic. See the [source-level review](../reviews/multioutput-synthesis-second-pass.md#sat-resynthesis-through-boolean-relations-and-acyclic-windows).
+
+**Transfer boundary.** This supplies a useful pattern for encoding care-set replacement and certifying acyclic rewrites. A local SynSat use still needs a relation-to-promise proof, matching gate cost/basis, and a model-preservation argument for every pruning rule. It provides no edge-excess FPT result, global DAG lower bound, or SAT-string lower bound.
 
 ### Scholl–Molitor: common decomposition functions
 

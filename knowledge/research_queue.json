@@ -1083,6 +1083,42 @@
       "owner": "Lean circuit-proof review",
       "artifact": "reviews/lean-circuit-complexity-second-pass.md",
       "source_coverage": "Full mathematical proof text reviewed for exact Mul4 XOR–AND complexity; author Lean/axiom and third-party replay reports not independently reproduced; local model transfer absent."
+    },
+    {
+      "id": "multioutput-sharing-literature-batch",
+      "topics": [
+        16,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "multi-output sharing review",
+      "artifact": "reviews/multioutput-sharing-literature-batch.md",
+      "source_coverage": "Armbruster shared symmetric-subset gate minimization and Reichl–Slivovsky–Szeider exact Boolean-chain/QBF work were already reviewed; this pass full-text reviewed the expanded IWLS 2023 SAT care-relation/window method and Proposition 1. Wider decomposition, implementation and model-transfer audit remains open."
+    },
+    {
+      "id": "partial-synthesis-literature-batch",
+      "topics": [
+        13,
+        14,
+        15
+      ],
+      "status": "active",
+      "owner": "partial synthesis review",
+      "artifact": "reviews/partial-synthesis-literature-batch.md",
+      "source_coverage": "Source sweep active: care-set/partial-function MCSP parameterized complexity and input-size distinctions."
+    },
+    {
+      "id": "readk-bounded-occurrence-third-pass",
+      "topics": [
+        4,
+        5,
+        20
+      ],
+      "status": "active",
+      "owner": "read-k bounded-occurrence review",
+      "artifact": "reviews/readk-bounded-occurrence-third-pass.md",
+      "source_coverage": "Source sweep active: theorem-level read-k/readability definitions and non-transfer boundaries to DAG excess."
     }
   ],
   "topic_names": {

@@ -42,7 +42,9 @@ remain explicitly separate in the notes and bibliography.
    [`papers/multioutput-dag-decomposition.md`](papers/multioutput-dag-decomposition.md).
    Cofactor classes, BDD cuts, common decomposition functions and fanout-free enumeration supply
    useful structure, but their interface/formula/LUT objectives differ from unrestricted shared-DAG
-   gate count and the local excess parameter.
+   gate count and the local excess parameter. The IWLS 2023 SAT resynthesis method exactly encodes
+   local replacements through Boolean care relations; its window variant uses a level condition to
+   preserve acyclicity but intentionally loses some global don't-cares for efficiency.
 7. **SAT encodings, symmetry, pruning, and CDCL.** See
    [`papers/sat-encoding-pruning.md`](papers/sat-encoding-pruning.md). A sound reduction needs an
    explicit guarantee—model preservation, satisfiability preservation with reconstruction,
