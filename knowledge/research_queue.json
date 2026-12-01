@@ -64,7 +64,7 @@
       ],
       "status": "partial",
       "owner": "Luna High",
-      "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md",
+      "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md; papers/sat-encoding-pruning.md",
       "source_coverage": "Selected full-text and source-level audit completed; broader SAT lower bounds and SAT-pruning literature remain open."
     },
     {
@@ -269,9 +269,10 @@
         24,
         25
       ],
-      "status": "active",
-      "owner": "foundations review",
-      "artifact": "papers/sat-encoding-pruning.md"
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/sat-encoding-pruning.md",
+      "source_coverage": "Selected full-text reviews of Crawford et al. (1996), Devriendt et al. (2016), Anders et al. (2024), and Atserias et al. (2011); Yianni–Allahyar included with distinct scope. Soundness taxonomy recorded; broader local encoder audit/proof complexity remains open."
     },
     {
       "id": "multioutput-dag-decomposition-batch",
@@ -480,7 +481,8 @@
       "status": "partially reviewed",
       "artifacts": [
         "papers/binary-encoded-3sat.md",
-        "topics/sat-proof-formalization.md"
+        "topics/sat-proof-formalization.md",
+        "papers/sat-encoding-pruning.md"
       ]
     },
     "22": {
@@ -492,17 +494,21 @@
     "23": {
       "status": "partially reviewed",
       "artifacts": [
-        "topics/sat-proof-formalization.md"
+        "topics/sat-proof-formalization.md",
+        "papers/sat-encoding-pruning.md"
       ]
     },
     "24": {
-      "status": "pending",
-      "artifacts": []
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/sat-encoding-pruning.md"
+      ]
     },
     "25": {
       "status": "partially reviewed",
       "artifacts": [
-        "topics/sat-proof-formalization.md"
+        "topics/sat-proof-formalization.md",
+        "papers/sat-encoding-pruning.md"
       ]
     },
     "26": {
@@ -526,13 +532,13 @@
     }
   },
   "open_obligations": [
-    "Topic 24 mathematical pruning/propagation literature and soundness conditions are essentially unreviewed.",
     "Compare Yianni–Allahyar F_w to local PEqualNP SAT via a length-controlled encoding reduction; none established.",
     "Reproduce the Yianni–Allahyar Zenodo Lean build and inspect the full axiom closure; source archive checked but no build run.",
     "Map Empirical Circuit Complexity sorry holes to all affected theorem declarations; no independent build run.",
     "Broaden graph excess/fan-out FPT and multi-output functional decomposition source coverage.",
     "Complete signed/fractional matrix, read-k, and cross-topic certificate-port prior-art audits.",
     "Broaden exact synthesis symmetry, propagation, and proof-producing solver coverage.",
-    "Ashenhurst 1959 primary full-text retrieval and complete proceedings metadata remain open; theorem is cited through Curtis and later full texts."
+    "Ashenhurst 1959 primary full-text retrieval and complete proceedings metadata remain open; theorem is cited through Curtis and later full texts.",
+    "Review a wider range of mathematically sound synthesis pruning and propagation methods; the current SAT-pruning survey is selected, not exhaustive."
   ]
 }
