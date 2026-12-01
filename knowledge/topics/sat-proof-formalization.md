@@ -140,6 +140,13 @@ The focused source-level audit in [Lean formalizations of circuit complexity and
 
 ## Existing PEqualNP mathematics in this repository
 
+The [upstream source-provenance audit](../reviews/pequalnp-upstream-provenance-audit.md) resolves the
+checked-out external repository to commit
+`d9f1ea2300fb989bcc5a183cc7a06e2dfaad0859`; it records that the Lake path dependency does not enforce
+the Git revision, so reproduce that exact source snapshot before relying on a fresh build. The audit
+also separates upstream `L-clb-041` and `L037` from similarly named MCSP declarations, and gives the
+precise prefix-pivotality assumptions of `fix_many`.
+
 The internal mathematical source remains [NOTES_PEQUALNP_PROOFS.md](../../sat-search/NOTES_PEQUALNP_PROOFS.md)
 and [NOTES_SAT_ENCODING_BOUNDS.md](../../sat-search/NOTES_SAT_ENCODING_BOUNDS.md). Its results
 include exact gate-elimination lemmas, a binary-gate model transfer, coordinate-restriction excess
@@ -149,6 +156,13 @@ the models and counted/free NOT costs must be kept explicit. Do not infer a gene
 lower bound from a lower bound on a particular encoding's accepted strings without the proved
 reduction and model-transfer lemma.
 
+The [local 6Q source audit](../reviews/pequalnp-local-sat-string-proof-audit.md) traces the
+`word_mem_sat` identity, exact external-to-local gate translation, L037 support premise, and
+`8Q−3` arithmetic. It records the build/axiom state from repository notes only, not a fresh build.
+Separately, Wegener's 1987 Theorem 3.2, p. 126, establishes the exact `4q−1` equality-test bound in
+the `U₂` basis. The arbitrary disjoint-pair/unused-input local generalization still needs an explicit
+size-preserving model correspondence; the external theorem does not prove that extension by itself.
+
 The literature search for “PEqualNP” did not identify a standard external paper under that exact
 name. Treat the project as a repository-specific mathematical program unless a citation chain from
 the upstream project establishes otherwise. Relevant external links for gate elimination and
@@ -156,9 +170,9 @@ explicit lower bounds are tracked in [foundations.md](../papers/foundations.md).
 
 | Local result | Exact role and proof boundary | Reuse opportunity |
 |---|---|---|
-| `gate_elim_two`, `fix_many`, `dep_lower_set` in upstream `PEqualNP` | Counted AND/OR/NOT circuit lower bounds; upstream proof terms are present but were read, not rebuilt in the local environment (review commit `d9f1ea23`) | Port reusable support and restriction lemmas only after compiling the exact upstream revision and checking axioms |
+| `gate_elim_two`, `fix_many`, `dep_lower_set` in upstream `PEqualNP` | Counted AND/OR/NOT circuit lower bounds; source statements and selected proofs read at resolved commit `d9f1ea2300fb989bcc5a183cc7a06e2dfaad0859`; no build or desk-response replay | Port reusable support/restriction lemmas only after compiling the exact revision and checking axioms; preserve `fix_many`'s quantified prefix-pivotality conditions |
 | `bypass`, `delete_dead`, `bypass_many`, `restrict_eliminates` in `sat-search/lean/CircuitLemmas/GateElim.lean` | Free-NOT binary AND model; gate deletion/restriction formalized locally, axioms audited to standard list | Generalize transformation API while keeping its model distinct from counted-NOT |
-| `xnorConj_lower` and `excess_restriction` | Machine-checked (C(F_q)\ge4q-1) for disjoint XNOR conjunctions and restriction cost/excess monotonicity for coordinate fixes; **not** for input identifications | Candidate library for special target reductions; do not overgeneralize restrictions |
+| `xnorConj_lower` and `excess_restriction` | Local checked theorem is `4q−1` for pairwise-disjoint XNORs; Wegener Thm. 3.2 proves exact equality-test complexity in `U₂` for fixed coordinate pairs. The arbitrary-pair/unused-input model match is not formalized by this audit. Restriction theorem applies to coordinate fixes, **not** input identifications. | Candidate library for special target reductions; cite Wegener for the fixed-pair mathematical bound and keep local model extension separate |
 | `transfer`, `word_mem_sat`, `sat_six_lower'` in `SatBridge` | Bridges the external counted circuit model to free-NOT cost; proves SAT lower bound (8Q-3) at input length (n=6Q), (Q\ge2) | Template for end-to-end theorem: exact language identity, model transfer, target lower bound, finite length arithmetic |
 | Official PEqualNP packaged proof checker | Checks exact submitted Lean source under the upstream imports, axioms and statement | For every SAT-derived exclusion, archive CNF/trace/hash separately; never substitute a solver verdict for the official theorem proof |
 

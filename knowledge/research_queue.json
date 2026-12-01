@@ -135,10 +135,10 @@
       "topics": [
         28
       ],
-      "status": "partial",
+      "status": "partially reviewed",
       "owner": "Luna High",
       "artifact": "topics/sat-proof-formalization.md",
-      "source_coverage": "Local mathematics compared; systematic alternative terminology and external citation search remains."
+      "source_coverage": "External helper provenance, local 6Q proof chain, and U2 equality bound reviewed. Encoding-specific novelty and build reproduction remain open."
     },
     {
       "id": "distinction-deficit-fpt",
@@ -746,13 +746,14 @@
         21,
         28
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "foundations review",
       "artifact": "reviews/pequalnp-upstream-provenance-audit.md",
       "depends_on": [
         "pequalnp-prior-art",
         "pequalnp-structural-prior-art-expanded"
-      ]
+      ],
+      "source_coverage": "Resolved full external commit and exact helper/SAT theorem declarations; project note and Wegener equality theorem reviewed. No build/checker or desk acceptance metadata retrieved; local model equivalence remains open."
     },
     {
       "id": "bounded-dag-random-restriction-research-question",
@@ -765,6 +766,35 @@
       "owner": "Luna High",
       "artifact": "RESEARCH_FRONTIER.md",
       "source_coverage": "Post-Tal review identifies a candidate open bridge: restriction shrinkage for trimmed shared DAGs with excess-sensitive re-reduction; requires a precise lemma and prior-art search."
+    },
+    {
+      "id": "explicit-circuit-lower-bound-census-2024-2026",
+      "topics": [
+        1,
+        2,
+        4,
+        19,
+        22
+      ],
+      "status": "active",
+      "owner": "synthesis review",
+      "artifact": "reviews/2024-2026-explicit-circuit-lower-bound-census.md",
+      "depends_on": [
+        "recent-explicit-lower-bounds",
+        "barriers-batch"
+      ]
+    },
+    {
+      "id": "pequalnp-local-sat-string-theorem-chain",
+      "topics": [
+        3,
+        21,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / local source audit",
+      "artifact": "reviews/pequalnp-local-sat-string-proof-audit.md",
+      "source_coverage": "Source trace only; no rebuild or external citation comparison."
     }
   ],
   "topic_names": {

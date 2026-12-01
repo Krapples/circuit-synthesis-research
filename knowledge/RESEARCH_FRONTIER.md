@@ -172,6 +172,18 @@ remain explicitly separate in the notes and bibliography.
     The audit traces the hypergraph two-coloring reduction, sparse labels, mandatory inputs, exact
     hitting number and gate budget. It records the internal proof obligations separately from finite
     completion tests; a proof grade upgrade still requires an independent proof check.
+32. **PEqualNP upstream theorem provenance.** See
+    [`reviews/pequalnp-upstream-provenance-audit.md`](reviews/pequalnp-upstream-provenance-audit.md).
+    The external helper source resolves to commit `d9f1ea2300fb989bcc5a183cc7a06e2dfaad0859`;
+    `fix_many` requires quantified prefix-pivotality hypotheses, and external L-clb-041/L037 must
+    not be confused with similarly named `MetaComplexity` declarations. The 4q−1 local equality
+    bound matches Wegener's published U₂ theorem, subject to a local model correspondence.
+33. **Local PEqualNP 6Q proof chain.** See
+    [`reviews/pequalnp-local-sat-string-proof-audit.md`](reviews/pequalnp-local-sat-string-proof-audit.md).
+    The source trace connects the exact parser identity, external counted-NOT to local free-NOT
+    translation, L037 full-support premise, and 6Q restriction arithmetic. Build/axiom evidence is
+    transcribed from repository notes and was not rerun; the external theorem and local composition
+    remain separate claims.
 
 ## Remaining research queue
 

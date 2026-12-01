@@ -54,6 +54,28 @@ def main() -> int:
         if not target.is_file():
             problems.append(f"index {record.get('id')}: missing note {record.get('path')}")
 
+    active_artifacts = {
+        str(entry.get("artifact", "")).replace("\\", "/")
+        for entry in queue.get("entries", [])
+        if entry.get("status") == "active"
+    }
+    active_manifests = {
+        str(Path(artifact).with_suffix(".sources.jsonl")).replace("\\", "/")
+        for artifact in active_artifacts
+    }
+    for manifest in sorted(ROOT.rglob("*.sources.jsonl")):
+        if manifest.relative_to(ROOT).as_posix() in active_manifests:
+            continue  # in-progress agent output is integrated after its queue item completes
+        for line_no, record in enumerate(read_jsonl(manifest), 1):
+            source_id = record.get("id") or record.get("key") or record.get("stable_id") or record.get("source_id")
+            if not source_id:
+                problems.append(f"{manifest.relative_to(ROOT)}:{line_no}: missing id/key")
+            elif source_id not in source_ids:
+                problems.append(
+                    f"{manifest.relative_to(ROOT)}:{line_no}: source {source_id} "
+                    "is absent from bibliography ids/aliases"
+                )
+
     if problems:
         print("Knowledge base validation failed:")
         for problem in problems:
