@@ -1,0 +1,10 @@
+# Merge these keys into .codex/config.toml if desired; do not replace existing settings.
+# Or select GPT-6 Luna in the Codex model picker before starting a new conversation.
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 1
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "xhigh"
