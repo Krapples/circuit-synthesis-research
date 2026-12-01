@@ -80,6 +80,8 @@ remain explicitly separate in the notes and bibliography.
 13. **Monotone formula and read-k results.** See
     [`papers/monotone-readk-literature.md`](papers/monotone-readk-literature.md). Formula leaf
     occurrence, Jukna's semantic shadow degree, and circuit-DAG fan-out/excess must remain separate.
+    Huang proved the sensitivity conjecture for all Boolean functions; Bafna et al.'s earlier
+    regular read-k results remain useful where their sharper class-specific exponents apply.
 14. **CDCL proof complexity.** See [`papers/cdcl-proof-complexity.md`](papers/cdcl-proof-complexity.md).
     Restart-enabled p-simulation, bounded-width algorithms, merge-resolution overhead and
     resolution size-width apply to proof systems; they do not directly prove circuit-size lower bounds.

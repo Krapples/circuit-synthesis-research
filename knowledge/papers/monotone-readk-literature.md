@@ -62,6 +62,8 @@ This is not a generic read-k theorem: (a) it applies to complete monotone label 
 
 ## Novelty, correctness and publication classification
 
+*Follow-up on sensitivity bounds:* [`read-k sensitivity second pass`](../reviews/readk-bounded-occurrence-third-pass.md) records Bafna et al.'s stronger sensitivity estimates for regular constant-depth read-k formulas and read-k DNFs, alongside Huang's later universal sensitivity theorem. The old subclass theorem is retained for its stronger restricted exponents and proof methods; sensitivity conjecture status is settled for all Boolean functions. Neither result identifies read-k with circuit-DAG excess.
+
 | Result | Correctness / scope | Publication | Relation to local work |
 |---|---|---|---|
 | Razborov / Alon–Boppana monotone clique lower bounds | Established monotone AND/OR circuit/formula results with stated clique input model | Published | Foundational technique, not a direct local target bound |

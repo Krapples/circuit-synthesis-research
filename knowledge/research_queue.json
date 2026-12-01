@@ -1115,10 +1115,10 @@
         5,
         20
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "read-k bounded-occurrence review",
       "artifact": "reviews/readk-bounded-occurrence-third-pass.md",
-      "source_coverage": "Source sweep active: theorem-level read-k/readability definitions and non-transfer boundaries to DAG excess."
+      "source_coverage": "Full Bafna–Lokam–Tavenas–Velingker MFCS 2016 theorem/proof sections and Huang Annals 2019 universal sensitivity theorem reviewed. Special-case exponents, LLL/switching proof techniques, and formula-leaf versus DAG-excess boundaries recorded; broader bounded-occurrence and transfer audit remains open."
     }
   ],
   "topic_names": {
