@@ -54,10 +54,13 @@ remain explicitly separate in the notes and bibliography.
    about the exact CNF; symmetry-group and resolution-width results have specific assumptions and
    do not automatically characterize local synthesis solvers.
 8. **Independent regional-port prior-art review.** See
-   [`reviews/regional-port-bound-prior-art.md`](reviews/regional-port-bound-prior-art.md). Gurvich's
-   read-once characterization and standard rank/rectangle inequalities explain ingredients, but
-   no reviewed source gives the repository's projected matrix plus DAG-excess aggregation. The
-   rank-tight family only shows equality for the selected rank invariant; stronger port constraints
+   [`reviews/regional-port-bound-prior-art.md`](reviews/regional-port-bound-prior-art.md) and the
+   [monotone-KW slack equivalence audit](reviews/certificate-rank-alternative-formulations-luna-followup.md).
+   The global matrix `H[S,T]=|S∩T|−1` is exactly the minterm/maxterm submatrix of Göös–Jain–Watson's
+   monotone-KW `#∃−1` slack matrix. Nonnegative rank connects it to communication/extension
+   complexity, but does not imply the ordinary-rank `3e−1` upper bound or the regional `D` port
+   partition. No reviewed source gives the repository's projected matrix plus DAG-excess aggregation.
+   The rank-tight family only shows equality for the selected rank invariant; stronger port constraints
    remain possible.
 9. **Exact synthesis reference encodings.** See
    [`papers/exact-synthesis-reference-encodings.md`](papers/exact-synthesis-reference-encodings.md).

@@ -128,6 +128,22 @@ intersection game's communication complexity equals minimum monotone-circuit dep
   formula size \(n^{\Omega(\log n)}\); this is an example/application, not a general small-input
   exact-synthesis algorithm.
 
+### The global certificate matrix is a monotone-KW slack submatrix
+
+Göös, Jain & Watson, “Extension Complexity of Independent Set Polytopes,” FOCS 2016; SIAM J. Comput. 47(1), 241–269 (2018), DOI [10.1137/16M109884X](https://doi.org/10.1137/16M109884X), define the monotone-KW slack matrix
+
+\[
+M[x,y]=\sum_{i:y_i=0}x_i-1,
+\]
+
+for true input `x` and false input `y` (ECCC TR16-070 Rev. 1, §§2.1–2.4, pp. 3–4). This equals the number of monotone-KW witnesses minus one, and its nonnegative rank connects to the `#∃−1` communication measure; the KW/extension-complexity relation controls its logarithm by monotone KW depth. For a minterm `S`, take `x=1_S`; for a maxterm `T`, take the maximal false assignment with `y_i=0` exactly on `T`. Then
+
+\[
+M[1_S,y_T]=|S\cap T|-1=H[S,T].
+\]
+
+Thus the repository's global `H` is exactly the minterm-row/maxterm-column submatrix of the established monotone-KW slack matrix. Göös–Jain–Watson show that restricting to minterms/maxterms changes nonnegative rank by at most additive `O(n)` (hence communication by `O(log n)`). This is an important equivalent formulation, but it does **not** imply the local ordinary-rank upper bound `rank(H)≤3e−1`: `rank(H)≤rank_+(H)` is only one-way, and the KW/extension-complexity relation is depth/communication-parameterized, not excess-parameterized. The regional projected matrix `D` and its port partition remain separate. See the [Luna equivalent-formulation audit](../reviews/certificate-rank-alternative-formulations-luna-followup.md) for exact translation and scope.
+
 ### C. Dag-like KW communication games characterize circuit size
 
 **Sokolov (CSR 2017), Theorem 3.2.** Let \(f:\{0,1\}^n\to\{0,1\}\). There is a Boolean communication game for \(\mathrm{Bit}_f\) of size \(S\) iff there is a Boolean circuit for \(f\) of size \(O(S)\). For the monotone relation \(\mathrm{MonBit}_f\), a Boolean communication game of size \(S\) exists iff a monotone circuit for \(f\) has size \(S\) (ECCC TR16-202 Rev. 1, §3.2, Theorem 3.2; published as *Dag-like Communication and Its Applications*, CSR 2017, LNCS 10304, pp. 294–307, DOI [10.1007/978-3-319-58747-9_26](https://doi.org/10.1007/978-3-319-58747-9_26)).

@@ -31,8 +31,8 @@
       ],
       "status": "partial",
       "owner": "Luna High / certificates review",
-      "artifact": "papers/certificates-communication.md",
-      "source_coverage": "Foundational theorem full-text review and repository comparisons; broaden signed-rank/communication follow-up."
+      "artifact": "papers/certificates-communication.md; reviews/certificate-rank-alternative-formulations-luna-followup.md",
+      "source_coverage": "Foundational theorem full-text review and repository comparisons; broaden signed-rank/communication follow-up. Luna equivalent-formulation pass proves the global H matrix is a minterm/maxterm submatrix of the monotone-KW #exists−1 slack matrix. It does not imply ordinary rank-vs-excess or regional port results; full-text source review recorded."
     },
     {
       "id": "synthesis-and-parameterization",
@@ -353,8 +353,8 @@
       ],
       "status": "partially reviewed",
       "owner": "synthesis review",
-      "artifact": "papers/circuit-parameterized-structure.md",
-      "source_coverage": "Selected full-text width and knowledge-compilation sources; no matching excess-FPT theorem found in bounded search."
+      "artifact": "papers/circuit-parameterized-structure.md; reviews/certificate-rank-alternative-formulations-luna-followup.md",
+      "source_coverage": "Selected full-text width and knowledge-compilation sources; no matching excess-FPT theorem found in bounded search. Luna equivalent-formulation pass proves the global H matrix is a minterm/maxterm submatrix of the monotone-KW #exists−1 slack matrix. It does not imply ordinary rank-vs-excess or regional port results; full-text source review recorded."
     },
     {
       "id": "regional-port-bound-independent-prior-art-audit",
@@ -368,8 +368,8 @@
       ],
       "status": "partially reviewed",
       "owner": "certificates review",
-      "artifact": "reviews/regional-port-bound-prior-art.md",
-      "source_coverage": "Read-once, KW, rank, fractional matrix, read-k sources reviewed; local projection-to-DAG-excess proof and guarded-family novelty remain open."
+      "artifact": "reviews/regional-port-bound-prior-art.md; reviews/certificate-rank-alternative-formulations-luna-followup.md",
+      "source_coverage": "Read-once, KW, rank, fractional matrix, read-k sources reviewed; local projection-to-DAG-excess proof and guarded-family novelty remain open. Luna equivalent-formulation pass proves the global H matrix is a minterm/maxterm submatrix of the monotone-KW #exists−1 slack matrix. It does not imply ordinary rank-vs-excess or regional port results; full-text source review recorded."
     },
     {
       "id": "exact-synthesis-reference-encodings",
