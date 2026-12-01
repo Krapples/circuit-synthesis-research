@@ -344,6 +344,22 @@ The next critical-path passes are:
   lower bound apply to unbounded-width exact-one SAT instances. They do not lower-bound candidate
   synthesis CNF clauses, existential function encodings, semantic circuit gates, or proof length.
   See [`Exact-SAT kernel boundary`](reviews/synthesis-encoding-lower-bounds-second-pass.md).
+- Propagation-complete AtMostOne encodings have clause counts (2n+\Theta(\sqrt n)): SAT 2026
+  gives a matching-order unconditional lower bound even without PC and a near-matching PC
+  construction. This constrains the cardinality subconstraint's encoding only. PC strengthens unit
+  propagation on its designated input literals; it does not certify that an exact-synthesis branch
+  or circuit family can be pruned. See [`PC encoding review`](reviews/synthesis-propagation-second-pass.md).
+- Morse's 2026 preprint states and reports Lean verification of exact (MC_\wedge(Mul_4)=9)
+  for unrestricted XOR–AND circuits with nonlinear feedback. The proof's defect-budget and
+  gate-role analysis may suggest a method, but its charged/free operations differ from local
+  synthesis models; no cost transfer follows. Pinned build/axioms and third-party replay were
+  reported but not independently rerun. See
+  [`Lean circuit-complexity second pass`](reviews/lean-circuit-complexity-second-pass.md).
+- New proof-system boundary: randomly reordered parity/Tseitin contradictions have exponential
+  ordinary Resolution lower bounds yet O(n log n)-line DRAT-minus proofs; SoS bounds for
+  `Circuit_s(f)` and `Res(+)`/parity-aware CDCL(+) simulations concern still other proof systems.
+  None transfers to local synthesis CNFs without an encoding and proof-system reduction. See
+  [`CDCL synthesis proof-complexity pass`](reviews/cdcl-synthesis-proof-complexity-second-pass.md).
 - SAT proof checking is a narrow assurance layer: exact CNF provenance, checker correctness and
   the semantic circuit-encoding bridge are separate obligations.
 - New bounded-DAG transfer: for a trimmed connected fan-in-two witness of excess (e=B-m+1),

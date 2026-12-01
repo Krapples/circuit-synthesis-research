@@ -1048,6 +1048,41 @@
       "owner": "certificate sharpness prior-art review",
       "artifact": "reviews/certificate-sharpness-prior-art-batch.md",
       "source_coverage": "Jukna V7 Lemma 7.7 full theorem/proof and Pudlak ECCC text reviewed. Local rank-to-port appears subsumed conditional on projection match; 3e−1, regional aggregation, and all-e sharpness remain open. Gál-Pudlák erratum identified, contents unavailable."
+    },
+    {
+      "id": "synthesis-propagation-second-pass",
+      "topics": [
+        23,
+        24,
+        25
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis propagation prior-art review",
+      "artifact": "reviews/synthesis-propagation-second-pass.md",
+      "source_coverage": "Full text reviewed for 2019 PC AMO/EO clause lower bounds and SAT 2026 near-optimal AMO encoding; no local CNF runtime/model audit."
+    },
+    {
+      "id": "cdcl-synthesis-proof-complexity-second-pass",
+      "topics": [
+        21,
+        25,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "CDCL proof-bounds review",
+      "artifact": "reviews/cdcl-synthesis-proof-complexity-second-pass.md",
+      "source_coverage": "Full mathematical sections reviewed for AAAI 2024 reordered parity Resolution/DRAT, CCC 2023 MCSP SoS, and SAT 2026 Res(+)/CDCL(+); no local CNF reduction identified."
+    },
+    {
+      "id": "lean-circuit-complexity-second-pass",
+      "topics": [
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Lean circuit-proof review",
+      "artifact": "reviews/lean-circuit-complexity-second-pass.md",
+      "source_coverage": "Full mathematical proof text reviewed for exact Mul4 XOR–AND complexity; author Lean/axiom and third-party replay reports not independently reproduced; local model transfer absent."
     }
   ],
   "topic_names": {
