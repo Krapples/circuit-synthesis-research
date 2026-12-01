@@ -11,6 +11,7 @@
     "deterministic_corpus_cases": 100,
     "stored_verified_witnesses": 583,
     "synthetic_NOT_controls": 2,
+    "synthetic_multi_output_controls": 3,
     "families": 8,
     "witness_semantics": "complete truth tables and declared partial truth-table domains"
   },
@@ -19,6 +20,7 @@
     "recompute essential-input counts from corpus labels",
     "verify serialized gate and NOT counts",
     "check binary_gate_count >= essential_inputs - 1",
-    "include a NOT-only chain and a mixed NOT/binary control"
+    "check multi-output support for all two- and three-wire subsets",
+    "include NOT-only, mixed NOT/binary, and tight multi-output controls"
   ]
 }

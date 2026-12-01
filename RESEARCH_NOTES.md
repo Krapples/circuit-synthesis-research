@@ -47,16 +47,17 @@ Full statements: [desk step results](sat-search/NOTES_DESK_STEPS.md).
 The local Lean model now proves that a function computed by a circuit of at most `k` AND/OR/NOT
 gates has at most `k + 1` essential inputs, in both counted-NOT and monotone bases. A sharper
 circuit-specific theorem bounds essential inputs by one plus the circuit's binary-gate count;
-unary NOT gates do not increase that budget. The proof uses backward support propagation over the
-output frontier. This is a local formal bridge for the known support-minus-one lower bound; it adds
-no new runtime pruning claim. See
+unary NOT gates do not increase that budget. For `r` outputs of one circuit, the union of their
+essential inputs is at most `r` plus the binary-gate count. The proof uses backward support
+propagation over the output frontier. This is a local formal bridge for the known support-minus-one
+lower bound; it adds no new runtime pruning claim. See
 [the essential-input support note](sat-search/NOTES_ESSENTIAL_SUPPORT_BOUND.md).
 
 ## Prioritized improvement backlog
 
-1. **General mathematics:** extend the binary-gate support theorem to weighted fan-in and
-   multi-output circuits. Expected benefit: sharper, reusable lower-bound preflights across bases
-   and PEqualNP statement families.
+1. **General mathematics:** extend the binary-gate support theorem to weighted fan-in and gate-cost
+   models. Expected benefit: sharper, reusable lower-bound preflights across bases and PEqualNP
+   statement families.
 2. **SynSat search and synthesis:** extend exact recognition and constructive synthesis beyond the
    current seven rectangle/two-literal fixtures and minima zero and one. The dispatcher record
    reports 32 tiny direct-enumeration agreements; multi-output and larger minima remain open.

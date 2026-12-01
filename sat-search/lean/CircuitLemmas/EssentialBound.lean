@@ -154,6 +154,11 @@ noncomputable def essentialInputs {n : ℕ} (f : (Fin n → Bool) → Bool) : Fi
   classical
   exact Finset.univ.filter fun i => Essential f i
 
+noncomputable def essentialOutputInputs {n r : ℕ}
+    (F : (Fin n → Bool) → Fin r → Bool) : Finset (Fin n) := by
+  classical
+  exact Finset.univ.filter fun j => ∃ i : Fin r, Essential (fun x => F x i) j
+
 /-- A circuit computing `f` needs at least `|Ess(f)| - 1` binary gates. -/
 theorem essential_card_le_binaryGateCount {n m : ℕ} {f : (Fin n → Bool) → Bool}
     (c : Circuit n m) (hw : c.WellFormed) (hc : c.Computes f) :
@@ -186,6 +191,49 @@ theorem essential_card_le_binaryGateCount {n m : ℕ} {f : (Fin n → Bool) → 
     E.card ≤ T.card := Finset.card_le_card hE
     _ ≤ ({o} : Finset ℕ).card + binaryGateCount c m := hT
     _ = binaryGateCount c m + 1 := by simp [Nat.add_comm]
+
+/-- The union of inputs essential to `r` outputs costs at least `|EssOutputs| - r` binary gates. -/
+theorem essential_outputs_card_le_binaryGateCount {n m r : ℕ}
+    {F : (Fin n → Bool) → Fin r → Bool} (c : Circuit n m) (hw : c.WellFormed)
+    (outputs : Fin r → ℕ) (hout : ∀ i, outputs i < n + m)
+    (hcomputes : ∀ x i, c.eval x (outputs i) = F x i) :
+    (essentialOutputInputs F).card ≤ r + binaryGateCount c m := by
+  classical
+  let O : Finset ℕ := Finset.univ.image outputs
+  have hO : ∀ w ∈ O, w < n + m := by
+    intro w hwO
+    rcases Finset.mem_image.mp hwO with ⟨i, -, hi⟩
+    rw [← hi]
+    exact hout i
+  obtain ⟨T, hT, hAgree⟩ := wires_agree_on_small_support c hw m (by omega) O hO
+  let E : Finset (Fin n) := Finset.univ.filter fun j =>
+    ∃ i : Fin r, Essential (fun x => F x i) j
+  have hE : E ⊆ T := by
+    intro j hj
+    by_contra hnot
+    obtain ⟨i, hi⟩ := (Finset.mem_filter.mp hj).2
+    obtain ⟨x, hx⟩ := hi
+    have hxy : ∀ k ∈ T, x k = Function.update x j (!x j) k := by
+      intro k hk
+      have hkj : k ≠ j := by
+        intro hkj
+        apply hnot
+        simpa [hkj] using hk
+      rw [Function.update_of_ne hkj]
+    have hout := hAgree x (Function.update x j (!x j)) hxy (outputs i) (by
+      exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩)
+    rw [hcomputes x i, hcomputes (Function.update x j (!x j)) i] at hout
+    exact hx hout
+  have hOcard : O.card ≤ r := by
+    change (Finset.univ.image outputs).card ≤ r
+    calc
+      (Finset.univ.image outputs).card ≤ (Finset.univ : Finset (Fin r)).card :=
+        Finset.card_image_le
+      _ = r := by simp
+  calc
+    E.card ≤ T.card := Finset.card_le_card hE
+    _ ≤ O.card + binaryGateCount c m := hT
+    _ ≤ r + binaryGateCount c m := Nat.add_le_add_right hOcard _
 
 theorem essential_card_le_sizeLE {b : Basis} {n k : ℕ} {f : (Fin n → Bool) → Bool}
     (h : SizeLE b f k) :

@@ -101,6 +101,20 @@
     }
   },
   "input": "sat-search/results/synthesis_ablation.jsonl",
+  "multi_output_subsets": {
+    "2": {
+      "circuits": 683,
+      "min_slack": 1,
+      "output_sets": 89882,
+      "tight": 0
+    },
+    "3": {
+      "circuits": 683,
+      "min_slack": 2,
+      "output_sets": 619143,
+      "tight": 0
+    }
+  },
   "schema": "essential-binary-bound-check/1",
   "stored_support_records": 98,
   "stored_verified_witnesses_replayed": 583,
@@ -119,6 +133,36 @@
       "gates": 4,
       "name": "two_NOTs_between_binary_gates",
       "not_gates": 2,
+      "slack": 0
+    }
+  ],
+  "synthetic_multi_output_controls": [
+    {
+      "binary_gates": 0,
+      "essential_inputs": 2,
+      "outputs": [
+        0,
+        1
+      ],
+      "slack": 0
+    },
+    {
+      "binary_gates": 1,
+      "essential_inputs": 3,
+      "outputs": [
+        3,
+        2
+      ],
+      "slack": 0
+    },
+    {
+      "binary_gates": 0,
+      "essential_inputs": 3,
+      "outputs": [
+        0,
+        1,
+        2
+      ],
       "slack": 0
     }
   ],

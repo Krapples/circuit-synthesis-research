@@ -15,6 +15,11 @@ semantically essential inputs of `f` is at most `k + 1`. The corollary covers bo
 complete single-output Boolean functions in the repository's exact `Circuit` model. It does not
 transfer to a different basis without an explicit model reduction.
 
+For `r` outputs computed by the same circuit,
+`CircuitLemmas.essential_outputs_card_le_binaryGateCount` proves that the union of their essential
+inputs has cardinality at most `r + binaryGateCount c m`. This covers repeated output wires and
+input-wire outputs, providing a reusable support bound for shared multi-output circuits.
+
 The frontier invariant gives a determining input set `T` for every frontier `S` below wire `n+t`,
 with `|T| ≤ |S| + binaryGateCount c t`. A backward step removes the current output wire and adds
 the gate's actual read set. A binary gate adds at most two wires, so the frontier grows by at most
@@ -74,15 +79,20 @@ replay computes support directly from the deterministic corpus labels for those 
 additional controls test the unary accounting directly: a five-NOT chain has one essential input
 and zero binary gates, and a three-input circuit with two NOTs and two binary gates is tight.
 
+The replay also checks the multi-output theorem over every set of two and three distinct wires in
+each circuit. It covers 89,882 two-wire sets and 619,143 three-wire sets with zero violations; the
+minimum slack is one and two, respectively. Tight controls cover two input outputs with no gates,
+an AND output paired with an independent third input, and three input outputs with no gates.
+
 ## Verification
 
 - `lake build CircuitLemmas` completed successfully (18,274 jobs).
 - `lake env lean AxiomsCheck.lean` reports exactly `[propext, Classical.choice, Quot.sound]` for
-  both essential-input theorems.
+  all three essential-input theorems.
 - The new Lean file contains no `sorry` or `admit`.
 - `python -B sat-search/experiments/essential_binary_bound_check.py` replayed all 683 circuits with
-  zero violations.
-- Sol reviewed both statements, the frontier induction, gate evaluation step and supplied
+  zero single-output and multi-output violations.
+- Sol reviewed all three statements, the frontier induction, gate evaluation step and supplied
   verification evidence, and approved the mathematical argument.
 
 ## Failed route and remaining obligations
@@ -94,8 +104,8 @@ two essential inputs. The direct frontier invariant avoids that loss.
 
 The first benchmark draft required a stored support record for every case and stopped because two
 timeout rows omit that metadata; it was corrected to recompute support from the corpus. Next
-mathematical target: extend the binary-gate budget to weighted fan-in and multi-output variants.
-For implementation, use the lower bound as an optional SAT preflight and measure its effect on
+mathematical target: extend the binary-gate budget to weighted fan-in and gate-cost variants. For
+implementation, use the lower bound as an optional SAT preflight and measure its effect on
 instances whose witnesses actually use NOT gates. The current dispatcher record covers seven
 rectangle/two-literal fixtures, minima zero and one, and 32 tiny direct-enumeration comparisons;
 broader families and larger minima remain open. The official PEqualNP desk currently pauses new

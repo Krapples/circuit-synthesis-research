@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from itertools import combinations
 import json
 from pathlib import Path
 
@@ -11,6 +12,42 @@ from synthesis_cases import Witness, corpus, essential, truth_table
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "results" / "synthesis_ablation.jsonl"
 DEFAULT_OUTPUT = ROOT / "results" / "essential_binary_bound_check.json"
+
+
+def wire_tables(n, witness):
+    rows = 1 << n
+    full = (1 << rows) - 1
+    wires = [sum(1 << row for row in range(rows) if row >> bit & 1) for bit in range(n)]
+    for op, left, right in witness.gates:
+        a, b = wires[left], wires[right]
+        wires.append(a & b if op == 0 else a | b if op == 1 else full ^ a)
+    return wires
+
+
+def essential_mask(n, table):
+    support = 0
+    for bit in range(n):
+        if any(((table >> row) & 1) != ((table >> (row ^ (1 << bit))) & 1)
+               for row in range(1 << n)):
+            support |= 1 << bit
+    return support
+
+
+def multi_output_control(n, witness, outputs):
+    supports = wire_tables(n, witness)
+    union_support = 0
+    for output in outputs:
+        union_support |= essential_mask(n, supports[output])
+    binary_gates = len(witness.gates) - sum(op == 2 for op, _, _ in witness.gates)
+    slack = len(outputs) + binary_gates - union_support.bit_count()
+    if slack < 0:
+        raise AssertionError(f"multi-output support violation for synthetic outputs {outputs}")
+    return {
+        "outputs": outputs,
+        "binary_gates": binary_gates,
+        "essential_inputs": union_support.bit_count(),
+        "slack": slack,
+    }
 
 
 def main():
@@ -34,6 +71,30 @@ def main():
                                  "binary_gates": 0, "not_gates": 0})
     basis_stats = defaultdict(lambda: {"witnesses": 0, "tight": 0, "min_slack": None,
                                        "binary_gates": 0, "not_gates": 0})
+    multi_stats = {
+        output_count: {"circuits": 0, "output_sets": 0, "tight": 0, "min_slack": None}
+        for output_count in (2, 3)
+    }
+
+    def check_multi_output(case, witness, binary_gates):
+        supports = [essential_mask(case.n, table) for table in wire_tables(case.n, witness)]
+        for output_count, values in multi_stats.items():
+            if len(supports) < output_count:
+                continue
+            values["circuits"] += 1
+            for selected in combinations(range(len(supports)), output_count):
+                union_support = 0
+                for output in selected:
+                    union_support |= supports[output]
+                slack = output_count + binary_gates - union_support.bit_count()
+                if slack < 0:
+                    raise AssertionError(
+                        f"multi-output support violation for {case.name}: {output_count} outputs, "
+                        f"{union_support.bit_count()} essential inputs, {binary_gates} binary gates"
+                    )
+                values["output_sets"] += 1
+                values["tight"] += int(slack == 0)
+                values["min_slack"] = slack if values["min_slack"] is None else min(values["min_slack"], slack)
 
     def record(case, basis, witness, source):
         gates = witness.gates
@@ -55,6 +116,7 @@ def main():
                 f"binary-gate support violation for {case.name}: {binary_gates} binary gates, "
                 f"{essential_count} essential inputs"
             )
+        check_multi_output(case, witness, binary_gates)
 
         family = stats[case.family]
         family["cases"].add(case.name)
@@ -131,6 +193,11 @@ def main():
             "binary_gates": binary_gates,
             "slack": slack,
         })
+    multi_controls = [
+        multi_output_control(2, Witness((), 0), [0, 1]),
+        multi_output_control(3, Witness(((0, 0, 1),), 3), [3, 2]),
+        multi_output_control(3, Witness((), 0), [0, 1, 2]),
+    ]
 
     result = {
         "schema": "essential-binary-bound-check/1",
@@ -141,7 +208,9 @@ def main():
         "stored_verified_witnesses_replayed": checked,
         "all_witnesses_replayed": len(cases) + checked,
         "violations": 0,
+        "multi_output_subsets": {str(r): values for r, values in multi_stats.items()},
         "synthetic_NOT_controls": checked_controls,
+        "synthetic_multi_output_controls": multi_controls,
         "families": {
             name: {**values, "cases": len(values["cases"])}
             for name, values in sorted(stats.items())
