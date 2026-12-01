@@ -1,0 +1,166 @@
+# SAT synthesis, proof certificates, formalization and PEqualNP
+
+*Coordinator topic review · started 2026-12-01*
+
+## Scope and repository target
+
+The repository studies exact finite-function synthesis and analytical lower bounds in several
+distinct models: monotone AND/OR circuits; free-NOT binary-gate cost; counted AND/OR/NOT cost;
+multi-output chains; SAT encodings for complete and partial truth tables; and PEqualNP's specific
+encoded-CNF circuit model. These models are not interchangeable. In particular, a SAT solver's
+UNSAT answer is an algorithmic verdict; a checked DRAT/DRUP trace certifies the exact CNF; neither
+alone proves that the encoding faithfully represents the intended unrestricted circuit problem.
+That final bridge is a separate proof obligation.
+
+## Exact synthesis encodings
+
+### Haaswijk–Soeken–Mishchenko–De Micheli (2020)
+
+**Source:** Winston Haaswijk, Mathias Soeken, Alan Mishchenko, Giovanni De Micheli, “SAT-Based Exact
+Synthesis: Encodings, Topology Families, and Parallelism,” *IEEE Transactions on Computer-Aided
+Design of Integrated Circuits and Systems* 39(4), 871–884 (April 2020), DOI
+[10.1109/TCAD.2019.2897703](https://doi.org/10.1109/TCAD.2019.2897703); reviewed author manuscript:
+[EPFL PDF](https://si2.epfl.ch/demichel/publications/archive/2020/winston-exact.pdf).
+Received 2018-08-27, revised 2018-11-20, accepted 2019-01-10, first published 2019-02-04;
+volume issue dated April 2020. **Full text reviewed**: model and optimality caveat (pp. 871–873),
+encoding and symmetry experiments (pp. 875–877), topology families and parallelism (pp. 879–883).
+
+**Model:** a Boolean chain is a topologically ordered DAG of k-input Boolean operators, with common
+input support and possibly multiple outputs; its size is the number of operator steps. Optimum is
+relative to that model (pp. 871–873). This matters: chain exactness does not establish optimality
+under a different circuit convention.
+
+**Methods/results:** compares SSV, MSV and DITT SAT encodings and multiple optional symmetry breaks.
+On all 222 four-input NPN classes with two-input operators, best/worst symmetry configurations
+differed by as much as 14.5x (SSV), >9x (MSV), and 5.5x (DITT); across tested families the largest
+reported encoding gap was 3.5x and symmetry gap 72x. More symmetry constraints did not monotonically
+improve runtime (paper pp. 875–877). Boolean fences / partial DAG topology families constrain the
+structure search; experiments report up to 2x runtime reduction, up to 51x more solved instances,
+and topology-based parallelism up to 7x versus generic parallel SAT and 68x versus sequential on
+their workloads (pp. 879–883). These are empirical outcomes on their benchmarks, not universal
+complexity guarantees.
+
+**Comparison/action:** supports the repository's practice of matching encodings, symmetry settings,
+and runtime evidence separately. It motivates topology-conditioned SynSat partitions and sharing
+classes, but its Boolean-chain topology generation is not automatically a sound pruning rule for
+the repo's exact target/model. Any omitted topology class requires a completeness proof or the
+search must remain a witness-finding subroutine. It is complementary to the repository's analytical
+support, port and excess bounds.
+
+## Proof-producing SAT and checked exclusions
+
+### LRAT: Cruz-Filipe et al. (CADE 2017)
+
+**Source:** Luís Cruz-Filipe, Marijn Heule, Warren Hunt Jr., Matt Kaufmann, Peter Schneider-Kamp,
+“Efficient Certified RAT Verification,” *Automated Deduction—CADE 26*, LNCS 10395, 220–236 (2017),
+DOI [10.1007/978-3-319-63046-5_14](https://doi.org/10.1007/978-3-319-63046-5_14), [arXiv:1612.02353](https://arxiv.org/abs/1612.02353).
+Conference paper; submitted manuscript reviewed. **Full text reviewed**, especially LRAT checker
+soundness and formalization (PDF pp. 5–9; extracted Theorem 1 near page 8).
+
+**Theorem 1 (soundness, stated):** if `check_LRAT` returns YES on formula \(\varphi\) and resulting
+formula \(\varphi'\), then the proof is valid and satisfiability of \(\varphi\) implies
+satisfiability of \(\varphi'\). The refutation checker has a formally verified correctness theorem
+in ACL2; Coq/ACL2 checkers use LRAT hints to reduce validation to simple propagation steps. The
+format strengthens GRIT/DRUP-style proof traces to support RAT additions used by modern solvers.
+The paper reports proof-checking very large certificates and identifies checker performance and
+input parsing/formula correspondence as separate trust-boundary issues (pp. 8–10).
+
+**Comparison/action:** aligns with the repository's independently checked DRUP exclusions.
+Persist the exact CNF bytes, trace bytes and hashes; verify the trace with an independent checker.
+Then separately audit the SAT encoding against the pinned circuit semantics. A certificate for an
+unsound or over-restricted CNF does not establish the desired lower bound. Lean is a natural place
+to formalize a small trusted CNF checker or a semantic bridge for reusable encodings; the PEqualNP
+official flow already supplies the analogous exact-file proof gate.
+
+### GRAT: Lammich (2017; extended journal article 2020)
+
+**Source:** Peter Lammich, “Efficient Verified (UN)SAT Certificate Checking,” *Journal of Automated
+Reasoning* 64, 513–532 (issue 2020; published online 2019-06-04), DOI
+[10.1007/s10817-019-09525-z](https://doi.org/10.1007/s10817-019-09525-z). It extends his CADE 2017
+paper (LNCS 10395, 237–254, DOI
+[10.1007/978-3-319-63046-5_15](https://doi.org/10.1007/978-3-319-63046-5_15)). **Full text
+sections 1, 2 and 8 reviewed** via the publisher PDF/manuscript text.
+
+The paper presents GRAT: a two-phase toolchain where an untrusted phase enriches DRAT with hints,
+then a verified checker validates the enriched proof against the original CNF. Its formalization
+covers checker implementation down to the integer-array formula representation. It reports
+benchmarks against DRAT-trim and LRAT. The reported average 2.2x speedup with eight threads applies
+to instances whose single-thread GRAT generation exceeded 100 seconds; parallelism accelerates the
+generator's backward-checking phase, not the verified checker. The authors describe an earlier
+DRAT-checker bug and parser overflow issues,
+illustrating why proof-checking implementation and formula parsing are within the trusted boundary.
+
+**Comparison/action:** favor proof formats/checkers that preserve transparent CNF provenance and
+can independently validate the final artifact. The repository already follows this pattern for
+selected proof packets. For generated multi-megabyte proofs, verified checker speed, exact input
+parsing, and archived hashes are relevant infrastructure; solver runtime alone is not enough.
+
+## SAT, CDCL and proof complexity
+
+CDCL's learned-clause reasoning is connected to resolution proof systems, which gives a principled
+interpretation of UNSAT proof length and a source of lower bounds on solver traces. Ben-Sasson and
+Wigderson's size-width tradeoff (STOC 1999; journal version 2001) is a standard tool: short
+resolution refutations imply bounded width, and width lower bounds imply size lower bounds. See
+[“Short Proofs Are Narrow—Resolution Made Simple”](https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf),
+Theorems 3.3–3.4 and the ensuing size-width bound. Paul Beame, Henry Kautz and Ashish Sabharwal's
+“Towards Understanding and Harnessing the Potential of Clause Learning,” *Journal of Artificial
+Intelligence Research* 22 (2004), 319–351, DOI [10.1613/jair.1410](https://doi.org/10.1613/jair.1410),
+appeared in earlier IJCAI/SAT 2003 forms; arXiv:1107.0044 is a later posting, not the publication
+date. The reviewed result analyzes FirstNewCut and natural refinements of resolution, and shows
+CL− with unlimited restarts can be as powerful as resolution; this is not a blanket result for
+practical CDCL solvers. These results concern proof complexity, not the semantic circuit-size lower
+bound directly.
+
+**Research implication:** SAT search plus DRUP/LRAT (and other proof formats when a checker is
+actually wired into the local pipeline) can yield machine-checkable evidence
+that a particular encoded budget is impossible. The theorem being claimed still depends on
+encoding completeness and exact correspondence with the target circuit model. Solver settings,
+search order and learned clauses affect performance and proof size; they do not change soundness
+when all clauses and proof steps are checked.
+
+## Lean formalization of lower bounds
+
+### Lean circuit-complexity formalizations
+
+The focused source-level audit in [Lean formalizations of circuit complexity and certified SAT](../papers/lean-formalization.md) reviews Wesonga's arXiv:2609.24188 paper sections and pinned Lean source, the Empirical Circuit Complexity project, and LRAT-Catcher. Wesonga's formal theorem is a fixed-depth, unbounded-fan-in PARITY lower bound; the formal statement's depth is `d+1` because the output wire contributes to the project depth convention. A full-tree source search found no `sorry`, `admit`, or top-level `axiom`, but the build was not independently run. The empirical project is closer to local free-NOT fan-in-two minimization, but five `sorry` occurrences were found in its size-three proof file and their theorem dependencies remain unmapped. LRAT-Catcher proves unsatisfiability of the exact parsed or Lean-defined CNF; the synthesis encoding bridge remains separate.
+
+**Comparison/action:** these are reusable formalization precedents, not duplicates of the repository's finite exact-size AND/OR/NOT proofs or PEqualNP bridge. Preserve depth, basis, constants, wire, and proof-axiom conventions before reusing definitions or transferring any theorem.
+
+## Existing PEqualNP mathematics in this repository
+
+The internal mathematical source remains [NOTES_PEQUALNP_PROOFS.md](../../sat-search/NOTES_PEQUALNP_PROOFS.md)
+and [NOTES_SAT_ENCODING_BOUNDS.md](../../sat-search/NOTES_SAT_ENCODING_BOUNDS.md). Its results
+include exact gate-elimination lemmas, a binary-gate model transfer, coordinate-restriction excess
+monotonicity, XNOR conjunction bounds, and SAT-encoding-specific restrictions and lower bounds.
+Some are formally checked in the local Lean model and some in an external PEqualNP Lean model;
+the models and counted/free NOT costs must be kept explicit. Do not infer a general SAT circuit
+lower bound from a lower bound on a particular encoding's accepted strings without the proved
+reduction and model-transfer lemma.
+
+The literature search for “PEqualNP” did not identify a standard external paper under that exact
+name. Treat the project as a repository-specific mathematical program unless a citation chain from
+the upstream project establishes otherwise. Relevant external links for gate elimination and
+explicit lower bounds are tracked in [foundations.md](../papers/foundations.md).
+
+| Local result | Exact role and proof boundary | Reuse opportunity |
+|---|---|---|
+| `gate_elim_two`, `fix_many`, `dep_lower_set` in upstream `PEqualNP` | Counted AND/OR/NOT circuit lower bounds; upstream proof terms are present but were read, not rebuilt in the local environment (review commit `d9f1ea23`) | Port reusable support and restriction lemmas only after compiling the exact upstream revision and checking axioms |
+| `bypass`, `delete_dead`, `bypass_many`, `restrict_eliminates` in `sat-search/lean/CircuitLemmas/GateElim.lean` | Free-NOT binary AND model; gate deletion/restriction formalized locally, axioms audited to standard list | Generalize transformation API while keeping its model distinct from counted-NOT |
+| `xnorConj_lower` and `excess_restriction` | Machine-checked (C(F_q)\ge4q-1) for disjoint XNOR conjunctions and restriction cost/excess monotonicity for coordinate fixes; **not** for input identifications | Candidate library for special target reductions; do not overgeneralize restrictions |
+| `transfer`, `word_mem_sat`, `sat_six_lower'` in `SatBridge` | Bridges the external counted circuit model to free-NOT cost; proves SAT lower bound (8Q-3) at input length (n=6Q), (Q\ge2) | Template for end-to-end theorem: exact language identity, model transfer, target lower bound, finite length arithmetic |
+| Official PEqualNP packaged proof checker | Checks exact submitted Lean source under the upstream imports, axioms and statement | For every SAT-derived exclusion, archive CNF/trace/hash separately; never substitute a solver verdict for the official theorem proof |
+
+The catalog in [NOTES_PEQUALNP_PROOFS.md](../../sat-search/NOTES_PEQUALNP_PROOFS.md) contains
+additional graph-family facts (paths, cycles, forests), first-reader/funnel lemmas (including
+L-meta-107), support bounds, and worked refutations of false conjectures. Its evidence grades are
+not uniform: upstream proof terms were not locally rebuilt in that review, and model transfer and
+paper-level audits remain explicit obligations.
+
+## Open obligations
+
+- Run independent builds of the Wesonga and LRAT-Catcher projects if toolchain/runtime permits;
+  inspect LRAT theorem axiom closures and map Empirical's five holes to dependent claims.
+- Add the exact repository source records for SAT encoding lower bounds and PEqualNP lemmas, keyed
+  to upstream commit and Lean declarations; connect each bound to its corresponding CNF semantics.
+- Review recent CDCL restart/learning simulations and current proof formats beyond LRAT/GRAT where
+  they apply to the repository's artifact pipeline.

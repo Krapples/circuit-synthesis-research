@@ -88,6 +88,18 @@ See [the component-bound note](sat-search/native/experimental_cdcl/NOTES_ESSENTI
 
 ## Topic notes
 
+## Literature knowledge base
+
+Prior-art summaries, source review grades, bibliography and deterministic retrieval live in
+[knowledge/](knowledge/README.md). Start with its [topic index](knowledge/TOPIC_INDEX.md) and use
+`python knowledge/search.py <terms...>` for bounded local retrieval. The reviewed batches cover
+[certificate and communication results](knowledge/papers/certificates-communication.md),
+[circuit complexity foundations](knowledge/papers/foundations.md), and
+[synthesis and parameterization](knowledge/papers/synthesis-fpt.md); SAT proof and formalization
+coverage is partial, with a focused review of the recent binary-encoded 3-SAT lower bound in
+[knowledge/papers/binary-encoded-3sat.md](knowledge/papers/binary-encoded-3sat.md). Remaining topics are tracked in its
+[research frontier](knowledge/RESEARCH_FRONTIER.md).
+
 Each note ends with a "Quick-reference summary" table of its headline results.
 
 | Note | What it covers |

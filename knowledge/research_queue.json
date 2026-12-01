@@ -1,0 +1,294 @@
+{
+  "schema": "circuit-synthesis-literature-queue/1",
+  "updated": "2026-12-01",
+  "coordinator": "Luna High",
+  "entries": [
+    {
+      "id": "circuit-complexity-foundations",
+      "topics": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        19,
+        20,
+        22
+      ],
+      "status": "partial",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/foundations.md",
+      "source_coverage": "Selected full-text primary-source review; read-k and portions of algebraic restrictions remain open."
+    },
+    {
+      "id": "certificates-and-communication",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partial",
+      "owner": "Luna High / certificates review",
+      "artifact": "papers/certificates-communication.md",
+      "source_coverage": "Foundational theorem full-text review and repository comparisons; broaden signed-rank/communication follow-up."
+    },
+    {
+      "id": "synthesis-and-parameterization",
+      "topics": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "status": "partial",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Selected literature review; distinction-deficit parameter and low-excess prior art require dedicated follow-up."
+    },
+    {
+      "id": "sat-proof-and-formalization",
+      "topics": [
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md",
+      "source_coverage": "Selected full-text and source-level audit completed; broader SAT lower bounds and SAT-pruning literature remain open."
+    },
+    {
+      "id": "cross-topic-novelty-and-coverage-audit",
+      "topics": [
+        "all"
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "depends_on": [
+        "circuit-complexity-foundations",
+        "certificates-and-communication",
+        "synthesis-and-parameterization",
+        "sat-proof-and-formalization"
+      ],
+      "artifact": "RESEARCH_FRONTIER.md"
+    },
+    {
+      "id": "explicit-sat-lower-bounds-and-encoding",
+      "topics": [
+        21
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md"
+    },
+    {
+      "id": "encoding-symmetry-and-topology",
+      "topics": [
+        23
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md"
+    },
+    {
+      "id": "mathematical-pruning-propagation",
+      "topics": [
+        24
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md"
+    },
+    {
+      "id": "cdcl-proof-systems",
+      "topics": [
+        25,
+        26
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md",
+      "source_coverage": "LRAT, GRAT, resolution size-width, and Beame et al. selected review; broaden CDCL and proof format coverage."
+    },
+    {
+      "id": "lean-circuit-formalization",
+      "topics": [
+        27
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "papers/lean-formalization.md",
+      "source_coverage": "Wesonga paper/source audit, Empirical project source scan, LRAT-Catcher README/source scan, and Kaufmann–Saccomani paper reviewed; independent builds and incomplete metadata/theorem maps remain open."
+    },
+    {
+      "id": "pequalnp-prior-art",
+      "topics": [
+        28
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md",
+      "source_coverage": "Local mathematics compared; systematic alternative terminology and external citation search remains."
+    },
+    {
+      "id": "distinction-deficit-fpt",
+      "topics": [
+        12,
+        16
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "papers/synthesis-fpt.md"
+    },
+    {
+      "id": "low-excess-and-regional-decomposition",
+      "topics": [
+        7,
+        11,
+        12,
+        18
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "papers/synthesis-fpt.md"
+    },
+    {
+      "id": "multi-output-and-functional-synthesis",
+      "topics": [
+        15,
+        16,
+        17
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Selected sources reviewed; expand backward and forward citation search."
+    },
+    {
+      "id": "sat-encodings-symmetry-proof-standards",
+      "topics": [
+        21,
+        23,
+        24,
+        25,
+        26
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md",
+      "source_coverage": "Haaswijk et al., LRAT/GRAT and selected proof-complexity sources reviewed; broader propagation/pruning and proof-logging standards pending."
+    },
+    {
+      "id": "foundations-batch2-monotone-readk-algebraic-barriers",
+      "topics": [
+        4,
+        5,
+        19,
+        20,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/foundations.md",
+      "source_coverage": "Selected full-text sources through CCC 2025; Carmosino–Dang–Jackman preprint full-text reviewed. Read-k transfer, original Schnorr/Baker–Gill–Solovay and general DAG shrinkage remain open."
+    },
+    {
+      "id": "certificates-batch2-signed-rank-readk",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / certificates review",
+      "artifact": "papers/certificates-communication.md",
+      "source_coverage": "Jukna read-k and Watts fractional biclique results full-text reviewed; eight source records captured. Further read-k/certificate-matrix citations and applicability analysis remain open."
+    },
+    {
+      "id": "synthesis-batch2-deficit-low-excess",
+      "topics": [
+        11,
+        12,
+        15,
+        16,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Local parameters audited; selected read-once, bounded-fanout and functional decomposition prior art reviewed; Yianni–Allahyar binary-3-SAT preprint fully reviewed and compared. Other graph-excess/FPT sources remain open."
+    },
+    {
+      "id": "binary-encoded-3sat-lower-bound",
+      "topics": [
+        1,
+        2,
+        3,
+        19,
+        21,
+        27,
+        28
+      ],
+      "status": "partial",
+      "owner": "Luna High / synthesis comparison",
+      "artifact": "papers/binary-encoded-3sat.md",
+      "source_coverage": "Full arXiv mathematical text §§1-8.1 reviewed; Zenodo v5 metadata reviewed; independent proof/Lean build and exact local encoding reduction remain open."
+    },
+    {
+      "id": "binary-3sat-independent-prior-art-audit",
+      "topics": [
+        1,
+        2,
+        3,
+        21,
+        27,
+        28
+      ],
+      "status": "active",
+      "owner": "certificates review",
+      "artifact": "reviews/binary-encoded-3sat-review.md"
+    }
+  ],
+  "topic_names": {
+    "1": "General Boolean circuit complexity",
+    "2": "Explicit circuit lower bounds",
+    "3": "Gate-elimination methods and limitations",
+    "4": "Monotone circuit complexity",
+    "5": "Read-once, read-k and bounded-occurrence functions",
+    "6": "Minterm-maxterm intersection theory",
+    "7": "Certificate complexity and intersection matrices",
+    "8": "Rank-based lower bounds",
+    "9": "Communication complexity and Karchmer-Wigderson games",
+    "10": "Rectangle partitions, covers and signed matrix decompositions",
+    "11": "Circuit sharing, fan-out and structural excess",
+    "12": "Parameterized complexity of circuit synthesis",
+    "13": "Minimum Circuit Size Problem and variants",
+    "14": "Partial Boolean function synthesis",
+    "15": "Exact Boolean circuit synthesis",
+    "16": "Functional decomposition and cofactor methods",
+    "17": "Shared multi-output circuit synthesis",
+    "18": "Circuit graph structure and DAG decomposition",
+    "19": "Algebraic degree, rank and affine restrictions",
+    "20": "Formula complexity and shrinkage",
+    "21": "SAT encoding and explicit SAT circuit lower bounds",
+    "22": "Circuit complexity barriers",
+    "23": "SAT-based synthesis encodings and symmetry breaking",
+    "24": "Mathematical pruning and propagation",
+    "25": "CDCL algorithms relevant to synthesis",
+    "26": "Proof-producing SAT and certificate verification",
+    "27": "Lean formalization of circuit complexity",
+    "28": "Existing PEqualNP mathematics and reusable proof infrastructure"
+  }
+}
