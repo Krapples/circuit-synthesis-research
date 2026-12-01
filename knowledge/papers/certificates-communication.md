@@ -246,14 +246,21 @@ partition the one-cells. Therefore every field rank (the implementation samples 
 lower-bounds local ports; exact rectangle partition, conflict clique, and provider constraints are
 separate stronger tests.
 
-**Prior-art relation:** rank ≤ rectangle-partition is classical; read-once one-intersection is
-classical. The specific residual (D), compatibility test, port-rectangle factorization, and
-conversion
-\(e\ge\max(k-1,\sum_i p(S_i)-k+1)\) from region ports to excess are not established by the
-sources reviewed in this note. Potential status: **application/extension of known ingredients**;
-novelty of the combined theorem remains unresolved. Its hypotheses are complete monotone
-certificate families. It does not currently apply to partial-label tables or NOT-enabled
-synthesis.
+**Prior-art relation:** a new independent pass found a closer theorem-level antecedent:
+Gál–Pudlák's locally-intersecting certificate-pair rank method, in Jukna V7 §7.3,
+Definition 7.6/Lemma 7.7. Under the explicit region translation (b_0=\) primary occurrences
+and (b_1=\) port occurrences, its proof appears to subsume the local rank-to-port inequality:
+each common-leaf rectangle covering a 1-cell must correspond to a port occurrence. This remains
+conditional on proving that the repository's projected certificate families satisfy the lemma's
+single-intersection hypotheses in the occurrence-expanded tree. The source does not state the
+repository's DAG cut, port accounting, or global excess theorem. See the [independent prior-art
+and sharpness audit](../reviews/certificate-sharpness-prior-art-batch.md).
+
+The conversion \(e\ge\max(k-1,\sum_i p(S_i)-k+1)\) from region ports to excess is not established
+by the sources reviewed in this note. Potential status: **application of established
+locally-intersecting rank machinery plus a new/unverified DAG aggregation**; novelty of the combined
+theorem remains unresolved. Its hypotheses are complete monotone certificate families. It does not
+currently apply to partial-label tables or NOT-enabled synthesis.
 
 ### Rank-tight family (`NOTES_COMPLETE_FRONTIER.md`)
 

@@ -993,6 +993,61 @@
       "owner": "Luna High",
       "artifact": "reviews/unit-gap-withdrawal-and-local-consequences.md",
       "source_coverage": "Withdrawal notice and AIG counterexample source-reviewed; Zenodo artifacts not independently checked."
+    },
+    {
+      "id": "constructive-gate-elimination-second-pass",
+      "topics": [
+        1,
+        2,
+        3,
+        9,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/constructive-gate-elimination-second-pass.md",
+      "source_coverage": "Full arXiv v1 sections reviewed for MUX refuter, B2 affine-subspace refuter and exact-size De Morgan parity checker; publication venue unverified; no local model transfer."
+    },
+    {
+      "id": "distinction-deficit-equivalent-formulations-batch",
+      "topics": [
+        5,
+        12,
+        15,
+        16,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/distinction-deficit-equivalent-formulations-batch.md",
+      "source_coverage": "Global subfunction count N(f) and fixed-order OBDD width reviewed as distinct; older Uhlig/Toom primary proofs unavailable; excess-FPT remains unaudited."
+    },
+    {
+      "id": "synthesis-encoding-lower-bounds-second-pass",
+      "topics": [
+        21,
+        23,
+        24,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/synthesis-encoding-lower-bounds-second-pass.md",
+      "source_coverage": "Full Exact-SAT sparsification/kernel lower-bound route reviewed; no transfer to synthesis-CNF size or proof length."
+    },
+    {
+      "id": "certificate-sharpness-priorart-batch",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "certificate sharpness prior-art review",
+      "artifact": "reviews/certificate-sharpness-prior-art-batch.md",
+      "source_coverage": "Jukna V7 Lemma 7.7 full theorem/proof and Pudlak ECCC text reviewed. Local rank-to-port appears subsumed conditional on projection match; 3e−1, regional aggregation, and all-e sharpness remain open. Gál-Pudlák erratum identified, contents unavailable."
     }
   ],
   "topic_names": {

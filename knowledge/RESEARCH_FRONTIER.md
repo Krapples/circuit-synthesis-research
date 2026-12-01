@@ -324,9 +324,26 @@ The next critical-path passes are:
   conversion step. External sources found in the current review do not prove that combination.
 - Explicit lower bounds are basis-sensitive. Keep unrestricted (B_2), (U_2), De Morgan,
   monotone, counted-NOT and free-NOT gate costs separate.
+- Selected 2026 gate-elimination proofs can be run as algorithms: the Constructive Separations
+  preprint gives a B₂ affine-subspace refuter below σ(C)+η(C)<4(n-d), a De Morgan MUX refuter,
+  and an exact-size checker for parity using its rigid optimum-circuit characterization. This
+  constructivity does not improve the size bounds; the affine target separation uses an NP oracle,
+  and none transfers to the local SAT-string target without a cost-/promise-preserving map. See
+  [`constructive gate-elimination review`](reviews/constructive-gate-elimination-second-pass.md).
 - For FPT synthesis the truth-table size (L=2^m) is the input scale. A bound
   (g(s)L^{O(1)}) has fixed-parameter status only if the polynomial exponent is independent of
   the excess (s); partial labels do not satisfy the same complete-function semantics.
+- Classical (N(f)=\sum_{A\subseteq X}N(f,A)), the total number of residual subfunctions over
+  every variable subset, is distinct from one-order OBDD width, one frontier's cofactor diversity,
+  affine certificate deficit, and edge excess. Szegedy's thesis reports Uhlig's linear-size-class
+  characterization (N(f)=O(2^m)\Rightarrow B=O(m)), but not a bound on exact excess or FPT time.
+  Uhlig's 1991 result, restated by Jukna, also shows about (3^m) subfunctions can coexist with
+  about (2m) gates and logarithmic depth. See
+  [`distinction equivalents`](reviews/distinction-deficit-equivalent-formulations-batch.md).
+- The Exact-SAT (O(n^2))-bit generalized-kernel upper bound and conditional matching exponent
+  lower bound apply to unbounded-width exact-one SAT instances. They do not lower-bound candidate
+  synthesis CNF clauses, existential function encodings, semantic circuit gates, or proof length.
+  See [`Exact-SAT kernel boundary`](reviews/synthesis-encoding-lower-bounds-second-pass.md).
 - SAT proof checking is a narrow assurance layer: exact CNF provenance, checker correctness and
   the semantic circuit-encoding bridge are separate obligations.
 - New bounded-DAG transfer: for a trimmed connected fan-in-two witness of excess (e=B-m+1),

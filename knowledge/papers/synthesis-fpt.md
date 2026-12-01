@@ -277,6 +277,19 @@ excess (e) have different definitions, scopes, and algorithms. The 56-region abl
 (d=0); it does not establish an FPT theorem in (d). The implementation's finite cap also does
 not by itself prove a uniform FPT bound in (d).
 
+### Global subfunction counts are a different invariant
+
+The [equivalent-formulations follow-up](../reviews/distinction-deficit-equivalent-formulations-batch.md)
+reviews the classical aggregate (N(f)=\sum_{A\subseteq X}N(f,A)), counting distinct residual
+functions over all remaining-variable subsets. Szegedy's 1989 thesis reports Uhlig's theorem
+that (N(f)=O(2^m)) implies linear circuit size, with a converse for linear-size circuit
+families. This is a linear-size-class characterization: it yields (B=O(m)), not a bound on
+the exact excess (e=B-m+1), the local frontier cofactor count, or an FPT synthesis algorithm.
+Uhlig's FCT 1991 result, as restated in Jukna V7 §6.6 p.178, gives functions with near-maximal
+(3^m) global subfunction count and only about (2m) gates and logarithmic depth; therefore
+global subfunction count is not a monotone proxy for circuit cost. Older primary proofs were not
+retrieved, so the local record preserves their secondary-source status.
+
 ## Closest additional prior art: bounded-fanout extension and read-once factoring
 
 ### Simple extensions parameterized by base-circuit structure

@@ -58,6 +58,10 @@ Theorem 18 characterizes reencodings achievable by idealized BVA via strict pola
 
 This is useful for SynSat and exact-synthesis preprocessing only as a model of how to classify a pruning/rewrite: prove reachability/completeness for the chosen transformation class, and do not infer a lower bound for all representations from a heuristic’s inability to find a smaller one. BVA preserves the represented relation through auxiliary-variable reencoding; it is neither a gate-count lower bound nor a solver proof-size bound.
 
+## Exact-SAT kernelization is an adjacent but separate lower bound
+
+Jansen–Pieterse's full-text Exact-SAT result is reviewed in the [second-pass kernelization note](synthesis-encoding-lower-bounds-second-pass.md). For unbounded-clause Exact SAT parameterized by its number (n) of variables, a linear-algebra basis sparsification retains at most (n+1) equations and uses (O(n^2)) bits; unless NP is a subset of coNP/poly, no generalized kernel of (O(n^{2-\epsilon})) bits exists for any fixed ε>0. This bounds polynomial-time instance compression for that exact-one constraint problem. Its output-bit measure, parameter, and solution-preservation question do not imply a lower bound on synthesis-CNF clauses/variables, existential CNF encoding size, semantic Boolean gates, or proof length. Keep it as a nearby encoding result, not a circuit lower bound.
+
 ## Comparison with repository research
 
 - **Yianni–Allahyar 2026 binary-encoded 3-SAT:** this is the closest external prior art in semantic circuit size. It proves \((17/7)n-O(n\log\log n/\log n)\) gates over full B₂ for its specific total function \(F_w\) and sparse input-length sequence. Local PEqualNP/SatBridge bounds instead use a self-delimiting bit grammar and their own gate bases/length families. No encoding reduction with controlled bit-length and circuit overhead was identified; the results are currently incomparable. The external paper's weighted gate elimination, robust pair cofactors, degree accounting, and reported Lean proof are direct methods to compare with local recursive elimination, but no theorem transfer follows.
