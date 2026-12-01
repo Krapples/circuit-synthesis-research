@@ -1,0 +1,186 @@
+SYNSAT-AIG-BOUND-1
+4 49152 50184 trivial
+4 16456 24664 trivial
+3 128 160 trivial
+3 136 140 trivial
+3 0 8 trivial
+3 200 216 trivial
+3 0 64 trivial
+3 200 202 trivial
+3 192 196 trivial
+4 49280 50336 read 2
+3 128 130 trivial
+3 2 66 trivial
+3 0 128 trivial
+3 66 67 small 1
+3 8 12 trivial
+3 64 96 trivial
+4 16392 24588 fanout 3 2 10 11
+4 0 32800 trivial
+3 192 210 trivial
+3 70 70 trivial
+3 8 28 trivial
+3 114 114 trivial
+3 40 44 trivial
+3 112 113 trivial
+4 28712 28972 read 2
+4 128 4288 trivial
+4 28704 30754 trivial
+3 72 88 trivial
+3 0 32 trivial
+3 128 192 trivial
+3 32 34 trivial
+4 8320 8896 read 2
+3 0 16 trivial
+3 112 120 trivial
+4 28672 30736 read 2
+5 1879056512 2014323392 read 3
+4 10240 10313 trivial
+3 8 24 trivial
+3 80 84 trivial
+3 160 184 small 1
+3 4 4 trivial
+3 32 48 trivial
+3 36 38 npn 13 1 2 0 2 0
+3 34 35 trivial
+4 8768 9056 fanout 9 8 37 38
+3 0 9 trivial
+3 0 33 trivial
+3 128 193 trivial
+3 0 2 trivial
+4 128 705 read 2
+4 13824 13860 trivial
+3 128 129 trivial
+3 224 232 trivial
+3 128 161 trivial
+3 192 200 trivial
+3 0 129 trivial
+4 51200 51841 read 2
+4 1056 1076 npn 31 0 1 3 2 15 1
+3 128 137 trivial
+3 96 100 trivial
+3 64 68 trivial
+3 0 65 trivial
+3 72 74 trivial
+4 18432 19009 read 2
+3 32 36 trivial
+3 48 50 trivial
+3 2 3 trivial
+3 32 56 npn 13 0 1 2 5 1
+3 12 12 trivial
+4 3104 3128 read 3
+3 0 73 trivial
+3 0 36 trivial
+3 32 52 trivial
+4 8192 14401 read 2
+4 3144 3146 trivial
+5 206053376 206190657 eliminate 13 12 36 44
+3 64 88 npn 13 1 0 2 5 1
+3 0 66 trivial
+3 64 72 trivial
+3 0 130 trivial
+4 16384 17538 read 2
+4 26624 26636 trivial
+4 32768 32770 trivial
+3 32 38 trivial
+3 96 99 trivial
+3 128 156 small 1
+3 80 82 trivial
+3 0 44 trivial
+3 88 89 npn 85 1 0 2 7 1
+4 22528 22828 read 3
+3 0 72 trivial
+3 128 140 trivial
+3 0 194 trivial
+3 128 144 trivial
+4 32768 37058 read 2
+4 22528 22560 trivial
+4 0 8386 trivial
+3 40 40 trivial
+3 104 104 trivial
+3 128 128 trivial
+3 88 88 trivial
+4 22656 22672 read 2
+5 1484783616 1485840578 read 3
+4 16576 17104 trivial
+3 160 232 small 1
+3 1 1 trivial
+3 36 36 trivial
+3 32 50 small 1
+3 4 36 trivial
+3 34 50 trivial
+4 8708 12836 fanout 13 12 11 38
+3 0 132 trivial
+3 128 201 small 1
+3 0 144 trivial
+3 136 202 npn 39 0 2 1 2 0
+4 34816 51856 read 3
+4 4148 4148 trivial
+4 2112 2624 trivial
+3 68 101 trivial
+3 76 77 trivial
+3 19 19 trivial
+3 48 57 trivial
+3 24 28 npn 13 0 1 2 2 0
+4 6192 7225 read 3
+4 12352 14656 trivial
+4 6152 7178 npn 44 3 0 1 2 0 0
+5 403189824 470432064 read 4
+4 0 2114 trivial
+3 76 76 trivial
+3 92 94 small 1
+3 192 224 trivial
+3 80 81 trivial
+4 20672 20960 read 3
+4 0 6146 trivial
+3 0 4 trivial
+3 192 228 npn 39 1 0 2 2 0
+3 80 80 trivial
+4 20672 20708 read 3
+3 192 208 trivial
+4 49152 58370 read 2
+4 20480 20504 trivial
+5 1342226432 1343808514 read 4
+3 168 232 trivial
+4 43008 59520 read 2
+3 16 17 trivial
+3 36 39 npn 39 1 0 2 5 1
+3 16 16 trivial
+3 4 7 trivial
+3 18 18 trivial
+4 4612 4615 read 2
+4 10304 10352 npn 139 0 2 3 1 6 1
+3 96 96 trivial
+3 26 30 npn 85 2 0 1 6 1
+4 6656 7688 read 3
+3 0 12 trivial
+3 64 112 trivial
+4 64 2160 read 2
+3 54 54 trivial
+4 6696 7720 read 2
+5 438829120 505940080 eliminate 27 26 16 50
+4 32768 34818 trivial
+3 160 224 trivial
+4 40960 57476 read 2
+4 0 33794 trivial
+3 128 136 trivial
+4 41088 57480 read 2
+5 2692743168 3767043074 read 3
+3 32 33 trivial
+4 8256 8560 read 3
+3 12 14 trivial
+3 21 21 trivial
+4 5388 5390 read 2
+4 3136 3696 trivial
+4 5408 5409 read 2
+5 354421824 354487920 read 4
+4 16384 28674 trivial
+4 8320 8584 trivial
+5 545275904 562589698 read 3
+4 3072 3716 npn 149 0 1 2 3 11 1
+4 5536 5600 read 2
+5 362810368 367005316 read 4
+5 201342976 243560450 read 2
+5 362815616 367010184 read 4
+6 1558281205399437312 1576296737822502914 read 6
+root 183
