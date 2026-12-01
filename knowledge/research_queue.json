@@ -470,7 +470,7 @@
       "status": "partially reviewed",
       "owner": "foundations review",
       "artifact": "papers/algebraic-restrictions-and-formula-shrinkage.md",
-      "source_coverage": "Carlet et al., Håstad, Tal and Mishra–Santhanam full theorem text; Schnorr original unavailable and Boyar–Peralta–Pochuev theorem text not reviewed; full status sidecar."
+      "source_coverage": "Carlet et al., Håstad, Tal and Mishra–Santhanam full theorem text; Schnorr/Boyar–Peralta–Pochuev originals remain unavailable, with exact degree/count statements corroborated from later full-text sources in reviews/multiplicative-complexity-prior-art-audit.md."
     },
     {
       "id": "shared-multioutput-decomposition-prior-art",
@@ -1388,7 +1388,7 @@
     "Search for exact equivalence of the guarded rank-tight construction under branch-program, rectangle-partition, and read-once DAG terminology.",
     "Review local PEqualNP/SAT-string claims against MCSP reductions with controlled explicit output length, gate basis, and threshold; none established.",
     "Search and compare monotone rectangle-DAG formulations against the local residual-matrix proof; exact theorem correspondence remains open.",
-    "Obtain Schnorr 1989 multiplicative-complexity chapter and Boyar–Peralta–Pochuev theorem text for direct prior-source review.",
+    "Continue seeking readable full mathematical text for Schnorr 1989 and Boyar–Peralta–Pochuev 2000; current theorem statements are carefully attributed to later full-text sources and the original-proof gap remains explicit.",
     "Compare Håstad/Tal formula shrinkage to a proved fan-out/excess-sensitive restriction theorem; no direct shared-DAG transfer is established.",
     "Independently prove exhaustive completeness of the local excess-three ordered-quotient classification; current status is prototype and finite oracle checks."
   ]
