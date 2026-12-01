@@ -156,6 +156,22 @@ remain explicitly separate in the notes and bibliography.
     the implementation-level FPT runtime and general circuit-to-state completeness open; it does
     not refute a separate abstract proof. Keep the local grade unchanged pending mathematical
     resolution.
+29. **Proof-producing SAT and pseudo-Boolean certificates.** See
+    [`reviews/proof-producing-sat-certificate-systems.md`](reviews/proof-producing-sat-certificate-systems.md).
+    DRUP/RUP, RAT-capable DRAT, FRAT-to-LRAT, VeriPB/CakePB and PBLean have distinct log formats,
+    checkers and trust paths. Each establishes a statement about its exact CNF/PB instance; none
+    removes the need for a complete circuit-encoding theorem.
+30. **Post-Tal formula shrinkage and DAG transfer.** See
+    [`reviews/post-tal-shrinkage-and-dag-transfer.md`](reviews/post-tal-shrinkage-and-dag-transfer.md).
+    Formula-aware high-probability restrictions, fixing/hiding projections, DNF/decision-list
+    shrinkage and comparator-circuit wire reduction use distinct models/distributions. The bounded
+    search found no arbitrary binary-DAG shrinkage theorem in local excess; this remains a research
+    question, not a no-result claim.
+31. **Local sparse monotone zero-sharing hardness.** See
+    [`reviews/partial-monotone-zero-sharing-local-proof-audit.md`](reviews/partial-monotone-zero-sharing-local-proof-audit.md).
+    The audit traces the hypergraph two-coloring reduction, sparse labels, mandatory inputs, exact
+    hitting number and gate budget. It records the internal proof obligations separately from finite
+    completion tests; a proof grade upgrade still requires an independent proof check.
 
 ## Remaining research queue
 

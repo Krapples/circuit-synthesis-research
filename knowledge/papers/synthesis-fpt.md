@@ -86,7 +86,10 @@ induces a valid coloring. Thus NP-hardness holds at sharing allowance (s=0), rul
 FPT-in-(s) algorithm for unrestricted partial monotone inputs unless P=NP. The note also records
 that maximum raw distinction-set size at most three does not remove this hardness. This is a local
 proof and source comparison, not a claim that the cited Pitt–Valiant paper states this circuit
-minimization theorem verbatim.
+minimization theorem verbatim. A [repository-only proof-obligation audit](../reviews/partial-monotone-zero-sharing-local-proof-audit.md)
+traces the construction, exact hitting number, mandatory-input argument and both directions, while
+leaving those argument steps independently unchecked; its finite completion tests do not raise the
+proof grade.
 
 ## Closest published sources
 

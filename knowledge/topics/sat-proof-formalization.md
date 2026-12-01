@@ -95,6 +95,18 @@ can independently validate the final artifact. The repository already follows th
 selected proof packets. For generated multi-megabyte proofs, verified checker speed, exact input
 parsing, and archived hashes are relevant infrastructure; solver runtime alone is not enough.
 
+### DRAT-trim, FRAT and pseudo-Boolean proofs
+
+The [proof-system audit](../reviews/proof-producing-sat-certificate-systems.md) distinguishes
+executable RUP/DRAT checking, FRAT as a solver-to-elaborator format that is converted to LRAT, and
+pseudo-Boolean proof paths. DRAT permits RAT additions beyond RUP, but published fuzzing/Coq review
+found implementation incompleteness for some valid deletion-bearing traces; rejection alone does
+not prove invalidity. FRAT improves proof logging/elaboration engineering, not semantic assurance
+unless its output is checked by a trusted LRAT path. VeriPB is a PB proof language; its documented
+CakePB backend is formally verified for the exact PB/CNF instance, while PBLean offers composable
+Lean theorems for its supported proof rules. In every case, a separate complete and sound synthesis
+encoding theorem is needed before an UNSAT certificate excludes all circuits in the intended model.
+
 ## SAT, CDCL and proof complexity
 
 CDCL's learned-clause reasoning is connected to resolution proof systems, which gives a principled

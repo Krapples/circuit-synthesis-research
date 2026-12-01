@@ -65,7 +65,7 @@
       "status": "partial",
       "owner": "Luna High",
       "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md; papers/sat-encoding-pruning.md",
-      "source_coverage": "Selected full-text and source-level audit completed; broader SAT lower bounds and SAT-pruning literature remain open."
+      "source_coverage": "Selected SAT encoding, pruning, CDCL, LRAT/GRAT, FRAT, VeriPB/CakePB, PBLean, and Lean papers/source reviews; local encoding-to-semantics and dependency-closure audits remain open."
     },
     {
       "id": "cross-topic-novelty-and-coverage-audit",
@@ -716,12 +716,55 @@
         26,
         27
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "foundations review",
       "artifact": "reviews/proof-producing-sat-certificate-systems.md",
       "depends_on": [
         "formalization-and-proof-replay-audit"
+      ],
+      "source_coverage": "Seven primary papers/official docs full-text reviewed across DRUP/DRAT-trim, RAT implementation completeness, FRAT elaboration, VeriPB/CakePB, and PBLean; no local build or proof log checked."
+    },
+    {
+      "id": "partial-monotone-zero-sharing-local-proof-audit",
+      "topics": [
+        12,
+        14,
+        15
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/partial-monotone-zero-sharing-local-proof-audit.md",
+      "depends_on": [
+        "partial-function-synthesis-prior-art"
+      ],
+      "source_coverage": "Repository-only trace completed for construction, labels, κ=M, M−1 gate budget and both directions; independent proof of hitting number and coloring/formula correspondence remains open."
+    },
+    {
+      "id": "pequalnp-upstream-provenance-audit",
+      "topics": [
+        3,
+        21,
+        28
+      ],
+      "status": "active",
+      "owner": "foundations review",
+      "artifact": "reviews/pequalnp-upstream-provenance-audit.md",
+      "depends_on": [
+        "pequalnp-prior-art",
+        "pequalnp-structural-prior-art-expanded"
       ]
+    },
+    {
+      "id": "bounded-dag-random-restriction-research-question",
+      "topics": [
+        18,
+        19,
+        20
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "RESEARCH_FRONTIER.md",
+      "source_coverage": "Post-Tal review identifies a candidate open bridge: restriction shrinkage for trimmed shared DAGs with excess-sensitive re-reduction; requires a precise lemma and prior-art search."
     }
   ],
   "topic_names": {
