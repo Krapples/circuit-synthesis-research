@@ -87,18 +87,20 @@
       "topics": [
         21
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "topics/sat-proof-formalization.md"
+      "artifact": "reviews/explicit-sat-lower-bounds-and-encoding.md",
+      "source_coverage": "Focused source review of parity CNF encodings, existential CNF encoding complexity, SAT 2026 cardinality bounds, and BVA; all remain distinct from local semantic B2 size and synthesis CNF proof length. Local reductions remain open."
     },
     {
       "id": "encoding-symmetry-and-topology",
       "topics": [
         23
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "topics/sat-proof-formalization.md"
+      "artifact": "reviews/synthesis-encoding-symmetry-topology-audit.md",
+      "source_coverage": "Primary sources establish all-fence coverage under a specified leveling convention, warn against optional fanout/dependency restrictions for lower bounds, and give group-specific symmetry complexity results. Local fence filter and combined proof-mode compatibility remain open."
     },
     {
       "id": "mathematical-pruning-propagation",
@@ -308,9 +310,10 @@
         27,
         28
       ],
-      "status": "pending",
-      "owner": "Luna High",
-      "artifact": "papers/lean-formalization.md"
+      "status": "partially reviewed",
+      "owner": "proof_replay_formalization",
+      "artifact": "reviews/formalization-proof-replay-prior-art.md",
+      "source_coverage": "Full theorem/trust review of LRAT-Catcher, Lammich GRAT checking, Kaufmann–Saccomani SAT/algebraic Lean composition, and Wesonga PARITY provenance; exact-CNF theorem versus circuit encoding bridge kept separate. No builds/replays."
     },
     {
       "id": "coverage-audit-all-28-topics",

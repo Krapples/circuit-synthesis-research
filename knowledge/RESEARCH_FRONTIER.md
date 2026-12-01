@@ -202,6 +202,27 @@ remain explicitly separate in the notes and bibliography.
     operation on the original pair, a projection, or zero. This supports a derived minimum-search
     normal form; exact-budget preservation, `symvar` proof compatibility, and the monotone/full
     option path remain separate open obligations.
+37. **Explicit SAT bounds and representation measures.** See
+    [`reviews/explicit-sat-lower-bounds-and-encoding.md`](reviews/explicit-sat-lower-bounds-and-encoding.md).
+    Parity existential-CNF bounds, general CNF-encoding upper bounds, AtMostOne clause lower
+    bounds, BVA transformation limits, semantic SAT-language circuit size, and proof length are
+    distinct measures. No reviewed encoding theorem transfers directly to local B₂ size.
+38. **Exact-synthesis topology coverage and symmetry.** See
+    [`reviews/synthesis-encoding-symmetry-topology-audit.md`](reviews/synthesis-encoding-symmetry-topology-audit.md).
+    All fence families cover DAGs under the cited leveling convention, but selected families and
+    optional fanout/dependency restrictions need their own coverage proof. Symmetry with auxiliary
+    variables must retain an extension for each semantic orbit; local filter combinations remain
+    open.
+39. **Formal proof replay and the semantic bridge.** See
+    [`reviews/formalization-proof-replay-prior-art.md`](reviews/formalization-proof-replay-prior-art.md).
+    Lean LRAT import, verified GRAT checking and composed SAT/algebraic proofs certify their exact
+    parsed CNFs or arithmetic circuits. A local synthesis lower bound still needs a formal theorem
+    that its encoding covers every target circuit and preserves the intended size/basis.
+40. **Random restrictions for shared DAGs.** See
+    [`reviews/bounded-dag-random-restriction-research.md`](reviews/bounded-dag-random-restriction-research.md).
+    Håstad and later projection shrinkage are formula results; comparator circuits have a distinct
+    bounded-fan-out wire shrinkage theorem. An excess-sensitive minimum-DAG shrinkage bound remains
+    an open research question, not a literature nonexistence claim.
 
 ## Remaining research queue
 
