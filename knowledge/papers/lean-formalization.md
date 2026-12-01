@@ -80,6 +80,12 @@ The authors report a pinned Lean 4.32.1 release, standard axiom closure, and suc
 
 ## Actionable opportunities
 
+### Additional Lean library and theorem leads (Luna review)
+
+The [2026 Luna literature follow-up](../reviews/lean-circuit-literature-luna-followup.md) identifies Cslib's Shannon counting and constructive Boolean synthesis APIs, the current Complexitylib successor to the explicitly legacy V1 repository, and a Lean formalization of the Razborov–Smolensky ACC[p] family lower bound. These are promising references for finite-signature circuit semantics, counting arguments, explicit resource definitions, and a circuit-to-formula proof architecture. The ACC endpoint is restricted to constant-depth unbounded-fan-in ACC[p] families against MOD_r (coprime moduli), and its proof uses a polynomial-size constant-depth formula conversion; it does not transfer directly to local fan-in-two AIG minima.
+
+The review also flags an OpenAI depth-three OR–AND–OR lower-bound formalization lead as note/abstract level only; the full preprint and Lean theorem were not reviewed. Cslib/Complexitylib commits, builds and axiom closures also remain unpinned/unreproduced. Accordingly, these records are source/API leads rather than local verified results. Do not cite API/project status as a published theorem or as evidence that the SynSat encoding is adequate.
+
 1. **Build and theorem-map external snapshots.** Commit hashes/toolchains are recorded above. Run their `lake build`, inspect `#print axioms`, and map the five Empirical `sorry` occurrences to their affected target declarations. Preserve the source snapshot as external evidence rather than copying licensed source indiscriminately.
 2. **Normalize the two fan-in-two free-NOT circuit definitions.** Prove a semantics- and size-preserving equivalence (or a one-sided reduction with exact overhead) between Empirical `HasCircuitOfSize` and local `GateElim`. Carefully settle constants, unused wires, signed output, and gate list order. This enables exact finite corpora cross-checks and transfer of NPN orbit reduction.
 3. **Add an LRAT route only with an encoding theorem.** Define the finite circuit-size encoding in Lean; prove satisfying assignments iff a valid circuit witness exists (or iff a circuit below bound exists); use `lrat_reflect_cnf` to rule out witnesses. Keep the checker theorem, encoding equivalence, and final lower bound as separate declarations and inspect axiom closure. The certificate size and BVA policy are practical constraints.

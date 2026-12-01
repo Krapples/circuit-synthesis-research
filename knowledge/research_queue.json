@@ -1117,8 +1117,57 @@
       ],
       "status": "partially reviewed",
       "owner": "read-k bounded-occurrence review",
-      "artifact": "reviews/readk-bounded-occurrence-third-pass.md",
-      "source_coverage": "Full Bafna–Lokam–Tavenas–Velingker MFCS 2016 theorem/proof sections and Huang Annals 2019 universal sensitivity theorem reviewed. Special-case exponents, LLL/switching proof techniques, and formula-leaf versus DAG-excess boundaries recorded; broader bounded-occurrence and transfer audit remains open."
+      "artifact": "reviews/readk-bounded-occurrence-third-pass.md; reviews/readk-bounded-occurrence-luna-followup.md",
+      "source_coverage": "Full Bafna–Lokam–Tavenas–Velingker MFCS 2016 theorem/proof sections and Huang Annals 2019 universal sensitivity theorem reviewed. Luna also full-text reviewed Golumbic–Mintz–Rotics 2006 §5: normal positive SOP functions with partial k-tree co-occurrence graphs (or k-orderable graphs) admit constructive read-2k formulas in O(n^(k+1)). Formula occurrences do not transfer to DAG fan-out/excess; broader read-k coverage remains open."
+    },
+    {
+      "id": "certificate-sharpness-lokam-equivalence-followup",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / certificate equivalence audit",
+      "artifact": "reviews/certificate-sharpness-equivalence-luna-followup.md",
+      "source_coverage": "Lokam, Complexity Lower Bounds using Linear Algebra, full text reviewed at Lemma 6.7, Theorem 6.9, Lemma 7.3 and reverse matrix-to-monotone-function construction. Adjacent formula/span-program rectangle rank results do not supply the local port partition, global rank(H)≤3e−1, DAG-excess transfer, or guarded sharpness family. The equivalent-formulation search is bounded and no-hit is not novelty evidence."
+    },
+    {
+      "id": "sat-synthesis-equipropagation-followup",
+      "topics": [
+        23,
+        24,
+        25
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / SAT encoding propagation review",
+      "artifact": "reviews/sat-synthesis-pruning-luna-followup.md",
+      "source_coverage": "Metodi–Codish–Stuckey JAIR 2013 full text reviewed at Theorems 3, 8, 9, Proposition 2 and complete-propagator complexity discussion. Fragment-local entailed equality propagation is a possible synthesis preprocessor; complete propagation is NP-hard generally and does not itself prove topology/gate-count exclusion. Existing SynSat clauses were not audited or benchmarked in this pass."
+    },
+    {
+      "id": "gate-elimination-stable-gadget-scope-followup",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / gate-elimination literature review",
+      "artifact": "reviews/explicit-lower-bound-elimination-luna-followup.md",
+      "source_coverage": "Full MFCS 2016 text reviewed for GHKK Theorems 3 and 5, Lemma 1, Lemma 6, Corollary 7 and framework limits. Stable-gadget results limit specified substitution-invariant families/measures; no transfer to local SAT-string fix_many, free-NOT AIG, low excess, or certificate-port parameters is established."
+    },
+    {
+      "id": "lean-circuit-library-literature-followup",
+      "topics": [
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / Lean formalization literature review",
+      "artifact": "reviews/lean-circuit-literature-luna-followup.md",
+      "source_coverage": "Source/API review covers Cslib Shannon and Boolean synthesis, current Complexitylib project status, and formalcs ACC[p] reading guide/endpoint; OpenAI depth-three item is note/abstract-level only. Source commits, builds, theorem axiom closures and several exact declaration bodies remain uninspected; no local model transfer or build claimed."
     }
   ],
   "topic_names": {
@@ -1362,7 +1411,8 @@
     "27": {
       "status": "partially reviewed",
       "artifacts": [
-        "papers/lean-formalization.md"
+        "papers/lean-formalization.md",
+        "reviews/lean-circuit-literature-luna-followup.md"
       ]
     },
     "28": {
@@ -1370,7 +1420,8 @@
       "artifacts": [
         "topics/sat-proof-formalization.md",
         "papers/synthesis-fpt.md",
-        "papers/mcsp-variants-and-hardness.md"
+        "papers/mcsp-variants-and-hardness.md",
+        "reviews/lean-circuit-literature-luna-followup.md"
       ]
     }
   },

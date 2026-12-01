@@ -396,6 +396,41 @@ The next critical-path passes are:
   An independent full-text/archive review confirmed the separate models and checksum-matched the
   Zenodo proof package, but did not run Lean or prove a size-controlled encoding reduction; the two
   lower bounds remain incomparable.
+- Signed-rank results are now checked against the local port model: Paturi–Simon identifies sign-rank
+  with UPP communication, and AC⁰ sign-rank lower bounds apply to specific Alice/Bob matrices. For
+  the local completed matrix, `signrank(2D−J) ≤ rank(D)+1 ≤ p+1`; this cannot strengthen a real-rank
+  bound on the same `D` or supply the missing port partition, regional aggregation, or `3e−1` theorem.
+  See [`signed-matrix follow-up`](reviews/signed-matrix-decomposition-luna-followup.md).
+- Arpe–Manthey's Min-AC Theorem 16 gives an optimum-preserving kernel of at most `k·2^k` monomial
+  incidences and deterministic FPT time by the number `k` of specified positive AND outputs. This
+  is a useful output-incidence compression pattern, not an excess-FPT result for complete truth
+  tables. See [`Min-AC follow-up`](reviews/excess-fpt-priorart-luna-followup.md).
+- Gate-elimination comparisons now state the residual invariant explicitly: Schnorr's parity debit
+  is function- and basis-specific; GHKK limits a specified substitution/potential framework on
+  composed families; constructive refuters and convergent rewriting change proof/algorithm form,
+  not the local `fix_many` saving. See [`gate-elimination follow-up`](reviews/gate-elimination-luna-followup.md).
+- Formula/comparator shrinkage remains outside arbitrary shared DAGs. Tal can be applied after the
+  local cycle-rank unfolding, but the result pays `2^e` in formula size; no reviewed source gives a
+  native excess-sensitive DAG shrinkage theorem. See [`DAG shrinkage follow-up`](reviews/bounded-dag-shrinkage-luna-followup.md).
+- Lokam's full-text rectangle-cover lemma gives `α(C) ≥ rank(A)/max_R rank(A_R)` and the
+  monochromatic special case `α(C)≥rank(A)`. It is an adjacent lower-bound framework: it requires
+  a supplied cover and does not derive our local port partition, shared-DAG excess bound, or guarded
+  rank-tight family. Formula-size bounds do not transfer to DAG excess unaided. See
+  [`certificate equivalence pass`](reviews/certificate-sharpness-equivalence-luna-followup.md).
+- Golumbic–Mintz–Rotics give a constructive read-`2k` formula in `O(n^(k+1))` for normal positive
+  SOP functions whose variable co-occurrence graph is a partial `k`-tree, extended to `k`-orderable
+  graphs. This provides a formula witness for that structured input class, not a fan-out or excess
+  bound for shared circuits. See [`read-k bounded-occurrence follow-up`](reviews/readk-bounded-occurrence-luna-followup.md).
+- Metodi–Codish–Stuckey's equi-propagation derives and substitutes only equalities entailed by a
+  constraint fragment; complete equi-propagation yields unit-propagation consequences and its
+  monotone propagators converge to an order-independent fixpoint. Full propagation is NP-hard in
+  general, and this method is not itself a topology/gate-count exclusion. A small exact-synthesis
+  fragment is an actionable but unimplemented application. See [`SAT synthesis propagation pass`](reviews/sat-synthesis-pruning-luna-followup.md).
+- GHKK's stable-gadget theorem bounds substitution loss for subadditive measures on composed
+  unrestricted binary circuits. It limits specified generic gate-elimination frameworks; no
+  closure/reduction puts the repository SAT-string `fix_many` target into its class. The theorem
+  also does not transfer to free-NOT AIG cost, excess, or certificate-port parameters. See
+  [`explicit elimination scope audit`](reviews/explicit-lower-bound-elimination-luna-followup.md).
 
 ## Retrieval and progress protocol
 

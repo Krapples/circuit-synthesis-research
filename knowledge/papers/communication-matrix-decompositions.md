@@ -33,6 +33,13 @@ Ghosal–Karrenbauer (SEA 2025, §2, equations (2)–(5)) explicitly distinguish
 
 The local notes themselves provide strict separations: a 4×4 cycle has rank 3 and partition number 4, and a 6×6 example has rank and maximum fooling clique 5 but exact partition number 6 (`NOTES_PORT_CERTIFICATES.md`, implementation/validation discussion). Thus exact partition can strengthen rank and fooling-set bounds even on small residuals. The “guarded rank-tight family” in `NOTES_COMPLETE_FRONTIER.md` reports a GF(2) minor of rank `3e−1` with matching `7e`-gate construction; this caps improvements that rely only on that selected minor, not stronger partition/LP/provider constraints elsewhere. These local claims are compared as repository evidence, not independently reverified here.
 
+## Rectangle-cover rank lemma: comparison with Lokam
+
+Lokam's survey states the general rank method in Section 6.2.1: for a rectangle cover `C` of `P×Q`, let `α(C)` be the minimum size of a disjoint cover embedded in `C`. For any field matrix `A` indexed by `P×Q`, Lemma 6.7 gives
+`α(C) ≥ rank(A) / max_{R∈C} rank(A_R)`; if every `A_R` has constant nonzero entries, then `α(C)≥rank(A)`. The proof decomposes `A` over a minimum disjoint refinement and applies rank subadditivity. Theorem 6.9 transfers canonical rectangle-cover complexity to general and monotone **formula** size; Lemma 7.3 gives the analogous rank method for span-program cover complexity (printed pp. 120–122, 137; [full text](https://www.cs.toronto.edu/~toni/Courses/CommComplexity/Papers/lokam-book.pdf), [DOI](https://doi.org/10.1561/0400000011)).
+
+This is adjacent context for, but does not provide, our local circuit-induced port partition: our proof direction is `rank(D)≤p` because port occurrences partition the residual matrix's 1-cells. Lokam's lower-bound lemma can use such a partition only after it is supplied. Neither the formula result nor the span-program result gives the global `rank(H)≤3e−1` DAG-excess bound or the guarded sharpness construction. The formula theorem cannot transfer to shared DAGs without an explicit reduction. See the [independent equivalence audit](../reviews/certificate-sharpness-equivalence-luna-followup.md) for source-level detail.
+
 ## Communication parameters: valid and invalid transfer
 
 For the 1-input nondeterministic communication problem on D, a protocol is a cover of the 1-entries by accepting rectangles. Thus `N^1(D)=ceil(log_2 bc_1(D))` under the usual certificate-bit convention, and `p≥bc_1(D)≥2^{N^1(D)}`. Any lower bound on the cover number, such as a fooling set/clique, is therefore a valid port lower bound; the local matrix argument already uses this logic directly.
@@ -70,3 +77,19 @@ Useful next calculations for each compatible local D:
 - **Publication status:** sources below distinguish peer-reviewed publications from ECCC/arXiv versions.
 - **Novelty:** established decomposition/communication mathematics; local application and sharpness novelty unresolved.
 - **Review completeness:** full mathematical sections reviewed for SEA 2025, Watts 2006, KW 1990, NW 1995, KMSY 2014 and Faenza et al. 2015. FSTTCS 2023 Theorem 1 and definitions reviewed in full PDF; its cited Krause original was not separately opened. Exact local notes were read. No abstract-only item is used for a theorem claim.
+# Independent rectangle-rank comparison
+
+Lokam's survey gives the standard general form of the rank method: for a rectangle cover
+`C` of `P×Q`, let `α(C)` be the minimum number of rectangles in a disjoint cover whose
+members are each contained in a rectangle of `C`. For any field matrix `A` indexed by
+`P×Q`, Lemma 6.7 states
+`α(C) ≥ rank(A) / max_{R∈C} rank(A_R)`; if every rectangle restriction has constant
+nonzero entries, then `α(C)≥rank(A)`. The proof is rank subadditivity over a minimum
+disjoint refinement. Theorem 6.9 applies the canonical-cover parameter to general and
+monotone **formula** size, and Lemma 7.3 gives the analogous span-program cover bound
+(printed pp. 120–122, 137; [full text](https://www.cs.toronto.edu/~toni/Courses/CommComplexity/Papers/lokam-book.pdf),
+[DOI](https://doi.org/10.1561/0400000011)). This contextualizes our local proof but
+does not supply its circuit-induced port partition, a DAG-excess theorem, or the claimed
+global `rank(H)≤3e−1` bound. The formula result cannot be transferred to shared DAGs
+without a separate reduction. Full-text review and exact comparison are recorded in the
+[independent certificate-equivalence audit](../reviews/certificate-sharpness-equivalence-luna-followup.md).

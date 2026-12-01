@@ -71,3 +71,9 @@ This is not a generic read-k theorem: (a) it applies to complete monotone label 
 | Elbassioni–Makino–Rauf readability hardness | Published result for representation recognition and formula leaf occurrences | Published 2011 | Warns bounded-read recognition can be hard; not a shared-circuit theorem |
 | Jukna algebraic read-k results | Published theorem under semantic shadow-degree definition | Published 2025; ECCC/arXiv precursor | Potential bridge to algebraic/certificate methods; no direct excess result located |
 | Repository repeated-port rank theorem | Internal complete-monotone regional argument; see local notes and evidence grades | Unpublished internal research | Different local parameter from all read-k notions; do not claim subsumption absent reduction |
+
+## Constructive readability from bounded co-occurrence width
+
+Golumbic, Mintz and Rotics (2006, Theorem 3, p. 1476) prove that a **normal positive function given in SOP form** whose co-occurrence graph is a partial `k`-tree has an equivalent read-`2k` AND/OR formula constructible in `O(n^(k+1))` time. Their Corollary 1 extends the same bound to `k`-orderable co-occurrence graphs. The algorithm uses a bounded-degeneracy ordering and memoized clique-extension states; the read-`2k` bound counts leaf occurrences of each variable. Theorem scope, proof sketch, `k=1` case and review limits are in the [Luna follow-up](../reviews/readk-bounded-occurrence-luna-followup.md).
+
+This is a useful constructive upper bound when the supplied representation establishes positivity, normality and a bounded-width/orderable variable co-occurrence graph. It is not a theorem about arbitrary truth-table functions, gate count, circuit fan-out, local port multiplicity or DAG excess. In particular, variable occurrences in the resulting formula cannot be converted to a bound in `e=B−m+1` without controlling the formula expansion of the shared DAG.
