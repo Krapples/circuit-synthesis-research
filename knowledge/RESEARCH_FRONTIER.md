@@ -38,6 +38,11 @@ remain explicitly separate in the notes and bibliography.
    Source-level audits now distinguish a paper-reported Lean-checked theorem, projects with
    identified unfinished proofs, and a verified CNF checker from a formal synthesis bridge.
    External builds remain open.
+6. **Functional decomposition and multi-output/DAG structure.** See
+   [`papers/multioutput-dag-decomposition.md`](papers/multioutput-dag-decomposition.md).
+   Cofactor classes, BDD cuts, common decomposition functions and fanout-free enumeration supply
+   useful structure, but their interface/formula/LUT objectives differ from unrestricted shared-DAG
+   gate count and the local excess parameter.
 
 ## Remaining research queue
 
@@ -84,6 +89,9 @@ The next critical-path passes are:
   binary 3-SAT encoding in unrestricted \(B_2\), with weighted gate elimination, robust cofactors,
   degree accounting, and a reported Lean proof. This is direct prior art for SAT-family
   gate-elimination arguments, while exact comparison with local PEqualNP languages remains open.
+  An independent full-text/archive review confirmed the separate models and checksum-matched the
+  Zenodo proof package, but did not run Lean or prove a size-controlled encoding reduction; the two
+  lower bounds remain incomparable.
 
 ## Retrieval and progress protocol
 

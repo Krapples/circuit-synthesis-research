@@ -6,12 +6,13 @@ exact Boolean circuit synthesis work. The local records separate (i) mathematica
 
 ## Use
 
-- Browse [topic index](TOPIC_INDEX.md) for topic summaries and review status.
+- Browse [topic index](TOPIC_INDEX.md) for topic summaries and review status; critical independent
+  assessments live in [`reviews/`](reviews/).
 - Search the deterministic local index with `python knowledge/search.py <terms...>`.
 - Each indexed record points to a topic note and bibliography entry. `bibliography.jsonl` is the
-  deduplicated source ledger keyed by DOI/arXiv/persistent URL; per-batch `papers/*.sources.jsonl`
-  files retain more detailed review manifests and aliases. Notes label full-text review separately
-  from metadata or abstract-only review.
+  deduplicated source ledger keyed by DOI/arXiv/persistent URL; per-batch source JSONL sidecars in
+  `papers/` and `reviews/` retain detailed review manifests and aliases. Notes label full-text review
+  separately from metadata or abstract-only review.
 - Frontier and batch progress: [research frontier](RESEARCH_FRONTIER.md).
 
 ## Scope policy

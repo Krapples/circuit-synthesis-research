@@ -244,7 +244,7 @@
       "status": "partial",
       "owner": "Luna High / synthesis comparison",
       "artifact": "papers/binary-encoded-3sat.md",
-      "source_coverage": "Full arXiv mathematical text §§1-8.1 reviewed; Zenodo v5 metadata reviewed; independent proof/Lean build and exact local encoding reduction remain open."
+      "source_coverage": "Primary full-text review plus an independent critical source/archive review. Correctness/proof replay and target reduction remain open."
     },
     {
       "id": "binary-3sat-independent-prior-art-audit",
@@ -256,9 +256,66 @@
         27,
         28
       ],
+      "status": "partially reviewed",
+      "owner": "Luna High / independent certificates review",
+      "artifact": "reviews/binary-encoded-3sat-review.md",
+      "source_coverage": "Full arXiv §§1–8.2 and Zenodo v5 archive metadata/source inspected; archive checksum matched. No Lean build or complete proof audit; exact PEqualNP encoding reduction remains open."
+    },
+    {
+      "id": "sat-encoding-pruning-batch",
+      "topics": [
+        21,
+        23,
+        24,
+        25
+      ],
       "status": "active",
-      "owner": "certificates review",
-      "artifact": "reviews/binary-encoded-3sat-review.md"
+      "owner": "foundations review",
+      "artifact": "papers/sat-encoding-pruning.md"
+    },
+    {
+      "id": "multioutput-dag-decomposition-batch",
+      "topics": [
+        16,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/multioutput-dag-decomposition.md",
+      "source_coverage": "Full Curtis, BDD-cut, multi-output CDF, Wurth et al. expanded 1999 paper and fanout-free enumeration review. Ashenhurst primary PDF retrieval, some proceedings metadata, and fuller bounded-fanout citations remain open."
+    },
+    {
+      "id": "pequalnp-structural-prior-art-expanded",
+      "topics": [
+        3,
+        11,
+        18,
+        28
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "RESEARCH_FRONTIER.md"
+    },
+    {
+      "id": "formalization-and-proof-replay-audit",
+      "topics": [
+        26,
+        27,
+        28
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "papers/lean-formalization.md"
+    },
+    {
+      "id": "coverage-audit-all-28-topics",
+      "topics": [
+        "all"
+      ],
+      "status": "pending",
+      "owner": "Luna High",
+      "artifact": "RESEARCH_FRONTIER.md"
     }
   ],
   "topic_names": {
@@ -290,5 +347,192 @@
     "26": "Proof-producing SAT and certificate verification",
     "27": "Lean formalization of circuit complexity",
     "28": "Existing PEqualNP mathematics and reusable proof infrastructure"
-  }
+  },
+  "topic_status": {
+    "1": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/binary-encoded-3sat.md"
+      ]
+    },
+    "2": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/binary-encoded-3sat.md"
+      ]
+    },
+    "3": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md"
+      ]
+    },
+    "4": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md"
+      ]
+    },
+    "5": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/certificates-communication.md"
+      ]
+    },
+    "6": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md"
+      ]
+    },
+    "7": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md"
+      ]
+    },
+    "8": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md"
+      ]
+    },
+    "9": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md"
+      ]
+    },
+    "10": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md"
+      ]
+    },
+    "11": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md"
+      ]
+    },
+    "12": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md"
+      ]
+    },
+    "13": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md"
+      ]
+    },
+    "14": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md"
+      ]
+    },
+    "15": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md"
+      ]
+    },
+    "16": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/multioutput-dag-decomposition.md"
+      ]
+    },
+    "17": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/multioutput-dag-decomposition.md"
+      ]
+    },
+    "18": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/multioutput-dag-decomposition.md"
+      ]
+    },
+    "19": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/binary-encoded-3sat.md"
+      ]
+    },
+    "20": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md"
+      ]
+    },
+    "21": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/binary-encoded-3sat.md",
+        "topics/sat-proof-formalization.md"
+      ]
+    },
+    "22": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md"
+      ]
+    },
+    "23": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "topics/sat-proof-formalization.md"
+      ]
+    },
+    "24": {
+      "status": "pending",
+      "artifacts": []
+    },
+    "25": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "topics/sat-proof-formalization.md"
+      ]
+    },
+    "26": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/lean-formalization.md"
+      ]
+    },
+    "27": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/lean-formalization.md"
+      ]
+    },
+    "28": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "topics/sat-proof-formalization.md",
+        "papers/synthesis-fpt.md"
+      ]
+    }
+  },
+  "open_obligations": [
+    "Topic 24 mathematical pruning/propagation literature and soundness conditions are essentially unreviewed.",
+    "Compare Yianni–Allahyar F_w to local PEqualNP SAT via a length-controlled encoding reduction; none established.",
+    "Reproduce the Yianni–Allahyar Zenodo Lean build and inspect the full axiom closure; source archive checked but no build run.",
+    "Map Empirical Circuit Complexity sorry holes to all affected theorem declarations; no independent build run.",
+    "Broaden graph excess/fan-out FPT and multi-output functional decomposition source coverage.",
+    "Complete signed/fractional matrix, read-k, and cross-topic certificate-port prior-art audits.",
+    "Broaden exact synthesis symmetry, propagation, and proof-producing solver coverage.",
+    "Ashenhurst 1959 primary full-text retrieval and complete proceedings metadata remain open; theorem is cited through Curtis and later full texts."
+  ]
 }
