@@ -110,6 +110,17 @@ remain explicitly separate in the notes and bibliography.
     Under the stated connected, trimmed, fan-in-two multigraph conventions, `B−m+1` is the
     undirected cycle rank and total fan-out surplus. This identity does not itself imply an
     excess-FPT synthesis theorem; the local excess-three classification remains prototype-level.
+21. **Partial-function synthesis and MCSP.** See
+    [`reviews/partial-function-synthesis-prior-art.md`](reviews/partial-function-synthesis-prior-art.md).
+    Sparse labeled examples, full ternary partial tables, and complete truth tables have different
+    input lengths and semantics. Published Partial-MCSP hardness is relevant to sparse local
+    synthesis, but does not contradict the complete-table excess-FPT result; the local monotone
+    zero-sharing endpoint remains subject to an independent proof audit.
+22. **SAT synthesis encoding lower bounds.** See
+    [`reviews/synthesis-encoding-lower-bounds-prior-art.md`](reviews/synthesis-encoding-lower-bounds-prior-art.md).
+    A checked UNSAT trace proves a circuit-size exclusion only after a complete and sound
+    CNF-to-circuit correspondence for every circuit in the pinned size/model class. CNF clause
+    count, proof size, solver time, and semantic gate count are separate measures.
 
 ## Remaining research queue
 
@@ -133,9 +144,9 @@ The next critical-path passes are:
    definitions/lemmas without importing their results across incompatible circuit models.
 7. Search PEqualNP mathematics by equivalent formulations and citation chains; maintain
    correctness, publication, and novelty classifications separately.
-8. Finish the active distinction-deficit equivalence audit and SAT proof/formalization critical
-   review; retain separate cofactor-diversity and affine certificate-space deficit parameters
-   unless an exact reduction is proved.
+8. Finish active passes on synthesis pruning/propagation, read-k transfer, and circuit-DAG
+   parameter equivalences; independently audit the local zero-sharing partial-label and
+   complete-frontier proof arguments before assigning stronger evidence grades.
 9. Cross-topic consolidation: check every active theorem against repository models, resolve
    inconsistent statements, archive superseded notes, add direct theorem references and coverage
    gaps, then perform deterministic-index and bibliography validation.

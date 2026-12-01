@@ -601,12 +601,43 @@
         15,
         16
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "synthesis review",
       "artifact": "reviews/partial-function-synthesis-prior-art.md",
       "depends_on": [
         "distinction-deficit-fpt",
         "mcsp-variants-and-hardness"
+      ],
+      "source_coverage": "Full-text review of Ilango FOCS 2020, Ilango–Loff–Oliveira CCC 2020, and Kristensen–Miltersen ECCC TR06-004; sparse versus complete input-size boundary recorded; local proof audit remains open."
+    },
+    {
+      "id": "readk-model-transfer-audit",
+      "topics": [
+        4,
+        5,
+        6,
+        11
+      ],
+      "status": "active",
+      "owner": "synthesis review",
+      "artifact": "reviews/readk-model-transfer-audit.md",
+      "depends_on": [
+        "monotone-readk-literature"
+      ]
+    },
+    {
+      "id": "circuit-dag-parameter-equivalence-audit",
+      "topics": [
+        11,
+        12,
+        18
+      ],
+      "status": "active",
+      "owner": "foundations review",
+      "artifact": "reviews/circuit-dag-parameter-equivalence-audit.md",
+      "depends_on": [
+        "circuit-parameterized-structure-batch",
+        "low-excess-synthesis-prior-art"
       ]
     }
   ],
