@@ -35,6 +35,12 @@ complexity across scalable truth tables, often with a different circuit basis or
 distinctive unresolved claim is whether the repository's fixed-excess exhaustive decomposition and
 its reconstruction are correct and useful beyond the checked finite scopes.
 
+## Total-gate threshold is a different FPT parameter
+
+For an explicitly supplied complete truth table of length `L=2^n`, the exact decision problem “does a circuit of at most `k` gates compute this function?” is FPT in the **total gate threshold** `k` over a fixed finite fan-in-two basis. First compute essential support: a circuit with at most `k` binary gates depends on at most `k+1` distinct primary inputs, since its output cone unfolds to a binary tree with at most `k` internal nodes and at most `k+1` leaves. Reject if the target has more than `k+1` essential inputs; otherwise enumerate all ordered `k`-gate topologies on that bounded support and check each against the table in `f(k)·L^{O(1)}` time. This is elementary enumeration, not a claim of practical speed.
+
+This does not imply fixed-parameter tractability in the repository's **excess** `e=B-m+1`: substituting `k=m-1+e` leaves an exponent depending on `m`. The support test only bounds the number of inputs when total size is small. It does not eliminate unknown-topology complexity when the read-once baseline grows. See the [Luna exact-synthesis parameterization review](../reviews/exact-synthesis-parameter-priorart-luna-followup.md) for algorithm counts and adjacent literature boundaries.
+
 ## Pinned repository models and claims
 
 ### Complete-frontier FPT

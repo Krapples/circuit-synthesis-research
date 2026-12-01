@@ -18,7 +18,7 @@
       "status": "partial",
       "owner": "Luna High / foundations review",
       "artifact": "papers/foundations.md",
-      "source_coverage": "Selected full-text primary-source review; read-k and portions of algebraic restrictions remain open."
+      "source_coverage": "Selected full-text primary-source review; read-k and portions of algebraic restrictions remain open. Luna follow-up derives B₂-size(f)≥deg_ANF(f)−1 by one-AND-plus-affine simulation of every full-B₂ gate and Schnorr multiplicative complexity; original proof source not retrieved, theorem corroborated in full-text thesis."
     },
     {
       "id": "certificates-and-communication",
@@ -48,8 +48,8 @@
       ],
       "status": "partial",
       "owner": "Luna High / synthesis review",
-      "artifact": "papers/synthesis-fpt.md; reviews/excess-fpt-priorart-luna-followup.md",
-      "source_coverage": "Selected literature review; Luna follow-ups add Arpe–Manthey Min-AC FPT by output count and fixed-order partial OBDD results, but neither transfers to complete truth-table synthesis parameterized by local excess. Excess-FPT and model-transfer search remains open."
+      "artifact": "papers/synthesis-fpt.md; reviews/excess-fpt-priorart-luna-followup.md; reviews/exact-synthesis-parameter-priorart-luna-followup.md",
+      "source_coverage": "Selected literature review; Luna follow-ups add Arpe–Manthey Min-AC FPT by output count and fixed-order partial OBDD results, but neither transfers to complete truth-table synthesis parameterized by local excess. Excess-FPT and model-transfer search remains open. Luna audit records the elementary complete-table FPT algorithm in total gate threshold k and why it does not imply FPT in growing-support excess; local excess runtime/completeness remains open."
     },
     {
       "id": "sat-proof-and-formalization",
@@ -1205,8 +1205,8 @@
       ],
       "status": "partially reviewed",
       "owner": "Luna High / SAT-string reduction comparison",
-      "artifact": "reviews/sat-language-lower-bound-equivalence-luna-followup.md",
-      "source_coverage": "Full text reviewed for Valiant Boolean projections, Murray–Williams MCSP barriers/encodings, and Williams succinct 3-SAT fact; Ilango FOCS/SIAM result reviewed at abstract and MCSP model only after theorem-page fetch failures. No source gives a size-controlled map to the local marker-string function; retain the local paper-level Fw map as separate evidence and subtract the circuit size of the reduction explicitly."
+      "artifact": "reviews/sat-language-lower-bound-equivalence-luna-followup.md; reviews/ilango-sat-to-mcsp-fulltext-luna-followup.md",
+      "source_coverage": "Full-text review of Valiant Boolean projections, Murray–Williams MCSP barriers/encodings, Williams succinct 3-SAT, and Ilango ECCC TR23-165 Rev.1 Theorems 6–7/model/reduction sections. Ilango is a random-oracle promise-gap decision reduction with oracle-wire size; unrelativized hash maps remain heuristic. No reviewed source gives a size-controlled map to the local marker-string function; subtract explicit map cost."
     },
     {
       "id": "monotone-kw-rectangle-dag-lifting-followup",
