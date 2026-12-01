@@ -571,12 +571,13 @@
         24,
         25
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "certificates review",
       "artifact": "reviews/synthesis-pruning-propagation-prior-art.md",
       "depends_on": [
         "sat-encodings-symmetry-proof-standards"
-      ]
+      ],
+      "source_coverage": "Four primary works full-text reviewed (SAT exact-DAG encoding, Boolean-chain symmetry, bounded-DNF CEGAR, and contextual local replacement); local SynSat pruning flags mapped, but clause-by-clause soundness remains open."
     },
     {
       "id": "synthesis-encoding-lower-bounds-prior-art",
@@ -638,6 +639,23 @@
       "depends_on": [
         "circuit-parameterized-structure-batch",
         "low-excess-synthesis-prior-art"
+      ]
+    },
+    {
+      "id": "certificate-rank-local-proof-audit",
+      "topics": [
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "status": "active",
+      "owner": "certificates review",
+      "artifact": "reviews/certificate-rank-local-proof-audit.md",
+      "depends_on": [
+        "regional-port-bound-independent-prior-art-audit",
+        "regional-port-bound-prior-art"
       ]
     }
   ],

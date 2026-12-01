@@ -121,6 +121,12 @@ remain explicitly separate in the notes and bibliography.
     A checked UNSAT trace proves a circuit-size exclusion only after a complete and sound
     CNF-to-circuit correspondence for every circuit in the pinned size/model class. CNF clause
     count, proof size, solver time, and semantic gate count are separate measures.
+23. **Sound pruning and propagation in exact synthesis.** See
+    [`reviews/synthesis-pruning-propagation-prior-art.md`](reviews/synthesis-pruning-propagation-prior-art.md).
+    SAT-DAG encodings, Boolean-chain normalization, bounded-DNF CEGAR, and context-aware local
+    replacement supply distinct methods. Their soundness assumptions do not automatically cover
+    SynSat's AIG/free-complement or counted-NOT encodings; local opt-in pruning flags still need
+    per-rule proof obligations.
 
 ## Remaining research queue
 
