@@ -55,6 +55,16 @@ Theorem 1 (informal) assumes subexponentially secure indistinguishability obfusc
 
 ## Cross-topic audit and actionable implications
 
+### High-priority unverified claim: MCSP near-`2N` lower bound
+
+A November 2026, 13-page version-2 manuscript attributed by Academia.edu to J. A. Wittcop claims a deterministic unrestricted full-`B₂` lower bound for the specific total function `MCSP[n−1]` on `N=2^n` truth-table bits:
+
+`C(MCSP[n−1]) ≥ 2N − ((9n−3)N)/(n+1)^2 − 2n − 2K − 6 = (2−o(1))N`,
+
+where `K=floor(log₂ |MCSP[n−1]⁻¹(1)|)=O(n log n)`. The claimed method combines all-zero restriction gate elimination, threshold-specific two-/three-point table structure, and a Hoffman bound on a Hamming-distance graph. The full hosted text was reviewed, but no author-controlled version, independent publication record, Lean archive/build, or proof reconstruction was found. The source is tracked as **potentially important unrefereed prior art**, not an established lower bound; nearby `MCSP[n]` and `MCSP[n+1]` statements additionally assume unverified exhaustive minima for `EQ₄`/`EQ₅`. See the [manuscript source audit](../reviews/wittcop-mcsp-manuscript-source-audit.md).
+
+The significance is substantial if the statement survives scrutiny: Chen–Li–Yang's published CCC 2022 paper defines MCSP on `N=2^n` truth-table bits and states that an unconditional `2n−o(n)` lower bound for MCSP, even against deterministic circuits, remained open (ECCC TR22-086, p. 8). The manuscript's `2N−o(N)` claim matches that scale after using `N` for the language input length. This prior open problem is not evidence against a later result; it is a reason to prioritize provenance, independent proof review, and Lean replay. Until then, the published lower-bound frontier in this document is unchanged.
+
 - **Do not compare by label alone.** For every proposed reduction, pin total versus partial promise, formula versus DAG, explicit table versus sparse labels versus sampler, gate basis, size metric, gap, and reduction type.
 - **No invalidation of local complete-table FPT found.** The reviewed hardness statements are for general high-dimensional problems or different variants. They do not refute a correct FPT algorithm parameterized by local distinction deficit/excess, nor do they establish one.
 - **Partial-function research opportunity.** Ilango's reverse gate elimination and the MFSP `Extend` lemma suggest studying whether local completion constraints can be lifted from partial tables to complete-table queries while preserving a small structural parameter. Any such use must account for the exponential truth-table blowup from variable weighting.

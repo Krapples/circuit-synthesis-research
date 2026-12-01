@@ -438,6 +438,24 @@ The next critical-path passes are:
   compilation and global subfunction counts do not imply unknown-topology excess-FPT. The local
   subset-loop exponent/completeness audit remains open. See
   [`distinction-deficit literature follow-up`](reviews/distinction-deficit-literature-luna-followup.md).
+- A November 2026 Academia-hosted manuscript attributed to J. A. Wittcop claims a `(2−o(1))N`
+  deterministic full-`B₂` lower bound for `MCSP[n−1]` on `N=2^n` table bits. Full text was reviewed;
+  author/uploader provenance, publication, attached Lean source, and proof replay remain unverified.
+  Chen–Li–Yang's CCC 2022 paper had explicitly left an unconditional `2N−o(N)` MCSP lower bound
+  open, so this is a high-priority potential advance, not yet an established frontier update. It
+  does not transfer to local excess-FPT or PEqualNP without a size-controlled reduction. See
+  [`Wittcop source audit`](reviews/wittcop-mcsp-manuscript-source-audit.md) and
+  [`MCSP consolidation`](papers/mcsp-variants-and-hardness.md).
+- PEqualNP transfer reviews distinguish ordinary decision reductions from circuit-size reductions:
+  a map `f=g∘R` yields `C(g)≥C(f)−C(R)`. Local marker encoding pays an explicit linear `R` cost;
+  the published random-oracle SAT-to-MCSP result is a different decision-reduction model and gives
+  no gate overhead for the fixed marker-string function. See
+  [`SAT-string reduction audit`](reviews/sat-language-lower-bound-equivalence-luna-followup.md).
+- Sokolov's MonBit game-DAG exactly characterizes monotone circuit size; GGKS 2020 and de
+  Rezende–Vinyals 2025 add lifting lower bounds for rectangle/triangle DAGs on composed search
+  relations. These are circuit-size/protocol lower-bound frameworks, not a source of the local
+  certificate-projection port partition or rank-to-excess aggregation. See
+  [`rectangle-DAG follow-up`](reviews/monotone-rectangle-dag-luna-followup.md).
 
 ## Retrieval and progress protocol
 

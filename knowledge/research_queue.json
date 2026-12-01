@@ -1183,6 +1183,42 @@
       "owner": "Luna High / parameter-equivalence review",
       "artifact": "reviews/distinction-deficit-literature-luna-followup.md",
       "source_coverage": "Cross-compares exact total-gate enumeration, fixed-order OBDD width/residual states, partial-table completion hardness, global subfunction aggregates, fixed-base simple extensions, and supplied-circuit treewidth-to-TDD compilation. No external source combines the local complete-table, unknown-topology, fan-in-two AND/OR and additive-excess parameters; this bounded no-hit is not an originality claim. Local runtime/completeness audit remains open."
+    },
+    {
+      "id": "mcsp-near-2n-unverified-manuscript-audit",
+      "topics": [
+        1,
+        2,
+        13,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / high-priority manuscript provenance review",
+      "artifact": "reviews/wittcop-mcsp-manuscript-source-audit.md; papers/mcsp-variants-and-hardness.md",
+      "source_coverage": "Full 13-page Academia-hosted text read, including claimed MCSP[n−1] theorem and proof. The source is attributed to J. A. Wittcop but author/upload provenance, refereed publication, Lean archive/build and independent proof verification are absent. The claimed (2−o(1))N B₂ bound would answer the 2N−o(N) MCSP open problem stated in Chen–Li–Yang CCC 2022 if correct. Treat as potentially important, unverified prior art; do not update established frontier yet."
+    },
+    {
+      "id": "pequalnp-sat-string-reduction-priorart-luna-followup",
+      "topics": [
+        21,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / SAT-string reduction comparison",
+      "artifact": "reviews/sat-language-lower-bound-equivalence-luna-followup.md",
+      "source_coverage": "Full text reviewed for Valiant Boolean projections, Murray–Williams MCSP barriers/encodings, and Williams succinct 3-SAT fact; Ilango FOCS/SIAM result reviewed at abstract and MCSP model only after theorem-page fetch failures. No source gives a size-controlled map to the local marker-string function; retain the local paper-level Fw map as separate evidence and subtract the circuit size of the reduction explicitly."
+    },
+    {
+      "id": "monotone-kw-rectangle-dag-lifting-followup",
+      "topics": [
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / rectangle-DAG prior-art audit",
+      "artifact": "reviews/monotone-rectangle-dag-luna-followup.md",
+      "source_coverage": "Full primary text reviewed for Sokolov CSR 2017 Theorem 3.2, Garg–Göös–Kamath–Sokolov ToC 2020 Theorem 1, and de Rezende–Vinyals CCC 2025 Theorem 11. These characterize/lower-bound DAG protocol size for monotone KW or lifted search relations; they do not derive the local projected port partition, rank(H)≤3e−1 or guarded family. Broader branching-program equivalence search remains open."
     }
   ],
   "topic_names": {
@@ -1456,6 +1492,8 @@
     "Search and compare monotone rectangle-DAG formulations against the local residual-matrix proof; exact theorem correspondence remains open.",
     "Continue seeking readable full mathematical text for Schnorr 1989 and Boyar–Peralta–Pochuev 2000; current theorem statements are carefully attributed to later full-text sources and the original-proof gap remains explicit.",
     "Compare Håstad/Tal formula shrinkage to a proved fan-out/excess-sensitive restriction theorem; no direct shared-DAG transfer is established.",
-    "Independently prove exhaustive completeness of the local excess-three ordered-quotient classification; current status is prototype and finite oracle checks."
+    "Independently prove exhaustive completeness of the local excess-three ordered-quotient classification; current status is prototype and finite oracle checks.",
+    "Verify the authorship/version and mathematical proof of the Academia-hosted MCSP[n−1] near-2N manuscript; retrieve its Lean archive, build it, and check axiom closure before updating any established explicit-lower-bound frontier.",
+    "Retrieve the theorem/proof pages for Ilango's random-oracle SAT-to-MCSP paper; current source review of its principal theorem is abstract-only and gives no exact local circuit-overhead conclusion."
   ]
 }
