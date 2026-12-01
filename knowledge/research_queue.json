@@ -916,6 +916,83 @@
       "owner": "monotone lower-bound second pass",
       "artifact": "reviews/monotone-lowerbounds-second-pass.md",
       "source_coverage": "Full math text reviewed for Alon–Boppana, Cavalar–Kumar–Rossman, Błasiok–Meierhöfer, and Cavalar et al.; original Razborov texts indirect/not reviewed, de Rezende–Vinyals and Pich metadata/abstract only."
+    },
+    {
+      "id": "signed-rank-second-pass",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "signed-rank second pass",
+      "artifact": "reviews/signed-rank-second-pass.md",
+      "source_coverage": "Full theorem text reviewed for Hrubeš TR19-034 Rev.1 Theorems 3–4; selected full text for fractional/binary rank sources and communication comparisons. No local port/excess equivalence identified."
+    },
+    {
+      "id": "bounded-dag-literature-batch",
+      "topics": [
+        3,
+        11,
+        18,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/bounded-dag-literature-batch.md",
+      "source_coverage": "Tal Theorem 1.2 full text reviewed; derived cycle-rank unfolding transfer gives explicit 2^e cost. Sharper/native DAG shrinkage remains open."
+    },
+    {
+      "id": "proof-sat-verification-literature-batch",
+      "topics": [
+        21,
+        23,
+        25,
+        26,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/proof-sat-verification-literature-batch.md",
+      "source_coverage": "FRAT and DRAT primary mathematical sections reviewed; one related EPiC source abstract/metadata only. No local certificate replay or checker build."
+    },
+    {
+      "id": "barriers-second-pass",
+      "topics": [
+        13,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/barriers-second-pass.md",
+      "source_coverage": "Ren–Santhanam and Mazor–Pass source-reviewed; relativized and cryptographic reduction scopes retained."
+    },
+    {
+      "id": "multioutput-boundedfanout-second-pass",
+      "topics": [
+        11,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/multioutput-boundedfanout-second-pass.md",
+      "source_coverage": "Fan-out normalization and supplied-network optimization reviewed; exact numeric normalization convention unresolved."
+    },
+    {
+      "id": "unit-gap-withdrawal-audit",
+      "topics": [
+        3,
+        11,
+        18,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/unit-gap-withdrawal-and-local-consequences.md",
+      "source_coverage": "Withdrawal notice and AIG counterexample source-reviewed; Zenodo artifacts not independently checked."
     }
   ],
   "topic_names": {

@@ -269,6 +269,19 @@ remain explicitly separate in the notes and bibliography.
     the strongest reviewed matching theorem is \(2^{n^{1/3-o(1)}}\) gates for an \(n\times n\)
     bipartite adjacency matrix. These distributional AND/OR arguments do not prove the local
     certificate-port rank/excess theorem or transfer to general B₂ circuits.
+49. **ε-sensitive nonnegative rank and Boolean circuit size.** See
+    [`reviews/signed-rank-second-pass.md`](reviews/signed-rank-second-pass.md) and
+    [`papers/communication-matrix-decompositions.md`](papers/communication-matrix-decompositions.md).
+    Hrubeš's ECCC TR19-034 Rev.1 Theorem 3 relates Boolean circuit size to the minimum
+    nonnegative rank of an ε-shifted Hamming-distance matrix on rejecting/accepting inputs. Its
+    positive matrix, uniform ε perturbation, and polyhedral separation model differ from the local
+    zero/one certificate matrix; it gives no port or excess inequality.
+50. **Multi-output fanout boundaries.** See
+    [`reviews/multioutput-boundedfanout-second-pass.md`](reviews/multioutput-boundedfanout-second-pass.md).
+    The Hoover–Klawe–Pippenger conversion and fixed-network fanout-repair ILP are prior art for
+    bounded fanout/output-load accounting, but do not optimize over Boolean decompositions or
+    establish multi-output excess-FPT. The fanout-conversion size convention must be matched
+    before using its numerical bound.
 
 ## Remaining research queue
 
@@ -316,6 +329,27 @@ The next critical-path passes are:
   the excess (s); partial labels do not satisfy the same complete-function semantics.
 - SAT proof checking is a narrow assurance layer: exact CNF provenance, checker correctness and
   the semantic circuit-encoding bridge are separate obligations.
+- New bounded-DAG transfer: for a trimmed connected fan-in-two witness of excess (e=B-m+1),
+  the cycle-space path count gives a derived formula unfolding of (O((m+B+q)2^e)). Tal's
+  formula shrinkage theorem then yields an expected restricted-DAG upper bound, but with this
+  explicit exponential unsharing factor; no native DAG shrinkage exponent or preservation of
+  restricted-circuit excess follows. See [`bounded-DAG transfer`](reviews/bounded-dag-literature-batch.md).
+- For proof-producing synthesis exclusions, operational DRAT and specified DRAT accept different
+  trace sets, but the reviewed source proves operationally accepted refutations still imply UNSAT.
+  FRAT lowers elaboration overhead empirically; neither proof format establishes that a synthesis
+  CNF represents all legal circuits. Keep checker soundness, circuit-to-model coverage,
+  model-to-circuit extraction, and optimum coverage as separate obligations. See
+  [`proof-SAT batch`](reviews/proof-sat-verification-literature-batch.md).
+- The withdrawn Unit Gap paper's correction gives a parity-of-three counterexample in its
+  AND-counted AIG/free-edge-inversion model. This invalidates that theorem as stated, but not the
+  repository's distinct excess (B-m+1), distinction-deficit FPT, or local gate-elimination
+  results; no one-gate-cost equivalence to U₂ is assumed. See
+  [`withdrawal audit`](reviews/unit-gap-withdrawal-and-local-consequences.md).
+- Hoover–Klawe–Pippenger support a qualitative constant-factor fanout reduction in their abstract.
+  A later textbook's quoted (3S-2n) bound is inconsistent with ordinary gate count on the
+  one-AND, two-input instance, so the numeric expression and convention remain unresolved. Do
+  not use it in local gate/excess comparisons. See
+  [`bounded-fanout audit`](reviews/multioutput-boundedfanout-second-pass.md).
 - Yianni–Allahyar's 2026 preprint gives a \(17/7\cdot n-o(n)\) lower bound for its specified
   binary 3-SAT encoding in unrestricted \(B_2\), with weighted gate elimination, robust cofactors,
   degree accounting, and a reported Lean proof. This is direct prior art for SAT-family

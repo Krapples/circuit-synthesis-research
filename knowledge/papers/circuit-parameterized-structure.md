@@ -56,6 +56,14 @@ No primary theorem located in this pass gives FPT exact minimum fan-in-two AND/O
 4. For bounded-fanout circuits, derive explicit unsharing upper bounds (formula size versus DAG size) in terms of depth and maximum fan-out; do not assume constant fan-out from low excess without proof.
 5. Reuse d-SDNNF/TDD conversion as an independent equivalence/counting verifier for generated candidates when graph width is small; this verifies semantics, not optimality.
 
+### Formula shrinkage after bounded-excess unfolding
+
+Tal's FOCS 2014 Theorem 1.2 (full ECCC text reviewed; see the [bounded-DAG literature batch](../reviews/bounded-dag-literature-batch.md)) gives expected De Morgan formula leaf size $O(p^2L+p\sqrt L)$ after a $p$-random restriction of a formula with $L$ leaves. It is not a DAG gate-count theorem. For a trimmed connected single-output fan-in-two circuit with $m$ essential inputs, $B$ binary gates and binary excess $e=B-m+1$, an elementary cycle-space argument bounds the number of directed paths from any vertex to the output by $2^e$. Unfolding each path therefore gives a formula of size $O((m+B+q)2^e)$, with $q$ charged NOT gates (omit $q$ when NOT is free). Consequently, for a fixed witness,
+
+$$\mathbb E[D_{\min}(f|_\rho)] = O\!\left(p^2(m+B+q)2^e+p\sqrt{(m+B+q)2^e}\right).$$
+
+This is a derived transfer bound, not a Tal theorem for DAGs, and it pays an explicit exponential unsharing cost. Restrictions may change support and the excess of the resulting minimum circuit. No native DAG shrinkage exponent or excess-sensitive complete-table synthesis consequence follows.
+
 ## Citation and search ledger
 
 - Local definitions reviewed: `sat-search/NOTES_COMPLETE_FRONTIER.md` (complete-table FPT proof and edge excess), `sat-search/NOTES_SIGNED_MODULES.md` (monotone, free-NOT, counted-NOT models and module identities), and `knowledge/papers/synthesis-fpt.md` (partial/complete boundary and bounded-fanout extension prior art).

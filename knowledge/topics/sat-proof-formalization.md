@@ -184,6 +184,10 @@ paper-level audits remain explicit obligations.
 
 ## Open obligations
 
+### Checker correctness is separate from synthesis correctness
+
+The proof-format pass in [`proof-sat-verification-literature-batch.md`](../reviews/proof-sat-verification-literature-batch.md) sharpens the local certificate boundary. FRAT is solver-to-elaborator infrastructure; the elaborated LRAT proof must still check against the exact CNF. For DRAT, the reviewed FMCAD source distinguishes operational and specified trace semantics, whose accepted trace sets are incomparable, while proving that an operational-checker-accepted refutation still entails UNSAT. Archive the exact CNF and hash, checker implementation/version and semantics, then establish independently that every legal circuit in the claimed class maps to a satisfying assignment of the exclusion CNF. For a synthesis witness, also check model extraction and simulate it; for an optimum, include a size-k witness and exclusions at every lower size. Neither FRAT nor DRAT proves the encoding bridge or completeness of pruning/topology restrictions.
+
 - Run independent builds of the Wesonga and LRAT-Catcher projects if toolchain/runtime permits;
   inspect LRAT theorem axiom closures and map Empirical's five holes to dependent claims.
 - Add the exact repository source records for SAT encoding lower bounds and PEqualNP lemmas, keyed
