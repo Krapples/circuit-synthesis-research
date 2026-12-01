@@ -1,7 +1,10 @@
 # Topic index
 
-Coverage state as of 2026-12-01. “Reviewed” means the linked note records the source scope and
-whether full text was read; it does not mean every candidate paper in that topic is covered.
+Coverage state as of 2026-12-01. See the [28-topic coverage audit](reviews/coverage-audit-all-28-topics.md)
+for strongest findings and explicit gaps, and the [cross-topic novelty audit](reviews/cross-topic-novelty-and-coverage-audit.md)
+for model-matched comparisons of the major local claims. “Reviewed” means the linked note records
+the source scope and whether full text was read; it does not mean every candidate paper in that topic
+is covered.
 
 | Topic cluster | Coverage | Best starting point | Key result or current boundary |
 |---|---|---|---|

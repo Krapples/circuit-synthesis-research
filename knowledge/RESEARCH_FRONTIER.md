@@ -223,6 +223,17 @@ remain explicitly separate in the notes and bibliography.
     Håstad and later projection shrinkage are formula results; comparator circuits have a distinct
     bounded-fan-out wire shrinkage theorem. An excess-sensitive minimum-DAG shrinkage bound remains
     an open research question, not a literature nonexistence claim.
+41. **Coverage audit across all 28 research topics.** See
+    [`reviews/coverage-audit-all-28-topics.md`](reviews/coverage-audit-all-28-topics.md).
+    Every topic is mapped to its current starting note, strongest reusable result, and specific
+    unresolved obligation. No topic is called exhaustive; local symbolic proof gaps are separated
+    from missing literature coverage.
+42. **Cross-topic novelty audit of major local claims.** See
+    [`reviews/cross-topic-novelty-and-coverage-audit.md`](reviews/cross-topic-novelty-and-coverage-audit.md).
+    Certificate rank/sharpness, distinction-deficit FPT, low-excess synthesis, regional ports,
+    gate elimination, PEqualNP SAT-string results, and SynSat pruning are classified separately by
+    local proof status, nearest prior art, and unresolved novelty. No unproved result is called
+    original.
 
 ## Remaining research queue
 

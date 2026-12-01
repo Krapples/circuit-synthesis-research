@@ -72,7 +72,7 @@
       "topics": [
         "all"
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
       "depends_on": [
         "circuit-complexity-foundations",
@@ -80,7 +80,8 @@
         "synthesis-and-parameterization",
         "sat-proof-and-formalization"
       ],
-      "artifact": "RESEARCH_FRONTIER.md"
+      "artifact": "reviews/cross-topic-novelty-and-coverage-audit.md",
+      "source_coverage": "Cross-compared certificate rank/sharpness, distinction-deficit FPT, low-excess synthesis, regional ports, gate elimination, local SAT-string bounds, and SynSat pruning against linked literature. Novelty remains unresolved where exact model/proof/coverage gaps remain."
     },
     {
       "id": "explicit-sat-lower-bounds-and-encoding",
@@ -107,9 +108,10 @@
       "topics": [
         24
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "topics/sat-proof-formalization.md"
+      "artifact": "reviews/synthesis-pruning-propagation-prior-art.md",
+      "source_coverage": "Selected source review covers circuit encodings, CEGAR, contextual replacement and local mechanisms; full per-rule SynSat proof and interaction audit remain open."
     },
     {
       "id": "cdcl-proof-systems",
@@ -320,9 +322,10 @@
       "topics": [
         "all"
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "RESEARCH_FRONTIER.md"
+      "artifact": "reviews/coverage-audit-all-28-topics.md",
+      "source_coverage": "Audited every user topic against current source reviews and local audits; all 28 remain partial, with strongest evidence, exact gaps, and next actions mapped. No topic marked exhaustive."
     },
     {
       "id": "barriers-batch",
@@ -765,10 +768,10 @@
         19,
         20
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "RESEARCH_FRONTIER.md",
-      "source_coverage": "Post-Tal review identifies a candidate open bridge: restriction shrinkage for trimmed shared DAGs with excess-sensitive re-reduction; requires a precise lemma and prior-art search."
+      "artifact": "reviews/bounded-dag-random-restriction-research.md",
+      "source_coverage": "Formula and random-projection shrinkage plus comparator-circuit wire shrinkage reviewed; arbitrary shared-DAG shrinkage parameterized by local excess remains open."
     },
     {
       "id": "explicit-circuit-lower-bound-census-2024-2026",
