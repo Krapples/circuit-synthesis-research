@@ -18,6 +18,7 @@
   },
   "cases": 100,
   "corpus_constructions_replayed": 100,
+  "elapsed_seconds": 1.809,
   "families": {
     "comparator": {
       "binary_gates": 921,
@@ -115,7 +116,8 @@
       "tight": 0
     }
   },
-  "schema": "essential-binary-bound-check/1",
+  "partial_support_inclusions_checked": 683,
+  "schema": "essential-binary-bound-check/3",
   "stored_support_records": 98,
   "stored_verified_witnesses_replayed": 583,
   "synthetic_NOT_controls": [
@@ -125,7 +127,24 @@
       "gates": 5,
       "name": "five_NOT_chain",
       "not_gates": 5,
-      "slack": 0
+      "slack": 0,
+      "weighted_costs": {
+        "asymmetric_binary": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        },
+        "counted_not": {
+          "cost": 5,
+          "required": 0,
+          "slack": 5
+        },
+        "unit_binary_free_not": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        }
+      }
     },
     {
       "binary_gates": 2,
@@ -133,7 +152,24 @@
       "gates": 4,
       "name": "two_NOTs_between_binary_gates",
       "not_gates": 2,
-      "slack": 0
+      "slack": 0,
+      "weighted_costs": {
+        "asymmetric_binary": {
+          "cost": 5,
+          "required": 4,
+          "slack": 1
+        },
+        "counted_not": {
+          "cost": 4,
+          "required": 2,
+          "slack": 2
+        },
+        "unit_binary_free_not": {
+          "cost": 2,
+          "required": 2,
+          "slack": 0
+        }
+      }
     }
   ],
   "synthetic_multi_output_controls": [
@@ -144,7 +180,24 @@
         0,
         1
       ],
-      "slack": 0
+      "slack": 0,
+      "weighted_costs": {
+        "asymmetric_binary": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        },
+        "counted_not": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        },
+        "unit_binary_free_not": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        }
+      }
     },
     {
       "binary_gates": 1,
@@ -153,7 +206,24 @@
         3,
         2
       ],
-      "slack": 0
+      "slack": 0,
+      "weighted_costs": {
+        "asymmetric_binary": {
+          "cost": 2,
+          "required": 2,
+          "slack": 0
+        },
+        "counted_not": {
+          "cost": 1,
+          "required": 1,
+          "slack": 0
+        },
+        "unit_binary_free_not": {
+          "cost": 1,
+          "required": 1,
+          "slack": 0
+        }
+      }
     },
     {
       "binary_gates": 0,
@@ -163,8 +233,96 @@
         1,
         2
       ],
-      "slack": 0
+      "slack": 0,
+      "weighted_costs": {
+        "asymmetric_binary": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        },
+        "counted_not": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        },
+        "unit_binary_free_not": {
+          "cost": 0,
+          "required": 0,
+          "slack": 0
+        }
+      }
     }
   ],
-  "violations": 0
+  "violations": 0,
+  "weighted_cost_schedules": {
+    "asymmetric_binary": {
+      "costs": {
+        "and": 2,
+        "binary_floor": 2,
+        "not": 0,
+        "or": 3
+      },
+      "multi_output_subsets": {
+        "2": {
+          "checks": 89882,
+          "min_slack": 2,
+          "tight": 0
+        },
+        "3": {
+          "checks": 619143,
+          "min_slack": 4,
+          "tight": 0
+        }
+      },
+      "single_output_checks": 683,
+      "single_output_min_slack": 0,
+      "single_output_tight": 35
+    },
+    "counted_not": {
+      "costs": {
+        "and": 1,
+        "binary_floor": 1,
+        "not": 1,
+        "or": 1
+      },
+      "multi_output_subsets": {
+        "2": {
+          "checks": 89882,
+          "min_slack": 1,
+          "tight": 0
+        },
+        "3": {
+          "checks": 619143,
+          "min_slack": 2,
+          "tight": 0
+        }
+      },
+      "single_output_checks": 683,
+      "single_output_min_slack": 0,
+      "single_output_tight": 271
+    },
+    "unit_binary_free_not": {
+      "costs": {
+        "and": 1,
+        "binary_floor": 1,
+        "not": 0,
+        "or": 1
+      },
+      "multi_output_subsets": {
+        "2": {
+          "checks": 89882,
+          "min_slack": 1,
+          "tight": 0
+        },
+        "3": {
+          "checks": 619143,
+          "min_slack": 2,
+          "tight": 0
+        }
+      },
+      "single_output_checks": 683,
+      "single_output_min_slack": 0,
+      "single_output_tight": 271
+    }
+  }
 }

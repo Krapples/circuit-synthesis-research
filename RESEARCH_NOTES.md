@@ -50,14 +50,16 @@ circuit-specific theorem bounds essential inputs by one plus the circuit's binar
 unary NOT gates do not increase that budget. For `r` outputs of one circuit, the union of their
 essential inputs is at most `r` plus the binary-gate count. The proof uses backward support
 propagation over the output frontier. This is a local formal bridge for the known support-minus-one
-lower bound; it adds no new runtime pruning claim. See
+lower bound. A weighted-cost corollary now multiplies each support deficit by any common lower cost
+for binary gates, allowing unequal AND and OR costs and arbitrary nonnegative NOT costs. This is a
+formal lower bound; it has not been integrated into SynSat pruning. See
 [the essential-input support note](sat-search/NOTES_ESSENTIAL_SUPPORT_BOUND.md).
 
 ## Prioritized improvement backlog
 
-1. **General mathematics:** extend the binary-gate support theorem to weighted fan-in and gate-cost
-   models. Expected benefit: sharper, reusable lower-bound preflights across bases and PEqualNP
-   statement families.
+1. **General mathematics:** extend the frontier invariant to weighted fan-in or gate-specific
+   support contributions. The uniform per-binary-gate cost floor is now proved; broader gate models
+   remain open. Expected benefit: reusable lower-bound preflights across bases and PEqualNP families.
 2. **SynSat search and synthesis:** extend exact recognition and constructive synthesis beyond the
    current seven rectangle/two-literal fixtures and minima zero and one. The dispatcher record
    reports 32 tiny direct-enumeration agreements; multi-output and larger minima remain open.

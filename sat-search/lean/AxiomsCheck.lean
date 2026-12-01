@@ -9,6 +9,8 @@ open CircuitLemmas
 #print axioms essential_card_le_sizeLE
 #print axioms essential_card_le_binaryGateCount
 #print axioms essential_outputs_card_le_binaryGateCount
+#print axioms essential_card_weighted_cost_lower_bound
+#print axioms essential_outputs_weighted_cost_lower_bound
 #print axioms restrict_const
 #print axioms minSize_perm
 #print axioms Circuit.excess_identity

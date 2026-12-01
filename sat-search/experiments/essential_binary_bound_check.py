@@ -5,6 +5,7 @@ from collections import defaultdict
 from itertools import combinations
 import json
 from pathlib import Path
+from time import perf_counter
 
 from synthesis_cases import Witness, corpus, essential, truth_table
 
@@ -12,13 +13,26 @@ from synthesis_cases import Witness, corpus, essential, truth_table
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "results" / "synthesis_ablation.jsonl"
 DEFAULT_OUTPUT = ROOT / "results" / "essential_binary_bound_check.json"
+WEIGHTED_SCHEDULES = {
+    "unit_binary_free_not": {"and": 1, "or": 1, "not": 0, "binary_floor": 1},
+    "asymmetric_binary": {"and": 2, "or": 3, "not": 0, "binary_floor": 2},
+    "counted_not": {"and": 1, "or": 1, "not": 1, "binary_floor": 1},
+}
+
+
+def weighted_gate_cost(witness, schedule):
+    costs = (schedule["and"], schedule["or"], schedule["not"])
+    return sum(costs[op] for op, _, _ in witness.gates)
 
 
 def wire_tables(n, witness):
     rows = 1 << n
     full = (1 << rows) - 1
     wires = [sum(1 << row for row in range(rows) if row >> bit & 1) for bit in range(n)]
-    for op, left, right in witness.gates:
+    for slot, (op, left, right) in enumerate(witness.gates):
+        if (not 0 <= left <= right < len(wires) or op not in (0, 1, 2)
+                or (op == 2) != (left == right)):
+            raise ValueError(f"invalid gate at slot {slot}: {(op, left, right)}")
         a, b = wires[left], wires[right]
         wires.append(a & b if op == 0 else a | b if op == 1 else full ^ a)
     return wires
@@ -33,6 +47,17 @@ def essential_mask(n, table):
     return support
 
 
+def partial_essential_mask(n, labels):
+    support = 0
+    for bit in range(n):
+        if any(
+            ((row ^ (1 << bit)) in labels and labels[row ^ (1 << bit)] != value)
+            for row, value in labels.items()
+        ):
+            support |= 1 << bit
+    return support
+
+
 def multi_output_control(n, witness, outputs):
     supports = wire_tables(n, witness)
     union_support = 0
@@ -42,15 +67,25 @@ def multi_output_control(n, witness, outputs):
     slack = len(outputs) + binary_gates - union_support.bit_count()
     if slack < 0:
         raise AssertionError(f"multi-output support violation for synthetic outputs {outputs}")
+    weighted = {}
+    for name, schedule in WEIGHTED_SCHEDULES.items():
+        cost = weighted_gate_cost(witness, schedule)
+        required = schedule["binary_floor"] * max(0, union_support.bit_count() - len(outputs))
+        weighted_slack = cost - required
+        if weighted_slack < 0:
+            raise AssertionError(f"weighted multi-output support violation for {name}, outputs {outputs}")
+        weighted[name] = {"cost": cost, "required": required, "slack": weighted_slack}
     return {
         "outputs": outputs,
         "binary_gates": binary_gates,
         "essential_inputs": union_support.bit_count(),
         "slack": slack,
+        "weighted_costs": weighted,
     }
 
 
 def main():
+    started = perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
@@ -75,8 +110,21 @@ def main():
         output_count: {"circuits": 0, "output_sets": 0, "tight": 0, "min_slack": None}
         for output_count in (2, 3)
     }
+    weighted_stats = {
+        name: {
+            "single_output_checks": 0,
+            "single_output_tight": 0,
+            "single_output_min_slack": None,
+            "multi_output_subsets": {
+                str(r): {"checks": 0, "tight": 0, "min_slack": None}
+                for r in (2, 3)
+            },
+        }
+        for name in WEIGHTED_SCHEDULES
+    }
+    partial_support_inclusions_checked = 0
 
-    def check_multi_output(case, witness, binary_gates):
+    def check_multi_output(case, witness, binary_gates, gate_costs):
         supports = [essential_mask(case.n, table) for table in wire_tables(case.n, witness)]
         for output_count, values in multi_stats.items():
             if len(supports) < output_count:
@@ -95,8 +143,25 @@ def main():
                 values["output_sets"] += 1
                 values["tight"] += int(slack == 0)
                 values["min_slack"] = slack if values["min_slack"] is None else min(values["min_slack"], slack)
+                for name, schedule in WEIGHTED_SCHEDULES.items():
+                    weighted_slack = gate_costs[name] - schedule["binary_floor"] * max(
+                        0, union_support.bit_count() - output_count
+                    )
+                    if weighted_slack < 0:
+                        raise AssertionError(
+                            f"weighted multi-output support violation for {case.name}: {name}, "
+                            f"{output_count} outputs, {union_support.bit_count()} essential inputs"
+                        )
+                    summary = weighted_stats[name]["multi_output_subsets"][str(output_count)]
+                    summary["checks"] += 1
+                    summary["tight"] += int(weighted_slack == 0)
+                    summary["min_slack"] = (
+                        weighted_slack if summary["min_slack"] is None
+                        else min(summary["min_slack"], weighted_slack)
+                    )
 
     def record(case, basis, witness, source):
+        nonlocal partial_support_inclusions_checked
         gates = witness.gates
         total_gates = len(gates)
         not_gates = sum(op == 2 for op, _, _ in gates)
@@ -104,19 +169,51 @@ def main():
         table = truth_table(case.n, witness)
         if table & case.known != case.truth:
             raise ValueError(f"witness fails independent replay for {case.name} ({source})")
-        essential_count = essential(case.n, case.labels())
-        if essential_count != case.n:
-            raise ValueError(f"corpus support changed for {case.name}: {essential_count} of {case.n}")
-        support_minus_one = essential_count - 1
+        labels = case.labels()
+        partial_support_mask = partial_essential_mask(case.n, labels)
+        partial_essential_count = essential(case.n, labels)
+        if partial_support_mask.bit_count() != partial_essential_count:
+            raise ValueError(f"partial support computation mismatch for {case.name}")
+        if partial_essential_count != case.n:
+            raise ValueError(
+                f"partial corpus support changed for {case.name}: "
+                f"{partial_essential_count} of {case.n}"
+            )
+        semantic_support_mask = essential_mask(case.n, table)
+        semantic_essential_count = semantic_support_mask.bit_count()
+        if partial_support_mask & ~semantic_support_mask:
+            raise ValueError(
+                f"partial support is not included in full circuit support for {case.name}"
+            )
+        partial_support_inclusions_checked += 1
+        support_minus_one = partial_essential_count - 1
         if case.name in support and support[case.name] != support_minus_one:
             raise ValueError(f"support record mismatch for {case.name}")
-        slack = binary_gates - support_minus_one
+        semantic_support_minus_one = semantic_essential_count - 1
+        slack = binary_gates - semantic_support_minus_one
         if slack < 0:
             raise AssertionError(
                 f"binary-gate support violation for {case.name}: {binary_gates} binary gates, "
-                f"{essential_count} essential inputs"
+                f"{semantic_essential_count} semantic essential inputs"
             )
-        check_multi_output(case, witness, binary_gates)
+        gate_costs = {
+            name: weighted_gate_cost(witness, schedule)
+            for name, schedule in WEIGHTED_SCHEDULES.items()
+        }
+        for name, schedule in WEIGHTED_SCHEDULES.items():
+            weighted_slack = gate_costs[name] - schedule["binary_floor"] * max(
+                0, semantic_essential_count - 1
+            )
+            if weighted_slack < 0:
+                raise AssertionError(f"weighted single-output support violation for {case.name}: {name}")
+            summary = weighted_stats[name]
+            summary["single_output_checks"] += 1
+            summary["single_output_tight"] += int(weighted_slack == 0)
+            summary["single_output_min_slack"] = (
+                weighted_slack if summary["single_output_min_slack"] is None
+                else min(summary["single_output_min_slack"], weighted_slack)
+            )
+        check_multi_output(case, witness, binary_gates, gate_costs)
 
         family = stats[case.family]
         family["cases"].add(case.name)
@@ -136,7 +233,7 @@ def main():
         )
         basis_summary["binary_gates"] += binary_gates
         basis_summary["not_gates"] += not_gates
-        return essential_count, binary_gates, not_gates, slack
+        return semantic_essential_count, binary_gates, not_gates, slack
 
     for case in cases.values():
         if any(op == 2 for op, _, _ in case.witness.gates):
@@ -185,6 +282,21 @@ def main():
         slack = binary_gates - essential_count + 1
         if slack < 0:
             raise AssertionError(f"binary-gate support violation in synthetic control {name}")
+        weighted_costs = {}
+        for schedule_name, schedule in WEIGHTED_SCHEDULES.items():
+            cost = weighted_gate_cost(witness, schedule)
+            required = schedule["binary_floor"] * max(0, essential_count - 1)
+            weighted_slack = cost - required
+            if weighted_slack < 0:
+                raise AssertionError(
+                    f"weighted single-output support violation in synthetic control {name}: "
+                    f"{schedule_name}"
+                )
+            weighted_costs[schedule_name] = {
+                "cost": cost,
+                "required": required,
+                "slack": weighted_slack,
+            }
         checked_controls.append({
             "name": name,
             "gates": len(witness.gates),
@@ -192,6 +304,7 @@ def main():
             "essential_inputs": essential_count,
             "binary_gates": binary_gates,
             "slack": slack,
+            "weighted_costs": weighted_costs,
         })
     multi_controls = [
         multi_output_control(2, Witness((), 0), [0, 1]),
@@ -200,10 +313,11 @@ def main():
     ]
 
     result = {
-        "schema": "essential-binary-bound-check/1",
+        "schema": "essential-binary-bound-check/3",
         "input": input_label,
         "cases": len(cases),
         "stored_support_records": len(support),
+        "partial_support_inclusions_checked": partial_support_inclusions_checked,
         "corpus_constructions_replayed": len(cases),
         "stored_verified_witnesses_replayed": checked,
         "all_witnesses_replayed": len(cases) + checked,
@@ -211,11 +325,16 @@ def main():
         "multi_output_subsets": {str(r): values for r, values in multi_stats.items()},
         "synthetic_NOT_controls": checked_controls,
         "synthetic_multi_output_controls": multi_controls,
+        "weighted_cost_schedules": {
+            name: {"costs": schedule, **weighted_stats[name]}
+            for name, schedule in WEIGHTED_SCHEDULES.items()
+        },
         "families": {
             name: {**values, "cases": len(values["cases"])}
             for name, values in sorted(stats.items())
         },
         "bases": {name: values for name, values in sorted(basis_stats.items())},
+        "elapsed_seconds": round(perf_counter() - started, 3),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

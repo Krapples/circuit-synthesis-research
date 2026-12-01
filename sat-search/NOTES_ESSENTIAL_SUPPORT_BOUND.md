@@ -20,6 +20,15 @@ For `r` outputs computed by the same circuit,
 inputs has cardinality at most `r + binaryGateCount c m`. This covers repeated output wires and
 input-wire outputs, providing a reusable support bound for shared multi-output circuits.
 
+The cost-weighted corollaries cover arbitrary nonnegative per-gate costs provided every non-NOT
+gate costs at least `costFloor`; NOT gates may cost any natural number.
+`CircuitLemmas.essential_card_weighted_cost_lower_bound` gives
+`costFloor * (|Ess(f)| - 1) ≤ weightedGateCost`, and
+`CircuitLemmas.essential_outputs_weighted_cost_lower_bound` gives
+`costFloor * (|EssOutputs| - r) ≤ weightedGateCost`. Lean natural subtraction makes either support
+difference zero when the support is smaller than its offset. These results allow unequal AND/OR
+costs when their common minimum is known, but do not yet model arbitrary fan-in gates.
+
 The frontier invariant gives a determining input set `T` for every frontier `S` below wire `n+t`,
 with `|T| ≤ |S| + binaryGateCount c t`. A backward step removes the current output wire and adds
 the gate's actual read set. A binary gate adds at most two wires, so the frontier grows by at most
@@ -53,10 +62,14 @@ result is a formal theorem.
 The circuit-specific refinement was benchmarked by
 [`essential_binary_bound_check.py`](experiments/essential_binary_bound_check.py), which replays
 the 100 deterministic corpus construction witnesses and 583 stored verified synthesis witnesses
-from [`synthesis_ablation.jsonl`](results/synthesis_ablation.jsonl). The replay re-evaluates each
-circuit on its complete or partial truth table, recomputes essential inputs, checks gate metadata,
-and compares the binary count with `|Ess(f)| - 1`. It covers 8 families and 683 circuits with zero
-violations. Every family has a tight witness. The compact results are in
+from [`synthesis_ablation.jsonl`](results/synthesis_ablation.jsonl). The replay checks every gate at
+slot `j`: AND/OR operands satisfy `left < right < n+j`, while a NOT has one repeated operand below
+`n+j`. It evaluates the complete circuit truth table and checks the full or partial task labels.
+For partial tasks, the replay counts a labeled input as essential only when two labeled
+assignments that differ on that input have different outputs, then checks that this witnessed
+partial support is included in the circuit's full semantic support. The theorem checks use that
+full support. It covers 8 families and 683 circuits with zero violations. Every family has a tight
+witness. The compact results are in
 [`essential_binary_bound_check.json`](results/essential_binary_bound_check.json), with its
 reproduction details in [`essential_binary_bound_check.manifest.json`](results/essential_binary_bound_check.manifest.json).
 
@@ -84,16 +97,29 @@ each circuit. It covers 89,882 two-wire sets and 619,143 three-wire sets with ze
 minimum slack is one and two, respectively. Tight controls cover two input outputs with no gates,
 an AND output paired with an independent third input, and three input outputs with no gates.
 
+The same replay now checks three cost schedules on all 683 circuits and those 709,025 output sets:
+unit-cost binary gates with free NOTs, asymmetric AND/OR costs (2/3, with free NOTs), and counted
+unit-cost NOTs. This gives 2,049 single-output checks and 2,127,075 multi-output checks, with zero
+violations. The asymmetric schedule has 35 tight single-output cases; the two unit-floor schedules
+have 271. Five synthetic NOT and multi-output controls also satisfy every schedule.
+
+A three-run timing comparison used the same stored corpus and the committed pre-cost replay as the
+baseline. Median wall time was 1.751 s for the old replay and 2.485 s for the expanded replay
+(about 42% more), reflecting the additional support and schedule checks. This is validation
+overhead, not a SynSat search speedup: no solver or dispatcher path has changed. The expanded
+replay itself reports 1.809 s of work on its recorded run, excluding some interpreter and process
+overhead.
+
 ## Verification
 
 - `lake build CircuitLemmas` completed successfully (18,274 jobs).
 - `lake env lean AxiomsCheck.lean` reports exactly `[propext, Classical.choice, Quot.sound]` for
-  all three essential-input theorems.
+  all five essential-input and weighted-cost theorems.
 - The new Lean file contains no `sorry` or `admit`.
-- `python -B sat-search/experiments/essential_binary_bound_check.py` replayed all 683 circuits with
-  zero single-output and multi-output violations.
-- Sol reviewed all three statements, the frontier induction, gate evaluation step and supplied
-  verification evidence, and approved the mathematical argument.
+- `python -B sat-search/experiments/essential_binary_bound_check.py` replayed all 683 circuits and
+  checked the weighted schedules over 2,127,075 multi-output sets with zero violations.
+- Sol reviewed the frontier invariant and both weighted-cost compositions, including subtraction,
+  zero-floor and arbitrary NOT-cost cases, and approved the mathematical argument.
 
 ## Failed route and remaining obligations
 
@@ -104,10 +130,11 @@ two essential inputs. The direct frontier invariant avoids that loss.
 
 The first benchmark draft required a stored support record for every case and stopped because two
 timeout rows omit that metadata; it was corrected to recompute support from the corpus. Next
-mathematical target: extend the binary-gate budget to weighted fan-in and gate-cost variants. For
-implementation, use the lower bound as an optional SAT preflight and measure its effect on
-instances whose witnesses actually use NOT gates. The current dispatcher record covers seven
-rectangle/two-literal fixtures, minima zero and one, and 32 tiny direct-enumeration comparisons;
+mathematical target: extend the frontier invariant itself to weighted fan-in or gate-specific
+contribution bounds. For implementation, use the lower bound as an optional SAT preflight and
+measure its effect on instances whose witnesses actually use NOT gates. The current dispatcher
+record covers seven rectangle/two-literal fixtures, minima zero and one, and 32 tiny
+direct-enumeration comparisons;
 broader families and larger minima remain open. The official PEqualNP desk currently pauses new
 units for 1,800 seconds while submitted proofs are merged, so the next live unit remains the top
 operational priority when acquisition resumes.

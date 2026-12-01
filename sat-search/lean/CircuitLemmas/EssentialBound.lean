@@ -6,6 +6,24 @@ namespace CircuitLemmas
 def binaryGateCount {n m : ℕ} (c : Circuit n m) (t : ℕ) : ℕ :=
   (Finset.range t).sum fun j => if (c.G j).op = Op.not then 0 else 1
 
+/-- Total nonnegative cost of the first `t` gates under a user-supplied gate cost. -/
+def weightedGateCost {n m : ℕ} (cost : Gate → ℕ) (c : Circuit n m) (t : ℕ) : ℕ :=
+  (Finset.range t).sum fun j => cost (c.G j)
+
+private theorem binaryGateCount_mul_cost_le_weightedGateCost {n m : ℕ}
+    (c : Circuit n m) (t costFloor : ℕ) (cost : Gate → ℕ)
+    (hcost : ∀ g : Gate, g.op ≠ Op.not → costFloor ≤ cost g) :
+    costFloor * binaryGateCount c t ≤ weightedGateCost cost c t := by
+  classical
+  unfold binaryGateCount weightedGateCost
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro j hj
+  by_cases hnot : (c.G j).op = Op.not
+  · simp [hnot]
+  · simp [hnot]
+    exact hcost (c.G j) hnot
+
 /--
 For a frontier of wires below `n + t`, the values on the frontier are determined by at most
 `|S|` plus the number of binary gates before `t` primary inputs. Moving the frontier backwards
@@ -234,6 +252,42 @@ theorem essential_outputs_card_le_binaryGateCount {n m r : ℕ}
     E.card ≤ T.card := Finset.card_le_card hE
     _ ≤ O.card + binaryGateCount c m := hT
     _ ≤ r + binaryGateCount c m := Nat.add_le_add_right hOcard _
+
+/--
+If every binary gate costs at least `costFloor`, a circuit computing `f` has weighted gate cost
+at least `costFloor * (|Ess(f)| - 1)`. NOT gates may have any nonnegative cost.
+-/
+theorem essential_card_weighted_cost_lower_bound {n m : ℕ} {f : (Fin n → Bool) → Bool}
+    (c : Circuit n m) (hw : c.WellFormed) (hc : c.Computes f)
+    (cost : Gate → ℕ) (costFloor : ℕ)
+    (hcost : ∀ g : Gate, g.op ≠ Op.not → costFloor ≤ cost g) :
+    costFloor * ((essentialInputs f).card - 1) ≤ weightedGateCost cost c m := by
+  have hsupport := essential_card_le_binaryGateCount c hw hc
+  have hneeded : (essentialInputs f).card - 1 ≤ binaryGateCount c m := by omega
+  calc
+    costFloor * ((essentialInputs f).card - 1) ≤ costFloor * binaryGateCount c m :=
+      Nat.mul_le_mul_left _ hneeded
+    _ ≤ weightedGateCost cost c m :=
+      binaryGateCount_mul_cost_le_weightedGateCost c m costFloor cost hcost
+
+/--
+For `r` outputs, the union of their essential inputs forces weighted gate cost at least
+`costFloor * (|EssOutputs| - r)` whenever every binary gate costs at least `costFloor`.
+-/
+theorem essential_outputs_weighted_cost_lower_bound {n m r : ℕ}
+    {F : (Fin n → Bool) → Fin r → Bool} (c : Circuit n m) (hw : c.WellFormed)
+    (outputs : Fin r → ℕ) (hout : ∀ i, outputs i < n + m)
+    (hcomputes : ∀ x i, c.eval x (outputs i) = F x i)
+    (cost : Gate → ℕ) (costFloor : ℕ)
+    (hcost : ∀ g : Gate, g.op ≠ Op.not → costFloor ≤ cost g) :
+    costFloor * ((essentialOutputInputs F).card - r) ≤ weightedGateCost cost c m := by
+  have hsupport := essential_outputs_card_le_binaryGateCount c hw outputs hout hcomputes
+  have hneeded : (essentialOutputInputs F).card - r ≤ binaryGateCount c m := by omega
+  calc
+    costFloor * ((essentialOutputInputs F).card - r) ≤ costFloor * binaryGateCount c m :=
+      Nat.mul_le_mul_left _ hneeded
+    _ ≤ weightedGateCost cost c m :=
+      binaryGateCount_mul_cost_le_weightedGateCost c m costFloor cost hcost
 
 theorem essential_card_le_sizeLE {b : Basis} {n k : ℕ} {f : (Fin n → Bool) → Bool}
     (h : SizeLE b f k) :

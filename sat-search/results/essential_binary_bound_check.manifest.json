@@ -1,6 +1,6 @@
 {
-  "schema": "essential-binary-bound-manifest/1",
-  "question": "Do stored verified synthesis circuits satisfy the bound that binary gate count is at least essential input count minus one?",
+  "schema": "essential-binary-bound-manifest/3",
+  "question": "Do stored verified synthesis circuits satisfy the single-output, shared-output and weighted-cost essential-support bounds?",
   "command": "python -B sat-search/experiments/essential_binary_bound_check.py",
   "inputs": [
     "sat-search/results/synthesis_ablation.jsonl",
@@ -12,6 +12,11 @@
     "stored_verified_witnesses": 583,
     "synthetic_NOT_controls": 2,
     "synthetic_multi_output_controls": 3,
+    "weighted_cost_schedules": {
+      "unit_binary_free_not": {"and": 1, "or": 1, "not": 0, "binary_floor": 1},
+      "asymmetric_binary": {"and": 2, "or": 3, "not": 0, "binary_floor": 2},
+      "counted_not": {"and": 1, "or": 1, "not": 1, "binary_floor": 1}
+    },
     "families": 8,
     "witness_semantics": "complete truth tables and declared partial truth-table domains"
   },
@@ -20,7 +25,27 @@
     "recompute essential-input counts from corpus labels",
     "verify serialized gate and NOT counts",
     "check binary_gate_count >= essential_inputs - 1",
-    "check multi-output support for all two- and three-wire subsets",
+    "check weighted_gate_cost >= binary_cost_floor * max(essential_inputs - 1, 0)",
+    "check every binary gate has strictly ordered prior operands and every NOT has one prior operand",
+    "check partial-label essential inputs are included in full circuit support",
+    "check multi-output support for all two- and three-wire subsets under each cost schedule",
     "include NOT-only, mixed NOT/binary, and tight multi-output controls"
-  ]
+  ],
+  "expected_checks": {
+    "single_output_per_schedule": 683,
+    "partial_support_inclusion_checks": 683,
+    "multi_output_pairs_per_schedule": 89882,
+    "multi_output_triples_per_schedule": 619143,
+    "weighted_schedules": 3
+  },
+  "quick_timing_check": {
+    "baseline": "committed pre-cost replay from HEAD",
+    "repetitions": 3,
+    "baseline_wall_seconds": [1.844, 1.751, 1.725],
+    "expanded_wall_seconds": [2.485, 2.476, 2.511],
+    "baseline_median_seconds": 1.751,
+    "expanded_median_seconds": 2.485,
+    "relative_change_percent": 41.9,
+    "interpretation": "Added validation work costs about 0.73 seconds on this run; the theorem is not integrated into a solver path, so this is not a SynSat runtime comparison."
+  }
 }
