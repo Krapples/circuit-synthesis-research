@@ -127,6 +127,35 @@ remain explicitly separate in the notes and bibliography.
     replacement supply distinct methods. Their soundness assumptions do not automatically cover
     SynSat's AIG/free-complement or counted-NOT encodings; local opt-in pruning flags still need
     per-rule proof obligations.
+24. **Read-once/read-k versus DAG excess.** See
+    [`reviews/readk-model-transfer-audit.md`](reviews/readk-model-transfer-audit.md). The
+    minterm/maxterm intersection-one theorem is a complete monotone tree baseline; formula
+    readability and Jukna's semantic shadow-degree read-k do not currently transfer to local
+    excess or regional certificate-port rank. A repeated-squaring DAG rules out an unqualified
+    excess-to-shadow-degree bound for arbitrary descriptions.
+25. **Circuit-DAG parameter equivalences.** See
+    [`reviews/circuit-dag-parameter-equivalence-audit.md`](reviews/circuit-dag-parameter-equivalence-audit.md).
+    With the local trimmed connected fan-in-two multigraph convention, excess equals cycle rank
+    and fan-out surplus; a one-endpoint-per-chord argument gives treewidth ≤e+1 (tightening the
+    earlier loose 2e+1 corollary). Pathwidth and tree-depth remain unbounded even at e=0.
+26. **Local rank and regional proof obligations.** See
+    [`reviews/certificate-rank-local-proof-audit.md`](reviews/certificate-rank-local-proof-audit.md).
+    The audit records where the rank, residual-port partition, global aggregation and guarded
+    sharpness argument live. Finite checks are bounded evidence; no corresponding Lean theorem or
+    all-e symbolic construction proof was located in the repository.
+27. **Ashenhurst functional decomposition.** See
+    [`reviews/ashenhurst-primary-source-audit.md`](reviews/ashenhurst-primary-source-audit.md).
+    The original 1959 scan proves the fixed-partition simple decomposition criterion: one helper
+    exists exactly when there are at most two distinct cofactor columns. Curtis's multi-helper
+    extension yields a fixed-interface bit count, not a gate-optimality or excess-FPT result.
+28. **Critical complete-frontier runtime audit.** See
+    [`reviews/complete-frontier-local-proof-audit.md`](reviews/complete-frontier-local-proof-audit.md).
+    The repository note claims `g(s)L^{O(1)}`, but the implementation iterates subsets of unused
+    primaries at as many as O(s) provider stages, with a raw potential factor `L^{O(s)}`. The
+    reviewed implementation/proof sketch does not demonstrate a fixed exponent in L. This leaves
+    the implementation-level FPT runtime and general circuit-to-state completeness open; it does
+    not refute a separate abstract proof. Keep the local grade unchanged pending mathematical
+    resolution.
 
 ## Remaining research queue
 

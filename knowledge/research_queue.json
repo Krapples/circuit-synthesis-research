@@ -146,9 +146,10 @@
         12,
         16
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "papers/synthesis-fpt.md"
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Dedicated parameter equivalence audit separates overhead s, derived cofactor diversity, and capped affine deficit. Complete-frontier code runtime and completeness now also have critical open audit obligations."
     },
     {
       "id": "low-excess-and-regional-decomposition",
@@ -158,9 +159,10 @@
         12,
         18
       ],
-      "status": "pending",
+      "status": "partially reviewed",
       "owner": "Luna High",
-      "artifact": "papers/synthesis-fpt.md"
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Prior-art and local proof-obligation audits completed; cycle-rank/treewidth identities and remaining symbolic region/rank-tightness obligations recorded."
     },
     {
       "id": "multi-output-and-functional-synthesis",
@@ -408,7 +410,7 @@
       "status": "partially reviewed",
       "owner": "Luna High / foundations review",
       "artifact": "papers/monotone-readk-literature.md",
-      "source_coverage": "Selected full-text monotone, read-once/readability, and semantic read-k sources; broader formula-shrinkage work remains."
+      "source_coverage": "Read-once intersection, semantic shadow-degree read-k, readability hardness, and graph-class formula results compared; model transfers remain open."
     },
     {
       "id": "recent-explicit-lower-bounds",
@@ -586,12 +588,13 @@
         21,
         22
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "foundations review",
       "artifact": "reviews/synthesis-encoding-lower-bounds-prior-art.md",
       "depends_on": [
         "explicit-sat-lower-bounds-and-encoding"
-      ]
+      ],
+      "source_coverage": "Five source records reviewed, including binary 3-SAT semantic lower bounds, CNF encoding complexity, exact synthesis, MCSP bridge, and local PEqualNP; no controlled serialization equivalence found."
     },
     {
       "id": "partial-function-synthesis-prior-art",
@@ -619,12 +622,13 @@
         6,
         11
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "synthesis review",
       "artifact": "reviews/readk-model-transfer-audit.md",
       "depends_on": [
         "monotone-readk-literature"
-      ]
+      ],
+      "source_coverage": "KLNSW and Jukna full text reviewed; Elbassioni–Makino–Rauf theorem sections reviewed; Golumbic–Mintz–Rotics abstract/citation only. No transfer to excess or regional certificate rank identified."
     },
     {
       "id": "circuit-dag-parameter-equivalence-audit",
@@ -633,13 +637,14 @@
         12,
         18
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "foundations review",
       "artifact": "reviews/circuit-dag-parameter-equivalence-audit.md",
       "depends_on": [
         "circuit-parameterized-structure-batch",
         "low-excess-synthesis-prior-art"
-      ]
+      ],
+      "source_coverage": "Exact incidence-multigraph excess identities and treewidth/fan-out consequences derived; fixed-circuit compilation sources full-text reviewed; unknown-topology transfer remains unsupported."
     },
     {
       "id": "certificate-rank-local-proof-audit",
@@ -650,12 +655,72 @@
         10,
         11
       ],
-      "status": "active",
+      "status": "partially reviewed",
       "owner": "certificates review",
       "artifact": "reviews/certificate-rank-local-proof-audit.md",
       "depends_on": [
         "regional-port-bound-independent-prior-art-audit",
         "regional-port-bound-prior-art"
+      ],
+      "source_coverage": "Facts-only source/proof-obligation scan completed; statements, assumptions, artifacts and finite evidence recorded; no Lean theorem/build or all-parameter symbolic proof independently checked."
+    },
+    {
+      "id": "ashenhurst-primary-source-audit",
+      "topics": [
+        16,
+        17
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/ashenhurst-primary-source-audit.md",
+      "depends_on": [
+        "multioutput-dag-decomposition-batch"
+      ],
+      "source_coverage": "Original 1959 scan full-text definitions, fixed-partition multiplicity lemma and theorem proof reviewed; Part I vol. 29 citation reconciled with conflicting secondary records."
+    },
+    {
+      "id": "low-excess-local-proof-audit",
+      "topics": [
+        11,
+        12,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/low-excess-local-proof-audit.md",
+      "depends_on": [
+        "low-excess-synthesis-prior-art"
+      ],
+      "source_coverage": "Repository-only scan completed; exact model, contractions, provisional first-gate bounds, solve3 class sequence, finite corpus evidence and missing symbolic completeness obligations recorded."
+    },
+    {
+      "id": "complete-frontier-local-proof-audit",
+      "topics": [
+        12,
+        15,
+        16
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/complete-frontier-local-proof-audit.md",
+      "depends_on": [
+        "distinction-deficit-fpt",
+        "low-excess-and-regional-decomposition"
+      ],
+      "source_coverage": "Source implementation and proof-sketch audit identifies unresolved L^{O(s)} subset enumeration at repeated-provider stages; no Lean theorem or general circuit-to-state proof located. Does not refute a separate abstract FPT argument; status unchanged, runtime obligation critical."
+    },
+    {
+      "id": "proof-producing-sat-certificate-systems",
+      "topics": [
+        25,
+        26,
+        27
+      ],
+      "status": "active",
+      "owner": "foundations review",
+      "artifact": "reviews/proof-producing-sat-certificate-systems.md",
+      "depends_on": [
+        "formalization-and-proof-replay-audit"
       ]
     }
   ],

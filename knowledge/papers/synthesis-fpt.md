@@ -5,13 +5,19 @@ low-excess sharing, cofactor/frontier algorithms, multi-output synthesis.*
 
 ## Executive synthesis
 
-The repository's complete-function frontier algorithm is not contradicted by the literature reviewed
-here. It is a constructive, parameterized exact decision procedure for explicitly given **complete**
-truth tables with all declared inputs essential, parameterized by gate excess above the read-once
-support floor (plus counted NOTs in its signed variant). Its key resource is bounded repeated-wire
-structure, and the input table length (L=2^m) is the polynomial base. The bound (g(s)L^{O(1)})
-has an exponent independent of excess (s). No reviewed published source gives this same theorem.
-Potential novelty is therefore open, not established by a negative search.
+The repository's complete-frontier note claims a constructive, parameterized exact decision
+procedure for explicitly given **complete** truth tables with all declared inputs essential,
+parameterized by gate excess above the read-once support floor (plus counted NOTs in its signed
+variant). Its key resource is bounded repeated-wire structure, and the input table length (L=2^m)
+is the polynomial base. The claimed bound (g(s)L^{O(1)}) has an exponent independent of excess (s).
+A repository-only implementation audit identifies an unresolved runtime bridge: the code iterates
+over subsets of unused primaries at up to O(s) repeated-provider stages, a raw factor as large as
+L^{O(s)}; the reviewed note/code does not show why pruning or memoization reduces that to a fixed
+polynomial exponent. This does not refute a separate abstract FPT argument, but the implementation
+and proof sketch do not yet establish that runtime bound in the reviewed artifacts. The local
+correctness/evidence grade is unchanged; parameterized runtime and circuit-to-state completeness are
+critical open obligations. No reviewed published source gives the same fully specified claim, so
+novelty remains open rather than established by a negative search.
 
 Partial specifications are a different complexity regime. The repository proves a reduction showing
 arbitrary partial monotone synthesis is NP-hard even with zero sharing and all inputs mandatory
@@ -45,9 +51,12 @@ trees. A frontier tracks processed primaries, residual provider-use multipliciti
 provider patterns, and the target cofactors associated to those patterns. Complete truth-table
 semantics let collisions be rejected/merged exactly and give at most two distinct residual
 cofactors per old pattern after processing the next private group. For parameter (s), at most
-(s) provider bits survive and there are at most (2s) port occurrences; the note derives
-(g(s)L^{O(1)}) time, (L=2^m). This is a theorem argument in the local note plus independently
-checked prototypes, **not an external publication located in this review**. The record reports
+(s) provider bits survive and there are at most (2s) port occurrences; the note claims
+(g(s)L^{O(1)}) time, (L=2^m). A direct audit of `complete_frontier.py` finds subset iteration over
+unused primaries at each repeated-provider stage, potentially giving L^{O(s)} iterations. No
+source proof bounds those loops by f(s)L^c for a fixed c. Treat the note's runtime as a repository
+claim awaiting this bridge, not as implementation-verified FPT evidence. This is **not an external
+publication located in this review**. The record reports
 1,063 complete-function budget checks, 540 direct multislice oracle queries (including counted NOT),
 and a small 82-job performance profile; these are finite computational evidence, not a proof of
 implementation correctness.
@@ -221,10 +230,10 @@ Treat the circuit claim as the repository adaptation, not a verbatim Pitt–Vali
 | Input representation | Full truth table, size (L=2^m) | Sparse list of labeled rows or partial table of length (N) with stars |
 | Parameter | Excess reads (s=B-m+1), plus NOT allocation | Gate budget / bounded sharing; hardness can occur at (s=0) |
 | Circuit basis | Fan-in-two AND/OR, optionally counted NOT | Depends: general AND/OR/NOT, monotone read-once formula, depth-constant formulas, or OR-AND-MOD |
-| Main conclusion | Local exact algorithm (g(s)L^{O(1)}) | NP-hardness or ETH time lower bounds under stated reductions |
+| Main conclusion | Local note claims exact algorithm (g(s)L^{O(1)}); implementation runtime exponent remains under audit | NP-hardness or ETH time lower bounds under stated reductions |
 | Can transfer? | No algorithm for sparse partial labels follows | No contradiction: sparse input is exponentially shorter than full truth table |
 
-The general MCSP verifier has exponential truth-table length in its input arity. Thus an
+The general MCSP verifier has exponential truth-table length in its input arity. Thus a proven
 \(g(s)2^{O(m)}\) algorithm may be polynomial in the explicit full-table length even where sparse
 partial minimization is NP-hard. The key distinction is the input size and promise semantics, not
 simply whether a function is called “complete.”
