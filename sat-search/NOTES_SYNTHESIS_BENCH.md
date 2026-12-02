@@ -21,6 +21,10 @@ be essential, even for a nonmonotone completion.
 | F | E plus a precomputed structural lower bound for complete graph functions. This combines the existing recursive, ordered-terminal, and matching-interface analyses. |
 | N | NOT-enabled direct SAT plus the existing graph-specific polarity and recursive binary-gate lower bounds. |
 
+The MapleChrono entry is the PySAT backend for this historical SAT arm. This ablation does not
+compare whole synthesis engines such as SynSat and Percy; consult the paired engine benchmarks for
+that decision.
+
 All antichain configurations turn off the separate non-distinguishing-signal rule to isolate the
 requested sequence. The SAT baseline uses the existing gate and truth-row encoding with padding
 allowed and the output selected separately. It uses the same declared basis, with no graph pruning.

@@ -2,6 +2,11 @@
 
 This policy governs outside suggestions, solver option experiments, encoding changes, pruning rules, and proposals to change SynSat defaults.
 
+It governs configuration and pruning choices inside SynSat. It does not rank SynSat and Percy as
+synthesis engines or rank PySAT CDCL backends. Use the scope-matched engine and backend evidence in
+[SEARCH_WORKFLOW.md](SEARCH_WORKFLOW.md) for those choices; whole-engine timings and fixed-formula
+backend timings answer different questions.
+
 ## Scope and roles
 
 Sol MUST turn each suggestion into a specific change and a measurable hypothesis. The experiment record MUST pin the circuit model, gate basis and costs, complete truth table or partial care rows, and any fixed prefix. It MUST say whether each job decides a fixed budget, uses an exact or at-most bound, or searches for the minimum. A result applies only to the scope tested and justified.

@@ -1,6 +1,7 @@
-"""Compare SAT solvers on hard pieces with the current --fast encoding. The cap is enforced by killing the
-worker pool (CaDiCaL ignores interrupts; Kissat runs through a rebuild wrapper), so every solver is timed
-the same way. Every finished piece is appended to solver_bench_results.jsonl at once; at the end the
+"""Compare PySAT CDCL backends on hard pieces with the current cube_search --fast encoding. This does not
+compare end-to-end synthesis engines such as SynSat and Percy. The cap is enforced by killing the
+worker pool so each backend receives the same wall limit. Kissat runs through a rebuild wrapper.
+Every finished piece is appended to solver_bench_results.jsonl at once; at the end the
 best single solver is compared with the per-piece best (an optimistic portfolio bound).
 Default: range-2 graph #77 at exactly 14 gates, its 11 lowest-index orbit-least pieces.
 Usage: python solver_bench.py [cap] [graph_index] [npieces] [solvers,comma,separated] [extra k=v,...]"""
@@ -8,7 +9,7 @@ import json, os, sys, time
 from multiprocessing import Pool
 import cube_search as cs
 
-DEFAULT_SOLVERS = 'maplechrono,maplecm,glucose42,mergesat3,cadical195'   # cadical300, kissat404: far slower even on C5
+DEFAULT_SOLVERS = 'maplechrono,maplecm,glucose42,mergesat3,cadical195'   # legacy cube_search backend screen; not engine order
 FACTOR = 1.5   # early stop: a solver is cut once it runs FACTOR x the best complete time so far
 FAST = dict(sens=True, units=True, usens=True, bypass=True, elim=True, elimclosure=True, signeddom=True,
             recursivebounds=True, recdepth=2, notbypass=True)

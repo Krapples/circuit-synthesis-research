@@ -26,16 +26,49 @@ evaluation and compare with the existing encoding on matched budgets.
 Do this before any long run. Solver performance depends on the instance family, so no one setting
 is right everywhere.
 
+### Choose the synthesis engine before its SAT backend
+
+For supported exact-synthesis workloads, use frozen SynSat Percy-like v1 as the first engine
+baseline and Percy CEGAR+Satoko as the comparison engine. These are end-to-end synthesis results,
+not CDCL-backend rankings. The measured strict-60-second NPN4 suite had SynSat solve 160/165
+targets in 940.4 aggregate process seconds versus Percy's 149/165 in 1439.2 seconds. On the
+10-target N5/N6 suite SynSat took 335.2 seconds and Percy 373.5, with both solving 5/10. The
+72-target N5-N8 table-file suite was close in the other direction: Percy solved 41/72 in 1048.5
+seconds versus SynSat's 40/72 in 1091.6. Thus SynSat is the preferred first baseline for the
+measured NPN4 and N5/N6 workloads, while each new family still needs a matched pilot. See
+[`benchmark-summary-strict60.json`](../results/synsat_percy_frontend_parity_20261201/benchmark-summary-strict60.json)
+and
+[`benchmark-summary-n5n8-tablefile-cap30.json`](../results/synsat_percy_frontend_parity_20261201/benchmark-summary-n5n8-tablefile-cap30.json).
+
+Keep engine and representation effects separate. On the single comparator-07 control, the
+reported SynSat budget-time sum was 2.086 seconds and Percy's full-search process time was 3.252
+seconds, with the same 4-7 UNSAT / 8 SAT result and checked witnesses. In an identical-CNF replay
+using the SynSat backend, the Percy-generated formula averaged 0.902 seconds and the matched-row
+SynSat formula 1.191 seconds. That is evidence about the formula representation on one target;
+it is not a general engine or CDCL-backend ranking. See
+[`frontend-control-results.json`](../results/synsat_percy_frontend_parity_20261201/frontend-control-results.json)
+and
+[`identical-cnf-replay.json`](../results/synsat_percy_frontend_parity_20261201/identical-cnf-replay.json).
+
+These comparisons cover complete-function free-NOT AIG workloads. For a different basis, partial
+care promise, or NOT-count constraint, first check that the engine encodes exactly that model.
+Do not transfer the engine ranking or an UNSAT verdict across a semantic mismatch.
+
 1. **Classify the instance.** Note the encoding and generator (`cube_search.py` CNFs versus
    native `template_synth --dump` CNFs), the basis, the size, and the expected answer. Hunting a
    witness (expected SAT) and proving an exclusion (expected UNSAT) favor different settings.
    Note what the run needs: incremental assumptions, a working interrupt or STOP file, or a
    checkable proof (DRUP/LRAT logging costs time but turns a verdict into a certificate).
-2. **Start from the recorded winner for that family.**
-   - `cube_search.py` and other pysat drivers: `maplechrono`, with `maplecm` as the runner-up.
-     It honors `interrupt()`; CaDiCaL 1.9.5 ignores it and breaks the STOP file.
-   - Native `template_synth.exe` template CNFs: CaDiCaL 2.2, congruence off.
-   - Witness hunting: a small mixed portfolio. `mergesat3` once found a SAT case first.
+2. **Start from the closest measured configuration, with its scope stated.**
+   - SynSat Percy-like v1 is the first synthesis-engine baseline for workloads covered by the
+     results above; Percy CEGAR+Satoko is the paired comparison engine.
+   - `cube_search.py` uses PySAT CDCL backends, a different solver layer. Its MapleChrono default
+     and MapleCM challenger are legacy starting points for that driver, not a ranking of SynSat
+     versus Percy. A local 15-second matched-wall probe on one L-meta-1343 hard cube ended UNKNOWN
+     for both: MapleChrono 15.94 s, MapleCM 15.50 s. It establishes no winner; see
+     [`the probe record`](../results/l1343_case_b_solver_probe/README.md).
+   - Other backend guidance, including CaDiCaL template runs and the earlier MergeSat3 witness
+     result, applies only to its recorded encoding and workload. Reuse it only when those match.
    - Pruning flags: start from `cube_search.py --fast`. Keep `--bottleneck` off (about 4.5x more
      CPU), and add `--minimal` only after sizes G-1 and G-2 are UNSAT without it.
 3. **Re-screen when the family or encoding is new or has changed.** Take two to four

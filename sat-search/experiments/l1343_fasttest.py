@@ -1,6 +1,7 @@
 """Quick test: L-meta-1343 shard 2 (seed x6|x9, x7|x10, AND) at exactly 14 gates, monotone (no NOT),
 same 11 pieces on the first free gate as l1343_quicktest.py, with cube_search --fast rules. Cap by pool kill.
-Old result (mono_shard, maplechrono): 3/11 finished within 15 min, fastest 599 s."""
+Historical mono_shard result with MapleChrono: 3/11 pieces finished within 15 min; the fastest
+finished piece took 599 s. This single-backend result does not rank solvers."""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # sat-search/
 import sys, time
