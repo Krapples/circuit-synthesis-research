@@ -1,0 +1,14 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe", "--n", "4", "--tt", "0019", "--solver", "satoko", "--method", "cegar", "--start", "1", "--max", "12", "--seconds", "60.0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.020112
+
+===== STDOUT =====
+{"k":1,"status":"UNSAT","reason":"unsat","elapsed":0.000120,"sat_calls":2,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000052,"extra_clauses":0,"encoding_seconds":0.000028,"cegar_rows":3,"conflicts":0,"vars":25,"clauses":18,"decisions":32,"propagations":51}
+{"k":2,"status":"UNSAT","reason":"unsat","elapsed":0.000360,"sat_calls":3,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000218,"extra_clauses":0,"encoding_seconds":0.000077,"cegar_rows":3,"conflicts":18,"vars":56,"clauses":87,"decisions":113,"propagations":270}
+{"k":3,"status":"UNSAT","reason":"unsat","elapsed":0.001150,"sat_calls":4,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000780,"extra_clauses":0,"encoding_seconds":0.000162,"cegar_rows":4,"conflicts":59,"vars":92,"clauses":139,"decisions":240,"propagations":1068}
+{"k":4,"status":"UNSAT","reason":"unsat","elapsed":0.004606,"sat_calls":5,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.003448,"extra_clauses":0,"encoding_seconds":0.000411,"cegar_rows":5,"conflicts":269,"vars":134,"clauses":1030,"decisions":739,"propagations":5510}
+{"k":5,"status":"SAT","reason":"sat","elapsed":0.010586,"sat_calls":7,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.005956,"extra_clauses":0,"encoding_seconds":0.000743,"cegar_rows":7,"conflicts":285,"vars":183,"clauses":2712,"decisions":1083,"propagations":6341}
+{"final":"SAT","reason":"sat","last_k":5,"steps":5,"seconds":0.010537,"target_constraints_seconds":0.000000,"distinction_clauses":0,"aig":true,"verified":true,"chain":[[2,0,1],[2,0,2],[2,1,5],[14,4,6],[14,3,7]],"out":[9,1]}
+
+===== STDERR =====

@@ -1,0 +1,473 @@
+{
+  "schema": "synsat-hard-npn4-cube-worker-sweep/1",
+  "target_selection": "four UNKNOWN at the current-default 60-second cap plus the four slowest SAT targets from that run",
+  "targets": [
+    {
+      "name": "npn4-1668",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1668",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "four slowest SAT targets in the auto-cube run"
+    },
+    {
+      "name": "npn4-1669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1669",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "UNKNOWN at 60-second cap"
+    },
+    {
+      "name": "npn4-166a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "four slowest SAT targets in the auto-cube run"
+    },
+    {
+      "name": "npn4-166b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "UNKNOWN at 60-second cap"
+    },
+    {
+      "name": "npn4-166e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "four slowest SAT targets in the auto-cube run"
+    },
+    {
+      "name": "npn4-1681",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1681",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "UNKNOWN at 60-second cap"
+    },
+    {
+      "name": "npn4-1683",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1683",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "UNKNOWN at 60-second cap"
+    },
+    {
+      "name": "npn4-16ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16ad",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration",
+      "selection_reason": "four slowest SAT targets in the auto-cube run"
+    }
+  ],
+  "target_set_sha256": "7bd306508b16c9490c867b3187c973dba6264dc073e9053d78bcdbb2d3c15bc0",
+  "cube_worker_counts": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    8,
+    11
+  ],
+  "cube_depth": 2,
+  "aggregate_cube_worker_ceiling": 22,
+  "concurrency_by_cube_workers": {
+    "0": 8,
+    "1": 8,
+    "2": 8,
+    "4": 5,
+    "6": 3,
+    "8": 2,
+    "11": 2
+  },
+  "controls_from_previous_full_runs": {
+    "0": {
+      "npn4-1669": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.022999900000286,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-166b": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.010752500005765,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-1681": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.02462949999608,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-1683": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.01767020000261,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-1668": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.02196990000084,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-16ad": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.02320340000733,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-166a": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.009550999995554,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-166e": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.024954499996966,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      }
+    },
+    "6": {
+      "npn4-1669": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.10097649999079,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-166b": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.03017529999488,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-1681": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.041288099993835,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-1683": {
+        "status": "UNKNOWN",
+        "process_seconds": 60.03254050000396,
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "external_timeout"
+        }
+      },
+      "npn4-1668": {
+        "status": "SAT",
+        "process_seconds": 46.26659350001137,
+        "final": {
+          "final": "SAT",
+          "gates": [
+            [
+              8,
+              0,
+              1
+            ],
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              8,
+              2,
+              3
+            ],
+            [
+              14,
+              2,
+              3
+            ],
+            [
+              14,
+              4,
+              6
+            ],
+            [
+              8,
+              5,
+              7
+            ],
+            [
+              4,
+              8,
+              9
+            ],
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              14,
+              10,
+              11
+            ]
+          ],
+          "out": [
+            12,
+            0
+          ],
+          "steps": 9
+        }
+      },
+      "npn4-16ad": {
+        "status": "SAT",
+        "process_seconds": 44.21349259999988,
+        "final": {
+          "final": "SAT",
+          "gates": [
+            [
+              14,
+              0,
+              2
+            ],
+            [
+              14,
+              1,
+              2
+            ],
+            [
+              8,
+              0,
+              5
+            ],
+            [
+              2,
+              1,
+              6
+            ],
+            [
+              2,
+              4,
+              6
+            ],
+            [
+              2,
+              3,
+              7
+            ],
+            [
+              4,
+              8,
+              9
+            ],
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              14,
+              10,
+              11
+            ]
+          ],
+          "out": [
+            12,
+            1
+          ],
+          "steps": 9
+        }
+      },
+      "npn4-166a": {
+        "status": "SAT",
+        "process_seconds": 34.01233559999673,
+        "final": {
+          "final": "SAT",
+          "gates": [
+            [
+              8,
+              1,
+              2
+            ],
+            [
+              14,
+              1,
+              2
+            ],
+            [
+              8,
+              3,
+              5
+            ],
+            [
+              8,
+              4,
+              6
+            ],
+            [
+              14,
+              4,
+              6
+            ],
+            [
+              14,
+              0,
+              7
+            ],
+            [
+              4,
+              8,
+              9
+            ],
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              14,
+              10,
+              11
+            ]
+          ],
+          "out": [
+            12,
+            0
+          ],
+          "steps": 9
+        }
+      },
+      "npn4-166e": {
+        "status": "SAT",
+        "process_seconds": 31.7093867000076,
+        "final": {
+          "final": "SAT",
+          "gates": [
+            [
+              8,
+              2,
+              3
+            ],
+            [
+              14,
+              2,
+              3
+            ],
+            [
+              8,
+              0,
+              4
+            ],
+            [
+              14,
+              0,
+              4
+            ],
+            [
+              14,
+              1,
+              7
+            ],
+            [
+              8,
+              5,
+              7
+            ],
+            [
+              4,
+              6,
+              8
+            ],
+            [
+              8,
+              1,
+              9
+            ],
+            [
+              2,
+              10,
+              11
+            ]
+          ],
+          "out": [
+            12,
+            0
+          ],
+          "steps": 9
+        }
+      }
+    }
+  },
+  "seed": 1,
+  "per_run_outer_cap_seconds": 60.0,
+  "synsat_common_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars"
+  ],
+  "synsat_source_commit": "31548aff3710311601a8f2d1b7e108caa037ca4d",
+  "synsat_build_note": "MSVC 19.51.36263.0, C++20",
+  "synsat_path": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe",
+  "synsat_sha256": "398d492f9bc6f3079448a109b0f8b0485a59b09c9e1bb9cd7d1f76896e8c7437",
+  "benchmark_runner_sha256": "98b879d4978f894cce72e2b6aa026119293c6bef7fdbd68c65870f6f18b255ee",
+  "sweep_runner_sha256": "e853d5f87a96ea4026d0d8921fab3660586130d63ca07b0e79583d68b45e1ebf",
+  "result_file": "sat-search\\results\\synsat_cube_workers_hard_npn4_20261202\\hard-cube-worker-sweep.jsonl",
+  "summary_file": "sat-search\\results\\synsat_cube_workers_hard_npn4_20261202\\hard-cube-worker-sweep-summary.json",
+  "log_dir": "sat-search\\logs\\synsat_cube_workers_hard_npn4_20261202"
+}

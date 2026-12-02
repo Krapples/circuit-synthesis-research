@@ -1,8 +1,9 @@
 # External exact-synthesis baselines (Percy, ABC, Cirbo)
 
-Status: bounded screen on the four-input NPN classes, stopped early by request once the measurement was clear.
-The corpus sample and the larger workloads (five-input NPN sample, DSD, resub functions, 6-8 input families) were
-not run.
+Status: the original Percy/ABC/Cirbo screen remains bounded on the clean 165-class subset and stopped early by
+request. A separate matched C++20 SynSat/Percy comparison covers all 220 nontrivial NPN4 classes; ABC and Cirbo
+were omitted from that follow-up as requested. The corpus sample and larger workloads (five-input NPN sample, DSD,
+resub functions, 6-8 input families) were not run.
 
 ## Setup
 
@@ -86,9 +87,67 @@ Two clean targets are unsolved by every tool.
 5. **Cirbo** (pure-Python CNF generation) is the slowest and solves nothing above excess 4 within 60 s.
 
 Caveats: four-input functions only; a 60 s cap; ABC is driven one budget per process (start-up included, as for
-every tool); the clean subset excludes 55 mostly hard targets after the ABC launch failure, which removes some of
-the high-excess classes where Percy leads, so the solved-count gap on all 220 is likely somewhat larger (the
-contended run shows the same ordering on all classes).
+every tool); the clean subset excludes 55 mostly hard targets after the ABC launch failure. This section describes
+that historical tool/profile set only; the current SynSat/Percy all-220 comparison below is a separate build and
+profile with its own measured outcome.
+
+## Pre-adaptive C++20 SynSat defaults vs Percy on all 220 NPN4 classes (2026-12-02)
+
+This historical follow-up compares the then-current `experimental_cdcl` C++20 build with Percy CEGAR+Satoko on every
+nontrivial four-input NPN class. The first 220-class run explicitly passed `--cubes 0` to preserve the frozen Percy-like v1
+profile. A source audit at the time confirmed that SynSat's then-current default was six depth-2 cube workers with
+encoding reuse for this CEGAR configuration, so a second full matched pass omitted `--cubes 0`. Both runs use the same 220 targets,
+seed 1, first-counterexample CEGAR rows, 60-second per-arm caps, and eight target pairs in flight; the second pass
+also reran Percy as the paired comparison.
+
+| SynSat profile | SynSat solved | SynSat unknown | Aggregate SynSat process time | Percy solved in that paired batch |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen profile, `--cubes 0` | 192 / 220 | 28 | 2,596.44 s | 177 / 220 |
+| Then-default, auto depth-2 cubes | **216 / 220** | **4** | **886.36 s** | 176 / 220 |
+
+Comparing the two SynSat passes target by target: 24 classes changed from UNKNOWN to SAT, 192 stayed SAT, and four
+stayed UNKNOWN; none regressed from SAT to UNKNOWN. The auto-cube run used 34.1% of the uncubed aggregate process
+time, with a median per-target time ratio of 0.357 and lower SynSat time on 175/220 targets. No gate-count
+disagreements occurred on targets solved by both SynSat profiles. The separate Percy solve counts (177 vs 176) are
+one-target timeout variation across paired batches; the then-default comparison itself is 216/220 vs 176/220.
+That batch ran eight target pairs concurrently and each active SynSat process could start six cube
+threads (up to 48 SynSat worker threads in aggregate), while Percy was single-threaded. Treat timings and timeout
+counts as a practical profile screen, not a CPU-core-normalized speed comparison.
+
+All 216 SynSat circuits and 176 Percy circuits from the then-default run were independently re-simulated over complete
+truth tables and checked for AIG gate basis and size. The uncubed run's 369 witnesses also passed the independent
+audit. These are computationally tested minima: no proof logs were retained, there is one seed, and the four
+SynSat UNKNOWN cases remain open. Details, manifests, per-target records, and full logs are in the
+[all-220 result record](../benchmarks/results/synsat/synsat_percy_npn4_full_20261201/README.md). These are
+pre-adaptive measurements; the full 220 targets have not been rerun with the current worker schedule.
+
+## Cube-worker tuning on hard NPN4 targets (2026-12-02)
+
+The CLI's `--cubes N` sets worker threads; cube depth controls the partition and was fixed at 2. On the four
+UNKNOWN classes from the pre-adaptive full run plus the four slowest solved classes, worker counts 11, 16 and 22 each solved
+5/8, while 6 and 8 solved 4/8. Sixteen workers had the lowest median per-target time (20.02 s), narrowly ahead of
+22 workers (20.14 s), and used six fewer threads. The remaining three targets stayed UNKNOWN at all tested counts.
+This was an exploratory hard-target result, not a reason to use 16 workers globally. It motivated the scoped
+automatic schedule below. See the [full sweep, settings, and independent audit](../benchmarks/results/synsat/synsat_cube_workers_hard_npn4_20261202/README.md).
+
+The hard-target evidence now sets a narrow automatic policy in SynSat: standard CEGAR runs with the automatic cube
+split use six workers generally and 16 workers for four-input searches at budgets 8 and above. Cube depth stays at
+2. The same eight targets with this schedule solved 5/8 (the same five as fixed 16), with a 13.12-second median and
+226.87 aggregate process seconds, compared with 20.02 seconds / 252.15 seconds for fixed 16 and 44.61 seconds /
+320.02 seconds for fixed 6. This one-seed screen supports the scoped schedule only; the earlier fixed-worker sweep
+scheduled jobs to keep total cube-worker pressure near 22, so timing differences are exploratory. It does not
+establish a winner on other input sizes, bases, proof configurations, or nonstandard profiles. See the
+[adaptive-policy record](../benchmarks/results/synsat/synsat_hard_auto_cube_policy_npn4_20261202/README.md).
+
+## Cube-depth tuning at 16 workers on the same hard targets (2026-12-02)
+
+With 16 workers fixed, requested depths 1, 2, and 3 solved 4/8, 5/8, and 5/8. The 4,096-cube limit lowered the
+depth-3 request to effective depth 2 at budgets 5–9, so that screen did not measure true depth 3 on the hard work.
+A bounded proof-free probe raised the cap to 200,000 only at budgets 8–9, enabling true depth 3 there; it solved
+4/8 versus 5/8 at fixed depth 2, with higher median (36.41 s vs 21.00 s) and aggregate process time (276.84 s vs
+242.32 s). Keep depth 2 and the 4,096 limit. The probe is one seed, leaves four targets UNKNOWN, and retains no SAT
+proof logs. See the [depth sweep](../benchmarks/results/synsat/synsat_cube_depth_hard_npn4_20261202/README.md) and
+[bounded cap probe](../benchmarks/results/synsat/synsat_cube_cap_probe_npn4_20261202/README.md).
 
 ## Hybrid-Percy: our preprocessing, Percy's SAT engine (2026-11-25)
 
@@ -202,8 +261,8 @@ Workloads: `npn4` (all 222 classes by brute-force NPN canonicalization), `corpus
 
 ## Quick-reference summary
 
-Moved word for word from the root RESEARCH_NOTES.md on November 27, 2026.
+Updated from the root RESEARCH_NOTES.md on December 2, 2026.
 
 | Topic | Result |
 | --- | --- |
-| External baselines (AIG) | On 165 four-input NPN classes (60 s cap, same machine, cold processes, every witness verified, no size disagreements), Percy (SSV, satoko) solved **160** with a 0.087 s median on commonly solved targets, ABC `twoexact -a -g` 150 (0.50 s), our production hybrid 149 (0.20 s), our SAT encoding 149 (1.13 s), Cirbo 117. Our ladder is 2.1x faster than ABC at excess <= 3, but at excess 4 we are 11x slower than Percy, and Percy's whole solved-count lead is at excess 5-6. Next lever: a stronger SAT stage for excess >= 4. Hybrid-Percy (our modules, bounds and ladder, then Percy on the core) beats standalone Percy with the same configuration: 22 vs 20 of a 32-target corpus sample, 8x less matched time, and 27 vs 26 hard four-input classes. Primary-reader caps cut UNSAT time 19% in an SSV encoder on top of full no-reapplication. Restoring no-reapplication inside Percy's AIG mode (which Percy disables) is the biggest gain: hybrid-Percy with it solves 32 of 43 hard four-input classes vs 23 for Percy; the caps add nothing inside Percy. [Setup, records, and caveats](NOTES_BASELINES.md) |
+| External baselines (AIG) | The pre-adaptive C++20 SynSat profile (six depth-2 auto cubes) solved **216/220** nontrivial NPN4 classes versus Percy CEGAR+Satoko **176/220** at a strict 60-second cap; the frozen `--cubes 0` profile solved 192/220 on the same targets. The current hard-NPN4 auto schedule uses six workers generally and 16 at four-input budgets >=8; on eight selected hard targets it solved 5/8 (13.12-second median; 226.87-second aggregate) with five independently checked witnesses. The full 220 has not been rerun under this schedule. Fixed depth 2 at 16 workers solved 5/8; a bounded proof-free depth-3 probe at budgets 8–9 solved 4/8 and was slower. Keep depth 2 and the 4,096-cube cap. The pre-adaptive full-run profiles independently verified every returned circuit. The older 165-class ABC/Cirbo screen is separate: Percy solved 160, ABC `twoexact -a -g` 150, our production hybrid 149, ours-sat 149, Cirbo 117. Hybrid-Percy with no-reapplication solves 32 of 43 hard four-input classes versus 23 for Percy; caps add nothing inside Percy. [Setup, records, and caveats](NOTES_BASELINES.md) |

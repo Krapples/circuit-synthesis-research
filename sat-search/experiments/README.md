@@ -2,7 +2,7 @@
 
 ## Scope
 
-This is an inventory snapshot of **182 tracked Python scripts** in `sat-search/experiments/` on
+This is an inventory snapshot of **186 tracked Python scripts** in `sat-search/experiments/` on
 2026-12-02. It classifies files by observed names, module docstrings, static Python imports, and
 nearby result/topic references. It is not a claim that a script is maintained, verified, enabled
 by default, or safe to move. Untracked files and generated results are outside this inventory.
@@ -18,8 +18,8 @@ script to maintained code. Ambiguous files stay in the prototype category below.
 |---|---:|---|
 | Benchmark harness candidates | 2 | **Low** that either is a maintained runner. Their docstrings describe a generic solver benchmark and a single benchmark job, but neither has a current workflow caller, manifest, or maintained-code entry point. |
 | Shared research modules | 47 | **Medium** that the listed modules are reused: the static import scan found at least one caller. This is caller evidence, not a stable API or verification grade. |
-| Regression, check, audit, replay, and summary scripts | 74 | **Medium** from naming/docstrings and some documented callers. They are standalone scripts; this inventory does not claim that CI runs every one. |
-| One-off benchmark/search/research prototypes | 58 | **Low to medium**. Bounded purpose, target-specific names, or lack of reuse; keep classified as prototypes unless a maintained entry point and coverage are established. |
+| Regression, check, audit, replay, and summary scripts | 76 | **Medium** from naming/docstrings and some documented callers. They are standalone scripts; this inventory does not claim that CI runs every one. |
+| One-off benchmark/search/research prototypes | 60 | **Low to medium**. Bounded purpose, target-specific names, or lack of reuse; keep classified as prototypes unless a maintained entry point and coverage are established. |
 | Superseded/archive material | 1 | **High**: the file identifies itself as an archived L-meta-1343 replay driver. |
 
 The tree contains no high-confidence, central maintained benchmark runner based on this audit.
@@ -195,6 +195,8 @@ sat-search/experiments/synthesis_bench_check.py
 sat-search/experiments/synthesis_followup_check.py
 sat-search/experiments/tight_residual_check.py
 sat-search/experiments/twocolor_completion_check.py
+sat-search/experiments/verify_hard_cube_depth_sweep.py
+sat-search/experiments/verify_hard_cube_worker_sweep.py
 ```
 
 ### One-off search, benchmark, and research prototypes
@@ -212,6 +214,8 @@ sat-search/experiments/certify_skipped_budget_drups.py
 sat-search/experiments/certify_split.py
 sat-search/experiments/conditional_counter_ablation.py
 sat-search/experiments/conditional_singleton_header.py
+sat-search/experiments/cube_depth_sweep.py
+sat-search/experiments/cube_worker_sweep.py
 sat-search/experiments/excess3_ladder.py
 sat-search/experiments/excess3_not_confirm.py
 sat-search/experiments/external_upper_bench.py

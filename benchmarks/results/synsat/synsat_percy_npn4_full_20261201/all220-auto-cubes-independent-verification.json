@@ -1,0 +1,41 @@
+{
+  "schema": "independent-npn4-circuit-audit/1",
+  "target_universe": "220 nontrivial four-input NPN classes (222 orbits, support 0/1 excluded)",
+  "targets": {
+    "rows": 220,
+    "unique_names": 220,
+    "expected_classes": 220,
+    "manifest_hash_matches": true
+  },
+  "solver_statuses": {
+    "percy": {
+      "SAT": 176,
+      "TIMEOUT": 44
+    },
+    "synsat": {
+      "SAT": 216,
+      "UNKNOWN": 4
+    }
+  },
+  "independently_verified_witnesses": {
+    "percy": 176,
+    "synsat": 216
+  },
+  "paired_outcomes": {
+    "both": 176,
+    "percy-only": 0,
+    "synsat-only": 40,
+    "neither": 4
+  },
+  "joint_size_disagreements": [],
+  "jointly_solved_median_process_seconds": {
+    "percy": 0.59899,
+    "synsat": 0.134347,
+    "median_synsat_over_percy_ratio": 0.258904,
+    "synsat_faster_target_pairs": 139
+  },
+  "solver_log_files": 440,
+  "failures": [],
+  "valid": true,
+  "evidence_grade": "computationally tested; witnesses independently checked; no formal proof artifacts retained"
+}

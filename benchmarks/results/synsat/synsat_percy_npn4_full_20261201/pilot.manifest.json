@@ -1,0 +1,94 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "npn4-full",
+  "baseline": "Current SynSat experimental_cdcl C++20 build using the Percy-like baseline profile",
+  "synsat_variant": "baseline",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "percy_rerun": true,
+  "target_count": 3,
+  "targets": [
+    {
+      "name": "npn4-000f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 2,
+      "tt": "000f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0116",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0116",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0168",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0168",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "target_set_sha256": "9a740cdf6c85a26732a03dd33ea4b0b2119d8a844eb2d1df45e741bc4b5f1935",
+  "target_universe": "all 220 nontrivial four-input NPN classes; support-0/1 classes excluded",
+  "per_arm_wall_cap_seconds": 60.0,
+  "percy_internal_cap_seconds": 60.0,
+  "percy_outer_cleanup_grace_seconds": 5,
+  "synsat_strict_outer_hard_cap_seconds": 60.0,
+  "workers": 3,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "basis": "free-NOT binary AND/OR AIG; two-input AND-type gates",
+  "semantics": "complete functions; minimum gate count by increasing exact-budget search",
+  "synsat_input_encoding": "--tt HEX for n<=6; complete --table-file rows for n>=7",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars",
+    "--cubes",
+    "0"
+  ],
+  "synsat_source_commit": "31548aff3710311601a8f2d1b7e108caa037ca4d",
+  "synsat_build_note": "MSVC 19.51.36263.0, C++20; one worker per arm; restart diversification disabled",
+  "percy_source_commit": "3931696479a01d0065c84b3089b4fce52b7731fc",
+  "tool_paths": {
+    "percy": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe",
+    "synsat": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe"
+  },
+  "log_dir": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\logs\\synsat_percy_npn4_full_20261201\\pilot",
+  "summary_path": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_npn4_full_20261201\\pilot-summary.json",
+  "max_gates_by_input_count": {
+    "4": 12,
+    "5": 16,
+    "6": 24,
+    "7": 32,
+    "8": 40
+  },
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "2a6f204071eb24bff4e2ae4433a50e95f3be690600a7b39d4bba2011c8622504",
+    "synsat": "398d492f9bc6f3079448a109b0f8b0485a59b09c9e1bb9cd7d1f76896e8c7437",
+    "runner": "9a303c957400ec9ca189272d86479973ecb735f204653654a1edbc93166f9a34"
+  }
+}

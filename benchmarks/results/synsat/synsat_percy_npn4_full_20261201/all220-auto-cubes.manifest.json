@@ -1,0 +1,2045 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "npn4-full",
+  "baseline": "Current SynSat experimental_cdcl C++20 auto-cube defaults compared with pinned Percy",
+  "synsat_variant": "current-default-auto-cubes",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "percy_rerun": true,
+  "target_count": 220,
+  "targets": [
+    {
+      "name": "npn4-0001",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0001",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0003",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "0003",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0006",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0006",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0007",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0007",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-000f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 2,
+      "tt": "000f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0016",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0016",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0017",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0017",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0018",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0018",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0019",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0019",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-001b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "001b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-001e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "001e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-001f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "001f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-003c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "003c",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-003d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "003d",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-003f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "003f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0069",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0069",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-006b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "006b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-006f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "006f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-007e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "007e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-007f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "007f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0116",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0116",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0117",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0117",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0118",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0118",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0119",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0119",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-011a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-011b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-011e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-011f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "011f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-012c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "012c",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-012d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "012d",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-012f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "012f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-013c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013c",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-013d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013d",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-013e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-013f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "013f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0168",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0168",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0169",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0169",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-016a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-016b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-016e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-016f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-017e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "017e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-017f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "017f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0180",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0180",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0181",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0181",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0182",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0182",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0183",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0183",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0186",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0186",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0187",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0187",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0189",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0189",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-018b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "018b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-018f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "018f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0196",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0196",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0197",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0197",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0198",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0198",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0199",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0199",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-019a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-019b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-019e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-019f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "019f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01a8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01a8",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01a9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01a9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01aa",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01aa",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ab",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ab",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ac",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ac",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ad",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ae",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ae",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01af",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01af",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01bc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01bc",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01bd",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01bd",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01be",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01be",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01bf",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01bf",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01e8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01e8",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01e9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01e9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ea",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ea",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01eb",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01eb",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ee",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ee",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01ef",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01ef",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-01fe",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "01fe",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-033c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "033c",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-033d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "033d",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-033f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "033f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0356",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0356",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0357",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0357",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0358",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0358",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0359",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0359",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-035a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-035b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-035e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-035f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "035f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0368",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0368",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0369",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0369",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-036a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-036b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-036c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036c",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-036d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036d",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-036e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-036f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "036f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-037c",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "037c",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-037d",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "037d",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-037e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "037e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03c0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03c0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03c1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03c3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03c3",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03c5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c5",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03c6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03c7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03c7",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03cf",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03cf",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03d4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d4",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03d5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d5",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03d6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03d7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d7",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03d8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d8",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03d9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03d9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03db",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03db",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03dc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03dc",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03dd",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03dd",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03de",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "03de",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-03fc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "03fc",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0660",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0660",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0661",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0661",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0662",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0662",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0663",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0663",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0666",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0666",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0667",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0667",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0669",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-066b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "066b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-066f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "066f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0672",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0672",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0673",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0673",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0676",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0676",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0678",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0678",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0679",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0679",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-067a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "067a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-067b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "067b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-067e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "067e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0690",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0690",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0691",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0691",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0693",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0693",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0696",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0696",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0697",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0697",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-069f",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "069f",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b2",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b2",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b3",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b4",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b5",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b7",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06b9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06b9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06bd",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06bd",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06f0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06f1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06f2",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f2",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06f6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-06f9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "06f9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0776",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0776",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0778",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0778",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0779",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0779",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-077a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "077a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-077e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "077e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07b0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07b1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07b4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b4",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07b5",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b5",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07b6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07b6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07bc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07bc",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07e0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07e0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07e1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07e1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07e2",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07e2",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07e3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07e3",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07e6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07e6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07e9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07e9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07f0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07f0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07f1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07f1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07f2",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07f2",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-07f8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "07f8",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-0ff0",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 2,
+      "tt": "0ff0",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1668",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1668",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1669",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-167e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "167e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1681",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1681",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1683",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1683",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1686",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1686",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1687",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1687",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1689",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1689",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-168b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "168b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-168e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "168e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1696",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1696",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1697",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1697",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1698",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1698",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1699",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1699",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-169a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "169a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-169b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "169b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-169e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "169e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16a9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16a9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16ac",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16ac",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16ad",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16bc",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16bc",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16e9",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16e9",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-177e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "177e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-178e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "178e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1796",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1796",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1798",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1798",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-179a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "179a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-17ac",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "17ac",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-17e8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "17e8",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-18e7",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "18e7",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-19e1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "19e1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-19e3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "19e3",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-19e6",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "19e6",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1bd8",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1bd8",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1be4",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1be4",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1ee1",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1ee1",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-3cc3",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 3,
+      "tt": "3cc3",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-6996",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "6996",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "target_set_sha256": "56d44593a64cfe77d8d51b9f3a1ccc79ae9fc4fea75671763176470bafc3475f",
+  "target_universe": "all 220 nontrivial four-input NPN classes; support-0/1 classes excluded",
+  "per_arm_wall_cap_seconds": 60.0,
+  "percy_internal_cap_seconds": 60.0,
+  "percy_outer_cleanup_grace_seconds": 5,
+  "synsat_strict_outer_hard_cap_seconds": 60.0,
+  "workers": 8,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "basis": "free-NOT binary AND/OR AIG; two-input AND-type gates",
+  "semantics": "complete functions; minimum gate count by increasing exact-budget search",
+  "synsat_input_encoding": "--tt HEX for n<=6; complete --table-file rows for n>=7",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars"
+  ],
+  "synsat_source_commit": "31548aff3710311601a8f2d1b7e108caa037ca4d",
+  "synsat_build_note": "MSVC 19.51.36263.0, C++20; six auto cube workers at depth 2 with cube reuse; no portfolio/restart diversification",
+  "percy_source_commit": "3931696479a01d0065c84b3089b4fce52b7731fc",
+  "tool_paths": {
+    "percy": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe",
+    "synsat": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe"
+  },
+  "log_dir": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\logs\\synsat_percy_npn4_full_20261201\\all220-auto-cubes",
+  "summary_path": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_npn4_full_20261201\\all220-auto-cubes-summary.json",
+  "max_gates_by_input_count": {
+    "4": 12,
+    "5": 16,
+    "6": 24,
+    "7": 32,
+    "8": 40
+  },
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "2a6f204071eb24bff4e2ae4433a50e95f3be690600a7b39d4bba2011c8622504",
+    "synsat": "398d492f9bc6f3079448a109b0f8b0485a59b09c9e1bb9cd7d1f76896e8c7437",
+    "runner": "fd7af3c25a0dcfa3ef507fa4e14a27799fe062017c4d0fc513b3c9b031f180a1"
+  }
+}

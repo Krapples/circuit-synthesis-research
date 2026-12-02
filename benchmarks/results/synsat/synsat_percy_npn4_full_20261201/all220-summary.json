@@ -1,0 +1,34 @@
+{
+  "schema": "percy-like-paired-run-summary/1",
+  "target_count": 220,
+  "percy": {
+    "targets": 220,
+    "final_statuses": {
+      "SAT": 177,
+      "TIMEOUT": 43
+    },
+    "aggregate_process_seconds": 3360.521638,
+    "median_process_seconds": 1.468631,
+    "independently_verified_witnesses": 177,
+    "witness_failures": 0
+  },
+  "synsat": {
+    "targets": 220,
+    "final_statuses": {
+      "SAT": 192,
+      "UNKNOWN": 28
+    },
+    "aggregate_process_seconds": 2596.439901,
+    "median_process_seconds": 0.887176,
+    "independently_verified_witnesses": 192,
+    "witness_failures": 0
+  },
+  "paired_outcomes": {
+    "both_solved": 177,
+    "percy_only": 0,
+    "synsat_only": 15,
+    "neither_solved": 28,
+    "size_disagreements": []
+  },
+  "synsat_over_percy_median_process_time_ratio_on_jointly_solved": 0.705228
+}

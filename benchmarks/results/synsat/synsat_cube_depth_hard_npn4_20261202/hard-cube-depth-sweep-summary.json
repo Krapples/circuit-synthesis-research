@@ -1,0 +1,71 @@
+{
+  "schema": "synsat-hard-npn4-cube-depth-sweep/1",
+  "target_count": 8,
+  "worker_count": 16,
+  "cube_depths": [
+    1,
+    2,
+    3
+  ],
+  "settings": {
+    "1": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 4,
+        "UNKNOWN": 4
+      },
+      "solved_targets": [
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 360.355442,
+      "median_process_seconds": 49.618388,
+      "independently_verified_witnesses": 4
+    },
+    "2": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 242.321508,
+      "median_process_seconds": 21.002351,
+      "independently_verified_witnesses": 5
+    },
+    "3": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 238.787361,
+      "median_process_seconds": 18.650995,
+      "independently_verified_witnesses": 5
+    }
+  },
+  "ranking_rule": "maximize SAT count, then minimize median per-target wall time, then shallower depth",
+  "ranking_by_rule": [
+    3,
+    2,
+    1
+  ],
+  "gate_count_disagreements_across_solved_depths": [],
+  "witness_failures": 0,
+  "scope_note": "Eight hard NPN4 targets; one seed; 60-second cap; 16 cube workers; one target process at a time; d=4 omitted because the implementation can lower depth per budget when the cube product exceeds 4096."
+}

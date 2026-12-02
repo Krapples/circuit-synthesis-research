@@ -1,0 +1,53 @@
+{
+  "schema": "synsat-hard-npn4-cube-worker-sweep/1",
+  "target_count": 8,
+  "runs_per_setting": 8,
+  "cube_worker_counts": [
+    16,
+    22
+  ],
+  "settings": {
+    "16": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 252.154508,
+      "median_process_seconds": 20.019179,
+      "independently_verified_witnesses": 5
+    },
+    "22": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 243.426049,
+      "median_process_seconds": 20.139613,
+      "independently_verified_witnesses": 5
+    }
+  },
+  "ranking_rule": "maximize SAT count, then minimize aggregate process time, then smaller worker count",
+  "ranking_by_rule": [
+    22,
+    16
+  ],
+  "size_disagreements_across_solved_settings": [],
+  "witness_failures": 0,
+  "scope_note": "Eight hard NPN4 targets; one seed; 60-second cap; fixed depth 2; approximate aggregate worker ceiling 22. Timing ranks are exploratory and one-seed."
+}

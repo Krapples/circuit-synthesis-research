@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Paired Percy CEGAR vs the frozen Percy-like SynSat synthesis profile.
+"""Paired Percy CEGAR vs a Percy-like SynSat synthesis profile.
 
-Benchmarks the 165 essential four-input NPN classes, a selected diverse
-five/six-input corpus, and a complete cross-family five/eight-input corpus. One worker owns one target
-and runs the two solvers serially under matched wall caps. SynSat's predictive
-time limit is intentionally omitted; only the outer hard timeout applies.
+Benchmarks the 165-class clean subset or all 220 nontrivial four-input NPN
+classes, a selected diverse five/six-input corpus, and a complete cross-family
+five/eight-input corpus. One worker owns one target and runs the two solvers
+serially under matched wall caps. SynSat's predictive time limit is
+intentionally omitted; only the outer hard timeout applies.
 """
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
+from collections import Counter
 import hashlib
 import json
 import os
+import statistics
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -21,14 +25,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SAT = ROOT / "sat-search"
 OUT = ROOT / "benchmarks" / "results" / "synsat" / "synsat_percy_frontend_parity_20261201"
-PROFILE = [
+COMMON_PROFILE = [
     "--cegar-order", "first", "--initial-rows", "1", "--cegar-refine", "single",
     "--cardinality", "sequential", "--operator-order", "percy", "--truth-table-ops",
     "--colex-fanins", "--no-basic-noreapply", "--symvar", "--dynamic-simulation-vars",
-    "--cubes", "0",
 ]
+PROFILE = [*COMMON_PROFILE, "--cubes", "0"]
+CURRENT_DEFAULT_PROFILE = COMMON_PROFILE
 VARIANTS = {
     "baseline": [],
+    # Omit --cubes so the binary's current auto depth-2 cube defaults apply.
+    "current-default-auto-cubes": [],
     "complexity-bounds": ["--complexity-bounds"],
     "cofactor-reader-caps": ["--cofactor-reader-caps", "--reader-subsets", "2"],
     # Minimum-preserving only; this may not be used for fixed-budget or
@@ -47,6 +54,31 @@ VARIANTS = {
 
 
 def load_targets(kind: str) -> list[dict]:
+    if kind == "npn4-full":
+        # Reuse the same exhaustive NPN orbit enumerator as the general
+        # baseline harness. Keep the original four-input truth table so this
+        # is the full NPN4 universe even when a representative has inessential
+        # inputs. Exclude only the constant and literal orbits.
+        sys.path.insert(0, str(SAT / "baselines"))
+        import run_baselines
+
+        reps = run_baselines.npn4_classes()
+        if len(reps) != 222:
+            raise RuntimeError(f"expected 222 total four-input NPN classes, found {len(reps)}")
+        targets = []
+        for truth in reps:
+            support, _, _ = run_baselines.essential_restrict(4, truth, 0xFFFF)
+            if support <= 1:
+                continue
+            targets.append({
+                "name": f"npn4-{truth:04x}", "family": "npn4", "n": 4,
+                "essential_inputs": support, "tt": f"{truth:04x}",
+                "known_minimum": None, "source": "exhaustive NPN4 orbit enumeration",
+            })
+        targets.sort(key=lambda target: target["name"])
+        if len(targets) != 220 or len({target["tt"] for target in targets}) != 220:
+            raise RuntimeError(f"expected 220 unique nontrivial NPN4 classes, found {len(targets)}")
+        return targets
     if kind == "npn4":
         path = SAT / "results" / "baselines" / "screen_npn4_clean.jsonl"
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -150,10 +182,12 @@ def independently_verify(target: dict, result: dict | None, percy: bool) -> bool
     return True
 
 
-def run(binary: Path, argv: list[str], cap: float, *, strict_external_cap: bool = False) -> dict:
+def run(binary: Path, argv: list[str], cap: float, *, strict_external_cap: bool = False,
+        log_path: Path | None = None) -> dict:
     start = time.perf_counter()
+    command = [str(binary), *argv]
     try:
-        p = subprocess.run([str(binary), *argv], capture_output=True, text=True,
+        p = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            timeout=cap if strict_external_cap else cap + 5, check=False)
         stdout, stderr, code = p.stdout, p.stderr, p.returncode
         timed_out = False
@@ -163,6 +197,16 @@ def run(binary: Path, argv: list[str], cap: float, *, strict_external_cap: bool 
         if isinstance(stdout, bytes): stdout = stdout.decode("utf-8", "replace")
         if isinstance(stderr, bytes): stderr = stderr.decode("utf-8", "replace")
         code, timed_out = None, True
+    stdout = stdout or ""
+    stderr = stderr or ""
+    if log_path is not None:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(
+            "COMMAND_JSON: " + json.dumps(command) + "\n"
+            + f"EXIT_CODE: {code}\nEXTERNAL_TIMEOUT: {timed_out}\n"
+            + f"ELAPSED_SECONDS: {time.perf_counter() - start:.6f}\n\n"
+            + "===== STDOUT =====\n" + stdout + "\n===== STDERR =====\n" + stderr,
+            encoding="utf-8")
     records, final, auxiliary = [], None, []
     for line in stdout.splitlines():
         try:
@@ -184,20 +228,24 @@ def run(binary: Path, argv: list[str], cap: float, *, strict_external_cap: bool 
 
 
 def one(target: dict, percy_bin: Path, synsat_bin: Path, cap: float, seed: int,
-        variant: str, skip_percy: bool) -> dict:
+        variant: str, skip_percy: bool, log_dir: Path | None = None) -> dict:
     n, tt = target["n"], target["tt"]
     max_gates = {4: 12, 5: 16, 6: 24, 7: 32, 8: 40}[n]
+    percy_log = log_dir / f"{target['name']}__seed{seed}__percy.log" if log_dir else None
+    synsat_log = log_dir / f"{target['name']}__seed{seed}__synsat.log" if log_dir else None
     # A sound universal lower bound for a nonconstant function with d essential
     # inputs is d-1 binary gates. For this benchmark use 1 to keep all gate
     # budgets visibly represented and avoid injecting mathematical cuts.
     percy_tt = tt.rjust((1 << n) // 4, "0")
+    synsat_profile = (CURRENT_DEFAULT_PROFILE if variant == "current-default-auto-cubes"
+                      else PROFILE)
     percy_args = ["--n", str(n), "--tt", percy_tt, "--solver", "satoko", "--method", "cegar",
                   "--start", "1", "--max", str(max_gates), "--seconds", str(cap)]
     if n <= 6:
         synsat_args = ["--n", str(n), "--tt", "0x" + tt, "--start", "1", "--max", str(max_gates),
-                       "--seed", str(seed), *PROFILE, *VARIANTS[variant]]
-        p = None if skip_percy else run(percy_bin, percy_args, cap)
-        s = run(synsat_bin, synsat_args, cap, strict_external_cap=True)
+                       "--seed", str(seed), *synsat_profile, *VARIANTS[variant]]
+        p = None if skip_percy else run(percy_bin, percy_args, cap, log_path=percy_log)
+        s = run(synsat_bin, synsat_args, cap, strict_external_cap=True, log_path=synsat_log)
     else:
         # The hexadecimal --tt option is uint64-limited. Use the exact complete
         # row table for n=7/8 so truth bits cannot be truncated or rejected.
@@ -209,9 +257,9 @@ def one(target: dict, percy_bin: Path, synsat_bin: Path, cap: float, seed: int,
                 encoding="ascii")
             synsat_args = ["--n", str(n), "--table-file", str(table_path),
                            "--start", "1", "--max", str(max_gates),
-                           "--seed", str(seed), *PROFILE, *VARIANTS[variant]]
-            p = None if skip_percy else run(percy_bin, percy_args, cap)
-            s = run(synsat_bin, synsat_args, cap, strict_external_cap=True)
+                           "--seed", str(seed), *synsat_profile, *VARIANTS[variant]]
+            p = None if skip_percy else run(percy_bin, percy_args, cap, log_path=percy_log)
+            s = run(synsat_bin, synsat_args, cap, strict_external_cap=True, log_path=synsat_log)
     if p is not None:
         p["witness_independently_verified"] = independently_verify(target, p["final"], True)
     s["witness_independently_verified"] = independently_verify(target, s["final"], False)
@@ -224,9 +272,57 @@ def one(target: dict, percy_bin: Path, synsat_bin: Path, cap: float, seed: int,
             "percy": p, "synsat": s}
 
 
+def summarize_rows(rows: list[dict]) -> dict:
+    def arm_summary(key: str) -> dict:
+        arms = [row.get(key) or {} for row in rows]
+        statuses = Counter((arm.get("final") or {}).get("final", "PROCESS_ERROR") for arm in arms)
+        times = [float(arm.get("process_seconds", 0) or 0) for arm in arms]
+        return {
+            "targets": len(arms), "final_statuses": dict(sorted(statuses.items())),
+            "aggregate_process_seconds": round(sum(times), 6),
+            "median_process_seconds": round(statistics.median(times), 6) if times else None,
+            "independently_verified_witnesses": sum(
+                arm.get("witness_independently_verified") is True for arm in arms),
+            "witness_failures": sum(
+                (arm.get("final") or {}).get("final") == "SAT"
+                and arm.get("witness_independently_verified") is not True for arm in arms),
+        }
+
+    paired = {"both_solved": 0, "percy_only": 0, "synsat_only": 0, "neither_solved": 0,
+              "size_disagreements": []}
+    ratios = []
+    for row in rows:
+        percy, synsat = row.get("percy") or {}, row.get("synsat") or {}
+        p_final, s_final = percy.get("final") or {}, synsat.get("final") or {}
+        p_solved, s_solved = p_final.get("final") == "SAT", s_final.get("final") == "SAT"
+        if p_solved and s_solved:
+            paired["both_solved"] += 1
+            if p_final.get("steps") != s_final.get("steps"):
+                paired["size_disagreements"].append({
+                    "name": row["target"]["name"], "percy": p_final.get("steps"),
+                    "synsat": s_final.get("steps")})
+            p_time = float(percy.get("process_seconds", 0) or 0)
+            s_time = float(synsat.get("process_seconds", 0) or 0)
+            if p_time > 0:
+                ratios.append(s_time / p_time)
+        elif p_solved:
+            paired["percy_only"] += 1
+        elif s_solved:
+            paired["synsat_only"] += 1
+        else:
+            paired["neither_solved"] += 1
+    return {
+        "schema": "percy-like-paired-run-summary/1", "target_count": len(rows),
+        "percy": arm_summary("percy"), "synsat": arm_summary("synsat"),
+        "paired_outcomes": paired,
+        "synsat_over_percy_median_process_time_ratio_on_jointly_solved":
+            round(statistics.median(ratios), 6) if ratios else None,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=("npn4", "n5n6", "n5n8"), required=True)
+    ap.add_argument("--kind", choices=("npn4", "npn4-full", "n5n6", "n5n8"), required=True)
     ap.add_argument("--percy", type=Path, required=True)
     ap.add_argument("--synsat", type=Path, required=True)
     ap.add_argument("--cap", type=float, default=60.0)
@@ -237,6 +333,12 @@ def main() -> None:
                     help="run SynSat treatment only; compare to the frozen paired baseline afterward")
     ap.add_argument("--only", help="comma-separated target names for a bounded smoke run")
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--summary", type=Path, help="write a compact per-arm and paired-outcome summary")
+    ap.add_argument("--log-dir", type=Path, help="save full command, stdout, and stderr for each solver run")
+    ap.add_argument("--baseline-label", default="SynSat Percy-like v1 (frozen flags in PROFILE)")
+    ap.add_argument("--synsat-source-commit")
+    ap.add_argument("--percy-source-commit")
+    ap.add_argument("--synsat-build-note")
     args = ap.parse_args()
     if args.workers < 1 or args.workers > min(16, os.cpu_count() or 1):
         ap.error("workers must be between 1 and min(16, logical CPUs)")
@@ -247,34 +349,55 @@ def main() -> None:
         targets = [target for target in targets if target["name"] in chosen]
         if len(targets) != len(chosen):
             ap.error("--only includes an unknown target name")
-    output = args.output or OUT / f"paired-{args.kind}-{args.variant}.jsonl"
+    default_output_dir = (ROOT / "benchmarks" / "results" / "synsat"
+                          / ("synsat_percy_npn4_full_20261201" if args.kind == "npn4-full"
+                             else "synsat_percy_frontend_parity_20261201"))
+    output = args.output or default_output_dir / f"paired-{args.kind}-{args.variant}.jsonl"
     output.parent.mkdir(parents=True, exist_ok=True)
+    target_digest = hashlib.sha256(json.dumps(
+        [{"name": t["name"], "n": t["n"], "tt": t["tt"]} for t in targets],
+        sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
     manifest = {"schema": "percy-like-paired-benchmark/1", "kind": args.kind,
-                "baseline": "SynSat Percy-like v1 (frozen flags in PROFILE)",
+                "baseline": args.baseline_label,
                 "synsat_variant": args.variant,
                 "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
                 "percy_rerun": not args.skip_percy,
                 "target_count": len(targets), "targets": targets, "synsat_seeds": seeds,
+                "target_set_sha256": target_digest,
+                "target_universe": ("all 220 nontrivial four-input NPN classes; support-0/1 classes excluded"
+                                    if args.kind == "npn4-full" else args.kind),
                 "per_arm_wall_cap_seconds": args.cap,
                 "percy_internal_cap_seconds": args.cap,
                 "percy_outer_cleanup_grace_seconds": 5,
                 "synsat_strict_outer_hard_cap_seconds": args.cap,
                 "workers": args.workers, "max_workers_policy": "<=16 and <=logical CPU count",
                 "predictive_stop": "disabled; SynSat receives no --time-limit",
+                "basis": "free-NOT binary AND/OR AIG; two-input AND-type gates",
+                "semantics": "complete functions; minimum gate count by increasing exact-budget search",
                 "synsat_input_encoding": "--tt HEX for n<=6; complete --table-file rows for n>=7",
-                "synsat_profile": PROFILE,
+                "synsat_profile": (CURRENT_DEFAULT_PROFILE
+                                   if args.variant == "current-default-auto-cubes" else PROFILE),
+                "synsat_source_commit": args.synsat_source_commit,
+                "synsat_build_note": args.synsat_build_note,
+                "percy_source_commit": args.percy_source_commit,
+                "tool_paths": {"percy": str(args.percy.resolve()),
+                               "synsat": str(args.synsat.resolve())},
+                "log_dir": str(args.log_dir.resolve()) if args.log_dir else None,
+                "summary_path": str(args.summary.resolve()) if args.summary else None,
                 "max_gates_by_input_count": {"4": 12, "5": 16, "6": 24, "7": 32, "8": 40},
                 "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
                 "files_sha256": {}}
     for name, path in (("percy", args.percy.resolve()), ("synsat", args.synsat.resolve())):
         manifest["files_sha256"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest["files_sha256"]["runner"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     mpath = output.with_suffix(".manifest.json")
     mpath.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     jobs = [(target, seed) for target in targets for seed in seeds]
     with output.open("w", encoding="utf-8") as stream:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             futures = {pool.submit(one, target, args.percy.resolve(), args.synsat.resolve(),
-                                   args.cap, seed, args.variant, args.skip_percy): (target, seed) for target, seed in jobs}
+                                   args.cap, seed, args.variant, args.skip_percy,
+                                   args.log_dir.resolve() if args.log_dir else None): (target, seed) for target, seed in jobs}
             done = 0
             for future in concurrent.futures.as_completed(futures):
                 target, seed = futures[future]
@@ -290,6 +413,10 @@ def main() -> None:
                                   "seed": row["seed"], "error": row.get("error"),
                                   "percy": row.get("percy", {}).get("final") if row.get("percy") else None,
                                   "synsat": row.get("synsat", {}).get("final")}), flush=True)
+    if args.summary:
+        rows = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines() if line.strip()]
+        args.summary.parent.mkdir(parents=True, exist_ok=True)
+        args.summary.write_text(json.dumps(summarize_rows(rows), indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

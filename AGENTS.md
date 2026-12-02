@@ -171,5 +171,5 @@ and next direction.
 | [NOTES_COMPLETE_FRONTIER.md](sat-search/NOTES_COMPLETE_FRONTIER.md) | Complete-function FPT, counted NOTs, rank-tight certificates, affine completion. |
 | [NOTES_SIGNED_MODULES.md](sat-search/NOTES_SIGNED_MODULES.md) | Module contraction, free-NOT core minima, ordered quotients, branch-and-bound. |
 | [NOTES_L1343.md](sat-search/NOTES_L1343.md) | Fixed-prefix and cube-search work with exact shard scope. |
-| [experiments inventory](sat-search/experiments/README.md) | Snapshot of all 182 experiment scripts, categorized by observed reuse, verification role, benchmark use, and research status. |
+| [experiments inventory](sat-search/experiments/README.md) | Snapshot of all 186 experiment scripts, categorized by observed reuse, verification role, benchmark use, and research status. |
 | [sat-search/results](sat-search/results) | Legacy research results, frozen targets, run records, witnesses, and proof packets. |

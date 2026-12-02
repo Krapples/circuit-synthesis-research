@@ -1,0 +1,137 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "npn4-full",
+  "baseline": "Automatic: six cube workers below budget 8; 16 for n=4 at budgets >=8; depth 2",
+  "synsat_variant": "current-default-auto-cubes",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "percy_rerun": false,
+  "target_count": 8,
+  "targets": [
+    {
+      "name": "npn4-1668",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1668",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1669",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1681",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1681",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1683",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1683",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16ad",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "target_set_sha256": "7bd306508b16c9490c867b3187c973dba6264dc073e9053d78bcdbb2d3c15bc0",
+  "target_universe": "all 220 nontrivial four-input NPN classes; support-0/1 classes excluded",
+  "per_arm_wall_cap_seconds": 60.0,
+  "percy_internal_cap_seconds": 60.0,
+  "percy_outer_cleanup_grace_seconds": 5,
+  "synsat_strict_outer_hard_cap_seconds": 60.0,
+  "workers": 1,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "basis": "free-NOT binary AND/OR AIG; two-input AND-type gates",
+  "semantics": "complete functions; minimum gate count by increasing exact-budget search",
+  "synsat_input_encoding": "--tt HEX for n<=6; complete --table-file rows for n>=7",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars"
+  ],
+  "synsat_source_commit": "bbe7cd5fe139a8ba1ae49d42084f8a702a59a566",
+  "synsat_build_note": "Release x64 C++20 build from working-tree adaptive-worker policy based on bbe7cd5fe139a8ba1ae49d42084f8a702a59a566",
+  "percy_source_commit": null,
+  "tool_paths": {
+    "percy": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe",
+    "synsat": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe"
+  },
+  "log_dir": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\logs\\synsat_hard_auto_cube_policy_npn4_20261202",
+  "summary_path": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\results\\synsat_hard_auto_cube_policy_npn4_20261202\\adaptive-hard-eight-summary.json",
+  "max_gates_by_input_count": {
+    "4": 12,
+    "5": 16,
+    "6": 24,
+    "7": 32,
+    "8": 40
+  },
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "2a6f204071eb24bff4e2ae4433a50e95f3be690600a7b39d4bba2011c8622504",
+    "synsat": "05b21acd54265b2b5f35ee19a2a12193361eea364e94ac1a49ec91701e0b9587",
+    "runner": "98b879d4978f894cce72e2b6aa026119293c6bef7fdbd68c65870f6f18b255ee"
+  }
+}

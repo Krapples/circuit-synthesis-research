@@ -1,0 +1,11 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe", "--n", "4", "--tt", "0x01af", "--start", "1", "--max", "12", "--seed", "1", "--cegar-order", "first", "--initial-rows", "1", "--cegar-refine", "single", "--cardinality", "sequential", "--operator-order", "percy", "--truth-table-ops", "--colex-fanins", "--no-basic-noreapply", "--symvar", "--dynamic-simulation-vars", "--cubes", "0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.033355
+
+===== STDOUT =====
+{"k":3,"status":"UNSAT","seconds":0.0014706,"rows":8,"rows_reused":0,"variables":92,"clauses":961,"conflicts":79,"decisions":215,"propagations":1453,"restarts":0,"learned":78,"deleted":0,"blocker_hits":0,"watcher_visits":7724,"watcher_clause_fetches":7724,"watcher_stale_entries":0,"watcher_relocations":1818,"binary_visits":1435,"binary_propagations":705,"binary_conflicts":2,"learned_literals_before_minimization":412,"learned_literals_removed":104,"garbage_collections":0,"clauses_relocated":0,"watcher_clause_remaps":0,"binary_clause_remaps":0,"long_clause_literal_scans":4196,"learned_lbd_updates":0,"subsumed_clauses":0,"binary_clauses_simplified":0,"native_cardinality_propagations":0,"native_cardinality_conflicts":0,"cegar_rows":[1,4,6,5,7,8,9,10],"counterexample_rows":[4,6,5,7,8,9,10]}
+{"k":4,"status":"SAT","seconds":0.0014312,"rows":4,"rows_reused":0,"variables":128,"clauses":1224,"conflicts":6,"decisions":87,"propagations":461,"restarts":0,"learned":6,"deleted":0,"blocker_hits":0,"watcher_visits":1996,"watcher_clause_fetches":1996,"watcher_stale_entries":0,"watcher_relocations":328,"binary_visits":557,"binary_propagations":361,"binary_conflicts":0,"learned_literals_before_minimization":25,"learned_literals_removed":0,"garbage_collections":0,"clauses_relocated":0,"watcher_clause_remaps":0,"binary_clause_remaps":0,"long_clause_literal_scans":704,"learned_lbd_updates":0,"subsumed_clauses":0,"binary_clauses_simplified":0,"native_cardinality_propagations":0,"native_cardinality_conflicts":0,"cegar_rows":[1,4,6,8],"counterexample_rows":[4,6,8]}
+{"final":"SAT","steps":4,"out":[7,1],"gates":[[14,0,1],[4,0,2],[8,3,4],[14,5,6]]}
+
+===== STDERR =====

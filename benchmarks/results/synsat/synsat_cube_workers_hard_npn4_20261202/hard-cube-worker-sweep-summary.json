@@ -1,0 +1,123 @@
+{
+  "schema": "synsat-hard-npn4-cube-worker-sweep/1",
+  "target_count": 8,
+  "runs_per_setting": 8,
+  "settings": {
+    "0": {
+      "targets": 8,
+      "statuses": {
+        "UNKNOWN": 8
+      },
+      "solved_targets": [],
+      "aggregate_process_seconds": 480.232301,
+      "median_process_seconds": 60.029894,
+      "independently_verified_witnesses": 0
+    },
+    "1": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 2,
+        "UNKNOWN": 6
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-166e"
+      ],
+      "aggregate_process_seconds": 427.877011,
+      "median_process_seconds": 60.024411,
+      "independently_verified_witnesses": 2
+    },
+    "2": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 2,
+        "UNKNOWN": 6
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-166e"
+      ],
+      "aggregate_process_seconds": 415.858729,
+      "median_process_seconds": 60.033915,
+      "independently_verified_witnesses": 2
+    },
+    "4": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 4,
+        "UNKNOWN": 4
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 344.540066,
+      "median_process_seconds": 52.030035,
+      "independently_verified_witnesses": 4
+    },
+    "6": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 4,
+        "UNKNOWN": 4
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 320.016426,
+      "median_process_seconds": 44.61088,
+      "independently_verified_witnesses": 4
+    },
+    "8": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 4,
+        "UNKNOWN": 4
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 298.463105,
+      "median_process_seconds": 46.99851,
+      "independently_verified_witnesses": 4
+    },
+    "11": {
+      "targets": 8,
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "aggregate_process_seconds": 290.57949,
+      "median_process_seconds": 36.110817,
+      "independently_verified_witnesses": 5
+    }
+  },
+  "ranking_rule": "maximize SAT count, then minimize aggregate process time, then smaller worker count",
+  "ranking_by_rule": [
+    11,
+    8,
+    6,
+    4,
+    2,
+    1,
+    0
+  ],
+  "size_disagreements_across_solved_settings": [],
+  "witness_failures": 0,
+  "scope_note": "Eight hard NPN4 targets; one seed; 60-second cap; fixed depth 2; approximate aggregate worker ceiling 22. Timing ranks are exploratory and one-seed."
+}

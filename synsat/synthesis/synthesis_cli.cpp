@@ -98,7 +98,7 @@ void print_usage() {
          "[--recursive-gate-elimination] [--elimination-max-slack N] [--single-reader-constraints] "
          "[--essential-input-coverage] [--signed-paths] "
          "[--truth-table-ops] [--prefix-colex] [--fence-topology] [--filter-fences] "
-         "[--fence-workers N] [--portfolio N] [--cubes N] [--cube-depth d] [--cube-lrup] [--blocking-literals] [--symvar|--no-symvar] [--symgroup|--no-symgroup] [--symmetry-limit N] [--auto [--auto-conflicts N]] [--time-limit S] [--monotone] [--check-proofs]"
+         "[--fence-workers N] [--portfolio N] [--portfolio-diversify-restarts] [--cubes N] [--cube-depth d] [--cube-lrup] [--blocking-literals] [--symvar|--no-symvar] [--symgroup|--no-symgroup] [--symmetry-limit N] [--auto [--auto-conflicts N]] [--time-limit S] [--monotone] [--check-proofs] "
          "[--no-clause-minimization] [--clause-subsumption] [--binary-implication-simplification] "
          "[--all-steps-used|--no-all-steps-used] [--colex-fanins|--no-colex-fanins] "
          "[--operator-order native|percy|none] [--no-basic-noreapply] "
@@ -428,6 +428,8 @@ int main(int argc, char** argv) {
       } else if (arg == "--portfolio") {
         options.portfolio_workers = parse_int(take_value("--portfolio"));
         if (options.portfolio_workers < 1) throw std::invalid_argument("--portfolio needs N >= 1");
+      } else if (arg == "--portfolio-diversify-restarts") {
+        options.diversify_portfolio_restarts = true;
       } else if (arg == "--cubes") {
         options.cube_workers = parse_int(take_value("--cubes"));
         if (options.cube_workers < 0) throw std::invalid_argument("--cubes needs N >= 0 (0 = off)");
@@ -558,6 +560,8 @@ int main(int argc, char** argv) {
       }
     }
 
+    if (options.diversify_portfolio_restarts && options.portfolio_workers < 2)
+      throw std::invalid_argument("--portfolio-diversify-restarts requires --portfolio N with N >= 2");
     if (options.trust_archived_bounds)
       std::cerr << "WARNING: archived four-input bounds are conditional on historical solver verdicts, not checked proofs.\n";
     if (options.lrup_proof) {

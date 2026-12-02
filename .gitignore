@@ -26,6 +26,8 @@ sat-search/STOP_FILLER
 !sat-search/results/**/*.jsonl
 !benchmarks/results/*.jsonl
 !benchmarks/results/**/*.jsonl
+!benchmarks/results/*.log
+!benchmarks/results/**/*.log
 !knowledge/*.jsonl
 !knowledge/**/*.jsonl
 # New run output in logs/ stays local (logs already tracked stay tracked; use git add -f to keep one)

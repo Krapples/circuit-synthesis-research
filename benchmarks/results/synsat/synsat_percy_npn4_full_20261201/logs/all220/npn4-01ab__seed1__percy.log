@@ -1,0 +1,13 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe", "--n", "4", "--tt", "01ab", "--solver", "satoko", "--method", "cegar", "--start", "1", "--max", "12", "--seconds", "60.0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.014283
+
+===== STDOUT =====
+{"k":1,"status":"UNSAT","reason":"unsat","elapsed":0.000132,"sat_calls":3,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000062,"extra_clauses":0,"encoding_seconds":0.000029,"cegar_rows":4,"conflicts":0,"vars":25,"clauses":0,"decisions":45,"propagations":66}
+{"k":2,"status":"UNSAT","reason":"unsat","elapsed":0.000426,"sat_calls":5,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000269,"extra_clauses":0,"encoding_seconds":0.000110,"cegar_rows":5,"conflicts":13,"vars":56,"clauses":38,"decisions":142,"propagations":284}
+{"k":3,"status":"UNSAT","reason":"unsat","elapsed":0.001289,"sat_calls":6,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000852,"extra_clauses":0,"encoding_seconds":0.000173,"cegar_rows":6,"conflicts":59,"vars":92,"clauses":239,"decisions":337,"propagations":1129}
+{"k":4,"status":"SAT","reason":"sat","elapsed":0.003169,"sat_calls":7,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.001868,"extra_clauses":0,"encoding_seconds":0.000360,"cegar_rows":7,"conflicts":96,"vars":134,"clauses":1343,"decisions":701,"propagations":2384}
+{"final":"SAT","reason":"sat","last_k":4,"steps":4,"seconds":0.003106,"target_constraints_seconds":0.000000,"distinction_clauses":0,"aig":true,"verified":true,"chain":[[14,1,2],[8,0,3],[4,0,4],[14,5,6]],"out":[8,1]}
+
+===== STDERR =====

@@ -1,0 +1,287 @@
+{
+  "schema": "synsat-restart-portfolio-screen/1",
+  "question": "Does a Painless-inspired restart-diversified SynSat portfolio improve outcomes on the pilot synthesis family after rebuilding with C++20?",
+  "status": "completed",
+  "grade": "computationally tested; one paired trial per target; UNSAT runs invoked SynSat proof checking",
+  "source": {
+    "base_commit": "bb4e045b0b06f51232a590bafb4f20d777f4e97a",
+    "implementation_commit": "31548aff3710311601a8f2d1b7e108caa037ca4d",
+    "painless_reference_commit": "31e6cf957cd2bb442b41f075cf2ece789f9f1d34",
+    "painless_code_copied": false
+  },
+  "build": {
+    "compiler": "MSVC 19.51.36263.0",
+    "generator": "Visual Studio 18 2026 x64",
+    "language_standard": "C++20 (generated .vcxproj specifies stdcpp20)",
+    "target": "synsat_synth_cli",
+    "binary_sha256": "398d492f9bc6f3079448a109b0f8b0485a59b09c9e1bb9cd7d1f76896e8c7437"
+  },
+  "scope": {
+    "family": "seven complete 5-input Boolean functions",
+    "basis": "free-NOT, two-input AND AIG with truth-table operators",
+    "semantics": "full truth table, fixed exact gate budget, --no-cegar",
+    "cases": 7,
+    "trials_per_mode_per_case": 1,
+    "resource_cap_seconds": 60,
+    "execution": "serial instances; each mode uses the same C++20 binary and encoding flags",
+    "cnf_hashes_exported": false
+  },
+  "configuration": {
+    "common_flags": [
+      "--n 5",
+      "--no-cegar",
+      "--truth-table-ops",
+      "--operator-order percy",
+      "--colex-fanins",
+      "--all-steps-used",
+      "--no-basic-noreapply",
+      "--cardinality sequential",
+      "--dynamic-simulation-vars",
+      "--cubes 0",
+      "--time-limit 60",
+      "--check-proofs"
+    ],
+    "single": [
+      "--portfolio 1"
+    ],
+    "restart_diverse_3": [
+      "--portfolio 3",
+      "--portfolio-diversify-restarts"
+    ],
+    "worker_restart_policies": [
+      "geometric",
+      "luby",
+      "dynamic-lbd"
+    ],
+    "proof_files_retained": false,
+    "proof_validation": "Internal SynSat checker requested on every run; successful exit for all six UNSAT invocations."
+  },
+  "cases": [
+    {
+      "name": "read-once-07-k4",
+      "truth_table_hex": "ffffeaaa",
+      "gate_budget": 4,
+      "expected": "SAT",
+      "single": {
+        "status": "SAT",
+        "synsat_seconds": 0.0047822,
+        "wall_seconds": 0.056915,
+        "cpu_seconds": 0.015625,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "SAT",
+        "synsat_seconds": 0.0066468,
+        "wall_seconds": 0.049401,
+        "cpu_seconds": 0.046875,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    },
+    {
+      "name": "hypergraph-07-below-k6",
+      "truth_table_hex": "ecc0e000",
+      "gate_budget": 6,
+      "expected": "UNSAT",
+      "single": {
+        "status": "UNSAT",
+        "synsat_seconds": 1.1543426,
+        "wall_seconds": 2.27638,
+        "cpu_seconds": 2.234375,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "UNSAT",
+        "synsat_seconds": 4.1054468,
+        "wall_seconds": 4.153793,
+        "cpu_seconds": 9.375,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    },
+    {
+      "name": "hypergraph-07-at-minimum-k7",
+      "truth_table_hex": "ecc0e000",
+      "gate_budget": 7,
+      "expected": "SAT",
+      "single": {
+        "status": "SAT",
+        "synsat_seconds": 0.4592257,
+        "wall_seconds": 0.511411,
+        "cpu_seconds": 0.484375,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "SAT",
+        "synsat_seconds": 0.307932,
+        "wall_seconds": 0.35205,
+        "cpu_seconds": 0.921875,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    },
+    {
+      "name": "graph-01-below-k7",
+      "truth_table_hex": "ffecfea0",
+      "gate_budget": 7,
+      "expected": "UNSAT",
+      "single": {
+        "status": "UNSAT",
+        "synsat_seconds": 13.865,
+        "wall_seconds": 26.314895,
+        "cpu_seconds": 26.203125,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "UNSAT",
+        "synsat_seconds": 55.683673,
+        "wall_seconds": 55.729775,
+        "cpu_seconds": 140.171875,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    },
+    {
+      "name": "graph-01-at-minimum-k8",
+      "truth_table_hex": "ffecfea0",
+      "gate_budget": 8,
+      "expected": "SAT",
+      "single": {
+        "status": "SAT",
+        "synsat_seconds": 6.4126894,
+        "wall_seconds": 6.458236,
+        "cpu_seconds": 6.390625,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "SAT",
+        "synsat_seconds": 3.03796,
+        "wall_seconds": 3.081998,
+        "cpu_seconds": 9.125,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    },
+    {
+      "name": "comparator-07-below-k7",
+      "truth_table_hex": "fffefef8",
+      "gate_budget": 7,
+      "expected": "UNSAT",
+      "single": {
+        "status": "UNSAT",
+        "synsat_seconds": 12.155008,
+        "wall_seconds": 24.752105,
+        "cpu_seconds": 24.625,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "UNSAT",
+        "synsat_seconds": 49.482106,
+        "wall_seconds": 49.528743,
+        "cpu_seconds": 126.46875,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    },
+    {
+      "name": "comparator-07-at-minimum-k8",
+      "truth_table_hex": "fffefef8",
+      "gate_budget": 8,
+      "expected": "SAT",
+      "single": {
+        "status": "SAT",
+        "synsat_seconds": 10.103554,
+        "wall_seconds": 10.154181,
+        "cpu_seconds": 10.046875,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 1,
+        "restart_policies": "geometric"
+      },
+      "restart_diverse_3": {
+        "status": "SAT",
+        "synsat_seconds": 1.8699919,
+        "wall_seconds": 1.919138,
+        "cpu_seconds": 5.59375,
+        "exit_code": 0,
+        "proof_check_requested": true,
+        "workers": 3,
+        "restart_policies": [
+          "geometric",
+          "luby",
+          "dynamic-lbd"
+        ]
+      }
+    }
+  ],
+  "interpretation": {
+    "observed": "All four SAT cases were faster in wall time with restart diversification; all three UNSAT cases were slower. The easy SAT difference was only 0.008 seconds. The diversified mode used about 4.17x aggregate CPU across the seven sequential cases.",
+    "decision": "Keep the feature opt-in. The screen does not support a default change or a general speedup claim; it suggests a wall-time tradeoff favoring SAT-heavy workloads and costing CPU and UNSAT time."
+  },
+  "limitations": [
+    "One paired trial per target; no seed or repetition analysis.",
+    "This is an in-process synthesis comparison, not a rerun of Painless and not a clause-sharing test.",
+    "The exact CNFs were not exported or hashed in this screen; identical formula construction is inferred from identical inputs and flags with --no-cegar, while only the restart policy differs.",
+    "SAT circuits were not independently decoded and evaluated outside SynSat.",
+    "The pilot family is small and the three workers share a four-core local host; no distributed scaling claim."
+  ],
+  "artifacts": {
+    "script": "run_restart_screen.ps1",
+    "summary": "summary.jsonl",
+    "logs": "runs/"
+  }
+}

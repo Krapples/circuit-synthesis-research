@@ -1,0 +1,14 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe", "--n", "4", "--tt", "001e", "--solver", "satoko", "--method", "cegar", "--start", "1", "--max", "12", "--seconds", "60.0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.024523
+
+===== STDOUT =====
+{"k":1,"status":"UNSAT","reason":"unsat","elapsed":0.000176,"sat_calls":2,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000102,"extra_clauses":0,"encoding_seconds":0.000048,"cegar_rows":3,"conflicts":0,"vars":25,"clauses":0,"decisions":31,"propagations":46}
+{"k":2,"status":"UNSAT","reason":"unsat","elapsed":0.000525,"sat_calls":3,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000311,"extra_clauses":0,"encoding_seconds":0.000158,"cegar_rows":3,"conflicts":8,"vars":56,"clauses":57,"decisions":75,"propagations":160}
+{"k":3,"status":"UNSAT","reason":"unsat","elapsed":0.001540,"sat_calls":4,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.001003,"extra_clauses":0,"encoding_seconds":0.000239,"cegar_rows":4,"conflicts":52,"vars":92,"clauses":137,"decisions":257,"propagations":865}
+{"k":4,"status":"UNSAT","reason":"unsat","elapsed":0.008491,"sat_calls":6,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.006935,"extra_clauses":0,"encoding_seconds":0.000447,"cegar_rows":6,"conflicts":359,"vars":134,"clauses":427,"decisions":835,"propagations":7076}
+{"k":5,"status":"SAT","reason":"sat","elapsed":0.015438,"sat_calls":5,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.006924,"extra_clauses":0,"encoding_seconds":0.000725,"cegar_rows":5,"conflicts":402,"vars":183,"clauses":2344,"decisions":1036,"propagations":10457}
+{"final":"SAT","reason":"sat","last_k":5,"steps":5,"seconds":0.015370,"target_constraints_seconds":0.000000,"distinction_clauses":0,"aig":true,"verified":true,"chain":[[14,0,1],[2,2,4],[4,2,4],[14,5,6],[4,3,7]],"out":[9,0]}
+
+===== STDERR =====

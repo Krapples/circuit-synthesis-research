@@ -103,6 +103,24 @@ int main() try {
             "signed reconvergence must preserve truth-table operator synthesis");
   }
   {
+    const std::vector<std::uint8_t> xor2{0, 1, 1, 0};
+    const std::vector<std::uint8_t> care(4, 1);
+    synsat::AigOptions options;
+    options.cegar = false;
+    options.cube_workers = 0;
+    options.portfolio_workers = 3;
+    options.diversify_portfolio_restarts = true;
+    const auto diversified = synsat::minimum_aig(2, xor2, care, 0, 3, options);
+    require(diversified.status == synsat::AigStatus::Sat && diversified.steps == 3,
+            "restart-diverse seed portfolio must preserve the XOR2 minimum");
+    options.portfolio_workers = 1;
+    bool rejected = false;
+    try { (void)synsat::solve_aig_minimum_budget(2, xor2, care, 2, options); }
+    catch (const std::invalid_argument&) { rejected = true; }
+    require(rejected, "restart diversification must reject a single-worker portfolio");
+
+  }
+  {
     const std::vector<std::vector<int>> cnf{{-1, 2}, {-1, -2}, {4}};
     Solver solver;
     solver.enable_lrup();

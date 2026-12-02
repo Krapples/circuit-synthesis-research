@@ -40,6 +40,15 @@ measured NPN4 and N5/N6 workloads, while each new family still needs a matched p
 and
 [`benchmark-summary-n5n8-tablefile-cap30.json`](../../benchmarks/results/synsat/synsat_percy_frontend_parity_20261201/benchmark-summary-n5n8-tablefile-cap30.json).
 
+A separate all-220 NPN4 run measured two SynSat profiles against paired Percy runs. With cubes
+disabled, SynSat solved 192/220 and Percy 177/220; with the then-default six depth-2 cube workers,
+SynSat solved 216/220 and Percy 176/220. This was one seed, a 60-second per-target cap, eight
+concurrent target pairs, and up to 48 SynSat cube threads versus single-threaded Percy. Returned
+circuits were independently simulated, but UNSAT budgets were not retained as proof certificates.
+The auto-cube result predates the later 6/16-worker schedule and must not be attributed to it. See
+the [full NPN4 record](../../benchmarks/results/synsat/synsat_percy_npn4_full_20261201/README.md)
+and [adaptive worker screen](../../benchmarks/results/synsat/synsat_hard_auto_cube_policy_npn4_20261202/README.md).
+
 Keep engine and representation effects separate. On the single comparator-07 control, the
 reported SynSat budget-time sum was 2.086 seconds and Percy's full-search process time was 3.252
 seconds, with the same 4-7 UNSAT / 8 SAT result and checked witnesses. In an identical-CNF replay

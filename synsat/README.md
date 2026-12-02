@@ -51,11 +51,28 @@ variable-role metadata; it is not a globally preferred solver setting. Synthesis
 change the encoded circuit family or remove candidates must be checked under their exact model and
 option combination.
 
+In the standard CEGAR profile, automatic cube splitting uses six workers and depth 2 for ordinary
+budgets, and 16 workers for four-input searches at budgets at least 8. This schedule applies when
+topology fences, CEGAR tracing, LRUP mode, a multi-worker seed portfolio, or a non-standard search
+profile does not disable automatic splitting. The 16-worker setting follows the one-seed hard-NPN4
+screen; the all-220 comparison predates this schedule and is not evidence for its full-suite effect.
+See the [adaptive worker screen](../benchmarks/results/synsat/synsat_hard_auto_cube_policy_npn4_20261202/README.md),
+[worker sweep](../benchmarks/results/synsat/synsat_cube_workers_hard_npn4_20261202/README.md),
+[depth and cap results](../benchmarks/results/synsat/synsat_cube_depth_hard_npn4_20261202/README.md),
+and [all-220 comparison](../benchmarks/results/synsat/synsat_percy_npn4_full_20261201/README.md).
+
+`--portfolio-diversify-restarts` is opt-in. It requires `--portfolio N` with `N >= 2` and does
+not combine with topology-fence search. Workers rotate among the built-in restart policies. The
+one-trial seven-target screen was mixed: four SAT cases improved in wall time and three UNSAT
+cases slowed down. It remains disabled by default; see the [restart-diversification
+screen](../benchmarks/results/synsat/synsat_painless_restart_screen_20261202/README.md).
+
 There is no repository-wide solver winner. Pick the synthesis engine and CDCL backend for the
 instance family and encoding using the scope-matched process in
 [`SEARCH_WORKFLOW.md`](../sat-search/workflow/SEARCH_WORKFLOW.md#choose-the-solver-and-settings-for-the-instance).
-The frozen SynSat/Percy comparisons, one-target formula controls, timeouts, and negative results are
-kept with their manifests in [`benchmarks/results/synsat/`](../benchmarks/results/synsat/).
+The frozen SynSat/Percy comparisons, full NPN4 profile pair, one-target formula controls, timeouts,
+and negative results are kept with their manifests in
+[`benchmarks/results/synsat/`](../benchmarks/results/synsat/).
 
 ## PEqualNP integration
 

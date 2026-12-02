@@ -1,0 +1,115 @@
+{
+  "schema": "synsat-hard-npn4-cube-depth-sweep/1",
+  "target_selection_source": "sat-search\\results\\synsat_cube_workers_hard_npn4_20261202\\hard-cube-worker-sweep.manifest.json",
+  "targets": [
+    {
+      "name": "npn4-1668",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1668",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1669",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1681",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1681",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1683",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1683",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16ad",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    }
+  ],
+  "target_set_sha256": "7bd306508b16c9490c867b3187c973dba6264dc073e9053d78bcdbb2d3c15bc0",
+  "cube_workers": 16,
+  "requested_cube_depths": [
+    1,
+    2,
+    3
+  ],
+  "one_target_process_at_a_time": true,
+  "seed": 1,
+  "per_run_outer_cap_seconds": 60.0,
+  "synsat_common_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars"
+  ],
+  "synsat_source_commit": "31548aff3710311601a8f2d1b7e108caa037ca4d",
+  "synsat_build_note": "MSVC 19.51.36263.0, C++20",
+  "synsat_path": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe",
+  "synsat_sha256": "398d492f9bc6f3079448a109b0f8b0485a59b09c9e1bb9cd7d1f76896e8c7437",
+  "benchmark_runner_sha256": "98b879d4978f894cce72e2b6aa026119293c6bef7fdbd68c65870f6f18b255ee",
+  "sweep_runner_sha256": "373c77fb14fc6c3416445ec5e21d8cdf4506ce88db39b6f4876e66d813e9dabe",
+  "result_file": "sat-search\\results\\synsat_cube_depth_hard_npn4_20261202\\hard-cube-depth-sweep.jsonl",
+  "summary_file": "sat-search\\results\\synsat_cube_depth_hard_npn4_20261202\\hard-cube-depth-sweep-summary.json",
+  "log_dir": "sat-search\\logs\\synsat_cube_depth_hard_npn4_20261202",
+  "depth_4_policy": "not tested: solve_budget_cubes lowers requested depth until the product fits kMaxCubes=4096, potentially differently by budget"
+}

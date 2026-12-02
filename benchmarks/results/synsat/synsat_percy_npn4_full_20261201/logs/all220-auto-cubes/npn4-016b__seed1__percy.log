@@ -1,0 +1,17 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe", "--n", "4", "--tt", "016b", "--solver", "satoko", "--method", "cegar", "--start", "1", "--max", "12", "--seconds", "60.0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 7.675948
+
+===== STDOUT =====
+{"k":1,"status":"UNSAT","reason":"unsat","elapsed":0.000127,"sat_calls":3,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000067,"extra_clauses":0,"encoding_seconds":0.000034,"cegar_rows":4,"conflicts":0,"vars":25,"clauses":0,"decisions":45,"propagations":66}
+{"k":2,"status":"UNSAT","reason":"unsat","elapsed":0.000401,"sat_calls":5,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000249,"extra_clauses":0,"encoding_seconds":0.000081,"cegar_rows":5,"conflicts":12,"vars":56,"clauses":60,"decisions":141,"propagations":293}
+{"k":3,"status":"UNSAT","reason":"unsat","elapsed":0.001220,"sat_calls":5,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000808,"extra_clauses":0,"encoding_seconds":0.000153,"cegar_rows":5,"conflicts":64,"vars":92,"clauses":139,"decisions":319,"propagations":1077}
+{"k":4,"status":"UNSAT","reason":"unsat","elapsed":0.004805,"sat_calls":7,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.003576,"extra_clauses":0,"encoding_seconds":0.000317,"cegar_rows":7,"conflicts":323,"vars":134,"clauses":245,"decisions":973,"propagations":5601}
+{"k":5,"status":"UNSAT","reason":"unsat","elapsed":0.030272,"sat_calls":7,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.025456,"extra_clauses":0,"encoding_seconds":0.000568,"cegar_rows":7,"conflicts":1860,"vars":183,"clauses":2531,"decisions":3329,"propagations":38579}
+{"k":6,"status":"UNSAT","reason":"unsat","elapsed":0.272457,"sat_calls":8,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.242171,"extra_clauses":0,"encoding_seconds":0.001091,"cegar_rows":8,"conflicts":9955,"vars":240,"clauses":3864,"decisions":14019,"propagations":256177}
+{"k":7,"status":"UNSAT","reason":"unsat","elapsed":4.471817,"sat_calls":10,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":4.199340,"extra_clauses":0,"encoding_seconds":0.001685,"cegar_rows":10,"conflicts":72761,"vars":306,"clauses":6986,"decisions":91556,"propagations":2285456}
+{"k":8,"status":"SAT","reason":"sat","elapsed":7.666672,"sat_calls":10,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":3.194822,"extra_clauses":0,"encoding_seconds":0.003600,"cegar_rows":10,"conflicts":52317,"vars":382,"clauses":12855,"decisions":73350,"propagations":1810999}
+{"final":"SAT","reason":"sat","last_k":8,"steps":8,"seconds":7.666635,"target_constraints_seconds":0.000000,"distinction_clauses":0,"aig":true,"verified":true,"chain":[[14,1,2],[2,2,3],[8,1,5],[14,0,6],[14,3,6],[2,4,7],[8,0,8],[14,9,10]],"out":[12,1]}
+
+===== STDERR =====

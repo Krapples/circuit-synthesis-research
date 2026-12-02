@@ -45,10 +45,14 @@ struct AigOptions {
   // Per-budget seed portfolio: N > 1 runs N copies of each budget's search
   // with different CEGAR row seeds in parallel; the first SAT/UNSAT wins.
   int portfolio_workers = 1;
+  // Rotate CDCL restarts by worker; worker 0 keeps the caller’s policy.
+  bool diversify_portfolio_restarts = false;
   // Per-budget cube split: N >= 1 solves one cube per fanin-pair combination
   // of the last cube_depth gates on N threads; UNSAT needs every cube UNSAT,
-  // any SAT cube is a witness. 0 = off. -1 (default, auto) = 6 threads when
-  // CEGAR is on, no proof is requested and no seed portfolio is set; otherwise off.
+  // any SAT cube is a witness. 0 = off. -1 (default, auto) enables the split
+  // for standard CEGAR without topology fence, trace, LRUP or multi-worker
+  // portfolio: 6 threads, or 16 for n=4 at budgets >=8. The default cube depth
+  // remains 2.
   int cube_workers = -1;
   int cube_depth = 2;  // split on the fanin pairs of the last cube_depth gates
   bool cube_reuse = true;  // with CEGAR, one encoding per thread across its cubes

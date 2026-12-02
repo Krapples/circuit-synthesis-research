@@ -13,6 +13,7 @@ the new locations. The table records the moved collections and standalone artifa
 | `sat-search/results/synsat_npn4_dev_20261128/` | `benchmarks/results/synsat/synsat_npn4_dev_20261128/` | Rejected model-mismatch pilot; retained as negative evidence |
 | `sat-search/results/recursive_constructive_solver_ablation_20261201/` | `benchmarks/results/synsat/recursive_constructive_solver_ablation_20261201/` | Matched recursive-constructive solver-option ablation |
 | `sat-search/results/multi_component_bound_bench.json` and `.manifest.json` | `benchmarks/results/synsat/multi_component_bound_bench.json` and `.manifest.json` | Thirty paired synthetic instances; exploratory component-bound ablation |
+| Six newer SynSat packets under `sat-search/results/synsat_*_20261202/` and `synsat_percy_npn4_full_20261201/` | Matching directories under `benchmarks/results/synsat/` | Full NPN4 comparison, restart screen, worker/depth/adaptive/cap experiments; manifests, records, verifiers, and available raw logs retained |
 
 ## Historical source hashes and paths
 
@@ -36,6 +37,11 @@ does not prove completeness of the synthesis encoding.
 The benchmark JSONL files were previously ignored by the global `*.jsonl` rule after relocation.
 The repository ignore rules now explicitly retain JSONL files under `benchmarks/results/`, so the
 moved runs will be included in clean clones.
+
+The newer SynSat packets also had raw logs under the ignored `sat-search/logs/` tree. Their available
+logs were copied into each benchmark packet's `logs/` directory; original log paths in run manifests
+remain unchanged as provenance. Benchmark `.log` files under `benchmarks/results/` are explicitly
+retained by the ignore rules.
 
 The standalone `multi_component_bound_bench.manifest.json` retains the former build path in its
 `binary` field, and the result JSON retains the former absolute build path. Those values are run

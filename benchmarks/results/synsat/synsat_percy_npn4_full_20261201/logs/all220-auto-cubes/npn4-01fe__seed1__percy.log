@@ -1,0 +1,14 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe", "--n", "4", "--tt", "01fe", "--solver", "satoko", "--method", "cegar", "--start", "1", "--max", "12", "--seconds", "60.0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.031089
+
+===== STDOUT =====
+{"k":1,"status":"UNSAT","reason":"unsat","elapsed":0.000104,"sat_calls":1,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000044,"extra_clauses":0,"encoding_seconds":0.000025,"cegar_rows":2,"conflicts":0,"vars":25,"clauses":10,"decisions":17,"propagations":27}
+{"k":2,"status":"UNSAT","reason":"unsat","elapsed":0.000251,"sat_calls":3,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000125,"extra_clauses":0,"encoding_seconds":0.000073,"cegar_rows":3,"conflicts":2,"vars":56,"clauses":102,"decisions":65,"propagations":114}
+{"k":3,"status":"UNSAT","reason":"unsat","elapsed":0.000742,"sat_calls":4,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000480,"extra_clauses":0,"encoding_seconds":0.000158,"cegar_rows":4,"conflicts":20,"vars":92,"clauses":277,"decisions":193,"propagations":571}
+{"k":4,"status":"UNSAT","reason":"unsat","elapsed":0.002974,"sat_calls":4,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.002217,"extra_clauses":0,"encoding_seconds":0.000327,"cegar_rows":4,"conflicts":194,"vars":134,"clauses":255,"decisions":521,"propagations":3265}
+{"k":5,"status":"SAT","reason":"sat","elapsed":0.013163,"sat_calls":6,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.010182,"extra_clauses":0,"encoding_seconds":0.000534,"cegar_rows":6,"conflicts":758,"vars":183,"clauses":2275,"decisions":1630,"propagations":15198}
+{"final":"SAT","reason":"sat","last_k":5,"steps":5,"seconds":0.013127,"target_constraints_seconds":0.000000,"distinction_clauses":0,"aig":true,"verified":true,"chain":[[14,0,1],[14,2,4],[8,3,5],[14,3,5],[4,6,7]],"out":[9,0]}
+
+===== STDERR =====

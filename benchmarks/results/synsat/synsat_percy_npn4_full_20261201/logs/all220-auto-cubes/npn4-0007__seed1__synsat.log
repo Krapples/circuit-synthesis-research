@@ -1,0 +1,10 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli.exe", "--n", "4", "--tt", "0x0007", "--start", "1", "--max", "12", "--seed", "1", "--cegar-order", "first", "--initial-rows", "1", "--cegar-refine", "single", "--cardinality", "sequential", "--operator-order", "percy", "--truth-table-ops", "--colex-fanins", "--no-basic-noreapply", "--symvar", "--dynamic-simulation-vars"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.018377
+
+===== STDOUT =====
+{"k":3,"status":"SAT","seconds":0.005309,"rows":15,"rows_reused":0,"variables":117,"clauses":1582,"conflicts":11,"decisions":15,"propagations":2653,"restarts":0,"learned":9,"deleted":0,"blocker_hits":0,"watcher_visits":7411,"watcher_clause_fetches":7411,"watcher_stale_entries":0,"watcher_relocations":3442,"binary_visits":2568,"binary_propagations":2014,"binary_conflicts":11,"learned_literals_before_minimization":37,"learned_literals_removed":5,"garbage_collections":0,"clauses_relocated":0,"watcher_clause_remaps":0,"binary_clause_remaps":0,"long_clause_literal_scans":5363,"learned_lbd_updates":0,"subsumed_clauses":0,"binary_clauses_simplified":0,"native_cardinality_propagations":0,"native_cardinality_conflicts":0,"cegar_rows":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"counterexample_rows":[]}
+{"final":"SAT","steps":3,"out":[6,1],"gates":[[8,0,1],[14,2,3],[14,4,5]]}
+
+===== STDERR =====

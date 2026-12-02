@@ -1,0 +1,14 @@
+COMMAND_JSON: ["C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\external\\percy-build\\percy_run.exe", "--n", "4", "--tt", "03c0", "--solver", "satoko", "--method", "cegar", "--start", "1", "--max", "12", "--seconds", "60.0"]
+EXIT_CODE: 0
+EXTERNAL_TIMEOUT: False
+ELAPSED_SECONDS: 0.031316
+
+===== STDOUT =====
+{"k":1,"status":"UNSAT","reason":"unsat","elapsed":0.000146,"sat_calls":4,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000083,"extra_clauses":0,"encoding_seconds":0.000031,"cegar_rows":5,"conflicts":1,"vars":25,"clauses":15,"decisions":64,"propagations":93}
+{"k":2,"status":"UNSAT","reason":"unsat","elapsed":0.000464,"sat_calls":5,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.000291,"extra_clauses":0,"encoding_seconds":0.000082,"cegar_rows":6,"conflicts":17,"vars":56,"clauses":0,"decisions":176,"propagations":376}
+{"k":3,"status":"UNSAT","reason":"unsat","elapsed":0.002084,"sat_calls":9,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.001609,"extra_clauses":0,"encoding_seconds":0.000255,"cegar_rows":9,"conflicts":106,"vars":92,"clauses":441,"decisions":510,"propagations":1956}
+{"k":4,"status":"UNSAT","reason":"unsat","elapsed":0.007017,"sat_calls":9,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.004916,"extra_clauses":0,"encoding_seconds":0.000400,"cegar_rows":9,"conflicts":377,"vars":134,"clauses":1423,"decisions":1154,"propagations":7208}
+{"k":5,"status":"SAT","reason":"sat","elapsed":0.020576,"sat_calls":10,"conflict_limit":0,"conflict_scope":"call","wall_limit":60.000,"seconds":0.013543,"extra_clauses":0,"encoding_seconds":0.000694,"cegar_rows":10,"conflicts":884,"vars":183,"clauses":3276,"decisions":2170,"propagations":18186}
+{"final":"SAT","reason":"sat","last_k":5,"steps":5,"seconds":0.020530,"target_constraints_seconds":0.000000,"distinction_clauses":0,"aig":true,"verified":true,"chain":[[4,1,2],[8,1,3],[14,2,3],[14,4,5],[2,6,7]],"out":[9,0]}
+
+===== STDERR =====

@@ -1,0 +1,48 @@
+{
+  "schema": "synsat-cube-profile-comparison/2",
+  "target_count": 220,
+  "synsat_statuses": {
+    "cube_off": {
+      "SAT": 192,
+      "UNKNOWN": 28
+    },
+    "recorded_pre_adaptive_auto_cubes": {
+      "SAT": 216,
+      "UNKNOWN": 4
+    }
+  },
+  "synsat_status_transitions": {
+    "SAT->SAT": 192,
+    "UNKNOWN->SAT": 24,
+    "UNKNOWN->UNKNOWN": 4
+  },
+  "synsat_process_seconds": {
+    "cube_off_sum": 2596.439901,
+    "recorded_pre_adaptive_auto_cubes_sum": 886.357505,
+    "sum_ratio_auto_over_off": 0.341374,
+    "cube_off_median": 0.887176,
+    "recorded_pre_adaptive_auto_cubes_median": 0.174956,
+    "median_per_target_ratio_auto_over_off": 0.356882,
+    "auto_cubes_faster_targets": 175,
+    "compared_targets_with_process_time": 220
+  },
+  "minimum_size_disagreements_on_jointly_solved_targets": [],
+  "percy_statuses_by_independent_run": {
+    "cube_off_pair": {
+      "SAT": 177,
+      "TIMEOUT": 43
+    },
+    "recorded_pre_adaptive_auto_cubes_pair": {
+      "SAT": 176,
+      "TIMEOUT": 44
+    }
+  },
+  "recorded_pre_adaptive_auto_cubes_pair_timing_on_jointly_solved": {
+    "targets": 176,
+    "percy_median_seconds": 0.59899,
+    "synsat_median_seconds": 0.134347,
+    "median_synsat_over_percy_ratio": 0.258904,
+    "synsat_faster_target_pairs": 139
+  },
+  "scope_note": "One seed and separate paired batches; Percy is rerun independently, and its timeout status/timing may vary slightly between batches."
+}

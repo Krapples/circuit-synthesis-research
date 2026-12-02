@@ -2068,6 +2068,14 @@ AigBudgetResult solve_budget_portfolio(
     stop = true;
     for (SsvAigEncoding* encoding : live) encoding->interrupt();
   };
+  const auto restart_for_worker = [](RestartPolicy baseline, int worker) {
+    constexpr RestartPolicy policies[] = {
+        RestartPolicy::Geometric, RestartPolicy::Luby, RestartPolicy::DynamicLbd};
+    int baseline_index = 0;
+    while (baseline_index < 3 && policies[baseline_index] != baseline) ++baseline_index;
+    if (baseline_index == 3) return baseline;
+    return policies[(baseline_index + worker) % 3];
+  };
   std::vector<std::thread> threads;
   threads.reserve(static_cast<std::size_t>(workers));
   for (int worker = 0; worker < workers; ++worker) {
@@ -2076,6 +2084,8 @@ AigBudgetResult solve_budget_portfolio(
         AigOptions own = options;
         own.portfolio_workers = 1;
         own.seed = options.seed + 0x9E3779B97F4A7C15ULL * static_cast<std::uint64_t>(worker);
+        if (own.diversify_portfolio_restarts)
+          own.restart_policy = restart_for_worker(options.restart_policy, worker);
         SsvAigEncoding encoding(n, budget, truth, care, own, no_fence);
         struct Registration {
           std::mutex& mutex; std::vector<SsvAigEncoding*>& live; SsvAigEncoding* self;
@@ -2115,9 +2125,12 @@ AigBudgetResult solve_budget_portfolio(
   return out;
 }
 
-// Thread count for the automatic cube split; on the measured 12-core machine
-// depth-2 cubes peak at 6-8 threads (AUDIT_20261129.md, thread sweep).
+// Automatic cube-worker policy: six generally; the measured hard-NPN4 screen
+// selected 16 workers from budget 8 onward. Keep its narrow evidence scope
+// linked in synsat/README.md.
 constexpr int kAutoCubeWorkers = 6;
+constexpr int kAutoHardNpn4CubeWorkers = 16;
+constexpr int kAutoHardNpn4Budget = 8;
 constexpr long long kMaxCubes = static_cast<long long>(kMaxCertificateCubes);
 
 void append_unique(std::vector<int>& into, const std::vector<int>& rows) {
@@ -2437,6 +2450,10 @@ AigBudgetResult solve_budget_internal(
     throw std::invalid_argument("LRUP requires proof generation");
   if (options.verify_worker_proofs && !options.produce_proof)
     throw std::invalid_argument("worker proof checks require proof generation");
+  if (options.diversify_portfolio_restarts &&
+      (options.portfolio_workers < 2 || !topology_fence.empty()))
+    throw std::invalid_argument(
+        "restart diversification requires at least two seed-portfolio workers without a topology fence");
   // The cube split and the seed portfolio produce proofs (the cube split joins
   // its threads' refutations, the portfolio keeps the winner's) but not the
   // CEGAR CNF trace, so the automatic cube default steps aside for that. It also
@@ -2446,7 +2463,10 @@ AigBudgetResult solve_budget_internal(
       !options.trace_cegar_cnf && !options.lrup_proof && options.portfolio_workers <= 1 &&
       options.search_profile == SearchProfile::Standard) {
     AigOptions automatic = options;
-    automatic.cube_workers = kAutoCubeWorkers;
+    automatic.cube_workers =
+        (n == 4 && budget >= kAutoHardNpn4Budget)
+            ? kAutoHardNpn4CubeWorkers
+            : kAutoCubeWorkers;
     return solve_budget_cubes(n, truth, care, budget, automatic, seed_rows);
   }
   if (options.cube_workers >= 1 && topology_fence.empty()) {

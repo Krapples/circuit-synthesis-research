@@ -1,0 +1,19 @@
+{
+  "schema": "synsat-cube-cap-probe-summary/1",
+  "target_count": 8,
+  "statuses": {
+    "SAT": 4,
+    "UNKNOWN": 4
+  },
+  "solved_targets": [
+    "npn4-1668",
+    "npn4-1669",
+    "npn4-166a",
+    "npn4-166e"
+  ],
+  "independently_verified_witnesses": 4,
+  "witness_failures": 0,
+  "aggregate_process_seconds": 276.844593,
+  "median_process_seconds": 36.414399,
+  "scope_note": "One seed, 60-second cap, 8 selected hard NPN4 targets; proof-free bounded depth-3 probe."
+}

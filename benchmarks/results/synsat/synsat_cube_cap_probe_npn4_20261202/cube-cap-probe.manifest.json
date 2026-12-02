@@ -1,0 +1,123 @@
+{
+  "schema": "synsat-cube-cap-probe/1",
+  "question": "Does true depth 3 at budgets 8 and 9 help on the selected hard NPN4 targets?",
+  "target_count": 8,
+  "targets": [
+    {
+      "name": "npn4-1668",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1668",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1669",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1669",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166a",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166b",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166b",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-166e",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "166e",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1681",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1681",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-1683",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "1683",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    },
+    {
+      "name": "npn4-16ad",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "16ad",
+      "known_minimum": null,
+      "source": "exhaustive NPN4 orbit enumeration"
+    }
+  ],
+  "target_set_sha256": "7bd306508b16c9490c867b3187c973dba6264dc073e9053d78bcdbb2d3c15bc0",
+  "source_commit_before_temporary_probe_patch": "ad113d3",
+  "temporary_patch": {
+    "file": "sat-search/native/experimental_cdcl/synthesis.cpp",
+    "rule": "Use a 200000 cube cap only when n==4, budget is 8 or 9, and proof output/LRUP are both off; use kMaxCubes=4096 otherwise.",
+    "requested_cube_depth": 3,
+    "effective_depth_at_budgets_8_9": 3,
+    "cube_counts": {
+      "8": 89100,
+      "9": 163350
+    }
+  },
+  "cube_workers": 16,
+  "seed": 1,
+  "per_run_outer_cap_seconds": 60.0,
+  "target_processes_in_flight": 1,
+  "proof_output": false,
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars"
+  ],
+  "basis": "free-NOT binary AND/OR AIG; two-input AND-type gates",
+  "semantics": "complete functions; minimum gate count by increasing exact-budget search",
+  "binary_path": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_synth_cli_cube_cap_probe.exe",
+  "binary_sha256": "21245a4d248cac4aa394be7705949aa5fcd3ef5ed8d1508028de264ff844c667",
+  "temporary_synthesis_cpp_sha256": "e9a5724a5a1f31e51002c18b8b02a6e6abfa6e608ecdb1996549524bf051b38b",
+  "runner_sha256": "ef644fe1b5fd046280ede36804de8ff14c76f2a397fdd692134da74107a2cdbb",
+  "benchmark_helper_sha256": "98b879d4978f894cce72e2b6aa026119293c6bef7fdbd68c65870f6f18b255ee",
+  "log_dir": "C:\\Users\\Carson\\.codex\\worktrees\\synsat-painless-diversification\\circuit-synthesis-research\\sat-search\\logs\\synsat_cube_cap_probe_npn4_20261202",
+  "witness_validation": "bench.independently_verify re-simulates each returned circuit over all 2^4 rows",
+  "replay_runner_sha256": "908705044839d53d7364859b00d0f6b524596d9e0ef67a5046bb1b6bf243e5e6"
+}

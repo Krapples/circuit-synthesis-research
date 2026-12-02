@@ -1,0 +1,75 @@
+{
+  "schema": "synsat-hard-npn4-cube-depth-independent-audit/1",
+  "target_count": 8,
+  "worker_count": 16,
+  "requested_depths": [
+    1,
+    2,
+    3
+  ],
+  "settings": {
+    "1": {
+      "statuses": {
+        "SAT": 4,
+        "UNKNOWN": 4
+      },
+      "solved_targets": [
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "independently_verified_witnesses": 4,
+      "aggregate_process_seconds": 360.355442,
+      "median_process_seconds": 49.618388
+    },
+    "2": {
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "independently_verified_witnesses": 5,
+      "aggregate_process_seconds": 242.321508,
+      "median_process_seconds": 21.002351
+    },
+    "3": {
+      "statuses": {
+        "SAT": 5,
+        "UNKNOWN": 3
+      },
+      "solved_targets": [
+        "npn4-1668",
+        "npn4-1669",
+        "npn4-166a",
+        "npn4-166e",
+        "npn4-16ad"
+      ],
+      "independently_verified_witnesses": 5,
+      "aggregate_process_seconds": 238.787361,
+      "median_process_seconds": 18.650995
+    }
+  },
+  "ranking_rule": "maximize solved targets, then minimize median per-target wall time, then shallower requested depth",
+  "ranking_by_rule": [
+    3,
+    2,
+    1
+  ],
+  "gate_count_disagreements": [],
+  "solver_log_files": 24,
+  "failures": [],
+  "valid": true,
+  "effective_depth_analysis": {
+    "source": "synthesis.cpp solve_budget_cubes lowers requested depth until cube count <= kMaxCubes=4096",
+    "n4_pair_selectors_per_gate": "C(4+gate,2)",
+    "requested_depth_3": "effective depth 3 only at budgets 3-4; it lowers to depth 2 for budgets 5-9. The tested hard targets have minimum size 9, so budgets 5-9 contain the hard UNSAT/SAT work and use effective depth 2."
+  },
+  "scope_note": "One seed, 60-second cap, and eight hard NPN4 targets. Timings do not establish a global cube-depth default."
+}
