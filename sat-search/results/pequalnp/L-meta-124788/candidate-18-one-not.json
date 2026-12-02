@@ -1,0 +1,27 @@
+{
+  "gate_count": 18,
+  "inputs": "rows 0..5, columns 6..11",
+  "gates": [
+    ["or", 6, 9],
+    ["and", 1, 12],
+    ["or", 9, 10],
+    ["or", 14, 11],
+    ["and", 2, 15],
+    ["or", 3, 4],
+    ["or", 7, 8],
+    ["or", 18, 10],
+    ["and", 17, 19],
+    ["or", 4, 5],
+    ["or", 6, 8],
+    ["and", 21, 22],
+    ["not", 10],
+    ["and", 0, 24],
+    ["or", 13, 16],
+    ["or", 20, 23],
+    ["or", 26, 27],
+    ["or", 28, 25]
+  ],
+  "output_wire": 29,
+  "not_count": 1,
+  "construction": "OR of five row-column rectangles; term 5 is r0 AND NOT c4"
+}

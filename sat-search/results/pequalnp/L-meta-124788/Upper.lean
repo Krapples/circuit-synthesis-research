@@ -23,6 +23,15 @@ def oneNotWitness : Circuit := ⟨
     ⟨.or, [26, 19]⟩, ⟨.or, [27, 23]⟩, ⟨.or, [28, 25]⟩,
     ⟨.not, [29]⟩ ], 30⟩
 
+def oneNotWitness18 : Circuit := ⟨
+  [ ⟨.or, [6, 9]⟩, ⟨.and, [1, 12]⟩,
+    ⟨.or, [9, 10]⟩, ⟨.or, [14, 11]⟩, ⟨.and, [2, 15]⟩,
+    ⟨.or, [3, 4]⟩, ⟨.or, [7, 8]⟩, ⟨.or, [18, 10]⟩,
+    ⟨.and, [17, 19]⟩, ⟨.or, [4, 5]⟩, ⟨.or, [6, 8]⟩,
+    ⟨.and, [21, 22]⟩, ⟨.not, [10]⟩, ⟨.and, [0, 24]⟩,
+    ⟨.or, [13, 16]⟩, ⟨.or, [20, 23]⟩, ⟨.or, [26, 27]⟩,
+    ⟨.or, [28, 25]⟩ ], 29⟩
+
 theorem zeroNotUpper :
     PEqualNP.MetaComplexity.FanInTwo zeroNotWitness ∧
     PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 zeroNotWitness ∧
@@ -53,3 +62,19 @@ theorem oneNotUpper :
 
 #print axioms zeroNotUpper
 #print axioms oneNotUpper
+
+theorem oneNotUpper18 :
+    PEqualNP.MetaComplexity.FanInTwo oneNotWitness18 ∧
+    PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 oneNotWitness18 ∧
+    PEqualNP.NotBracket.notCount oneNotWitness18 ≤ 1 ∧
+    oneNotWitness18.size ≤ 18 ∧
+    PEqualNP.Represents.Represents
+      (fun (i j : Fin 6) => Nat.testBit (5760582255 : ℕ) (6 * i.val + j.val))
+      oneNotWitness18 := by
+  refine ⟨?_, by decide +kernel, by decide, by decide, by decide +kernel⟩
+  intro gate member
+  simp only [oneNotWitness18, List.mem_cons, List.not_mem_nil, or_false] at member
+  rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp
+
+#print axioms oneNotUpper18

@@ -1,6 +1,8 @@
-"""Compare encoder versions on hard pieces of a hard instance, each version capped at CAP seconds
-(the cap creates the STOP file; MapleChrono honours interrupts). Default: range-2 graph #77
-(n=11, E=11, tau=5, bound 15), exactly 14 gates, its 11 lowest-index orbit-least pieces.
+"""Compare encoder versions on hard pieces of a hard instance, each version capped at CAP seconds.
+This legacy cube_search experiment uses MapleChrono; its wall cap is enforced by terminating the
+worker pool. These timings compare encoder variants on one family, not synthesis engines or CDCL
+backends generally. Default: range-2 graph #77 (n=11, E=11, tau=5, bound 15), exactly 14 gates,
+its 11 lowest-index orbit-least pieces.
 Usage: python hard_bench.py [cap] [graph_index] [npieces]"""
 import importlib, json, os, sys, threading, time
 from multiprocessing import Pool

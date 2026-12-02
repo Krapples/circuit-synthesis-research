@@ -7,6 +7,7 @@ candidate_paths = [
     root / "candidate-21.json",
     root / "candidate-19-zero-not.json",
     root / "candidate-19-one-not.json",
+    root / "candidate-18-one-not.json",
 ]
 word = sum(int(target["matrix"][i][j]) * 2**(6 * i + j)
            for i in range(6) for j in range(6))
