@@ -21,7 +21,7 @@ FILES = {
     "constructive": "paired-n5n8-constructive-tablefile-cap30.jsonl",
     "recursive-constructive": "paired-n5n8-recursive-constructive-tablefile-cap30.jsonl",
     "full-noreapply-minimum": "paired-n5n8-full-noreapply-minimum-tablefile-cap30.jsonl",
-    "signed-noreapply-minimum": "paired-n5n8-signed-noreapply-minimum-tablefile-cap30.jsonl",
+    "signed-noreapply-minimum": "paired-n5n8-signed-noreapply-minimum-two-bit-tablefile-cap30.jsonl",
 }
 PERCY_SOURCE = "paired-n5n8-baseline-cap30.jsonl"
 

@@ -412,8 +412,8 @@
       "synsat": {
         "targets": 72,
         "final_statuses": {
-          "SAT": 34,
-          "UNKNOWN": 38
+          "SAT": 35,
+          "UNKNOWN": 37
         },
         "final_statuses_by_input_count": {
           "5": {
@@ -429,8 +429,8 @@
             "UNKNOWN": 13
           },
           "8": {
-            "SAT": 5,
-            "UNKNOWN": 11
+            "SAT": 6,
+            "UNKNOWN": 10
           }
         },
         "final_statuses_by_family": {
@@ -439,8 +439,8 @@
             "UNKNOWN": 6
           },
           "generated": {
-            "SAT": 8,
-            "UNKNOWN": 2
+            "SAT": 9,
+            "UNKNOWN": 1
           },
           "graph": {
             "SAT": 4,
@@ -462,30 +462,30 @@
             "UNKNOWN": 4
           }
         },
-        "process_seconds_sum_not_wall_time": 1270.341184,
-        "independently_verified_witnesses": 34,
+        "process_seconds_sum_not_wall_time": 1279.800921,
+        "independently_verified_witnesses": 35,
         "witness_gate_counts": {
-          "count": 34,
-          "sum": 195,
-          "median": 6.0,
+          "count": 35,
+          "sum": 202,
+          "median": 6,
           "minimum": 4,
           "maximum": 8
         },
         "budget_statuses": {
-          "SAT": 34,
-          "UNSAT": 81
+          "SAT": 35,
+          "UNSAT": 82
         },
         "budget_solver_seconds_by_status": {
-          "SAT": 95.969593,
-          "UNSAT": 333.224507
+          "SAT": 144.494508,
+          "UNSAT": 255.21392
         },
         "conflicts_by_status": {
-          "SAT": 342747,
-          "UNSAT": 1826285
+          "SAT": 570000,
+          "UNSAT": 1948767
         },
         "propagations_by_status": {
-          "SAT": 20453630,
-          "UNSAT": 109703903
+          "SAT": 38221079,
+          "UNSAT": 119160647
         }
       }
     },
@@ -632,18 +632,18 @@
     "signed-noreapply-minimum": {
       "common_targets": 72,
       "newly_solved_vs_baseline": 0,
-      "baseline_solved_but_variant_not": 6,
+      "baseline_solved_but_variant_not": 5,
       "gate_count_comparison_on_jointly_solved": {
-        "targets": 34,
+        "targets": 35,
         "variant_better": 0,
-        "same": 34,
+        "same": 35,
         "worse": 0,
         "mean_delta_variant_minus_baseline": 0.0
       },
       "process_time_ratio_variant_over_baseline": {
         "paired_targets": 72,
-        "median": 1.3695911673929917,
-        "geometric_mean": 2.3695647291923456
+        "median": 1.3692788606940152,
+        "geometric_mean": 2.122898019745916
       },
       "per_target_process_time_is_summed_across_runs": true
     }

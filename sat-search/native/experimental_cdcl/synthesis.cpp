@@ -1676,6 +1676,40 @@ private:
                     const int shared_a = (a.first == shared ? phase[op_a][0] : phase[op_a][1]);
                     const int shared_b = (b.first == shared ? phase[op_b][0] : phase[op_b][1]);
                     const bool same_shared_literal = shared_a == shared_b;
+                    if (!same_shared_literal && options_.truth_table_operators) {
+                      // Opposite producer phases allow only the consumer
+                      // operator whose two effective reads are both negative.
+                      // The truth-table encoding's parity constraints make
+                      // the third operator bit a function of the first two,
+                      // so two implications select that one codeword instead
+                      // of excluding the other three codewords individually.
+                      int allowed_op = -1;
+                      for (int op_c = 0; op_c < 4; ++op_c) {
+                        int read_a = (c.first == first_node ? phase[op_c][0] : phase[op_c][1]);
+                        int read_b = (c.first == second_node ? phase[op_c][0] : phase[op_c][1]);
+                        read_a ^= (op_a == 3);
+                        read_b ^= (op_b == 3);
+                        if (read_a == 1 && read_b == 1) {
+                          allowed_op = op_c;
+                          break;
+                        }
+                      }
+                      if (allowed_op < 0)
+                        throw std::logic_error("no allowed signed reconvergence consumer operator");
+                      std::vector<int> common{-a.variable, -b.variable, -c.variable};
+                      add_operator_mismatch(common, first_gate, op_a);
+                      add_operator_mismatch(common, second_gate, op_b);
+                      const auto& consumer_ops = operations_[static_cast<std::size_t>(consumer_gate)];
+                      for (int bit = 0; bit < 2; ++bit) {
+                        std::vector<int> clause = common;
+                        const int variable = consumer_ops[static_cast<std::size_t>(bit)];
+                        clause.push_back(truth_code[static_cast<std::size_t>(allowed_op)]
+                                                    [static_cast<std::size_t>(bit)]
+                                             ? variable : -variable);
+                        add_clause(std::move(clause));
+                      }
+                      continue;
+                    }
                     for (int op_c = 0; op_c < 4; ++op_c) {
                       // op 3 physically complements its product output.
                       int read_a = (c.first == first_node ? phase[op_c][0] : phase[op_c][1]);
@@ -1689,7 +1723,21 @@ private:
                         std::vector<int> clause{-a.variable, -b.variable, -c.variable};
                         add_operator_mismatch(clause, first_gate, op_a);
                         add_operator_mismatch(clause, second_gate, op_b);
-                        add_operator_mismatch(clause, consumer_gate, op_c);
+                        if (same_shared_literal && options_.truth_table_operators) {
+                          // Forbid this one consumer codeword with its first
+                          // two bits; the odd-parity encoding makes that
+                          // prefix unique among all four legal operators.
+                          const auto& consumer_ops =
+                              operations_[static_cast<std::size_t>(consumer_gate)];
+                          for (int bit = 0; bit < 2; ++bit) {
+                            const int variable = consumer_ops[static_cast<std::size_t>(bit)];
+                            clause.push_back(truth_code[static_cast<std::size_t>(op_c)]
+                                                        [static_cast<std::size_t>(bit)]
+                                                 ? -variable : variable);
+                          }
+                        } else {
+                          add_operator_mismatch(clause, consumer_gate, op_c);
+                        }
                         add_clause(std::move(clause));
                       }
                     }

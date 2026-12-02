@@ -63,6 +63,26 @@ int main() try {
             }
   }
   {
+    // The truth-table operator encoding has four odd-parity codewords. For
+    // each requested consumer, forcing its first two bits must select that
+    // operator uniquely and leave the third bit determined by parity.
+    constexpr int code[4][3] = {{0, 0, 1}, {1, 0, 0}, {0, 1, 0}, {1, 1, 1}};
+    for (int wanted = 0; wanted < 4; ++wanted) {
+      require((code[wanted][0] ^ code[wanted][1] ^ code[wanted][2]) == 1,
+              "truth-table operator codeword must satisfy odd parity");
+      for (int candidate = 0; candidate < 4; ++candidate) {
+        const bool matches_forced_bits = code[candidate][0] == code[wanted][0] &&
+                                         code[candidate][1] == code[wanted][1];
+        require(matches_forced_bits == (candidate == wanted),
+                "two operator bits must uniquely select the allowed codeword");
+        const bool two_bit_exclusion = code[candidate][0] != code[wanted][0] ||
+                                       code[candidate][1] != code[wanted][1];
+        require(two_bit_exclusion == (candidate != wanted),
+                "two-bit mismatch must exclude exactly one legal operator codeword");
+      }
+    }
+  }
+  {
     std::vector<std::uint8_t> truth(8), care(8, 1);
     for (int row = 0; row < 8; ++row)
       truth[row] = (row ^ (row >> 1) ^ (row >> 2)) & 1;
