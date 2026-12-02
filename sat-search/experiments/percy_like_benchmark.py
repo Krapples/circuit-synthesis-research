@@ -36,6 +36,11 @@ VARIANTS = {
     "full-noreapply-minimum": ["--full-noreapply"],
     # Sol-reviewed signed reconvergence exclusions; minimum search only.
     "signed-noreapply-minimum": ["--signed-reconvergence-noreapply"],
+    "signed-blocking-literals": ["--signed-reconvergence-noreapply", "--blocking-literals"],
+    "signed-dynamic-lbd": ["--signed-reconvergence-noreapply", "--restart", "dynamic-lbd"],
+    "signed-tiered-lbd": ["--signed-reconvergence-noreapply", "--reduce", "tiered-lbd",
+                           "--reduce-increment", "300"],
+    "signed-factored-mux": ["--signed-reconvergence-noreapply", "--factored-mux"],
     "constructive": ["--constructive"],
     "recursive-constructive": ["--recursive-constructive"],
 }
