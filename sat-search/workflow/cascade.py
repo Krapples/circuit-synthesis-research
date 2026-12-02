@@ -109,7 +109,7 @@ def exact_sat(spec):
     from pysat.card import CardEnc, EncType
     from pysat.formula import IDPool
 
-    adapter = str(SAT / "native" / "experimental_cdcl")
+    adapter = str(Path(__file__).resolve().parents[2] / "synsat" / "bindings")
     if adapter not in sys.path:
         sys.path.insert(0, adapter)
     from synsat_adapter import SynSatSolver

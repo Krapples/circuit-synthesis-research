@@ -21,8 +21,8 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "sat-search" / "results" / "recursive_constructive_solver_ablation_20261201"
-SOURCE = ROOT / "sat-search" / "results" / "synsat_percy_frontend_parity_20261201" / "paired-n5n8-recursive-constructive-tablefile-cap30.jsonl"
+RESULTS = ROOT / "benchmarks" / "results" / "synsat" / "recursive_constructive_solver_ablation_20261201"
+SOURCE = ROOT / "benchmarks" / "results" / "synsat" / "synsat_percy_frontend_parity_20261201" / "paired-n5n8-recursive-constructive-tablefile-cap30.jsonl"
 PROFILE = [
     "--cegar-order", "first", "--initial-rows", "1", "--cegar-refine", "single",
     "--cardinality", "sequential", "--operator-order", "percy", "--truth-table-ops",
@@ -211,7 +211,7 @@ def build_jobs(targets: dict[str, dict], seeds: list[int], modes: list[str]) -> 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--synsat", type=Path, default=ROOT / "sat-search/native/experimental_cdcl/build/Release/synsat_synth_cli.exe")
+    ap.add_argument("--synsat", type=Path, default=ROOT / "synsat/build/Release/synsat_synth_cli.exe")
     ap.add_argument("--cap", type=float, default=CAP_SECONDS)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seeds", default="1,2")

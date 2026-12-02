@@ -1,4 +1,8 @@
-# Autonomous Research Workflow
+# Authoritative Autonomous Research Workflow
+
+This file is the repository's sole workflow authority. Nested workflow guides are technical
+procedures subordinate to these rules; archived prompts and historical handoffs are records, not
+instructions. When wording conflicts, follow this file and update the subordinate document.
 
 Build machine-verified knowledge about exact Boolean circuit synthesis: structural theorems,
 circuit transformations, sound pruning, certificates, and Lean proofs that make later problems
@@ -80,10 +84,12 @@ user authorization.
 
 1. Resume from the record: `python -B sat-search/workflow/research.py status --task <step>`.
    Check [RESEARCH_NOTES.md](RESEARCH_NOTES.md), recent commits, and whether the target or a
-   stronger result is already proved or held by another agent. Keep this proportionate to the task.
-   On a new step, Luna goes first, in this order: pull the desk clone and this repository
-   (fast-forward only), search the repository, then search the internet for evidence, and return
-   one compact report with facts, paths, line numbers and URLs, each marked found or open.
+   stronger result is already proved or held by another agent. Before repeating a repository or
+   literature search, query `python -B knowledge/search.py <terms...>` and record relevant registry
+   IDs in the handoff. Keep this proportionate to the task. On a new step, Luna goes first, in this
+   order: pull the desk clone and this repository (fast-forward only), query the registry and current
+   notes, search the repository, then search the internet for evidence, and return one compact report
+   with facts, paths, line numbers and URLs, each marked found or open.
    Use the handoff format when available; keep detailed evidence on disk and retrieve it on
    demand. Sol pins the exact target only after reviewing the report.
 2. Pin the target: exact statement, upstream commit and definitions, circuit model and basis,
@@ -92,8 +98,10 @@ user authorization.
 3. Classify the bottleneck and use its playbook. Reclassify when the evidence changes.
    - *Theory*: the argument is unknown. Use small examples, counterexample search, conjecture refinement.
    - *Reduction*: find sound restrictions, normal forms, decompositions, gate eliminations.
-   - *Search*: see [SEARCH_WORKFLOW.md](sat-search/workflow/SEARCH_WORKFLOW.md). Choose the SAT
-     solver and its settings for the instance family with its
+   - *Search*: use SynSat as the primary research solver where its documented model applies.
+     Retain external solvers for comparisons, independent validation, and fallback runs. This
+     sets research priority and makes no universal performance claim. Then use
+     [SEARCH_WORKFLOW.md](sat-search/workflow/SEARCH_WORKFLOW.md) to choose solver settings for the instance family with its
      [solver-selection steps](sat-search/workflow/SEARCH_WORKFLOW.md#choose-the-solver-and-settings-for-the-instance)
      before any long run.
    - *Proof*: see [PROOF_WORKFLOW.md](sat-search/workflow/PROOF_WORKFLOW.md).
@@ -131,17 +139,28 @@ dependency graph and open obligations with grades, strongest checked result, evi
 failed approaches, next action, and active jobs or lease. Resume from it after compaction or handoff.
 
 Update [RESEARCH_NOTES.md](RESEARCH_NOTES.md) when a bound, minimum, default, or priority
-changes. Put proofs, assumptions, counterexamples, scope, and commands in the topic notes; raw
-results and proof artifacts beside their manifests in `sat-search/results`; transient logs in
-`sat-search/logs`. Commit after each milestone with focused commits, after inspecting the staged
-diff and running the applicable checks. End each session with: objective, strongest verified
-result and its grade, Lean and axiom status, computational scope, open obligations, failed
-approaches, files and commits, and next direction.
+changes. Put proofs, assumptions, counterexamples, scope, and commands in the topic notes; keep
+raw results and proof artifacts beside their manifests in the relevant area. The current
+collections are `benchmarks/results/` for benchmark runs and `sat-search/results/` for the legacy
+research corpus, including the active PEqualNP step. Keep transient logs in `sat-search/logs`.
+Commit after each milestone with focused commits, after inspecting the staged diff and running the
+applicable checks. End each session with: objective, strongest verified result and its grade, Lean
+and axiom status, computational scope, open obligations, failed approaches, files and commits,
+and next direction.
 
 ## Research map
 
 | Start here | What it contains |
 | --- | --- |
+| [README.md](README.md) | Repository entry point, current component map, setup, and links to authoritative references. |
+| [synsat/README.md](synsat/README.md) | The one normative SynSat reference for code, model boundaries, defaults, build, and verification. |
+| [research/lean](research/lean) | Separate maintained Lean targets for reusable circuit lemmas, PEqualNP-specific checked results, and the pinned PEqualNP SAT bridge. |
+| [pequalnp/README.md](pequalnp/README.md) | Entry point for PEqualNP-specific workflow and records. |
+| [knowledge/index.jsonl](knowledge/index.jsonl), [knowledge/README.md](knowledge/README.md) | Searchable mathematics registry and its source/proof linking rules. |
+| [benchmarks/README.md](benchmarks/README.md) | Benchmark artifact organization, reproduction records, and retention guidance. |
+| [research/theorems/synsat](research/theorems/synsat) | SynSat-specific structural bounds and their evidence records. |
+| [benchmarks/results/synsat](benchmarks/results/synsat) | SynSat benchmark summaries, manifests, certificates, and negative results. |
+| [archive/README.md](archive/README.md) | Archive structure and preservation guidance for historical research artifacts. |
 | [RESEARCH_NOTES.md](RESEARCH_NOTES.md) | Current results, open endpoints, and links to the detailed records. |
 | [workflow/README.md](sat-search/workflow/README.md) | Research runner: records, manifests, Lean, heartbeat, PR status. |
 | [PROOF_WORKFLOW.md](sat-search/workflow/PROOF_WORKFLOW.md) | Proof-bound playbook, transformation checklist, packaging and submission. |
@@ -152,4 +171,5 @@ approaches, files and commits, and next direction.
 | [NOTES_COMPLETE_FRONTIER.md](sat-search/NOTES_COMPLETE_FRONTIER.md) | Complete-function FPT, counted NOTs, rank-tight certificates, affine completion. |
 | [NOTES_SIGNED_MODULES.md](sat-search/NOTES_SIGNED_MODULES.md) | Module contraction, free-NOT core minima, ordered quotients, branch-and-bound. |
 | [NOTES_L1343.md](sat-search/NOTES_L1343.md) | Fixed-prefix and cube-search work with exact shard scope. |
-| [sat-search/experiments](sat-search/experiments), [sat-search/results](sat-search/results) | Implementations and references; frozen targets, run records, witnesses, proof packets. |
+| [experiments inventory](sat-search/experiments/README.md) | Snapshot of all 182 experiment scripts, categorized by observed reuse, verification role, benchmark use, and research status. |
+| [sat-search/results](sat-search/results) | Legacy research results, frozen targets, run records, witnesses, and proof packets. |

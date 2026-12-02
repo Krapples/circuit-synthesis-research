@@ -127,7 +127,7 @@ AND/OR circuits with variable and constant sources. `CompilerBridge.PG4.lower_bo
 uses the compiler and the evaluator equivalence to transfer 40 to the common-union model.
 The earlier direct label argument gives 34 uniformly and gives 104 for independent operand
 centers. The exact unrestricted 104-OR statement remains open. The transport and elimination
-proofs checked with Lean 4.36.0 under the locked `sat-search/lean`
+proofs checked with Lean 4.36.0 under the locked `research/lean`
 environment, in 58.862 s for the transport and 34.893 s for the elimination and order.
 
 **Low merges can be shared even when every OR operand is critical.** Choose two different points
@@ -199,9 +199,9 @@ allowlist through the project's gate before any public submission.
 python -B sat-search/results/pg4_or_4653/check_geometry.py
 python -B sat-search/results/pg4_or_4653/search_or_budget.py --profile-cnf
 python -B sat-search/results/pg4_or_4653/search_or_budget.py --output sat-search/results/pg4_or_4653/profiles.jsonl
-python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/results/pg4_or_4653/CoverUnion4653.lean --timeout 100
-python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/results/pg4_or_4653/LeafOrElimination.lean --timeout 100
-python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/results/pg4_or_4653/ConjunctionCompiler.lean --timeout 90
+python -B sat-search/workflow/research.py lean research/lean --source sat-search/results/pg4_or_4653/CoverUnion4653.lean --timeout 100
+python -B sat-search/workflow/research.py lean research/lean --source sat-search/results/pg4_or_4653/LeafOrElimination.lean --timeout 100
+python -B sat-search/workflow/research.py lean research/lean --source sat-search/results/pg4_or_4653/ConjunctionCompiler.lean --timeout 90
 ```
 
 To reproduce the bridge check, compile the two source modules to a private cache with the
@@ -212,7 +212,7 @@ $proofs = (Resolve-Path sat-search/results/pg4_or_4653).Path
 $cache = Join-Path $PWD.Path '.research/pg4-bridge'
 $lake = Join-Path $env:USERPROFILE '.elan/toolchains/leanprover--lean4---v4.36.0/bin/lake.exe'
 New-Item -ItemType Directory -Force $cache | Out-Null
-Push-Location sat-search/lean
+Push-Location research/lean
 try {
   foreach ($module in 'ConjunctionCompiler', 'LeafOrElimination', 'CoverUnion4653') {
     & $lake env lean "--root=$proofs" -o (Join-Path $cache "$module.olean") (Join-Path $proofs "$module.lean")
@@ -222,11 +222,11 @@ try {
 $priorLeanPath = $env:LEAN_PATH
 try {
   $env:LEAN_PATH = $cache
-  Push-Location sat-search/lean
+  Push-Location research/lean
   try {
     & $lake env lean "--root=$proofs" -o (Join-Path $cache 'CompilerBridge.olean') (Join-Path $proofs 'CompilerBridge.lean')
     if ($LASTEXITCODE -ne 0) { throw 'Lean compiler bridge build failed' }
   } finally { Pop-Location }
-  python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/results/pg4_or_4653/ForestCase.lean --lake $lake --timeout 90
+  python -B sat-search/workflow/research.py lean research/lean --source sat-search/results/pg4_or_4653/ForestCase.lean --lake $lake --timeout 90
 } finally { $env:LEAN_PATH = $priorLeanPath }
 ```

@@ -1,0 +1,2 @@
+import PEqualNPResearch
+#print axioms PEqualNPResearch.edgeCycleLeaf_upper

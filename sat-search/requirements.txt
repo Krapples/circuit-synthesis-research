@@ -1,0 +1,4 @@
+# Core SAT backend used by the search and verification workflows.
+# Keep historic solver versions/configurations in each run manifest; this pin
+# defines the current portable Python import environment.
+python-sat==1.9.dev25

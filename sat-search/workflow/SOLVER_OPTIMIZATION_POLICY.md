@@ -7,13 +7,19 @@ synthesis engines or rank PySAT CDCL backends. Use the scope-matched engine and 
 [SEARCH_WORKFLOW.md](SEARCH_WORKFLOW.md) for those choices; whole-engine timings and fixed-formula
 backend timings answer different questions.
 
+The repository-level research strategy is set by `AGENTS.md`: use SynSat as the primary research
+solver wherever its CNF interface and required capabilities fit, and retain external solvers for
+comparisons, independent validation, or justified fallbacks. That default-backend choice is not a
+claim of universal performance superiority. The promotion gates below apply to SynSat's internal
+reduction, restart, and pruning options; they do not override the user-authorized backend strategy.
+
 ## Scope and roles
 
-Sol MUST turn each suggestion into a specific change and a measurable hypothesis. The experiment record MUST pin the circuit model, gate basis and costs, complete truth table or partial care rows, and any fixed prefix. It MUST say whether each job decides a fixed budget, uses an exact or at-most bound, or searches for the minimum. A result applies only to the scope tested and justified.
+Luna MUST turn each suggestion into a specific change and a measurable hypothesis. The experiment record MUST pin the circuit model, gate basis and costs, complete truth table or partial care rows, and any fixed prefix. It MUST say whether each job decides a fixed budget, uses an exact or at-most bound, or searches for the minimum. A result applies only to the scope tested and justified.
 
 Luna MUST compare the candidate with the incumbent configuration for the proposed use. The record MUST identify both revisions, builds, flags, targets, budgets, seeds and stopping rules. Preserve frozen configurations and results. When a proposal depends on an opt-in feature, test it against that feature’s baseline first. A default proposal MUST also compare the configuration that would ship with the current default.
 
-Sol selects the scope, proves or reviews soundness, and approves the evidence grade. Luna handles bounded implementation, experiments, witness and certificate checks, records, and integration after the required review. Neither a tool suggestion nor a performance result authorizes a default change by itself.
+Luna selects the scope within the user-assigned task and records its exact model and budget. Sol reviews new pruning arguments and their soundness; Luna performs implementation, experiments, witness and certificate checks, records, and integration. Neither a tool suggestion nor a performance result authorizes a default change by itself. The evidence grade follows `AGENTS.md` and the independent checks below.
 
 ## Correctness and evidence
 
@@ -50,4 +56,9 @@ Luna MUST preserve the raw measurements, checks, configurations and promotion ca
 
 ## Current application
 
-The signed reconvergence rule remains opt-in: its current 72-target, single-seed run solved fewer targets than frozen v1. The selected-budget blocking-literal and TieredLbd gains warrant broader repeats, but the pilot did not improve full-search completion. No solver defaults change until the promotion gates above are met.
+The signed reconvergence rule remains opt-in: its current 72-target, single-seed run solved fewer
+targets than frozen v1. The selected-budget blocking-literal and TieredLbd gains warrant broader
+repeats, but the pilot did not improve full-search completion. No SynSat-internal option defaults
+change until the promotion gates above are met. The user-authorized strategy of using SynSat as the
+first research backend for applicable CNF work is governed by `AGENTS.md` and does not promote any
+internal pruning or reduction option.

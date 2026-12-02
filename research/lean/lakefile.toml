@@ -1,0 +1,26 @@
+name = "circuitlemmas"
+defaultTargets = ["CircuitLemmas"]
+
+# The research Lean libraries use the pinned Lean 4.36.0 toolchain. Lake materializes these
+# dependencies under the ignored .lake/packages directory and the manifest locks their commits.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "CircuitLemmas"
+
+# PEqualNP's circuit model, SAT language, and L037 used by the SAT bridge. Keep the exact upstream
+# revision pinned; the Lean project lives in research/lean/.
+[[require]]
+name = "pequalnp"
+git = "https://github.com/open-goat/pequalnp-proofs.git"
+rev = "d9f1ea2300fb989bcc5a183cc7a06e2dfaad0859"
+subDir = "lean"
+
+[[lean_lib]]
+name = "PEqualNPResearch"
+
+[[lean_lib]]
+name = "SatBridge"

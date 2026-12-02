@@ -1,10 +1,10 @@
-"""Module-resolution guard (verify/AUDIT.md, module shadowing). <repo>/.scratch-sat holds vendored python-sat
-and also scratch scripts; one of them (port_certificate_construction.py) has the same name as a repository
-module. cube_search.py and verify/reference.py now append .scratch-sat to sys.path instead of prepending it.
-Expected: after importing cube_search, every module name that exists both in .scratch-sat and in the
-repository resolves to the repository copy, and pysat resolves to the vendored copy.
+"""Module-resolution guard (verify/AUDIT.md, module shadowing). <repo>/.scratch-sat holds the pinned
+python-sat dependency and scratch scripts; a scratch script can share a name with a repository module.
+cube_search.py and verify/reference.py append .scratch-sat so repository modules take precedence.
+Expected: after importing cube_search, every colliding module resolves to the repository copy, and
+the loaded PySAT version matches sat-search/requirements.txt (from .scratch-sat or the active Python env).
 Run: python verify/test_imports.py"""
-import glob, importlib.util, os, sys, unittest
+import glob, importlib.util, os, re, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAT = os.path.dirname(HERE)
 REPO = os.path.dirname(SAT)
@@ -27,9 +27,14 @@ class ModuleResolution(unittest.TestCase):
                              f'{name} resolves to the scratch copy {spec.origin}')
         print(f'\n  colliding names checked: {collisions}')
 
-    def test_vendored_pysat(self):
+    def test_pysat_matches_pinned_dependency(self):
         import pysat
-        self.assertTrue(os.path.abspath(pysat.__file__).startswith(os.path.abspath(SCRATCH)), pysat.__file__)
+        requirements = os.path.join(SAT, "requirements.txt")
+        with open(requirements, encoding="utf-8") as source:
+            pins = [re.fullmatch(r"python-sat==([^\s#]+)", line.strip()) for line in source]
+        expected = next((match.group(1) for match in pins if match), None)
+        self.assertIsNotNone(expected, f"missing python-sat version pin in {requirements}")
+        self.assertEqual(pysat.__version__, expected, f"loaded from {pysat.__file__}")
 
     def test_solver_imports_resolve_in_repository(self):
         required = ('partial_ordered', 'monotone_interface', 'port_certificates', 'provider_certificates')

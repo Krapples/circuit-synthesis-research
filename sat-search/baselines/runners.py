@@ -197,7 +197,7 @@ def run_hybrid(n, tt, care, start, kmax):
 
 # ---------------------------------------------------------------- hybrid-Percy: our preprocessing, Percy on the core
 PERCY = os.environ.get('PERCY_RUN', os.path.join(ROOT, 'external', 'percy-build', 'percy_run.exe'))
-SYNSAT_SYNTH_CLI = os.environ.get('SYNSAT_SYNTH_CLI', os.path.join(HERE, 'native', 'experimental_cdcl', 'build', 'Release', 'synsat_synth_cli.exe'))
+SYNSAT_SYNTH_CLI = os.environ.get('SYNSAT_SYNTH_CLI', os.path.join(os.path.dirname(HERE), 'synsat', 'build', 'Release', 'synsat_synth_cli.exe'))
 
 
 def core_lower_bound(m, core):

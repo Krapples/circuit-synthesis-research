@@ -64,7 +64,7 @@ A rule's semantic class says which claims it can support:
 | [shard_split_check.py](shard_split_check.py) | Checks the L-meta-1343 case a/b decomposition, mirrored on small functions. |
 | [evidence.py](evidence.py), [manifest.py](manifest.py) | Evidence grading. Manifests are verified independently (below). |
 | [test_regressions.py](test_regressions.py), [test_theory.py](test_theory.py), [test_constant_simplification.py](test_constant_simplification.py), [test_manifest.py](test_manifest.py), [test_imports.py](test_imports.py), [test_rulesets.py](test_rulesets.py), [test_evidence.py](test_evidence.py) | Regressions with explicit expected verdicts. |
-| [native/experimental_cdcl/test_synsat.py](../native/experimental_cdcl/test_synsat.py) | Finite differential and evidence checks for the experimental C++ CDCL backend. Scope and limits are recorded below. |
+| [SynSat differential tests](../../synsat/tests/test_synsat.py) | Finite differential and evidence checks for the C++ CDCL backend. Scope and limits are recorded below. |
 | [inventory.py](inventory.py) → `coverage_inventory.json` | Per-rule coverage in the four classes. Missing coverage is reported as unresolved. |
 
 Reference minima and prefix minima are cached, keyed by the hash of `reference.py`. Each reference call
@@ -153,8 +153,11 @@ Job totals:
 Every job had zero wrong verdicts, apart from R5 before its fix. Open jobs (60 s limit, mostly 5-input
 instances at M + 1 or above) are counted as unresolved points, not passes.
 
-**Default guard.** `cube_search.py` refuses any rule combination whose active set (computed after all of
-`main()`'s implications and printed as `active rules`) is not in `verified_combinations.json`.
+**Default guard.** `cube_search.py` refuses any circuit-search rule combination whose active set (computed
+after all of `main()`'s implications and printed as `active rules`) is not in `verified_combinations.json`.
+The CDCL backend and SynSat's learned-clause reduction policy are solver configuration, not circuit-search
+pruning rules; SynSat core options are checked by its dedicated solver tests and the solver policy in
+`workflow/SOLVER_OPTIMIZATION_POLICY.md`.
 `verify/make_allowlist.py` generates that file from the command line itself and the inventory: 63
 combinations, including the plain encoding. `--allow-unverified` runs anything else; it warns and is
 recorded in the manifest.
@@ -171,7 +174,7 @@ recorded in the manifest.
 
 | Component | Result | Status |
 | --- | --- | --- |
-| C++ CDCL core via `native/experimental_cdcl/test_synsat.py` | Compared with the exhaustive CNF oracle on all 256 CNFs over two variables (all subsets of the 8 nonempty non-tautological clauses), including every incremental clause prefix and all four complete two-variable assumption assignments. Also checked all 2,952 three-variable CNFs with at most three distinct non-tautological clauses and 300 seeded random three-variable CNFs with 4–10 clauses. Models were evaluated independently; every base-formula UNSAT result in these runs had its emitted DRUP additions accepted by `experiments/certify_synthesis.check_proof`. | independently tested on the stated finite scope |
+| C++ CDCL core via `synsat/tests/test_synsat.py` | Compared with the exhaustive CNF oracle on all 256 CNFs over two variables (all subsets of the 8 nonempty non-tautological clauses), including every incremental clause prefix and all four complete two-variable assumption assignments. Also checked all 2,952 three-variable CNFs with at most three distinct non-tautological clauses and 300 seeded random three-variable CNFs with 4–10 clauses. Models were evaluated independently; every base-formula UNSAT result in these runs had its emitted DRUP additions accepted by `experiments/certify_synthesis.check_proof`. | independently tested on the stated finite scope |
 | Larger CNFs | Differentially checked 160 seeded random five-variable CNFs against exhaustive assignment enumeration. Checked a DRUP proof for PHP(6,5) with 30 variables; at reduction interval 4 it used 150 conflicts, learned 149 clauses, and deleted 85 clauses. | independently tested on the stated finite scope |
 | Incremental interruption | A 500,000-variable SAT instance was interrupted asynchronously; SynSat returned UNKNOWN, then solved it after clearing the interrupt. | independently tested on this instance |
 | Four-input counted-NOT synthesis (AND/OR/NOT each cost one gate) | On graph terms (3, 6, 9), compared exact budgets G=3, 4, and 7 with the independent reference. G=3 was brute-force UNSAT and SynSat's proof from the reference CNF passed RUP; G=4 was brute-force SAT; G=7 was SAT in both the reference Glucose run and SynSat, with a full-table checked witness. Production `cube_search.run_cube` returned UNSAT on all 16 G=3 first-gate cubes and found an independently checked G=4 witness. This is the counted-NOT general basis, not the free-NOT AIG model used by the exact-AIG baselines. | independently tested on these targets and budgets |
@@ -183,7 +186,7 @@ recorded in the manifest.
 
 The first test pass exposed an API-model issue: variables occurring only in tautological clauses were omitted from the reported model. The solver now reserves those variables before discarding a tautology; the rerun passed. The initial 80,000-variable interrupt fixture also finished before the interrupt arrived; a 500,000-variable fixture exercised interruption and recovery on rerun. The final focused suite is `sat-search/logs/synsat_final_with_aig_20261128.log`; the intermediate failed and passing logs remain beside it.
 
-An initial benchmark pilot incorrectly transferred minima from the free-NOT AIG corpus to the counted-NOT reference encoder. It produced a contradictory G=8 answer for `npn4-016a`; that comparison is invalid and is preserved, explicitly labeled, under `sat-search/results/synsat_npn4_dev_20261128/`. The replacement screen uses the same `phase_budget_cnf` encoding as the in-house free-NOT baseline. On `npn4-016a`, a separate 30 s proof-enabled SynSat attempt at G=7 timed out; none of the timed SynSat G=M−1 runs completed UNSAT, so no hard-case SynSat exclusion certificate was obtained.
+An initial benchmark pilot incorrectly transferred minima from the free-NOT AIG corpus to the counted-NOT reference encoder. It produced a contradictory G=8 answer for `npn4-016a`; that comparison is invalid and is preserved, explicitly labeled, under `benchmarks/results/synsat/synsat_npn4_dev_20261128/`. The replacement screen uses the same `phase_budget_cnf` encoding as the in-house free-NOT baseline. On `npn4-016a`, a separate 30 s proof-enabled SynSat attempt at G=7 timed out; none of the timed SynSat G=M−1 runs completed UNSAT, so no hard-case SynSat exclusion certificate was obtained.
 
 These are finite implementation checks, not a proof of the CDCL algorithm. SynSat currently finds some minimum-size AIG witnesses faster than MapleChrono on the paired successes, but it did not prove any of the three M−1 cases under the matched caps. The selected targets have prior measurements and are not held out; no memory comparison or high-excess corpus result exists. Keep SynSat opt-in. The next useful work is stronger UNSAT performance (restarts, preprocessing/inprocessing, and proof-aware conflict analysis) and a genuinely untouched benchmark split before any policy change.
 

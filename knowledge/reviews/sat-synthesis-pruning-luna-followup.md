@@ -12,7 +12,7 @@ The existing knowledge base already covers the closest circuit-specific sources,
 - [`synthesis-propagation-second-pass.md`](synthesis-propagation-second-pass.md) reviews propagation-complete cardinality encodings and why local AMO/EO propagation guarantees do not imply whole-synthesis pruning.
 - [`sat-pruning-second-pass.md`](sat-pruning-second-pass.md) reviews proof-producing symmetry and global symmetry barriers.
 
-The reviewed local implementation points are `sat-search/native/experimental_cdcl/synthesis.cpp` (truth-table/gate constraints around 736–917; symmetry around 1439–1552; no-reapplication around 1554–1611; proof-producing lower-bound choice around 2434–2500) and `sat-search/cube_search.py` (restriction/elimination and optional filters). The inherited local review identifies these mechanisms as proof obligations, not all independently verified rules. Current dirty implementation files were not audited for this note.
+The reviewed local implementation points are [`synthesis.cpp`](../../synsat/synthesis/synthesis.cpp) (structural selectors around lines 834–922; symmetry around 1459–1557; no-reapplication around 1559–1616; per-row semantics around 1758–1860; certified-floor creation at line 2609 and proof-mode floor selection at lines 2641–2642) and `sat-search/cube_search.py` (restriction/elimination and optional filters). The inherited local review identifies these mechanisms as proof obligations, not all independently verified rules. Current dirty implementation files were not audited for this note.
 
 ## Additional primary source: Boolean equi-propagation
 

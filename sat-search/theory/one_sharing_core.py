@@ -1,13 +1,79 @@
 """Exact recognition of excess <= 1 after complete pair/canalizing reduction.
 Supports monotone and free-NOT binary cost, not counted NOT.
 Packed truth tables; formula leaves are ('x', i, sign), internal ('&'/'|',...).
-Standard library + existing module_contraction and anchored_region prototypes.
+Standard library + local module_contraction and readonce_not_cost utilities.
 """
 from functools import lru_cache
 from time import perf_counter
 from collections import Counter
 from module_contraction import essential,raw_monotone,contract_pair,peel,cofactor1,brute,simplify,vars
-from anchored_region import recognize,support
+from readonce_not_cost import components,subs
+
+
+def support(n,f):
+    """Return the essential-input mask without a checkout-local helper module."""
+    return sum(1<<i for i in range(n)
+               if cofactor1(n,f,i,0)!=cofactor1(n,f,i,1))
+
+
+def recognize(n,f):
+    """Reconstruct a positive monotone read-once tree, or return None.
+
+    The co-occurrence graphs of minimal true rows and their duals split a
+    read-once function at its root. Recursing on those graph components gives
+    a candidate tree; evaluate it on every row before accepting it. Callers
+    pass the projection onto all essential variables after correcting input
+    phases, so constants and inessential variables are outside this routine's
+    contract.
+    """
+    full=(1<<n)-1
+    one=(1<<(1<<n))-1
+    if (f in (0,one) or support(n,f)!=full or not raw_monotone(n,f)):
+        return None
+
+    minterms=[]
+    for row in subs(full):
+        if not (f>>row)&1:
+            continue
+        if any((f>>(row^(1<<i))&1) for i in range(n) if row>>i&1):
+            continue
+        minterms.append(row)
+
+    # A[i] joins every variable that co-occurs with i in a minimal true row.
+    # If A disconnects, the root is OR. Otherwise its dual O disconnects at
+    # an AND root. These are the same exact decomposition tests used by the
+    # checked minimum-NOT recognizer, with a tree retained at each split.
+    A=[0]*n
+    for row in minterms:
+        for i in range(n):
+            if row>>i&1:
+                A[i]|=row^(1<<i)
+    O=[full&~(A[i]|(1<<i)) for i in range(n)]
+
+    def build(S):
+        if S.bit_count()==1:
+            return S.bit_length()-1
+        parts=components(S,A)
+        op='|'
+        if len(parts)==1:
+            parts=components(S,O)
+            op='&'
+        if len(parts)==1:
+            return None
+        children=[build(part) for part in parts]
+        if any(child is None for child in children):
+            return None
+        return (op,*children)
+
+    result=build(full)
+    def evaluate(t,row):
+        if isinstance(t,int):
+            return (row>>t)&1
+        values=[evaluate(child,row) for child in t[1:]]
+        return int(all(values) if t[0]=='&' else any(values))
+    if result is None or any(evaluate(result,row)!=((f>>row)&1) for row in range(1<<n)):
+        return None
+    return result
 
 
 def project(n,f,inds):

@@ -52,7 +52,7 @@ The first compile showed that `omega` could not see through the un-beta-reduced 
 
 1. `gh repo clone open-goat/pequalnp-proofs upstream -- --depth 1`. The proof was checked against
    upstream commit ff663328a6f909127d1f22fcb4668e7d02a1ec0a.
-2. Junction `upstream/lean/.lake/packages` to `sat-search/lean/.lake/packages`. The Mathlib and
+2. Junction `upstream/lean/.lake/packages` to `research/lean/.lake/packages`. The Mathlib and
    dependency revisions are identical, so the existing build is reused.
 3. Copy the `.lean` file to `lean/PEqualNP/Outside/`.
 4. In `lean/`, run `lake build PEqualNP.Outside.L_clb_120` (about 7.5 min).

@@ -105,7 +105,7 @@ The external project was read at open-goat/pequalnp-proofs `d9f1ea2` (2026-11-25
 
 ### Lean formalization (started 2026-11-25)
 
-`sat-search/lean/CircuitLemmas/GateElim.lean` is in the repository's own Lean project (Mathlib through
+`research/lean/CircuitLemmas/GateElim.lean` is in the repository's own Lean project (Mathlib through
 the existing junction, so nothing was downloaded). It defines its own free-NOT binary model:
 - AND gates on literals, where a literal is a constant or a wire with a complement flag;
 - size = number of binary gates, i.e. `B`;
@@ -318,7 +318,7 @@ which costs one gate each, using literal extension.
 **Lean.**
 - Not formalized.
 - Reusable pieces: `restrict_eliminates`, `literal_extension` and `bypass_many` in
-  `sat-search/lean/CircuitLemmas/GateElim.lean`.
+  `research/lean/CircuitLemmas/GateElim.lean`.
 - New obligations:
   - first-gate accounting for cases A-C, including the canalizing replacement;
   - the module quotient;
@@ -406,26 +406,26 @@ README's form.
 
 **Lean milestones for the robust route (2026-11-26).**
 
-- [PairSensitiveCounting.lean](lean/CircuitLemmas/PairSensitiveCounting.lean) proves
+- [PairSensitiveCounting.lean](../research/lean/CircuitLemmas/PairSensitiveCounting.lean) proves
   `exists_PS_logarithmic`. For every block of width `r ≥ 8`, there is a table that depends only on
   that block and is `PS_d` for `d = floor(log₂ r) + 5`. The proof overcounts the events by
   `3^r · r² · 2`, including all partial assignments. For each valid event it counts disjoint pairs
   of truth-table entries forced to agree by injecting the bad tables into tables with one endpoint
   of each pair removed. This supplies a convenient sufficient threshold and does not certify the
   optimized threshold reported below.
-- [UnitClauses.lean](lean/SatBridge/UnitClauses.lean) proves the helper identity against external
+- [UnitClauses.lean](../research/lean/SatBridge/UnitClauses.lean) proves the helper identity against external
   `encodeCNF` and `SAT`. The fixed-high-one identifiers are injective and their units have length
   `2r+8`. Positive units on identifiers 0, 1 and 2 fill every even remainder of at least six, and
   avoid the fixed-high-one identifiers for `r ≥ 2`.
-- [RobustRestriction.lean](lean/SatBridge/RobustRestriction.lean) proves the conditional finite
+- [RobustRestriction.lean](../research/lean/SatBridge/RobustRestriction.lean) proves the conditional finite
   bound `n + q max(0, 2r-3d+3)` for the external counted AND/OR/NOT model at `n = 6Q`, `Q ≥ 2`.
   It uses the checked transfer, L037, and the disjoint-block elimination theorem. The coordinate
   identity relating the restricted input string to the block product is an explicit premise.
-- [IdentifierLayout.lean](lean/SatBridge/IdentifierLayout.lean) supplies that identity at the bit
+- [IdentifierLayout.lean](../research/lean/SatBridge/IdentifierLayout.lean) supplies that identity at the bit
   level. It proves that the free positions in clause `j` are `p + jL + 3 + 2i`, where `p` is
   the length of the helper prefix and `0 ≤ i < r`. It checks disjointness and the cardinality
   of the complementary fixed set.
-- [RobustIdentifier.lean](lean/SatBridge/RobustIdentifier.lean) reindexes one common table onto
+- [RobustIdentifier.lean](../research/lean/SatBridge/RobustIdentifier.lean) reindexes one common table onto
   each query block, fits the helpers and padding, and proves the bound end to end. The numeric
   theorem takes `r ≥ 8`, `L = 2r+8`, `d = floor(log₂ r)+5`, and
   `q = floor(n/L) - 2^r - 1 ≥ 1`. The logarithmic-width theorem fixes
@@ -440,7 +440,7 @@ and `2^r ≤ sqrt(n)`. The two verified loss terms therefore have orders
 Lean checks the finite loss with this width and the eventual slope statement.
 
 Replay with the pinned Lean 4.36.0 Lake workspace using `lake build SatBridge` and
-`lake env lean SatBridgeAxioms.lean` from `sat-search/lean`.
+`lake env lean SatBridgeAxioms.lean` from `research/lean`.
 From the repository root, run
 `python -B sat-search/experiments/robust_identifier_layout_check.py` for the independent replay.
 It checks 4,848 coordinate layouts and SAT values on two- and three-bit tables, and 41,702

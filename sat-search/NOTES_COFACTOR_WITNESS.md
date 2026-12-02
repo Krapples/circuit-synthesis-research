@@ -204,7 +204,7 @@ Reproduce: `python -B sat-search/experiments/native_upper_bench.py OUT [--n 5] [
 
 This extends the soundness of the conditional restriction counters from first-level readers to the full cascade
 D. `#print axioms` lists only propext, Classical.choice and Quot.sound. Compile:
-`cd sat-search/lean; ~/.elan/bin/lake.exe env lean CircuitLemmas/GateElim.lean`.
+`cd research/lean; ~/.elan/bin/lake.exe env lean CircuitLemmas/GateElim.lean`.
 
 ## Reproduction
 

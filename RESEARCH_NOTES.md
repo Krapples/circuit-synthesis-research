@@ -1,6 +1,6 @@
 # Circuit Synthesis Quick Reference
 
-*Updated November 30, 2026*
+*Updated December 2, 2026*
 
 The project uses exact synthesis and analytical lower bounds to study small Boolean circuits. The
 latest cross-family benchmark shows that frontier bounds transfer beyond graph functions, including
@@ -8,6 +8,16 @@ to 3-uniform hypergraphs. The main open shard is L-meta-1343 at size 19.
 
 This page is an index. Each result, with its exact scope and grade, lives in the linked topic note.
 Bounds hold only in the basis named; do not transfer them between bases.
+
+## Solver strategy
+
+For applicable general-CNF research searches, SynSat is the primary backend; `cube_search.py` now
+defaults to `--solver synsat`. Use external solvers explicitly for comparative measurements,
+independent validation, or a justified fallback. This is the repository's research strategy, not a
+claim of universal performance superiority. Select settings for the exact instance family before a
+long run; keep circuit-search pruning rules separate from CDCL backend configuration. See the
+[search workflow](sat-search/workflow/SEARCH_WORKFLOW.md#choose-the-solver-and-settings-for-the-instance)
+and the [SynSat reference](synsat/README.md).
 
 ## Desk steps: strongest result and open endpoint
 
@@ -25,6 +35,7 @@ Full statements: [desk step results](sat-search/NOTES_DESK_STEPS.md).
 | L-meta-4081 | Lean: edge-charge inequality; structural SAT excluded counterexamples through 12 gates | sizes 13–21 timed out |
 | L-meta-7893 | Lean: 20-gate circuit, optimal with separate star covers | 19-gate limit |
 | L-meta-11869 | Upstream Lean (`L_meta_11869.lean`, open-goat commit 941c42fc9, 2026-11-26): monotone size ≥ 21, so budget 20 is refuted; our earlier computational bound was 17; Lean upper bound 30 | monotone sizes 21–29 |
+| [L-meta-124788](sat-search/results/pequalnp/L-meta-124788/README.md) | Lean: 17-gate one-NOT circuit on the six-by-six one-hot table | Exclude circuits of size ≤ 16; minimum remains open |
 | L-meta-2216 | Lean: 62-gate construction; 62 lower bound for single-level graph-output cone | budget 61 |
 | L-meta-16102 | Lean: 8-gate monotone construction; ≥ 8 binary gates even with free NOTs; excess-3 core shards DRUP-checked UNSAT | posted statement false on this evidence; no PR possible |
 | L-meta-17889 | Lean: posted statement is false (K_{2,2} counterexample; the 4-cycle-free hypothesis was dropped); released | no refute twin; no PR possible |
@@ -64,24 +75,29 @@ The native multi-output synthesizer now has an opt-in essential-support hypergra
 three-repeat six-input regression across five families and both bases, all 30 cases per mode solved;
 the rule excluded 36 budget calls, reducing SAT calls from 42 to 6 and conflicts from 8,574 to
 4,221. Aggregate process time fell from 0.617 s to 0.346 s, but this small corpus is exploratory.
-See [the component-bound note](sat-search/native/experimental_cdcl/NOTES_ESSENTIAL_COMPONENT_BOUND.md).
+See [the component-bound note](research/theorems/synsat/NOTES_ESSENTIAL_COMPONENT_BOUND.md).
 
 ## Prioritized improvement backlog
 
-1. **SynSat encoding and search:** close the measured frontend gap between SynSat and Percy by
-   establishing a Percy-equivalent encoding and separately comparing identical CNFs, matched CEGAR
-   rows, and full synthesis runs. Isolate operator and fanin encoding, cardinality, symmetry,
-   no-reapplication, row selection, incremental reuse, and propagation before attributing gains to
-   CDCL. Then add certified bounds, constructive uppers and regional decomposition one at a time.
-2. **General mathematics:** use the verified support, weighted-cost and component bounds as
+1. **Structural mathematics and transformations:** prioritize reusable bounds, gate-elimination
+   lemmas, reductions, and complete-function FPT progress, preserving the exact model and evidence
+   grade in each result record.
+2. **SynSat encoding and search:** use SynSat as the primary general-CNF research backend where
+   applicable, and close the measured synthesis frontend gap with Percy through matched encodings,
+   identical-CNF controls, matched CEGAR rows, and full synthesis runs. Isolate operator and fanin
+   encoding, cardinality, symmetry, no-reapplication, row selection, incremental reuse, and
+   propagation before attributing gains to CDCL. Add certified bounds, constructive uppers, and
+   regional decomposition one at a time.
+3. **Formal verification and certificates:** connect checked SAT lower-bound artifacts to reusable
+   Lean checkers, keeping solver verdicts distinct from checked witnesses, checked certificates,
+   and formal proofs.
+4. **PEqualNP family automation:** use the active target and difficult exact CNFs to expose SynSat
+   weaknesses, then add sound handlers for problem families not covered by the small synthetic
+   dispatcher. Use the structural bounds and constructive transforms as independent preflights.
+5. **General reusable bounds:** use verified support, weighted-cost, and component bounds as
    preflights; pursue additional generalizations only to address a measured research obstacle or a
    substantial reusable result.
-3. **Lean and certificates:** connect certified SAT lower-bound artifacts to reusable Lean
-   checkers, keeping solver verdicts distinct from checked witnesses and proofs.
-4. **PEqualNP family automation:** add sound handlers for problem families not covered by the
-   current small synthetic dispatcher, using the structural bounds and constructive transforms
-   above as independent preflights.
-5. **Workflow:** acquisition is currently paused by the official desk while submitted proofs are
+6. **Workflow:** acquisition is currently paused by the official desk while submitted proofs are
    merged, with a 1,800-second retry interval. On this Windows host, the `bash` command resolves to
    unavailable WSL; the installed Git for Windows Bash successfully runs the official script. Keep
    the fork synchronized and use that supported shell when the queue reopens.

@@ -29,7 +29,7 @@ EXT = os.path.join(ROOT, 'external')
 SCRATCH = os.environ.get('BASELINE_SCRATCH', os.path.join(EXT, 'scratch'))  # ABC writes .bool files to cwd
 PERCY = os.environ.get('PERCY_RUN', os.path.join(EXT, 'percy-build', 'percy_run.exe'))
 SYNSAT_SYNTH_CLI = os.environ.get(
-    'SYNSAT_SYNTH_CLI', os.path.join(HERE, 'native', 'experimental_cdcl', 'build', 'Release', 'synsat_synth_cli.exe'))
+    'SYNSAT_SYNTH_CLI', os.path.join(ROOT, 'synsat', 'build', 'Release', 'synsat_synth_cli.exe'))
 ABC = os.path.join(EXT, 'abc-build', 'abc.exe')
 for d in ('', 'theory', 'experiments'):
     sys.path.insert(0, os.path.join(HERE, d))

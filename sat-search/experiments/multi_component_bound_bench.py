@@ -10,7 +10,7 @@ from time import perf_counter
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_BINARY = ROOT / "sat-search" / "native" / "experimental_cdcl" / "build" / "Release" / "synsat_synth_cli.exe"
+DEFAULT_BINARY = ROOT / "synsat" / "build" / "Release" / "synsat_synth_cli.exe"
 FULL6 = (1 << 64) - 1
 
 
@@ -61,7 +61,7 @@ def main():
     parser.add_argument("--repetitions", type=int, default=3)
     parser.add_argument("--max-gates", type=int, default=6)
     parser.add_argument("--conflict-limit", type=int, default=200000)
-    parser.add_argument("--output", type=Path, default=ROOT / "sat-search" / "results" / "multi_component_bound_bench.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "benchmarks" / "results" / "synsat" / "multi_component_bound_bench.json")
     args = parser.parse_args()
     if args.repetitions < 1 or not args.binary.is_file():
         parser.error("repetitions must be positive and --binary must exist")

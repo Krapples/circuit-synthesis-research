@@ -121,7 +121,7 @@ multiplicities. These are finite regressions for the proofs. The exponent equiva
 and the obstruction use the paper arguments above. They establish no superlinear
 lower bound by themselves.
 
-[`SatBridge.WeightSlice`](../../lean/SatBridge/WeightSlice.lean) formalizes the
+[`SatBridge.WeightSlice`](../../../research/lean/SatBridge/WeightSlice.lean) formalizes the
 paired-grammar projection. Its guard theorem treats arbitrary payloads of even
 length and both values of each of the final two bits. The length and weight
 theorems count all bits of the projected word. The locked `SatBridge` build and
@@ -135,8 +135,8 @@ finite checks passed. No native search change was attempted.
 
 ```
 python -B sat-search/workflow/research.py run sat-search/results/sat_weight_slice/manifest.json --workers 2 --memory-mib 256
-python -B sat-search/workflow/research.py lean sat-search/lean --module SatBridge --timeout 120
-python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/lean/SatBridgeAxioms.lean --timeout 90
+python -B sat-search/workflow/research.py lean research/lean --module SatBridge --timeout 120
+python -B sat-search/workflow/research.py lean research/lean --source research/lean/SatBridgeAxioms.lean --timeout 90
 ```
 
 [Independent stdout](replay.jsonl) · [Handoff stdout](handoff_replay.txt) · [Lean replay](lean_replay.txt)

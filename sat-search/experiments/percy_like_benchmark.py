@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SAT = ROOT / "sat-search"
-OUT = SAT / "results" / "synsat_percy_frontend_parity_20261201"
+OUT = ROOT / "benchmarks" / "results" / "synsat" / "synsat_percy_frontend_parity_20261201"
 PROFILE = [
     "--cegar-order", "first", "--initial-rows", "1", "--cegar-refine", "single",
     "--cardinality", "sequential", "--operator-order", "percy", "--truth-table-ops",

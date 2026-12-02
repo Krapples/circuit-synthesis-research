@@ -8,9 +8,11 @@ script or read a short known file.
 
 ## Loop
 
-1. Sol chooses the objective and authorized desk/search budget. Luna can
-   acquire work within that scope through the official workflow; no second
-   lease watcher for a dispatcher-owned lease.
+1. Luna pins the objective and scope from the user-assigned task and active
+   record. Live desk acquisition follows the authorization and lease rules in
+   `AGENTS.md`; no second lease watcher may act on a dispatcher-owned lease.
+   Sol reviews the exact mathematical target after Luna assembles the evidence
+   packet.
 2. Luna runs the dispatcher or replays a sanitized saved record offline. Check
    prior research before running an expensive new experiment. The dispatcher
    writes result.json, target.json and handoff.json per attempt.

@@ -1,6 +1,7 @@
 """Parallel exact circuit search for graph functions ("both ends of some edge are true").
 
-Same encoding as .scratch-sat/search_524.py, for any graph: exactly G gates of AND/OR/NOT
+General-graph counterpart to the historical target-specific CEGAR source at
+archive/pequalnp/L-meta-524/search_524.py: exactly G gates of AND/OR/NOT
 (fan-in <= 2), every wire used, symmetry breaking on operand order and neighbouring gates.
 The search space is split by the first gate's (op, left, right); cubes run in a process pool.
 
@@ -16,7 +17,8 @@ for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
     os.environ.setdefault(_v, '1')
 # Vendored python-sat lives in <repo>/.scratch-sat beside scratch scripts. Append (never prepend) so a
 # repository module always wins over a same-named scratch file (verify/AUDIT.md: module shadowing).
-sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.scratch-sat'))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(ROOT, '.scratch-sat'))
 from multiprocessing import Pool
 from pysat.formula import IDPool
 from pysat.solvers import Solver, SolverNames
@@ -32,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STOP = os.environ.get('CUBE_SEARCH_STOP_FILE') or os.path.join(HERE, 'STOP')
 KISSAT_NAMES = getattr(SolverNames, 'kissat404', ())
 MATCHING_INTERFACE_CNF_CUTS = 8
-sys.path.append(os.path.join(HERE, 'native', 'experimental_cdcl'))
+sys.path.append(os.path.join(ROOT, 'synsat', 'bindings'))
 from synsat_adapter import SynSatSolver
 
 
@@ -2502,12 +2504,15 @@ def _write_manifest(path, a, n, edges, allc, auts, sym, cubes, done_before, reco
 
 
 NON_RULE_OPTIONS = {'n', 'edges', 'size', 'workers', 'solver', 'log', 'skip_log', 'trust_log', 'dry_run', 'manifest',
-                    'minimal_evidence', 'allow_unverified', 'nonot', 'fast', 'recdepth', 'no_cover_skip'}
+                    'minimal_evidence', 'allow_unverified', 'nonot', 'fast', 'recdepth', 'no_cover_skip',
+                    'synsat_reduce'}
 
 
 def _active_rules(a):
     """The rule switches in effect after every implication main() applies (--fast expansion, certificate
-    prerequisites): boolean options that are on, plus valued options as name=value."""
+    prerequisites): boolean options that are on, plus valued options as name=value. The solver backend and
+    its CDCL clause-reduction policy are configuration, not circuit-search pruning rules; those are checked
+    by the backend's own tests and solver-policy workflow."""
     out = []
     for k, v in sorted(vars(a).items()):
         if k in NON_RULE_OPTIONS or v in (None, False, [], ''):
@@ -2568,7 +2573,8 @@ def main():
     ap.add_argument('--edges', required=True)
     ap.add_argument('--size', type=int, required=True)
     ap.add_argument('--workers', type=int, default=11)
-    ap.add_argument('--solver', default='maplechrono')
+    ap.add_argument('--solver', default='synsat',
+                    help='CDCL backend (primary default: SynSat; choose a PySAT backend explicitly for comparison or fallback)')
     ap.add_argument('--synsat-reduce', choices=('lbd', 'size', 'scope'), default='lbd',
                     help='experimental in-house CDCL learned-clause reduction policy (for --solver synsat)')
     ap.add_argument('--log', default=None)

@@ -96,7 +96,7 @@ Search evidence (sampled; **not proof**):
 | File | Scope |
 |---|---|
 | [translation_doubling_check.py](translation_doubling_check.py), [replay](translation_doubling_replay.txt) | S1 scalar identity (958), S2 ceiling and tightness, S3 family identities for dim RF and m RF (223), S4/S5 sampled joint, direction and subgroup bounds, S6 composition (50), S7 halving (4777), C1 joint-excess histogram. Deterministic: `python -B translation_doubling_check.py` reproduces the replay byte for byte. |
-| [../lean/CircuitLemmas/TranslationHalving.lean](../lean/CircuitLemmas/TranslationHalving.lean) | `square_zero_halving`, `square_zero_restrict_halving`, `doubling_recursion`. No sorry, no native_decide, no new axioms. The first-gate identity itself is a hypothesis there; it is not formalised over the group algebra. |
+| [../../research/lean/CircuitLemmas/TranslationHalving.lean](../../research/lean/CircuitLemmas/TranslationHalving.lean) | `square_zero_halving`, `square_zero_restrict_halving`, `doubling_recursion`. No sorry, no native_decide, no new axioms. The first-gate identity itself is a hypothesis there; it is not formalised over the group algebra. |
 
 Scope: there is no unrestricted superlinear result, no production change and no external submission. The scalar proof is new to this project; we make no claim of originality in the literature. Translation-rank and derivative-dimension bounds on multiplicative complexity are closely related to known degree and "dimension of derivative space" arguments.
 

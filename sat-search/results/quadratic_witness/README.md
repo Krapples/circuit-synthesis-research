@@ -217,7 +217,7 @@ used to compare contexts with different identifier assignments. The
 quadratic image and shared-constraint proofs above are mathematical proofs
 with separate finite checks.
 
-[Lean source](../../lean/SatBridge/PackedAndreevLemmas.lean) · [Lean verification](lean_replay.txt)
+[Lean source](../../../research/lean/SatBridge/PackedAndreevLemmas.lean) · [Lean verification](lean_replay.txt)
 
 [Checker](../../experiments/quadratic_witness_check.py) ·
 [Batch manifest](batch.json) · [Finite checks](checks.jsonl) ·

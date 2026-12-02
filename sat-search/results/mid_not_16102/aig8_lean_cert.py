@@ -1,6 +1,6 @@
 """Generate the Lean certificate for C(f16102) >= 8 in the free-NOT AIG model (2026-11-26).
 
-This mirrors the checker in sat-search/lean/SatBridge/Meta16102Aig.lean on raw 6-input tables, with no
+This mirrors the checker in research/lean/SatBridge/Meta16102Aig.lean on raw 6-input tables, with no
 canonical forms. Each state stores the largest bound the checker accepts. Bit k of a table is the value at
 the point whose input w is bit w of k.
 

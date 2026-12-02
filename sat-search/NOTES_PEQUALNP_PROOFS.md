@@ -66,7 +66,7 @@ upstream excludes C4 (girth ≥ 7, or forests).
 
 | Upstream helper | Content | Our counterpart | Reuse |
 | --- | --- | --- | --- |
-| `PermInputs.dep_lower_set` | T essential inputs ⇒ `|T| ≤ s+1` | support bound (`support−1`) everywhere | Same statement. A Lean proof we could port into `sat-search/lean/CircuitLemmas` |
+| `PermInputs.dep_lower_set` | T essential inputs ⇒ `|T| ≤ s+1` | support bound (`support−1`) everywhere | Same statement. A Lean proof we could port into `research/lean/CircuitLemmas` |
 | `PermInputs.gate_elim_at` | For dependent `p` with `RestrNC` at `p`, some `b` has `f|p=b` of size ≤ `s−2` | `restriction_excess.py` (excess under restriction) | Lean-proved base case of our restriction step. Our excess identity is the quantitative refinement |
 | `PermInputs.fix_many` | Fix a list L in order while T stays essential: `|T| + 2|L| ≤ s+1` | sequential restriction in `restriction_excess.py` | A proof template for any "fix k inputs, keep T essential" argument |
 | `Readers.fanout_step` (L107) | An input has two readers, a NOT has two readers, or the first binary gate is a pair funnel. Pays (3,3), (4,2) or (2,4) | `first_gate_bound.py`, `primary_reader_caps.py` | The case split is the counted-NOT analogue of our primary-reader caps. `NoFunnel` is a checkable function property |
@@ -202,7 +202,7 @@ has no connection to our CNF synthesis encodings.
 
 ## 6. Proposals
 
-1. **Port `dep_lower_set`, `gate_elim_at` and `fix_many`** into `sat-search/lean/CircuitLemmas`
+1. **Port `dep_lower_set`, `gate_elim_at` and `fix_many`** into `research/lean/CircuitLemmas`
    under our exact-G model. They give a Lean-checked base for `restriction_excess.py`. Small
    effort, since the helper chain is self-contained apart from `Defs`.
 2. **Full counted-NOT NPN4 table**, then exact-based L107 chaining for all complete 5–6-input

@@ -5,6 +5,13 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/lean-verification.yml'
+      - 'research/lean/**'
+      - 'sat-search/chatgpt_handoff/lean/**'
+      - 'sat-search/chatgpt_handoff/upstream/**'
+  pull_request:
+    paths:
+      - '.github/workflows/lean-verification.yml'
+      - 'research/lean/**'
       - 'sat-search/chatgpt_handoff/lean/**'
       - 'sat-search/chatgpt_handoff/upstream/**'
   workflow_dispatch:
@@ -61,6 +68,16 @@ jobs:
           echo "$tc" >> "$GITHUB_PATH"
           echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
           "$tc/lean" --version
+
+      - name: Build in-repository Lean libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/research/lean"
+          lake exe cache get
+          lake build CircuitLemmas
+          lake build PEqualNPResearch
+          lake build SatBridge
 
       - name: Restore pinned Mathlib and build definition modules
         shell: bash
@@ -120,6 +137,14 @@ jobs:
           echo "CHECKED: OneJunkUpstream.lean"
           echo "::endgroup::"
 
+      - name: Report PEqualNP research theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lean-audits"
+          cd "$GITHUB_WORKSPACE/research/lean"
+          lake env lean PEqualNPResearchAxioms.lean 2>&1 | tee "$RUNNER_TEMP/lean-audits/PEqualNPResearchAxioms.lean.log"
+
       - name: Enforce reported axiom allowlist
         shell: bash
         run: |
@@ -129,7 +154,10 @@ jobs:
           root = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "sat-search/chatgpt_handoff"
           logs = pathlib.Path(os.environ["RUNNER_TEMP"]) / "lean-audits"
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          sources = sorted((root / "lean").rglob("*.lean")) + [root / "upstream/OneJunkUpstream.lean"]
+          research_lean = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "research/lean"
+          sources = (sorted((root / "lean").rglob("*.lean")) +
+                     [root / "upstream/OneJunkUpstream.lean",
+                      research_lean / "PEqualNPResearchAxioms.lean"])
           results = []
           for source in sources:
               source_bytes = source.read_bytes()

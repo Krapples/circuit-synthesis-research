@@ -239,10 +239,33 @@ scoped to regional formula completion with fixed occurrences.
 See [matched outputs and manifests](results/regional_support_reuse) and
 [the build comparator](experiments/native_build_compare.py). Save a baseline build to
 `sat-search/native/build/baseline` before installing the candidate in `sat-search/native`.
-Run the compare and check manifests with `workflow/research.py run`. The Python reference
-at this baseline imports the locally available `anchored_region.py`, which is absent from
-Git. These runs supplied that existing module on `PYTHONPATH` (SHA-256
-`576d8db157d8b5e934bdf45ce4af225177795274f50681160406b923528dc307`).
+Run the compare and check manifests with `workflow/research.py run`.
+
+### Restored Python recognition dependency
+
+The earlier local reference imported `anchored_region.py`, which is absent from Git. The old
+checkout reported that helper's SHA-256 as
+`576d8db157d8b5e934bdf45ce4af225177795274f50681160406b923528dc307`, but its source bytes are
+not available in the repository, so the historical native measurements cannot be replayed with
+that exact helper from this checkout. The live dependency in
+[`one_sharing_core.py`](theory/one_sharing_core.py) is now self-contained: it computes support
+through the existing `module_contraction` utilities and reconstructs monotone read-once trees
+using the co-occurrence components of minimal true rows and their dual. It evaluates a candidate
+on every truth-table row before returning it. The decomposition argument is complete for
+essential monotone read-once functions: flattened OR children are exactly components of the
+minimal-row co-occurrence graph, and flattened AND children are components of its dual; recursive
+calls use induced graphs. Full-table evaluation certifies positive returns, while the component
+argument justifies rejection for essential monotone targets that fail to decompose. Constants,
+inessential targets, and nonmonotone inputs are outside the recognizer's positive-tree contract.
+
+An independent direct recognizer check generated all monotone read-once formulas and compared the
+recognizer against every essential monotone truth table through four inputs: 126 tables checked,
+63 accepted, with no mismatch. The built-in differential check also passed 64,935 gate-set
+comparisons against the independent brute search (monotone n=3,4; free-NOT n=3,4), with no
+mismatch. Full-table output checks ran in both scopes. These are finite computational evidence
+for the recognizer and consuming synthesis path, not a formal proof or byte-equivalence claim
+about the missing historical module. The exact measured scope and older source hash remain part of
+the historical record; logs are under `sat-search/logs/consolidation/`.
 ## Quick-reference summary
 
 Moved word for word from the root RESEARCH_NOTES.md on November 27, 2026.

@@ -592,8 +592,18 @@ cell. On `I × J` its retained requirements have at most one polarity. Fix all i
 with only positive requirements to one, all with only negative requirements to zero, and
 all with neither arbitrarily. The retained certificates still force the output. At least
 `d` distinct used inputs have been fixed. Simplification of the connected output cone
-does not increase its cycle rank, so `B_core ≤ B−d` by `B=m−1+e`. The mixed output labels
-ensure a nonconstant output, and constant propagation removes all constant operands.
+does not increase its cycle rank. Count operand occurrences as edges, including two
+parallel edges when a gate repeats an operand. A trimmed fan-in-two output cone with
+`B` gates and `m` used input vertices has cycle rank
+`β = 2B − (B + m) + 1 = B − m + 1 = e`. Fixing the `d` distinct inputs removes at least
+`d` input vertices. Constant propagation preserves the requested output on the retained
+mixed labels: a neutral AND/OR gate contracts to its remaining operand, an absorbing gate
+becomes a constant, and dead dependencies are pruned. These operations delete or contract
+vertices and edges, so the resulting connected nonconstant core is a graph minor and has
+cycle rank at most `e`. If it has `B_core` gates and `m_core` used input vertices, then
+`m_core ≤ m − d` and `B_core − m_core + 1 ≤ e = B − m + 1`; hence `B_core ≤ B − d`.
+The mixed output labels ensure a nonconstant output, and constant propagation removes all
+constant operands.
 
 An exceptional requirement using an unmarked row is contained in one marked column.
 It asks for the new row's cell plus a nonempty subset of the marked cells in that column.
@@ -670,12 +680,16 @@ dominates the request and owner enumeration bounds and improves the previous exp
 of `O((δ+1)^5)`.
 
 If `X` is empty, each variable distinguishes at most one pair, so the minimum is `L−1`.
-For a constant-free circuit with only positive labels, append the automatic negative label
-on the all-zero input. For only negative labels, append the automatic positive label on
-the all-one input. The optimum is preserved and `δ` is measured on this augmented table.
-The raw empty-grid gap cannot parameterize homogeneous cases in the constant-free basis.
-For example, true labels corresponding to elements of a Set Cover instance need exactly
-the minimum cover size minus one gates, attained by an OR and bounded below by connectivity.
+For a constant-free circuit with only positive labels, first reject the instance if the
+all-zero row is positive; every such monotone circuit evaluates to zero there. Otherwise,
+append the automatic negative label on the all-zero input. For only negative labels, first
+reject if the all-one row is negative; every such circuit evaluates to one there. Otherwise,
+append the automatic positive label on the all-one input. In the feasible homogeneous cases
+the optimum is preserved and `δ` is measured on the augmented table. The original homogeneous
+label parameter is not useful: its raw value gives `δ=0` even when the optimum encodes Set
+Cover, since positive-only rows can represent universe elements and input coordinates
+represent sets. The corresponding minimum needs exactly the cover size minus one gates,
+attained by an OR and bounded below by connectivity.
 An empty label list permits a zero-gate input if one is available.
 
 ### A limit on polynomial preprocessing

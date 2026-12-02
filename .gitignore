@@ -12,10 +12,10 @@ pequalnp-proofs/
 
 # Vendored python-sat build used by the search scripts (recreate with: pip install python-sat --target .scratch-sat)
 .scratch-sat/*
-!.scratch-sat/search_524.py
 !.scratch-sat/L_meta_524_upper.lean
 
-# Working logs; finished results live in sat-search/results/
+# Working logs stay ignored by default. Finished research results live in
+# sat-search/results/ and benchmark runs in benchmarks/results/.
 .research/
 *.log
 *.jsonl
@@ -24,6 +24,8 @@ sat-search/STOP
 sat-search/STOP_FILLER
 !sat-search/results/*.jsonl
 !sat-search/results/**/*.jsonl
+!benchmarks/results/*.jsonl
+!benchmarks/results/**/*.jsonl
 !knowledge/*.jsonl
 !knowledge/**/*.jsonl
 # New run output in logs/ stays local (logs already tracked stay tracked; use git add -f to keep one)
@@ -39,3 +41,6 @@ sat-search/native/*.ilk
 
 # External baseline tools (cloned; exact commits recorded in sat-search/baselines/VERSIONS.md)
 external/
+
+# Existing ignored build output left at the old Lean project location after migration.
+sat-search/lean/.lake/

@@ -99,20 +99,20 @@ skeleton. The Andreev audit supplies no such control.
 
 ## Lean scope
 
-- [LookupProjection.lean](../../lean/SatBridge/LookupProjection.lean) checks the
+- [LookupProjection.lean](../../../research/lean/SatBridge/LookupProjection.lean) checks the
   four-clause XOR and mux encodings in the repository's SAT language. It checks
   uniqueness on the numbered wires, the output assertion, one free polarity
   per source in the exact paired layout, a grammar length bound, and
   satisfiability-preserving padding to every greater even length with at least
   48 bits of slack.
-- [ParityLookup.lean](../../lean/SatBridge/ParityLookup.lean) constructs the
+- [ParityLookup.lean](../../../research/lean/SatBridge/ParityLookup.lean) constructs the
   Andreev lookup with the shared parity rows and the exact number of XOR and
   mux gates. Its auxiliary IDs follow a depth-first topological traversal
   of the mux tree. The handoff replay uses the original level-by-level ordering.
   The generic encoding proof applies to either order. The theorem
   `andreev_padded_at_scale` chooses k at the required scale for each even
   n ≥ 1248, using the budget 300(k+1)2^k. This is a construction threshold.
-- [Unfold.lean](../../lean/CircuitLemmas/Unfold.lean) checks evaluation, exact
+- [Unfold.lean](../../../research/lean/CircuitLemmas/Unfold.lean) checks evaluation, exact
   binary depth in the output cone, and the identity
   'leaves = 1 + sum of internal output-path counts'. It derives the depth and
   gate-count-times-multiplicity inequalities in the repository's free-phase

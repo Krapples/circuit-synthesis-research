@@ -36,9 +36,9 @@ targets in 940.4 aggregate process seconds versus Percy's 149/165 in 1439.2 seco
 72-target N5-N8 table-file suite was close in the other direction: Percy solved 41/72 in 1048.5
 seconds versus SynSat's 40/72 in 1091.6. Thus SynSat is the preferred first baseline for the
 measured NPN4 and N5/N6 workloads, while each new family still needs a matched pilot. See
-[`benchmark-summary-strict60.json`](../results/synsat_percy_frontend_parity_20261201/benchmark-summary-strict60.json)
+[`benchmark-summary-strict60.json`](../../benchmarks/results/synsat/synsat_percy_frontend_parity_20261201/benchmark-summary-strict60.json)
 and
-[`benchmark-summary-n5n8-tablefile-cap30.json`](../results/synsat_percy_frontend_parity_20261201/benchmark-summary-n5n8-tablefile-cap30.json).
+[`benchmark-summary-n5n8-tablefile-cap30.json`](../../benchmarks/results/synsat/synsat_percy_frontend_parity_20261201/benchmark-summary-n5n8-tablefile-cap30.json).
 
 Keep engine and representation effects separate. On the single comparator-07 control, the
 reported SynSat budget-time sum was 2.086 seconds and Percy's full-search process time was 3.252
@@ -46,9 +46,9 @@ seconds, with the same 4-7 UNSAT / 8 SAT result and checked witnesses. In an ide
 using the SynSat backend, the Percy-generated formula averaged 0.902 seconds and the matched-row
 SynSat formula 1.191 seconds. That is evidence about the formula representation on one target;
 it is not a general engine or CDCL-backend ranking. See
-[`frontend-control-results.json`](../results/synsat_percy_frontend_parity_20261201/frontend-control-results.json)
+[`frontend-control-results.json`](../../benchmarks/results/synsat/synsat_percy_frontend_parity_20261201/frontend-control-results.json)
 and
-[`identical-cnf-replay.json`](../results/synsat_percy_frontend_parity_20261201/identical-cnf-replay.json).
+[`identical-cnf-replay.json`](../../benchmarks/results/synsat/synsat_percy_frontend_parity_20261201/identical-cnf-replay.json).
 
 These comparisons cover complete-function free-NOT AIG workloads. For a different basis, partial
 care promise, or NOT-count constraint, first check that the engine encodes exactly that model.
@@ -62,11 +62,13 @@ Do not transfer the engine ranking or an UNSAT verdict across a semantic mismatc
 2. **Start from the closest measured configuration, with its scope stated.**
    - SynSat Percy-like v1 is the first synthesis-engine baseline for workloads covered by the
      results above; Percy CEGAR+Satoko is the paired comparison engine.
-   - `cube_search.py` uses PySAT CDCL backends, a different solver layer. Its MapleChrono default
-     and MapleCM challenger are legacy starting points for that driver, not a ranking of SynSat
-     versus Percy. A local 15-second matched-wall probe on one L-meta-1343 hard cube ended UNKNOWN
-     for both: MapleChrono 15.94 s, MapleCM 15.50 s. It establishes no winner; see
-     [`the probe record`](../results/l1343_case_b_solver_probe/README.md).
+   - `cube_search.py` is a general-CNF CDCL driver, separate from end-to-end synthesis-engine
+     comparisons. SynSat is its primary backend and default wherever the generated CNF and required
+     interface are supported. External PySAT solvers remain available through `--solver` for
+     independent validation, comparative measurements, and justified fallbacks. This strategy
+     does not claim universal speed superiority. A historical 15-second matched-wall probe on one
+     L-meta-1343 hard cube ended UNKNOWN for both MapleChrono (15.94 s) and MapleCM (15.50 s); it
+     establishes no winner. See [`the probe record`](../results/l1343_case_b_solver_probe/README.md).
    - Other backend guidance, including CaDiCaL template runs and the earlier MergeSat3 witness
      result, applies only to its recorded encoding and workload. Reuse it only when those match.
    - Pruning flags: start from `cube_search.py --fast`. Keep `--bottleneck` off (about 4.5x more
@@ -97,8 +99,9 @@ Do not transfer the engine ranking or an UNSAT verdict across a semantic mismatc
 - Unproven pruning stays experimental and off by default. A prescreen may reject a case only on
   proof of infeasibility; an unknown result never justifies an exclusion.
 
-Luna can launch a Sol-written manifest, watch it, and summarize results as a table of at most 20
-lines. Sol chooses the question, the budget, and whether to escalate.
+Luna pins the question, budget, and stopping condition from the task scope and prior evidence, then
+launches and records the batch. Sol may review a novel mathematical target or soundness question;
+that review does not replace the specified checks or change the result grade.
 
 ## Theory–search–proof loop
 

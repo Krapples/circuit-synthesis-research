@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "sat-search" / "results" / "synsat_percy_frontend_parity_20261201"
+RESULTS = ROOT / "benchmarks" / "results" / "synsat" / "synsat_percy_frontend_parity_20261201"
 RUNS = {
     "npn4-baseline": ("paired-npn4-baseline-strict60.jsonl", "synsat", True),
     "npn4-complexity-bounds": ("paired-npn4-complexity-bounds-strict60.jsonl", "synsat", False),

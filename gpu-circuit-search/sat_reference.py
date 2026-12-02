@@ -1,10 +1,13 @@
-"""CPU reference: the encoding of .scratch-sat/search_524.py, for any graph and size.
+"""Independent PySAT CPU reference based on the archived L-meta-524 CEGAR encoding
+(archive/pequalnp/L-meta-524/search_524.py), generalized to any graph and size.
 
 Usage: python sat_reference.py --n 5 --edges 0-1,1-2,2-3,3-4,0-4 --size 7 [--solver cadical195]
-Prints WITNESS (circuit) or UNSAT, with the time taken.
+Uses PySAT independently of SynSat; defaults to cadical195. Prints WITNESS (circuit) or UNSAT,
+with the time taken.
 """
-import argparse, sys, time
-sys.path.insert(0, r"C:\Users\Carson\Documents\ChatGPT\P=NP\.scratch-sat")
+import argparse, os, sys, time
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(ROOT, '.scratch-sat'))
 from pysat.formula import IDPool
 from pysat.solvers import Solver
 from pysat.card import CardEnc

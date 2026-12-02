@@ -18,12 +18,15 @@ could not stop a SAT call while the call was active. The other executable
 named in the original launch command was not the backend: this sweep
 used in-process PySAT CaDiCaL 1.9.5.
 
-The archived [sweep](../../logs/l18065/sweep34.log) has 10 completed
-graphs out of 21 listed. The three 8-gate plain checks had combined
-per-graph times of 287.1, 368.8, and 494.2 seconds. The 10 archived
-owned witnesses passed independent full-input and ownership checks.
-The archived UNSAT rows are solver verdicts. The other 11 graphs
-cannot be classified from this log.
+The earlier research report recorded 10 completed graphs out of 21
+listed. It reported that the three 8-gate plain checks took 287.1,
+368.8, and 494.2 seconds per graph and that 10 owned witnesses passed
+independent full-input and ownership checks. However, the cited
+`sat-search/logs/l18065/sweep34.log` is absent from this checkout and is
+not tracked by Git. Those historical figures and witness checks cannot
+be independently reproduced from artifacts available in this checkout. The report
+classified the archived UNSAT rows as solver verdicts; the other 11
+graphs remain unclassified.
 
 The shared [graph-search review](https://chatgpt.com/share/6b0a3515-a338-83e8-b4ed-b96ef369adc6)
 documents Windows timeout cleanup problems and examples where lower
@@ -105,14 +108,16 @@ jobs file points to the per-attempt stdout and stderr.
 From the repository root:
 
 ```powershell
-python -B sat-search/results/l18065/verify.py --legacy-log sat-search/logs/l18065/sweep34.log
+python -B sat-search/results/l18065/verify.py
 python -B sat-search/experiments/l18065_sweep.py 3 4 --list
 python -B sat-search/experiments/l18065_sweep.py 3 4 --case 8 --plain-budget 8 --rows frontier --wall 20
 python -B sat-search/workflow/research.py run sat-search/results/l18065/triage.json --workers 1 --memory-mib 1024
 python -B sat-search/workflow/research.py run sat-search/results/l18065/triage-wall.json --workers 1 --memory-mib 1024
 ```
 
-Case indices apply to the specified sizes. Subsequent work tested
+If the original `sweep34.log` is recovered, pass it to `verify.py
+--legacy-log <path>` to recheck its archived owned witnesses. Case
+indices apply to the specified sizes. Subsequent work tested
 [cofactor reader bounds](RESTRICTIONS.md) and
 [rank and terminal decomposition before full synthesis](RANK_PREFLIGHT.md).
 The latter record contains the exact minimum checker for the 21 sweep

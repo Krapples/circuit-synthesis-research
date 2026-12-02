@@ -1,14 +1,17 @@
-# Research direction
+# Research direction record
 
-Current priorities and closed directions. [AGENTS.md](../../AGENTS.md) holds the always-on rules.
+This file tracks candidate mathematical directions and closed branches. The authoritative task
+ordering and solver strategy are in [`AGENTS.md`](../../AGENTS.md) and the prioritized research
+backlog in [`RESEARCH_NOTES.md`](../../RESEARCH_NOTES.md); this page is not a competing priority
+policy.
 
-## Priorities
+## Candidate research directions
 
 Complete-function FPT synthesis, counted-NOT and nonmonotone synthesis, affine certificate
-reconstruction, construction upper bounds, and hybrids with SAT. Audit proofs separately from the
-prototypes that motivated them. Confirm a candidate with small independent enumeration or a formal
-proof before making an asymptotic claim. Prefer general, mathematically motivated methods to
-instance-specific rules, GPU work, repeated benchmark replays, or longer caps.
+reconstruction, construction upper bounds, and hybrids with SAT remain candidate areas. Audit proofs
+separately from the prototypes that motivated them. Confirm a candidate with small independent
+enumeration or a formal proof before making an asymptotic claim. SynSat is the primary general-CNF
+research backend wherever applicable; backend comparisons remain scoped to their exact workload.
 
 ## Closed directions and what would reopen them
 
@@ -22,12 +25,10 @@ instance-specific rules, GPU work, repeated benchmark replays, or longer caps.
 
 When closing a direction, record why and what result would justify reopening it.
 
-## Effort split and research targets
+## Candidate targets
 
-Moved word for word from the root RESEARCH_NOTES.md on November 27, 2026.
-
-**Current priority: mathematical and algorithmic improvements.** About 80% of effort goes to research, 15%
-to targeted verification of changed components, and 5% to documentation. The research targets are:
+The following broad targets are retained as a non-ranked list; task ordering and effort split follow
+[`AGENTS.md`](../../AGENTS.md) and [`RESEARCH_NOTES.md`](../../RESEARCH_NOTES.md):
 
 - stronger general lower bounds;
 - exact synthesis algorithms that shrink the search space;

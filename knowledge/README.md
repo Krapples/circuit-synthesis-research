@@ -1,39 +1,58 @@
-# Circuit synthesis literature knowledge base
+# Mathematics registry
 
-Compact, source-grounded notes for established mathematics that may affect this repository's
-exact Boolean circuit synthesis work. The local records separate (i) mathematical correctness,
-(ii) publication/review status, and (iii) novelty relative to repository work.
+`index.jsonl` is the searchable registry for both internal repository mathematics and reviewed
+external results. It joins exact claim statements and scope to their evidence grade, code, Lean
+declarations, result artifacts, and source records. The root [`AGENTS.md`](../AGENTS.md) defines the
+workflow and the evidence-grade vocabulary.
 
-## Use
+## Search and validate
 
-- Browse [topic index](TOPIC_INDEX.md) for topic summaries and review status; critical independent
-  assessments live in [`reviews/`](reviews/).
-- Search the deterministic local index with `python knowledge/search.py <terms...>`.
-- Validate JSONL registries, duplicate IDs, indexed source resolution, and note paths with
-  `python knowledge/validate.py`.
-- Each indexed record points to a topic note and bibliography entry. `bibliography.jsonl` is the
-  deduplicated source ledger keyed by DOI/arXiv/persistent URL; per-batch source JSONL sidecars in
-  `papers/` and `reviews/` retain detailed review manifests and aliases. Notes label full-text review
-  separately from metadata or abstract-only review.
-- Frontier and batch progress: [research frontier](RESEARCH_FRONTIER.md).
+Run searches from the repository root with Python 3.11 or later:
 
-## Four-level knowledge map
+```powershell
+python -B knowledge/search.py "support" --type internal --grade verified
+python -B knowledge/search.py "module contraction" --type internal
+python -B knowledge/search.py "monotone KW" --type external
+python -B knowledge/validate.py
+```
 
-| Level | Contents | Start here |
+Search scans every field, including statements, model assumptions, implementation paths, Lean
+declaration names, result files, source IDs, and review status. `--type` selects internal claims or
+external literature, `--grade` selects an AGENTS evidence grade, and `--limit` bounds the result
+count. Results sort by descending term frequency and then stable record ID.
+
+The validator checks unique IDs, bibliography and related-entry links, note paths, implementations,
+Lean modules and declaration names, result artifacts, and every source-sidecar ID. Internal paths are
+repository-root-relative. External entries retain their established `path` convention relative to
+`knowledge/`.
+
+## Registry structure
+
+| Record type | Registry fields | Detailed evidence |
 |---|---|---|
-| 1. Sources | Persistent identifiers, versions, publication status, review depth, and source URLs; source PDFs are linked rather than copied unless retention is permitted. | [`bibliography.jsonl`](bibliography.jsonl) and per-review `*.sources.jsonl` sidecars |
-| 2. Detailed evidence | Definitions, theorem statements, hypotheses, proof ideas, page references, model-transfer limits, and bounded search trails for individual sources or audits. | [`papers/`](papers/) and [`reviews/`](reviews/) |
-| 3. Consolidated mathematics | Cross-paper definitions, strongest applicable theorems, algorithms, limitations, corrections, and open questions, with redundant summaries compressed. | [`TOPIC_INDEX.md`](TOPIC_INDEX.md), topic papers, and [`RESEARCH_FRONTIER.md`](RESEARCH_FRONTIER.md) |
-| 4. Deterministic retrieval | Compact theorem/technique entries optimized for exact, repeatable lookup by terms; every entry points to evidence and states assumptions and transfer limits. | [`index.jsonl`](index.jsonl), via `python knowledge/search.py <terms...>` |
+| Internal claim | Exact `statement`, `model`, `assumptions`, `limit`, AGENTS `evidence_grade`, implementation paths, Lean declarations, evidence artifacts, source IDs, and related claim IDs | The primary `path` plus linked proof, result, certificate, and manifest files |
+| External literature | Existing source-grounded `title`, assumptions, limits, source IDs, result summary, and the original `status` preserved verbatim | Topic papers, review records, bibliography records, and `*.sources.jsonl` sidecars |
 
-Keep the three classifications independent at every level: mathematical correctness evidence,
-publication/review status, and novelty relative to the repository. A full-text review is not an
-independent proof or a local formal verification. A bounded no-hit search is not evidence of
-originality. The queue records partial coverage and unresolved work rather than treating one
-source batch as topic completion.
+External literature `status` describes the source review and its reported scope; it is not a local
+proof grade. The registry does not infer an AGENTS grade from a publication venue, abstract, or
+full-text review. Mathematical correctness evidence, publication/review status, and novelty remain
+separate classifications in the linked literature notes and sidecars. A source paper does not become
+a locally verified theorem merely by appearing in the registry.
 
-## Scope policy
+## Literature navigation
 
-Topic batches stay bounded. Do not promote a paper's statement beyond the assumptions and model
-read in its source. Preserve superseded notes and results as history; consolidate the active topic
-summary without deleting the evidence.
+- [`TOPIC_INDEX.md`](TOPIC_INDEX.md) summarizes the reviewed topic areas and their open boundaries.
+- [`RESEARCH_FRONTIER.md`](RESEARCH_FRONTIER.md) records current literature coverage and next
+  research questions.
+- [`bibliography.jsonl`](bibliography.jsonl) is the normalized source catalog, keyed by persistent
+  identifiers. The per-paper and per-review `*.sources.jsonl` files retain source-level review scope,
+  versions, publication facts, and provenance.
+- [`papers/`](papers/) and [`reviews/`](reviews/) contain theorem statements, source locations,
+  proof ideas, model-transfer limits, and critical audits. [`archive/`](archive/) retains historical
+  literature records.
+- [`research_queue.json`](research_queue.json) tracks bounded literature passes and unresolved
+  coverage; a completed batch does not imply a topic is exhaustive.
+
+The registry consolidates retrieval. It does not replace topic notes, Lean source, manifests,
+certificates, solver logs, or historical records. Keep each claim's exact model and basis attached;
+do not transfer bounds across incompatible circuit models.

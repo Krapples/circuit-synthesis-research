@@ -85,9 +85,9 @@ The Mission 3 pruning (reader caps, pair caps and NOT boundary clauses) was **no
 
 ## 4. Lean status (Mission 4)
 
-**Partial Lean check (2026-11-26).** [`sat-search/lean/SatBridge/Meta16102.lean`](../../lean/SatBridge/Meta16102.lean) is
+**Partial Lean check (2026-11-26).** [`research/lean/SatBridge/Meta16102.lean`](../../../research/lean/SatBridge/Meta16102.lean) is
 stated for the upstream model (`PEqualNP.CircuitLowerBounds`, imported from `PEqualNP.Defs`) and builds with
-`research.py lean sat-search/lean --module SatBridge.Meta16102`. Its axioms are only `propext`, `Classical.choice` and `Quot.sound`. It checks:
+`research.py lean research/lean --module SatBridge.Meta16102`. Its axioms are only `propext`, `Classical.choice` and `Quot.sound`. It checks:
 `sandwich`, which says that for an AND/OR/NOT circuit with at most one NOT gate, overriding the NOT output by a bit `y` gives a function
 `G x y` monotone in both arguments with `C.eval x = G x v` for some `v`, hence `G x false ≤ C.eval x ≤ G x true`;
 `f16102_mono`, which says the posted table is monotone in every input; and `fb_certificates`, the minimal positive and maximal negative certificates.
@@ -124,7 +124,7 @@ exceed the upstream limits by three orders of magnitude.
 
 ## 5. Robust SAT lower bound (Mission 5)
 
-`SatBridge.sat_robust_identifier_eventually` (`sat-search/lean/SatBridge/RobustIdentifier.lean:240`) states the following. For every m > 0
+`SatBridge.sat_robust_identifier_eventually` (`research/lean/SatBridge/RobustIdentifier.lean:240`) states the following. For every m > 0
 there is an N such that, for Q ≥ 1 with N ≤ 6(Q+1), every AND/OR/NOT fan-in-two circuit deciding `SAT` at length 6(Q+1) satisfies
 `2m·n ≤ m·size + n`. Upstream has L037, L039 and L041; L041 gives `5k+1 ≤ size` at length 4k+2. The board on 2026-11-26 lists only `meta`
 (2432) and `pcx` (9) gaps. In the site's full `clb` program (41 lemmas), the SAT circuit-size entries are L-clb-035 (retired),

@@ -4,7 +4,7 @@
 
 ## 1. `xnorConj_lower`: exact declaration and model
 
-The theorem is declared in [`XnorConj.lean`](../../sat-search/lean/CircuitLemmas/XnorConj.lean#L351):
+The theorem is declared in [`XnorConj.lean`](../../research/lean/CircuitLemmas/XnorConj.lean#L351):
 
 ```lean
 theorem xnorConj_lower (n : ℕ) : ∀ (k : ℕ) (P : List (ℕ × ℕ)),
@@ -17,7 +17,7 @@ theorem xnorConj_lower (n : ℕ) : ∀ (k : ℕ) (P : List (ℕ × ℕ)),
 
 Here `xnorConj P x` is `P.all (fun p => x p.1 == x p.2)` (`XnorConj.lean:73–82`). `PairsNodup P` says the flattened endpoint list has no duplicates, so each pair has distinct inputs and no input occurs in another pair. The result says every circuit in the local `GateElim` model for the conjunction of `|P|` pairwise-disjoint XNORs has at least `4|P|−1` binary gates.
 
-The local model is specified in [`GateElim.lean`](../../sat-search/lean/CircuitLemmas/GateElim.lean#L1): a straight-line circuit over AND gates with two literal operands, where a literal is a constant or a wire with a complement bit (`lines 36–69`); negations are free and OR is representable by complemented operands/output. Circuit size is the number of binary AND gates (`lines 76–91`). Thus this is a free-NOT binary AIG bound, not a counted-NOT lower bound and not a theorem directly in arbitrary B2.
+The local model is specified in [`GateElim.lean`](../../research/lean/CircuitLemmas/GateElim.lean#L1): a straight-line circuit over AND gates with two literal operands, where a literal is a constant or a wire with a complement bit (`lines 36–69`); negations are free and OR is representable by complemented operands/output. Circuit size is the number of binary AND gates (`lines 76–91`). Thus this is a free-NOT binary AIG bound, not a counted-NOT lower bound and not a theorem directly in arbitrary B2.
 
 The proof declaration uses induction on the number of pairs and strong induction on circuit size (`XnorConj.lean:355–373`). The file's proof comments summarize the first-gate reductions, second-reader argument, three-gate cascade restriction, and literal-factor extension (`lines 1–22`); the proof body begins at line 378. This audit did not independently re-prove those steps.
 
@@ -32,17 +32,17 @@ at `XnorConj.lean:487–523`.
 
 ## 2. Restriction transfer used by the end-to-end theorem
 
-[`Composition.lean`](../../sat-search/lean/CircuitLemmas/Composition.lean#L16) proves `xnorConj_restriction_lower`. Its assumptions are: a nonempty list `P` of disjoint in-range pairs; a finite set `F` of in-range coordinates; a fixing assignment `b`; each coordinate in `F` is essential for `f`; and after fixing `F`, `f` equals `xnorConj P`. For any free-NOT circuit realizing `f` with size at most `s`, it concludes
+[`Composition.lean`](../../research/lean/CircuitLemmas/Composition.lean#L16) proves `xnorConj_restriction_lower`. Its assumptions are: a nonempty list `P` of disjoint in-range pairs; a finite set `F` of in-range coordinates; a fixing assignment `b`; each coordinate in `F` is essential for `f`; and after fixing `F`, `f` equals `xnorConj P`. For any free-NOT circuit realizing `f` with size at most `s`, it concludes
 
 ```text
 F.card + 4 * P.length ≤ s + 1.
 ```
 
-The proof invokes `excess_restriction` and then `xnorConj_lower` (`Composition.lean:21–30`). The latter is in [`Excess.lean`](../../sat-search/lean/CircuitLemmas/Excess.lean#L4): fixing essential inputs while leaving a nonconstant restriction costs at least one binary gate per fixed input in the free-NOT AIG model (`theorem` implementation later in the file). This is a local Lean theorem, distinct from the external circuit model.
+The proof invokes `excess_restriction` and then `xnorConj_lower` (`Composition.lean:21–30`). The latter is in [`Excess.lean`](../../research/lean/CircuitLemmas/Excess.lean#L4): fixing essential inputs while leaving a nonconstant restriction costs at least one binary gate per fixed input in the free-NOT AIG model (`theorem` implementation later in the file). This is a local Lean theorem, distinct from the external circuit model.
 
 ## 3. Parser/string identity for the PEqualNP language
 
-The external checkout pinned by the local Lake configuration is `external/pequalnp-proofs-open-goat/lean` at commit `d9f1ea23` according to [`NOTES_SAT_ENCODING_BOUNDS.md`](../../sat-search/NOTES_SAT_ENCODING_BOUNDS.md#L5-L7, #L160); `lakefile.toml` uses that local path (`sat-search/lean/lakefile.toml:14–21`). The source declaration is in external `PEqualNP/Defs/Search.lean`: `encodeCNF` concatenates encoded clauses (`lines 68–72`), and
+The external checkout pinned by the local Lake configuration is `external/pequalnp-proofs-open-goat/lean` at commit `d9f1ea23` according to [`NOTES_SAT_ENCODING_BOUNDS.md`](../../sat-search/NOTES_SAT_ENCODING_BOUNDS.md#L5-L7, #L160); `lakefile.toml` uses that local path (`research/lean/lakefile.toml:14–21`). The source declaration is in external `PEqualNP/Defs/Search.lean`: `encodeCNF` concatenates encoded clauses (`lines 68–72`), and
 
 ```lean
 def SAT : Language Bool := {x | ∃ φ : CNF, encodeCNF φ = x ∧ Satisfiable φ}
@@ -50,7 +50,7 @@ def SAT : Language Bool := {x | ∃ φ : CNF, encodeCNF φ = x ∧ Satisfiable �
 
 at `external/pequalnp-proofs-open-goat/lean/PEqualNP/Defs/Search.lean:74–76`.
 
-The local [`SixBit.lean`](../../sat-search/lean/SatBridge/SixBit.lean#L1) defines
+The local [`SixBit.lean`](../../research/lean/SatBridge/SixBit.lean#L1) defines
 
 ```text
 blk(x,y) = [1,1,x,1,0,y]
@@ -73,13 +73,13 @@ at lines 106–113. The “only if” branch uses the external verifier well-for
 
 The external `PEqualNP.CircuitLowerBounds.Circuit` is an ordered straight-line program: input wires first, one output wire per gate, missing wire indices read false, and gate inputs may repeat (`external/.../Defs/CircuitLowerBounds.lean:12–16, 44–68`). Its primitive operations include AND, OR, NOT, MOD, and MAJ (`lines 23–42`). The `SIZE` model restricts gates to AND/OR/NOT of fan-in at most two and counts all gates, including NOT (`lines 85–91`).
 
-The bridge theorem [`Transfer.lean`](../../sat-search/lean/SatBridge/Transfer.lean#L225) assumes precisely that per-gate restriction (`Ok`, lines 37–41). It maps external wires to local signed literals (`opRef`, lines 17–18); binary AND adds one local gate, binary OR adds one local AND with complemented inputs and complemented output, while constants, unary AND/OR, NOT, missing wires, and other cases are represented by literals/constants without a binary gate (`step`, lines 22–35). The invariant and fold proofs show evaluation is preserved and translated binary gate count is at most external total size (`lines 46–49, 141–198, 225–236`). `transfer` concludes `Realizes n (fun x => C.eval (List.ofFn … x)) C.size` (`lines 225–236`).
+The bridge theorem [`Transfer.lean`](../../research/lean/SatBridge/Transfer.lean#L225) assumes precisely that per-gate restriction (`Ok`, lines 37–41). It maps external wires to local signed literals (`opRef`, lines 17–18); binary AND adds one local gate, binary OR adds one local AND with complemented inputs and complemented output, while constants, unary AND/OR, NOT, missing wires, and other cases are represented by literals/constants without a binary gate (`step`, lines 22–35). The invariant and fold proofs show evaluation is preserved and translated binary gate count is at most external total size (`lines 46–49, 141–198, 225–236`). `transfer` concludes `Realizes n (fun x => C.eval (List.ofFn … x)) C.size` (`lines 225–236`).
 
 Consequently, a lower bound for every local free-NOT AIG implies the same numerical lower bound on the external counted AND/OR/NOT size: the bridge outputs a local circuit with binary size no larger than the external gate count. The reverse transfer is not claimed. The local note explicitly states the basis direction at `NOTES_SAT_ENCODING_BOUNDS.md:16–22, 133`.
 
 ## 5. Exact 6Q theorem and proof chain
 
-In [`SixQ.lean`](../../sat-search/lean/SatBridge/SixQ.lean#L174), the declaration is:
+In [`SixQ.lean`](../../research/lean/SatBridge/SixQ.lean#L174), the declaration is:
 
 ```lean
 theorem sat_six_lower (q : ℕ) (hq : 1 ≤ q)
@@ -112,6 +112,6 @@ This arithmetic is performed in `SixQ.lean:195–198`. The wrapper `sat_six_lowe
 - The note states there is no `sorry` and no `native_decide` in the new files.
 - `SatBridge` is not a default target; it requires the external checkout and same Mathlib revision. The Lake toolchain is `leanprover/lean4:v4.36.0` (`lean-toolchain`), and the local manifest pins Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`lake-manifest.json`; `lakefile.toml:4–18`).
 
-The `#print axioms` source commands are in [`SatBridgeAxioms.lean`](../../sat-search/lean/SatBridgeAxioms.lean#L1) for `transfer`, `word_mem_sat`, `sat_six_lower`, `sat_six_lower'`, and other bridge theorems, and [`AxiomsCheck.lean`](../../sat-search/lean/AxiomsCheck.lean#L1) for `xnorConj_lower`, `xnorConj_std_lower`, and `xnorConj_restriction_lower`. This audit records the historical build/output status from the note; it did not rebuild the targets or inspect generated stdout.
+The `#print axioms` source commands are in [`SatBridgeAxioms.lean`](../../research/lean/SatBridgeAxioms.lean#L1) for `transfer`, `word_mem_sat`, `sat_six_lower`, `sat_six_lower'`, and other bridge theorems, and [`AxiomsCheck.lean`](../../research/lean/AxiomsCheck.lean#L1) for `xnorConj_lower`, `xnorConj_std_lower`, and `xnorConj_restriction_lower`. This audit records the historical build/output status from the note; it did not rebuild the targets or inspect generated stdout.
 
 The note lists formalization gaps outside this theorem: full support for even lengths not divisible by six and tail cases `6k+2`, `6k+4` remain open in the broader all-even bound (`NOTES_SAT_ENCODING_BOUNDS.md:165–173`). The separate 6Q theorem itself is marked done/formally checked in the same status record. This file does not assess external novelty or compare the result with published lower bounds.

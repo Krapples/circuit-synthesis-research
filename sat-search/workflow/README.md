@@ -10,7 +10,7 @@ The same command is available as `research.py dispatch`. Run live dispatch in
 the environment supported by the official PEqualNP scripts, with the pinned
 Lean toolchain, authenticated `gh`, Node, Bash, Python, and the SynSat shared
 library. The SAT stage uses the existing ctypes adapter and the PySAT formula
-utilities. See [SynSat build instructions](../native/experimental_cdcl/README.md).
+utilities. See the [authoritative SynSat reference](../../synsat/README.md).
 
 ```text
 python -B sat-search/workflow/dispatch.py --desk ../pequalnp-proofs --kind search --workers 22 --seconds 60
@@ -84,23 +84,64 @@ result at meaningful milestones and link durable evidence from `RESEARCH_NOTES.m
 `.research` survives context compaction. Keep archival proofs and reproducible records under
 `sat-search/results` for handoffs to other machines.
 
-## Environment
+## Environment and Lean projects
 
-Facts about this Windows machine, carried over from the archived
-[2026-11-24 handoff](archive/HANDOFF_2026-11-24.md).
+The research Lean project is `research/lean`. It has separate `CircuitLemmas`, `PEqualNPResearch`,
+and `SatBridge` targets. Its `lean-toolchain` pins Lean 4.36.0,
+`lakefile.toml` pins Mathlib and the PEqualNP source revision, and `lake-manifest.json` locks the
+transitive dependency commits. The PEqualNP dependency uses the upstream Git repository and its
+`lean/` subdirectory; no sibling checkout or machine-specific environment file is required.
 
-- **Remote:** `https://github.com/Krapples/circuit-synthesis-research` (private), branch `master`.
-  The desk clone `pequalnp-proofs/` is a separate repository with its own remotes.
+Install the core SAT Python dependency from the repository root before running search or import
+checks:
+
+```powershell
+python -m pip install -r sat-search/requirements.txt --target .scratch-sat
+```
+
+Optional `networkx` and `numpy` dependencies are only needed by selected analysis and experiment
+scripts; keep them out of the core SAT environment unless those scripts are being run.
+
+From the repository root, build the three libraries independently:
+
+```powershell
+Push-Location research/lean
+lake build CircuitLemmas
+lake build PEqualNPResearch
+lake build SatBridge
+Pop-Location
+```
+
+For a standalone file that imports the project libraries, run Lean through Lake from the project
+directory so it receives the toolchain and dependency paths:
+
+```powershell
+Push-Location research/lean
+lake env lean CircuitLemmas/Basic.lean
+lake env lean PEqualNPResearchAxioms.lean
+lake env lean SatBridge.lean
+Pop-Location
+```
+
+Lake stores checkouts and build products in the ignored `research/lean/.lake/` directory. After
+changing a dependency declaration, run `lake update <package>` from `research/lean`, review the
+manifest diff, and commit the updated lockfile. Routine builds should use the committed manifest
+without updating dependencies. The pinned Mathlib project can populate its compiled cache with
+`lake exe cache get` from this directory when needed.
+
+Earlier Windows validation used a generated `.leanpath` containing absolute paths into one local
+PEqualNP checkout and manually assembled `LEAN_PATH` values. That setup has been retired; the file
+is removed and must not be regenerated. The historical details remain in the archived
+[2026-11-24 handoff](archive/HANDOFF_2026-11-24.md) for provenance, not as current build
+instructions. Use the Lake commands above for new checks.
+
+Other environment details carried over from the archived handoff:
+
 - **Python:** python-sat is vendored in `.scratch-sat/`, which `cube_search.py` and
   `verify/reference.py` add to `sys.path`. Run scripts with plain `python`.
 - **Concurrent edits:** other agents may leave uncommitted edits in the tree. Stage only your own
   files. When a file has someone else's edits, patch the index (`git apply --cached`) and test the
   staged state in a clean `git worktree` before committing.
-- **Lean in `sat-search/lean`:** Mathlib v4.36.0 is built in `pequalnp-proofs/lean/.lake/packages`.
-  `lake env` hangs here, so call `lean` directly:
-  `LEAN_PATH="$(cat .leanpath)" ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe CircuitLemmas/Basic.lean`.
-  For a file that imports `Basic`, first compile `Basic` with `-o .lake/build/lib/lean/CircuitLemmas/Basic.olean`,
-  then append `;.lake/build/lib/lean` to `LEAN_PATH`. Expect about 30 s per file.
 - **Desk keepalive:** `pequalnp-proofs/.pnp/keepalive.sh`, run from `pequalnp-proofs/` as
   `bash .pnp/keepalive.sh <step> 300 6`.
 - **Workers:** the CPU has 24 threads. Use up to 22 worker threads in total, with one CPU-heavy
@@ -160,8 +201,9 @@ and `stderr.log`, and the available solver and verification evidence. Terminal e
 their original scope and grade. `verified_sat` requires independent witness evaluation.
 `solver_unsat` records a complete solver verdict at rule-dependent evidence grade. A timeout,
 interruption, or incomplete search leaves its scope open. Cache hits do not change any of these
-grades. The runner does not import historical experiments. Consult their documented coverage
-before scheduling fresh experiments. Partial output is retained, with no automatic carry-over
+grades. The runner does not import historical experiments. Consult the
+[experiments inventory](../experiments/README.md) for the file map and documented coverage before
+scheduling fresh experiments. Partial output is retained, with no automatic carry-over
 of cube exclusions. For long studies use individually bounded, independently checked shards.
 
 ### Observe phases inside a search
@@ -220,9 +262,9 @@ streams. A Lean timeout summary identifies the time limit and includes any avail
 ## Keep administration separate
 
 ```powershell
-python -B sat-search/workflow/research.py lean sat-search/lean --source sat-search/lean/AxiomsCheck.lean --timeout 90
+python -B sat-search/workflow/research.py lean research/lean --source research/lean/AxiomsCheck.lean --timeout 90
 python -B sat-search/workflow/research.py lean .research/one-junk-upstream/lean --source sat-search/chatgpt_handoff/lean/OneJunkErase.lean --strict --timeout 120
-python -B sat-search/workflow/research.py lean sat-search/lean --module CircuitLemmas --timeout 300
+python -B sat-search/workflow/research.py lean research/lean --module CircuitLemmas --timeout 300
 python -B sat-search/workflow/research.py pr 22538 --watch
 python -B sat-search/workflow/research.py normalize path/to/selected-source.lean
 python -B sat-search/workflow/research.py checkpoint path/to/selected-source.lean

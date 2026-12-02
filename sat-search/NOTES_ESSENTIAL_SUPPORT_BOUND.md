@@ -51,7 +51,7 @@ depend on `k+1` distinct inputs.
 
 The upstream PEqualNP library already contains `PermInputs.dep_lower_set` with the same support
 bound. That proof was previously inspected but not locally recompiled. This work supplies a checked
-bridge into `sat-search/lean/CircuitLemmas`; it is a verification and reuse improvement, not a new
+bridge into `research/lean/CircuitLemmas`; it is a verification and reuse improvement, not a new
 mathematical claim.
 
 The reproducible function-support baseline already recorded in
