@@ -1,0 +1,9 @@
+{
+  "unit": "L-meta-124788",
+  "function_id": 5760582255,
+  "matrix": ["111101", "100100", "000111", "011010", "111010", "101000"],
+  "inputs": 12,
+  "care_rows": 36,
+  "basis": "fan-in at most 2 AND/OR/NOT, with at most one NOT",
+  "maximum": 22
+}

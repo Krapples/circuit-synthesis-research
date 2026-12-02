@@ -1,0 +1,9 @@
+{
+  "n": 13,
+  "extra_input": 12,
+  "extra_input_value_on_all_cared_rows": 1,
+  "operator_model": "four normalized binary operations: AND, a AND NOT b, NOT a AND b, OR",
+  "original_target_word": 5760582255,
+  "care_rows": 36,
+  "transformation": "with z fixed true on every cared row: preserve AND/OR, map NOT(x) to NOT(x) AND z, identity to x AND z, true to a OR z, and false to a AND NOT z; all mappings use distinct fanins"
+}
