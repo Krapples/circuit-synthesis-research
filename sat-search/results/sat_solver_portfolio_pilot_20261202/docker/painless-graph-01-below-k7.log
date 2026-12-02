@@ -1,0 +1,49 @@
+c Parameters: help: 0; details: ; input.cnf : /pilot/instances/graph-01-below-k7.cnf; c: 4; t: 60; v: 1; test: 0; no-model: 0; dist: 0; solver: k; prs: 0; mallob: 0; ls-after-sbva: 2; max-div-noise: 1000; ga-init: 0; ga-seed: 0; ga-pop-size: 50; ga-max-gen: 100; ga-mut-rate: 0.88; ga-cross-rate: 0.5; glc-split-heur: 1; default-clsbuff-size: 1000; ls-flips: -1; 
+c prs-circuit-var: 100000; prs-gauss-var: 100000; prs-card-var: 100000; prs-circuit-cls: 1000000; prs-gauss-cls-size: 6; prs-gauss-cls: 1000000; prs-bin-cls: 10000000; prs-card-cls: 1000000; 
+c sbva-timeout: 500; sbva-count: 12; sbva-max-clause: 10000000; sbva-max-add: 0; no-sbva-shuffle: 0; max-cls-size: 60; init-sleep: 10000; shr-strat: 1; gshr-strat: -1; shr-sleep: 500000; gshr-sleep: 600000; one-sharer: 0; gshr-lit: 2000; shr-lit-per-prod: 1500; simple-limit: 10; importDB: d; importDB-cap: 10000; lshrDB: d; gshrDB: m; 
+c horde-initial-lbd: 2; horde-init-round: 1; 
+c mallob-shr-per-sec: 2; mallob-gshr-max-lit: 250000; mallob-reshare-period-us: 15000000; mallob-lbd-limit: 60; mallob-size-limit: 60; max-mallob-comp: 5; 
+c[0m[0.01] >> PortfolioSimple[0m
+c[33m[0.01] [2m(virtual void PortfolioSimple::solve(const std::vector<int>&)) [0m[33m[1mNew version was not tested on distirbuted mode, yet[0m
+c[0m[0.04] Successfully parsed 27472 clauses (filtered out: 0) with 651 variables in /pilot/instances/graph-01-below-k7.cnf.[0m
+c[0m[0.04] DB>> ClauseDatabaseFactory initialized: maxClauseSize=60, mallobCapacity=10000, mallobLbd=2,mallobFreeSize=1[0m
+c[0m[0.04] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.05] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.06] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.07] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.07] Diversification done[0m
+c[0m[0.07] Diversified all solvers[0m
+c[0m[0.08] DB>> ClauseDatabaseFactory initialized: maxClauseSize=60, mallobCapacity=100000, mallobLbd=2,mallobFreeSize=1[0m
+c[0m[0.08] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.08] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.09] LSTRAT>> HordeSatSharing(1Grp)[0m
+c[32m[0.09] [HordeSat] Producers: 4, Consumers: 4, Initial Lbd limit: 2, round before increase: 1, literals per round: 1500[0m
+c[0m[0.10] All solvers are fully initialized and launched[0m
+c[0m[0.11] Sharer 0 will start now[0m
+c[32m[6.12] The winner is of type: CDCL[0m
+c[32m[6.12] The winner is kissat(0, 0) of family SAT_STABLE[0m
+c[32m[6.12] Sharer 0: executionTime: 0.004415, rounds: 14, average: 0.000315[0m
+c[32m[6.12] Strategy '15HordeSatSharing': [0m
+c[32m[6.12] Strategy Basic Stats: receivedCls 35840, sharedCls 18654, filteredAtImport: 875864[0m
+c---------------------------------------------------------------------------------------------
+c| ID           | Conflicts         | Propagations      | Restarts       | Decisions         |
+c---------------------------------------------------------------------------------------------
+c| K0           | 211465            | 12702968          | 11339          | 450540            |                   
+c| K1           | 242331            | 12423619          | 3200           | 383599            |                   
+c| K2           | 234263            | 13418491          | 11438          | 472371            |                   
+c| K3           | 239233            | 12971185          | 8859           | 451159            |                   
+s UNSATISFIABLE
+c[32m[6.12] Resolution time: 6.122420 s[0m
+c[36m[1m================================================================================[0m
+c[36m[1mProcess Resource Usage[0m
+c[36m[1m================================================================================[0m
+cc[1m[34mCPU Time (User):                        [0m[32m                        24.259s (99.48%)[0m
+c[1m[34mCPU Time (System):                      [0m[33m                      0.123777s (0.513%)[0m
+c[1m[34mMaximum Resident Set Size:              [0m[35m              79304 KB (0.137% of total)[0m
+c[1m[34mPage Reclaims (Soft Page Faults):       [0m[36m                                   42883[0m
+c[1m[34mPage Faults (Hard Page Faults):         [0m[36m                                      40[0m
+c[1m[34mBlock Input Operations:                 [0m[37m                                    1126[0m
+c[1m[34mBlock Output Operations:                [0m[37m                                       0[0m
+c[1m[34mVoluntary Context Switches:             [0m[32m                                     382[0m
+c[1m[34mInvoluntary Context Switches:           [0m[33m                                      51[0m
+c[36m[1m================================================================================[0m

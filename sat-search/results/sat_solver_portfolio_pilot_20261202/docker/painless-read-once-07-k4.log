@@ -1,0 +1,65 @@
+c Parameters: help: 0; details: ; input.cnf : /pilot/instances/read-once-07-k4.cnf; c: 4; t: 60; v: 1; test: 0; no-model: 0; dist: 0; solver: k; prs: 0; mallob: 0; ls-after-sbva: 2; max-div-noise: 1000; ga-init: 0; ga-seed: 0; ga-pop-size: 50; ga-max-gen: 100; ga-mut-rate: 0.88; ga-cross-rate: 0.5; glc-split-heur: 1; default-clsbuff-size: 1000; ls-flips: -1; 
+c prs-circuit-var: 100000; prs-gauss-var: 100000; prs-card-var: 100000; prs-circuit-cls: 1000000; prs-gauss-cls-size: 6; prs-gauss-cls: 1000000; prs-bin-cls: 10000000; prs-card-cls: 1000000; 
+c sbva-timeout: 500; sbva-count: 12; sbva-max-clause: 10000000; sbva-max-add: 0; no-sbva-shuffle: 0; max-cls-size: 60; init-sleep: 10000; shr-strat: 1; gshr-strat: -1; shr-sleep: 500000; gshr-sleep: 600000; one-sharer: 0; gshr-lit: 2000; shr-lit-per-prod: 1500; simple-limit: 10; importDB: d; importDB-cap: 10000; lshrDB: d; gshrDB: m; 
+c horde-initial-lbd: 2; horde-init-round: 1; 
+c mallob-shr-per-sec: 2; mallob-gshr-max-lit: 250000; mallob-reshare-period-us: 15000000; mallob-lbd-limit: 60; mallob-size-limit: 60; max-mallob-comp: 5; 
+c[0m[0.01] >> PortfolioSimple[0m
+c[33m[0.01] [2m(virtual void PortfolioSimple::solve(const std::vector<int>&)) [0m[33m[1mNew version was not tested on distirbuted mode, yet[0m
+c[0m[0.02] Successfully parsed 7418 clauses (filtered out: 0) with 280 variables in /pilot/instances/read-once-07-k4.cnf.[0m
+c[0m[0.02] DB>> ClauseDatabaseFactory initialized: maxClauseSize=60, mallobCapacity=10000, mallobLbd=2,mallobFreeSize=1[0m
+c[0m[0.02] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.03] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.04] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.04] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.05] Diversification done[0m
+c[0m[0.05] Diversified all solvers[0m
+c[0m[0.05] DB>> ClauseDatabaseFactory initialized: maxClauseSize=60, mallobCapacity=100000, mallobLbd=2,mallobFreeSize=1[0m
+c[0m[0.05] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.06] DB>> Creating PerSize database with max clause size 60[0m
+c[0m[0.07] LSTRAT>> HordeSatSharing(1Grp)[0m
+c[32m[0.07] [HordeSat] Producers: 4, Consumers: 4, Initial Lbd limit: 2, round before increase: 1, literals per round: 1500[0m
+c[0m[0.07] All solvers are fully initialized and launched[0m
+c[32m[0.08] The winner is of type: CDCL[0m
+c[32m[0.08] The winner is kissat(0, 0) of family SAT_STABLE[0m
+c[0m[0.08] Sharer 0 will start now[0m
+c[32m[0.08] Sharer 0: executionTime: 0.000001, rounds: 1, average: 0.000001[0m
+c[32m[0.08] Strategy '15HordeSatSharing': [0m
+c[32m[0.08] Strategy Basic Stats: receivedCls 223, sharedCls 0, filteredAtImport: 584[0m
+c---------------------------------------------------------------------------------------------
+c| ID           | Conflicts         | Propagations      | Restarts       | Decisions         |
+c---------------------------------------------------------------------------------------------
+c| K0           | 849               | 26166             | 33             | 1913              |                   
+c| K1           | 0                 | 4372              | 0              | 0                 |                   
+c| K2           | 0                 | 4465              | 0              | 0                 |                   
+c| K3           | 0                 | 4372              | 0              | 0                 |                   
+s SATISFIABLE
+v -1 -2 -3 -4 -5 6 -7 -8 -9 -10 -11 -12 -13 -14 -15 16 17 18 19 -20 -21 22 -23
+v -24 -25 -26 -27 -28 -29 -30 -31 -32 -33 34 -35 -36 -37 -38 -39 -40 -41 -42 -43
+v -44 -45 -46 -47 -48 49 50 51 -52 -53 54 -55 -56 -57 -58 -59 -60 -61 -62 -63
+v -64 -65 -66 -67 -68 -69 -70 -71 -72 -73 74 -75 -76 -77 -78 -79 -80 -81 -82 -83
+v -84 -85 -86 -87 -88 -89 -90 -91 -92 -93 -94 95 96 97 98 -99 -100 -101 -102
+v -103 -104 -105 -106 -107 -108 -109 -110 -111 -112 -113 -114 -115 -116 -117
+v -118 -119 120 -121 -122 -123 -124 -125 -126 -127 -128 -129 -130 -131 -132 -133
+v -134 -135 -136 -137 -138 -139 -140 -141 -142 -143 -144 -145 -146 -147 148 149
+v 150 151 152 153 154 155 156 -157 -158 -159 160 -161 -162 -163 -164 -165 -166
+v -167 168 -169 -170 -171 -172 -173 -174 -175 176 -177 -178 -179 -180 -181 -182
+v -183 184 -185 -186 -187 -188 -189 -190 -191 192 -193 -194 -195 -196 -197 -198
+v -199 200 201 -202 -203 -204 205 -206 -207 208 209 210 211 212 213 214 215 216
+v -217 -218 219 220 -221 -222 223 224 -225 -226 227 228 -229 -230 231 232 -233
+v -234 235 236 -237 -238 239 240 -241 -242 243 244 -245 -246 247 248 -249 -250
+v 251 252 -253 -254 255 256 -257 -258 259 260 -261 -262 263 264 265 -266 267 268
+v 269 -270 271 272 273 274 275 276 277 278 279 280 0
+c[32m[0.09] Resolution time: 0.085488 s[0m
+c[36m[1m================================================================================[0m
+c[36m[1mProcess Resource Usage[0m
+c[36m[1m================================================================================[0m
+cc[1m[34mCPU Time (User):                        [0m[32m                       0.27854s (36.99%)[0m
+c[1m[34mCPU Time (System):                      [0m[33m                       0.47436s (63.00%)[0m
+c[1m[34mMaximum Resident Set Size:              [0m[35m              45616 KB (0.079% of total)[0m
+c[1m[34mPage Reclaims (Soft Page Faults):       [0m[36m                                   10399[0m
+c[1m[34mPage Faults (Hard Page Faults):         [0m[36m                                      39[0m
+c[1m[34mBlock Input Operations:                 [0m[37m                                     273[0m
+c[1m[34mBlock Output Operations:                [0m[37m                                       0[0m
+c[1m[34mVoluntary Context Switches:             [0m[32m                                     260[0m
+c[1m[34mInvoluntary Context Switches:           [0m[33m                                       0[0m
+c[36m[1m================================================================================[0m

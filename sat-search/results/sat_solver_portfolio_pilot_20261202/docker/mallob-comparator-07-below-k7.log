@@ -1,0 +1,48 @@
+c 
+c Mallob - Malleable Load Balancer - Massively Parallel Logic Backend
+c 
+c Core system:
+c (C) 2018-2026 Dominik Schreiber, Karlsruhe Institute of Technology
+c (C) 2025-2026 Niccolò Rigi-Luperti, Karlsruhe Institute of Technology
+c 
+c Application module SAT: by Dominik Schreiber and Niccolò Rigi-Luperti
+c Featuring Kissat by Armin Biere
+c 
+c 0.003 0 Program options: -0o=0 -J=0 -SJ=0 -T=60 -adc=0 -aim=1 -ajpc=0 -ans=0 -apidir=.api -ba=4 -bem=1 -bicg=4 -br=0 -c=1 -cbbs=0 -cblm=1 -cblp=100000 -cdel=2 -cecpm=0 -cf=0 -cfci=10 -cfm=3 -cg=1 -ch=0 -checksums=0 -cjc=0 -cjtcp=0 -client-app-threads=1 -cm=1 -cmp=0 -colors=0 -compact-proof=0 -cpshm=0 -csa=1 -csm=3 -cusv=1 -dc=0 -decpm=0 -delaymonkey=0 -div-phases=1 -div-seeds=1 -dpa=1 -ds=0 -enum=0 -enum-feed-units=1 -enum-limit=2147483647 -enum-timelim=9999999 -evpt=500 -evu=0 -extmem-disk-dir=.disk -fapii=0 -fcll=1 -fitp=0 -g=0 -gclls=0 -h=0 -huca=0 -iff=0 -ilbd=0 -inotify=1 -interface-fs=0 -interface-ipc=0 -ipm=1 -ivdh=0 -jc=4 -jcl=0 -jcup=0 -jjp=0 -js=0 -jwl=0 -l=1 -latencymonkey=0 -lbdpi=0 -lbdpo=0 -ljpc=32 -mbt=8388608 -mcips=10 -md=0 -mempanic=1 -mjps=0 -mlbdps=2 -mlpt=50000000 -mmpi=0 -mono=/pilot/instances/comparator-07-below-k7.cnf -mono-app=SAT -mono-incs=0 -mscf=5 -nec=10 -no-import=0 -os=0 -otfc=0 -otfci=0 -otfcm=1 -p=0.1 -palrup=0 -palrup-binary=1 -palrup-check=0 -pbbm=0 -pcm=0 -pph=1 -pre-cleanup=0 -prepro-proofs=0 -prisma=0 -proof-debugging=0 -ps=0 -q=0 -qcll=60 -qlbdl=60 -randlbd=0 -replay=0 -rlbd=3 -rpa=0 -rs=1 -rspaa=0 -s=0.5 -s2f=/pilot/docker/mallob-model-comparator-07-below-k7.txt -sat-config-dirs=config/sat/base -satsolver=k -scll=60 -scramble-lbds=0 -scsd=0 -seed=0 -sjd=0 -slbdl=60 -sleep=100 -spl=-1 -sswl=0 -t=4 -terminate-abruptly=0 -tmp=/tmp -trace-dir=. -uninvert-proof=1 -v=2 -vcl=0 -w=-1 -wam=10000 -warmup=0 -watchdog=1 -y=1 -yield=0 
+c 0.011 0 [WARN] Num bounce alternatives must be at most half the number of workers!
+c 0.011 0 [WARN] Falling back to safe value r=1.
+c 0.012 0 Set up API connector
+c 0.012 0 Machine color 0 with 1 total workers (my rank: 0)
+c 0.012 0 Assuming application "SAT" for mono job
+c 0.013 0 Submit mono job (increment) {"application":"SAT","description-id":"mono-job-desc-0","files":["/pilot/instances/comparator-07-below-k7.cnf"],"incremental":false,"name":"mono-job-0","priority":1.0,"user":"admin"}
+c 0.023 0 Introducing job #1 rev. 0 : r.#1:0 rev. 0 <- [0] born=0.023 hops=0 epoch=-1 matchId=-1 => [0]
+c 1.203 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.00GB newreqs=0 hops=1
+c 1.203 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 2.204 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.04GB newreqs=0 hops=0
+c 2.204 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 3.204 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.04GB newreqs=0 hops=0
+c 3.204 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 4.205 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.04GB newreqs=0 hops=0
+c 4.205 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 5.205 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 5.205 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 6.205 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 6.206 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 7.206 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 7.206 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 8.210 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 8.210 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 9.211 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 9.211 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 9.597 0 #1:0 rev. 0 : found result UNSAT => [0]
+c 9.597 0 <#1> END pps:42626420 dcs:1476180 cfs:777644 rst:27553 prod:763872 (flt:41795 adm:34634 drp:687437) recv:42052 (flt:14894 digd:27158 drp:0) + intim:0/0
+c 9.597 0 <#1> END exp:10518/10518 drp:0(0.000000) pflt:0 sflt:0
+c 9.597 0 <#1> clenhist prod total:763873 235 799 5047 15765 25799 32818 39191 39786 40178 38307 37288 36589 35442 33614 32162 30478 28351 26702 24983 22990 20672 19025 17409 16079 14198 13058 12119 11120 10040 9131 8399 7483 6902 6137 5542 4928 4438 3928 3541 3124 2705 2571 2120 1865 1719 1449 1230 1071 852 785 688 568 514 434 379 322 297 204 153 150
+c 9.597 0 <#1> clenhist flfl total:41795 142 255 1971 4941 6290 4070 3128 2400 1461 1154 1042 944 878 712 738 736 619 622 589 713 615 641 627 527 508 386 405 427 374 336 303 323 276 275 311 271 191 166 182 130 149 158 110 85 88 74 67 41 70 40 50 30 30 34 32 9 19 12 12 6
+c 9.597 0 <#1> clenhist admt total:34634 93 544 3076 10824 9202 2304 1158 911 487 399 368 331 297 254 257 256 217 222 210 252 219 225 218 187 182 138 143 152 132 119 107 114 97 97 108 95 67 58 64 44 54 58 38 32 30 26 25 16 26 14 18 11 12 12 12 4 7 5 4 2
+c 9.597 0 <#1> clenhist drpd total:687441 0 0 0 0 10307 26444 34905 36475 38230 36754 35877 35314 34265 32648 31167 29487 27516 25858 24183 22025 19838 18159 16564 15365 13508 12534 11571 10541 9534 8676 7988 7046 6529 5765 5123 4562 4180 3704 3295 2950 2502 2355 1972 1748 1601 1349 1138 1014 756 731 620 527 472 388 335 309 271 187 137 142
+c 9.598 0 RESPONSE_TIME #1 9.584252 rev. 0
+c 9.598 0 SOLUTION #1 UNSATISFIABLE rev. 0
+s UNSATISFIABLE
+c 9.600 0 Mono job done
+c 9.664 0 Exiting happily

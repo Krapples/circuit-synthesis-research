@@ -1,0 +1,30 @@
+c 
+c Mallob - Malleable Load Balancer - Massively Parallel Logic Backend
+c 
+c Core system:
+c (C) 2018-2026 Dominik Schreiber, Karlsruhe Institute of Technology
+c (C) 2025-2026 Niccolò Rigi-Luperti, Karlsruhe Institute of Technology
+c 
+c Application module SAT: by Dominik Schreiber and Niccolò Rigi-Luperti
+c Featuring Kissat by Armin Biere
+c 
+c 0.004 0 Program options: -0o=0 -J=0 -SJ=0 -T=60 -adc=0 -aim=1 -ajpc=0 -ans=0 -apidir=.api -ba=4 -bem=1 -bicg=4 -br=0 -c=1 -cbbs=0 -cblm=1 -cblp=100000 -cdel=2 -cecpm=0 -cf=0 -cfci=10 -cfm=3 -cg=1 -ch=0 -checksums=0 -cjc=0 -cjtcp=0 -client-app-threads=1 -cm=1 -cmp=0 -colors=0 -compact-proof=0 -cpshm=0 -csa=1 -csm=3 -cusv=1 -dc=0 -decpm=0 -delaymonkey=0 -div-phases=1 -div-seeds=1 -dpa=1 -ds=0 -enum=0 -enum-feed-units=1 -enum-limit=2147483647 -enum-timelim=9999999 -evpt=500 -evu=0 -extmem-disk-dir=.disk -fapii=0 -fcll=1 -fitp=0 -g=0 -gclls=0 -h=0 -huca=0 -iff=0 -ilbd=0 -inotify=1 -interface-fs=0 -interface-ipc=0 -ipm=1 -ivdh=0 -jc=4 -jcl=0 -jcup=0 -jjp=0 -js=0 -jwl=0 -l=1 -latencymonkey=0 -lbdpi=0 -lbdpo=0 -ljpc=32 -mbt=8388608 -mcips=10 -md=0 -mempanic=1 -mjps=0 -mlbdps=2 -mlpt=50000000 -mmpi=0 -mono=/pilot/instances/comparator-07-at-minimum-k8.cnf -mono-app=SAT -mono-incs=0 -mscf=5 -nec=10 -no-import=0 -os=0 -otfc=0 -otfci=0 -otfcm=1 -p=0.1 -palrup=0 -palrup-binary=1 -palrup-check=0 -pbbm=0 -pcm=0 -pph=1 -pre-cleanup=0 -prepro-proofs=0 -prisma=0 -proof-debugging=0 -ps=0 -q=0 -qcll=60 -qlbdl=60 -randlbd=0 -replay=0 -rlbd=3 -rpa=0 -rs=1 -rspaa=0 -s=0.5 -s2f=/pilot/docker/mallob-model-comparator-07-at-minimum-k8.txt -sat-config-dirs=config/sat/base -satsolver=k -scll=60 -scramble-lbds=0 -scsd=0 -seed=0 -sjd=0 -slbdl=60 -sleep=100 -spl=-1 -sswl=0 -t=4 -terminate-abruptly=0 -tmp=/tmp -trace-dir=. -uninvert-proof=1 -v=2 -vcl=0 -w=-1 -wam=10000 -warmup=0 -watchdog=1 -y=1 -yield=0 
+c 0.005 0 [WARN] Num bounce alternatives must be at most half the number of workers!
+c 0.005 0 [WARN] Falling back to safe value r=1.
+c 0.006 0 Set up API connector
+c 0.007 0 Machine color 0 with 1 total workers (my rank: 0)
+c 0.007 0 Assuming application "SAT" for mono job
+c 0.007 0 Submit mono job (increment) {"application":"SAT","description-id":"mono-job-desc-0","files":["/pilot/instances/comparator-07-at-minimum-k8.cnf"],"incremental":false,"name":"mono-job-0","priority":1.0,"user":"admin"}
+c 0.021 0 Introducing job #1 rev. 0 : r.#1:0 rev. 0 <- [0] born=0.020 hops=0 epoch=-1 matchId=-1 => [0]
+c 0.876 0 #1:0 rev. 0 : found result SAT => [0]
+c 0.878 0 RESPONSE_TIME #1 0.869080 rev. 0
+c 0.878 0 SOLUTION #1 SATISFIABLE rev. 0
+c 0.878 0 <#1> END pps:7668297 dcs:331620 cfs:56791 rst:5132 prod:51973 (flt:28764 adm:9876 drp:13332) recv:2696 (flt:2696 digd:0 drp:0) + intim:0/0
+c 0.878 0 <#1> END exp:674/674 drp:0(0.000000) pflt:0 sflt:0
+c 0.878 0 <#1> clenhist prod total:51977 160 168 2485 3264 4500 1829 2291 1397 1271 1151 1110 1134 1400 1173 1236 1200 1197 1098 1215 1288 1241 1088 1046 1037 950 877 894 898 892 721 670 620 604 625 506 469 501 510 466 435 448 396 434 472 417 447 410 452 314 284 278 348 283 216 285 214 188 130 194 150
+c 0.878 0 <#1> clenhist flfl total:28767 120 126 1863 2427 3354 1356 1697 1033 941 855 633 546 735 559 616 620 605 563 611 564 584 508 502 432 428 383 401 401 390 325 289 246 237 209 214 178 197 204 161 166 176 158 164 170 158 171 170 176 130 124 98 115 101 98 98 88 96 34 99 64
+c 0.878 0 <#1> clenhist admt total:9876 40 42 622 837 1146 473 594 364 330 296 211 184 249 190 208 207 205 191 209 192 201 175 170 146 144 132 135 136 136 112 101 85 80 72 74 62 68 68 58 58 64 55 55 61 55 59 59 61 45 43 33 43 37 34 36 31 33 12 34 23
+c 0.878 0 <#1> clenhist drpd total:13335 0 0 0 0 0 0 0 0 0 0 266 404 416 424 412 373 387 344 395 532 456 405 374 459 378 362 358 361 367 284 280 289 287 344 218 229 236 238 247 212 207 183 215 241 204 217 181 215 139 117 147 190 145 84 151 95 59 84 61 63
+s SATISFIABLE
+c 0.880 0 Mono job done
+c 0.942 0 Exiting happily

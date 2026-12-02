@@ -1,0 +1,32 @@
+c 
+c Mallob - Malleable Load Balancer - Massively Parallel Logic Backend
+c 
+c Core system:
+c (C) 2018-2026 Dominik Schreiber, Karlsruhe Institute of Technology
+c (C) 2025-2026 Niccolò Rigi-Luperti, Karlsruhe Institute of Technology
+c 
+c Application module SAT: by Dominik Schreiber and Niccolò Rigi-Luperti
+c Featuring Kissat by Armin Biere
+c 
+c 0.004 0 Program options: -0o=0 -J=0 -SJ=0 -T=60 -adc=0 -aim=1 -ajpc=0 -ans=0 -apidir=.api -ba=4 -bem=1 -bicg=4 -br=0 -c=1 -cbbs=0 -cblm=1 -cblp=100000 -cdel=2 -cecpm=0 -cf=0 -cfci=10 -cfm=3 -cg=1 -ch=0 -checksums=0 -cjc=0 -cjtcp=0 -client-app-threads=1 -cm=1 -cmp=0 -colors=0 -compact-proof=0 -cpshm=0 -csa=1 -csm=3 -cusv=1 -dc=0 -decpm=0 -delaymonkey=0 -div-phases=1 -div-seeds=1 -dpa=1 -ds=0 -enum=0 -enum-feed-units=1 -enum-limit=2147483647 -enum-timelim=9999999 -evpt=500 -evu=0 -extmem-disk-dir=.disk -fapii=0 -fcll=1 -fitp=0 -g=0 -gclls=0 -h=0 -huca=0 -iff=0 -ilbd=0 -inotify=1 -interface-fs=0 -interface-ipc=0 -ipm=1 -ivdh=0 -jc=4 -jcl=0 -jcup=0 -jjp=0 -js=0 -jwl=0 -l=1 -latencymonkey=0 -lbdpi=0 -lbdpo=0 -ljpc=32 -mbt=8388608 -mcips=10 -md=0 -mempanic=1 -mjps=0 -mlbdps=2 -mlpt=50000000 -mmpi=0 -mono=/pilot/instances/hypergraph-07-at-minimum-k7.cnf -mono-app=SAT -mono-incs=0 -mscf=5 -nec=10 -no-import=0 -os=0 -otfc=0 -otfci=0 -otfcm=1 -p=0.1 -palrup=0 -palrup-binary=1 -palrup-check=0 -pbbm=0 -pcm=0 -pph=1 -pre-cleanup=0 -prepro-proofs=0 -prisma=0 -proof-debugging=0 -ps=0 -q=0 -qcll=60 -qlbdl=60 -randlbd=0 -replay=0 -rlbd=3 -rpa=0 -rs=1 -rspaa=0 -s=0.5 -s2f=/pilot/docker/mallob-model-hypergraph-07-at-minimum-k7.txt -sat-config-dirs=config/sat/base -satsolver=k -scll=60 -scramble-lbds=0 -scsd=0 -seed=0 -sjd=0 -slbdl=60 -sleep=100 -spl=-1 -sswl=0 -t=4 -terminate-abruptly=0 -tmp=/tmp -trace-dir=. -uninvert-proof=1 -v=2 -vcl=0 -w=-1 -wam=10000 -warmup=0 -watchdog=1 -y=1 -yield=0 
+c 0.006 0 [WARN] Num bounce alternatives must be at most half the number of workers!
+c 0.006 0 [WARN] Falling back to safe value r=1.
+c 0.007 0 Set up API connector
+c 0.007 0 Machine color 0 with 1 total workers (my rank: 0)
+c 0.007 0 Assuming application "SAT" for mono job
+c 0.008 0 Submit mono job (increment) {"application":"SAT","description-id":"mono-job-desc-0","files":["/pilot/instances/hypergraph-07-at-minimum-k7.cnf"],"incremental":false,"name":"mono-job-0","priority":1.0,"user":"admin"}
+c 0.019 0 Introducing job #1 rev. 0 : r.#1:0 rev. 0 <- [0] born=0.019 hops=0 epoch=-1 matchId=-1 => [0]
+c 1.200 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.00GB newreqs=0 hops=1
+c 1.200 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 1.302 0 #1:0 rev. 0 : found result SAT => [0]
+c 1.303 0 <#1> END pps:8787444 dcs:361222 cfs:114526 rst:5971 prod:109783 (flt:34218 adm:15516 drp:60048) recv:5192 (flt:3889 digd:1303 drp:0) + intim:0/0
+c 1.303 0 <#1> END exp:1298/1298 drp:0(0.000000) pflt:0 sflt:0
+c 1.303 0 <#1> clenhist prod total:109785 187 182 3072 5497 8094 4495 5347 3846 3673 3504 3633 3873 3994 3982 3992 3911 3578 3588 3330 3169 2900 2561 2462 2118 2092 1951 1915 1838 1721 1549 1415 1290 1279 1184 970 806 773 703 702 556 498 388 405 404 359 277 227 186 190 235 126 112 92 117 68 104 69 82 52 62
+c 1.303 0 <#1> clenhist flfl total:34218 137 131 2093 3503 5179 2131 2147 1263 933 757 795 890 838 768 874 861 671 804 682 720 620 554 487 497 470 461 500 462 424 357 317 278 288 308 244 184 152 163 169 97 89 64 83 104 92 76 61 45 52 66 30 17 15 42 15 48 27 37 24 22
+c 1.303 0 <#1> clenhist admt total:15516 50 51 979 1994 2915 1180 1253 791 331 264 287 309 296 274 308 299 237 280 238 252 220 194 179 178 168 163 182 163 156 135 116 102 108 112 95 68 59 61 63 38 34 25 30 38 34 26 24 16 18 23 12 8 5 14 5 18 9 13 8 8
+c 1.303 0 <#1> clenhist drpd total:60057 0 0 0 0 0 1184 1947 1792 2409 2483 2551 2677 2860 2940 2810 2751 2670 2504 2410 2197 2060 1813 1797 1444 1453 1327 1234 1214 1141 1057 982 910 883 764 631 554 562 479 470 421 375 299 292 262 233 175 142 125 120 146 84 87 72 61 48 38 33 32 20 32
+c 1.303 0 RESPONSE_TIME #1 1.294018 rev. 0
+c 1.303 0 SOLUTION #1 SATISFIABLE rev. 0
+s SATISFIABLE
+c 1.306 0 Mono job done
+c 1.373 0 Exiting happily

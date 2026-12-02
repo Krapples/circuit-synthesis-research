@@ -1,0 +1,7 @@
+comparator-07-at-minimum-k8	10	0.605	SATISFIABLE
+comparator-07-below-k7	20	5.090	UNSATISFIABLE
+graph-01-at-minimum-k8	10	0.511	SATISFIABLE
+graph-01-below-k7	20	6.150	UNSATISFIABLE
+hypergraph-07-at-minimum-k7	10	0.252	SATISFIABLE
+hypergraph-07-below-k6	20	0.941	UNSATISFIABLE
+read-once-07-k4	10	0.105	SATISFIABLE

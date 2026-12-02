@@ -1,0 +1,8 @@
+case	expected	synsat_seconds	mallob_status	mallob_wall_seconds	painless_status	painless_wall_seconds	models_checked
+read-once-07-k4	SAT	0.0043355	SAT	0.479	SAT	0.105	Mallob+Painless
+hypergraph-07-below-k6	UNSAT	1.143907	UNSAT	2.473	UNSAT	0.941	n/a
+hypergraph-07-at-minimum-k7	SAT	0.4575179	SAT	1.689	SAT	0.252	Mallob+Painless
+graph-01-below-k7	UNSAT	11.813591	UNSAT	10.502	UNSAT	6.150	n/a
+graph-01-at-minimum-k8	SAT	6.2810905	SAT	1.436	SAT	0.511	Mallob+Painless
+comparator-07-below-k7	UNSAT	11.921829	UNSAT	9.974	UNSAT	5.090	n/a
+comparator-07-at-minimum-k8	SAT	10.46945	SAT	1.255	SAT	0.605	Mallob+Painless

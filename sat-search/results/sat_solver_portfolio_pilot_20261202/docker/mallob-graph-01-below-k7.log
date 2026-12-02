@@ -1,0 +1,48 @@
+c 
+c Mallob - Malleable Load Balancer - Massively Parallel Logic Backend
+c 
+c Core system:
+c (C) 2018-2026 Dominik Schreiber, Karlsruhe Institute of Technology
+c (C) 2025-2026 Niccolò Rigi-Luperti, Karlsruhe Institute of Technology
+c 
+c Application module SAT: by Dominik Schreiber and Niccolò Rigi-Luperti
+c Featuring Kissat by Armin Biere
+c 
+c 0.004 0 Program options: -0o=0 -J=0 -SJ=0 -T=60 -adc=0 -aim=1 -ajpc=0 -ans=0 -apidir=.api -ba=4 -bem=1 -bicg=4 -br=0 -c=1 -cbbs=0 -cblm=1 -cblp=100000 -cdel=2 -cecpm=0 -cf=0 -cfci=10 -cfm=3 -cg=1 -ch=0 -checksums=0 -cjc=0 -cjtcp=0 -client-app-threads=1 -cm=1 -cmp=0 -colors=0 -compact-proof=0 -cpshm=0 -csa=1 -csm=3 -cusv=1 -dc=0 -decpm=0 -delaymonkey=0 -div-phases=1 -div-seeds=1 -dpa=1 -ds=0 -enum=0 -enum-feed-units=1 -enum-limit=2147483647 -enum-timelim=9999999 -evpt=500 -evu=0 -extmem-disk-dir=.disk -fapii=0 -fcll=1 -fitp=0 -g=0 -gclls=0 -h=0 -huca=0 -iff=0 -ilbd=0 -inotify=1 -interface-fs=0 -interface-ipc=0 -ipm=1 -ivdh=0 -jc=4 -jcl=0 -jcup=0 -jjp=0 -js=0 -jwl=0 -l=1 -latencymonkey=0 -lbdpi=0 -lbdpo=0 -ljpc=32 -mbt=8388608 -mcips=10 -md=0 -mempanic=1 -mjps=0 -mlbdps=2 -mlpt=50000000 -mmpi=0 -mono=/pilot/instances/graph-01-below-k7.cnf -mono-app=SAT -mono-incs=0 -mscf=5 -nec=10 -no-import=0 -os=0 -otfc=0 -otfci=0 -otfcm=1 -p=0.1 -palrup=0 -palrup-binary=1 -palrup-check=0 -pbbm=0 -pcm=0 -pph=1 -pre-cleanup=0 -prepro-proofs=0 -prisma=0 -proof-debugging=0 -ps=0 -q=0 -qcll=60 -qlbdl=60 -randlbd=0 -replay=0 -rlbd=3 -rpa=0 -rs=1 -rspaa=0 -s=0.5 -s2f=/pilot/docker/mallob-model-graph-01-below-k7.txt -sat-config-dirs=config/sat/base -satsolver=k -scll=60 -scramble-lbds=0 -scsd=0 -seed=0 -sjd=0 -slbdl=60 -sleep=100 -spl=-1 -sswl=0 -t=4 -terminate-abruptly=0 -tmp=/tmp -trace-dir=. -uninvert-proof=1 -v=2 -vcl=0 -w=-1 -wam=10000 -warmup=0 -watchdog=1 -y=1 -yield=0 
+c 0.005 0 [WARN] Num bounce alternatives must be at most half the number of workers!
+c 0.005 0 [WARN] Falling back to safe value r=1.
+c 0.006 0 Set up API connector
+c 0.006 0 Machine color 0 with 1 total workers (my rank: 0)
+c 0.007 0 Assuming application "SAT" for mono job
+c 0.007 0 Submit mono job (increment) {"application":"SAT","description-id":"mono-job-desc-0","files":["/pilot/instances/graph-01-below-k7.cnf"],"incremental":false,"name":"mono-job-0","priority":1.0,"user":"admin"}
+c 0.019 0 Introducing job #1 rev. 0 : r.#1:0 rev. 0 <- [0] born=0.019 hops=0 epoch=-1 matchId=-1 => [0]
+c 1.201 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.00GB newreqs=0 hops=1
+c 1.201 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 2.201 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.04GB newreqs=0 hops=0
+c 2.201 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 3.202 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.04GB newreqs=0 hops=0
+c 3.202 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 4.206 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 4.206 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 5.208 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 5.208 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 6.214 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 6.214 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 7.214 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 7.214 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 8.214 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 8.214 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 9.215 0 sysstate busyratio=1.000 cmtdratio=0.000 jobs=1 globmem=0.05GB newreqs=0 hops=0
+c 9.215 0 sysstate entered=1 parsed=1 scheduled=1 processed=0 successful=0
+c 10.122 0 #1:0 rev. 0 : found result UNSAT => [0]
+c 10.123 0 RESPONSE_TIME #1 10.114547 rev. 0
+c 10.123 0 SOLUTION #1 UNSATISFIABLE rev. 0
+c 10.123 0 <#1> END pps:44890402 dcs:1502980 cfs:794852 rst:26366 prod:780770 (flt:36428 adm:34912 drp:709422) recv:43748 (flt:15115 digd:28633 drp:0) + intim:0/0
+c 10.123 0 <#1> END exp:10973/10973 drp:0(0.000000) pflt:0 sflt:0
+c 10.123 0 <#1> clenhist prod total:780771 228 620 5224 15886 26123 31608 37547 38019 37864 37339 36688 35725 35225 34217 32342 30843 29248 27853 26301 24298 22413 20355 18799 17033 15848 14271 12975 11866 10859 9540 8855 8153 7426 6786 6216 5442 4986 4346 3980 3683 3134 2843 2520 2249 1996 1768 1525 1252 1101 956 846 655 669 541 444 339 330 205 202 167
+c 10.123 0 <#1> clenhist flfl total:36428 135 201 2320 5478 6750 1797 1844 1209 919 828 883 804 843 745 756 726 669 628 661 609 503 443 535 522 354 398 400 389 331 254 352 275 353 293 244 215 196 170 143 150 118 128 115 104 101 83 108 61 40 29 28 23 32 27 22 15 39 9 15 6
+c 10.123 0 <#1> clenhist admt total:34912 93 419 2904 10406 10807 1387 1416 1038 321 295 323 301 329 291 298 273 267 257 267 242 203 176 219 210 145 153 169 151 141 102 134 110 129 108 92 82 73 64 55 60 44 46 44 39 37 32 38 22 14 11 10 8 11 9 8 5 13 3 6 2
+c 10.123 0 <#1> clenhist drpd total:709425 0 0 0 2 8566 28425 34287 35772 36623 36216 35482 34620 34053 33181 31287 29844 28311 26968 25373 23447 21707 19736 18043 16300 15349 13720 12406 11326 10387 9184 8369 7768 6944 6385 5879 5145 4717 4112 3782 3473 2972 2669 2361 2106 1858 1652 1379 1169 1047 916 808 624 626 505 414 319 278 193 181 159
+s UNSATISFIABLE
+c 10.126 0 Mono job done
+c 10.192 0 Exiting happily

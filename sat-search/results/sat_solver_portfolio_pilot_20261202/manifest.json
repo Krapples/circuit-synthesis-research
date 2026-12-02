@@ -1,0 +1,69 @@
+{
+  "schema": "sat-solver-portfolio-pilot/1",
+  "question": "On representative exact circuit-synthesis CNFs, do MallobSat or a Painless Kissat-only portfolio improve solve behavior over the project's SynSat backend, and what independently checkable proof support is available?",
+  "status": "completed",
+  "scope": {
+    "family": "complete five-input Boolean functions",
+    "basis": "free-NOT two-input AND AIG",
+    "semantics": "complete truth tables, fixed exact gate budget, all steps used",
+    "generation": "SynSat final all-row CEGAR round; same frozen DIMACS passed to each external solver",
+    "not_in_scope": "partial one-hot endpoint; cluster/distributed scaling"
+  },
+  "environment": {
+    "container": "Ubuntu 24.04 x86_64",
+    "limits": {
+      "cpus": 4,
+      "memory_gb": 12,
+      "instances_parallel": 1,
+      "seconds_per_instance": 60
+    }
+  },
+  "solvers": {
+    "synsat_baseline": {
+      "command": "prepare_inputs.ps1; SynSat default worker setting; --truth-table-ops --no-cegar plus final all-row trace",
+      "timing": "CLI reported seconds; includes SynSat's internal solver scope",
+      "unsat_proofs": "all three checked by SynSat with --check-proofs"
+    },
+    "mallob": {
+      "repository": "https://github.com/domschrei/mallob",
+      "commit": "b60a24f28ac75d3276ee1c6e4b32c21e7a4539de",
+      "backend": "Kissat, built-in Mallob backend",
+      "configuration": "SAT-only build; one MPI process; -t=4; -satsolver=k; -mono-app=SAT; -T=60; serial instances",
+      "unsat_proofs": "not produced or independently checked in this invocation"
+    },
+    "painless": {
+      "repository": "https://github.com/lip6/painless",
+      "commit": "31e6cf957cd2bb442b41f075cf2ece789f9f1d34",
+      "backend": "embedded Kissat v4.0.2 per upstream README; -solver=k",
+      "configuration": "four local workers (-c=4); default HordeSat local clause sharing; -t=60; serial instances; no distributed mode",
+      "caveat": "not the separate SAT Competition PL-Kissat v4.0.4 configuration",
+      "unsat_proofs": "not produced or independently checked in this invocation"
+    }
+  },
+  "inputs": {
+    "directory": "instances/",
+    "hash_manifest": "instances/SHA256SUMS.tsv",
+    "verified_models": "all SAT outputs from both solvers checked clause-by-clause against matching hash-pinned CNFs",
+    "synsat_inputs_and_proofs": "inputs/"
+  },
+  "cases": [
+    {"name":"read-once-07-k4","expected":"SAT","synsat_seconds":0.0043355,"mallob_status":"SAT","mallob_wall_seconds":0.479,"painless_status":"SAT","painless_wall_seconds":0.105,"sat_models_checked":true},
+    {"name":"hypergraph-07-below-k6","expected":"UNSAT","synsat_seconds":1.143907,"synsat_proof_checked":true,"mallob_status":"UNSAT","mallob_wall_seconds":2.473,"mallob_proof_checked":false,"painless_status":"UNSAT","painless_wall_seconds":0.941,"painless_proof_checked":false},
+    {"name":"hypergraph-07-at-minimum-k7","expected":"SAT","synsat_seconds":0.4575179,"mallob_status":"SAT","mallob_wall_seconds":1.689,"painless_status":"SAT","painless_wall_seconds":0.252,"sat_models_checked":true},
+    {"name":"graph-01-below-k7","expected":"UNSAT","synsat_seconds":11.813591,"synsat_proof_checked":true,"mallob_status":"UNSAT","mallob_wall_seconds":10.502,"mallob_proof_checked":false,"painless_status":"UNSAT","painless_wall_seconds":6.150,"painless_proof_checked":false},
+    {"name":"graph-01-at-minimum-k8","expected":"SAT","synsat_seconds":6.2810905,"mallob_status":"SAT","mallob_wall_seconds":1.436,"painless_status":"SAT","painless_wall_seconds":0.511,"sat_models_checked":true},
+    {"name":"comparator-07-below-k7","expected":"UNSAT","synsat_seconds":11.921829,"synsat_proof_checked":true,"mallob_status":"UNSAT","mallob_wall_seconds":9.974,"mallob_proof_checked":false,"painless_status":"UNSAT","painless_wall_seconds":5.090,"painless_proof_checked":false},
+    {"name":"comparator-07-at-minimum-k8","expected":"SAT","synsat_seconds":10.46945,"mallob_status":"SAT","mallob_wall_seconds":1.255,"painless_status":"SAT","painless_wall_seconds":0.605,"sat_models_checked":true}
+  ],
+  "interpretation": {
+    "painless_vs_mallob": "Painless had lower process wall time on all seven cases in this one-run sample.",
+    "grade": "computationally tested; SAT assignments checked against exact CNFs; external UNSAT results remain solver verdicts only",
+    "limitations": [
+      "single run per case; no seed sweep or statistical inference",
+      "SynSat-reported solve times and external process wall times have different measurement boundaries",
+      "SAT models were not separately decoded to circuits and checked on all truth-table rows",
+      "small single-host sample does not establish performance on larger or distributed workloads"
+    ]
+  },
+  "discarded_setup": "Initial Mallob attempts with relative subprocess-dispatch path emitted execl errno 2 and did no solving; they were discarded and the logs overwritten after rebuilding with an absolute dispatch path."
+}

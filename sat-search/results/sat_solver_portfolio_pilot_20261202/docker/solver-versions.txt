@@ -1,0 +1,5 @@
+Mallob repository commit: b60a24f28ac75d3276ee1c6e4b32c21e7a4539de
+Mallob bundled Kissat source commit observed during build: b0b8b6c259cba99cdb3af004cc55f71386525d68
+Painless repository commit: 31e6cf957cd2bb442b41f075cf2ece789f9f1d34
+Painless README identifies bundled Kissat v4.0.2, upstream solver commit 71caafb4d182ced9f76cef45b00f37cc598f2a37.
+Painless's embedded Kissat portfolio is not the distinct PL-Kissat v4.0.4 competition configuration.
