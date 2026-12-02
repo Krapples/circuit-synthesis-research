@@ -6,44 +6,48 @@ easier. Build toward a solution in checked pieces instead of attempting the whol
 Let mathematics guide the work, computation challenge it, and Lean verify it. "No verified
 progress" is an acceptable, honest session outcome.
 
-## Roles: Sol leads, Luna does bounded work
+## Agent roles: Astra starts, Sol advises, Luna executes
 
-The workflow is the same in Claude Code and ChatGPT. Map the roles to models here:
+At the start of each new task, ask Astra once for an independent initial opinion
+on the exact problem and likely bottleneck. After that, use Sol for mathematical
+reasoning, proof design, and soundness reviews as needed. Luna is the parent
+agent and performs the repository and research work from start to finish.
 
-| Tool | Sol (lead) | Luna (bounded work) |
-| --- | --- | --- |
-| Claude Code | Opus | Haiku subagent (`model: haiku`) |
-| ChatGPT | the lead reasoning model | a smaller, faster model or lightweight task |
+Use the role names Sol and Luna in records, reports and messages. Do not mix them
+with model names.
 
-Use the role names Sol and Luna in records, reports and messages. Don't mix them with model names
-(write "Luna", not "Haiku (Luna)"; write "Sol", not "Opus").
-
-- **Sol decides.** Sol selects and pins the target, classifies the bottleneck, designs proofs and
-  reductions, assigns verification grades, and approves every submission. Sol reviews Luna's
-  output before it is graded, committed, or submitted.
-- **Luna executes checkable tasks:** repository, doc and prior-evidence scans, file and log summaries,
-  desk, lease, PR and CI status, the first error and goal of a Lean build, verbatim statement or
-  negation files generated from desk JSON, staged-diff hygiene checks, batch launches from a
-  Sol-written manifest, and the mechanical submission checklist in
-  [PROOF_WORKFLOW.md](sat-search/workflow/PROOF_WORKFLOW.md#package-and-submit).
-  Sol delegates every sweep of several files to Luna; a single read of a known path stays with Sol.
-  Give Luna exact paths, the output format, and a word limit, and reuse one Luna for follow-ups.
-  Luna reports facts with paths and line numbers, and returns an "open" verdict when unsure.
-  Luna never weakens a statement, changes a target, or assigns a grade above "computationally
-  tested".
-- When Claude and ChatGPT both work on a question, their Sols split it into theory and
-  implementation/independent review, and they hand off through the repository record.
+- **Astra gives one initial opinion per task.** Provide only the exact problem
+  and the necessary evidence. Astra may suggest questions or directions, but
+  does not inspect repositories, edit files, run searches or benchmarks, or
+  perform implementation or verification work.
+- **Sol gives advice and reviews.** Sol may challenge assumptions, design or
+  review proofs and reductions, and review concrete results for mathematical
+  soundness or submission approval. Reuse the same Sol for follow-ups on the
+  same or closely related question. Use a fresh Sol when the question is
+  materially different or when an independent adversarial review is needed.
+  Sol does not edit repository files, run experiments, or implement results.
+- **Luna performs the work.** Luna pins the target after considering the
+  available advice, scans repositories and records, edits code and proofs, runs
+  and diagnoses experiments, verifies results, updates records, stages and
+  commits changes, and carries out authorized desk operations. Agent feedback
+  is advisory; Luna checks proposed claims and methods before integrating them.
+- Luna reports facts with paths and line numbers, preserves evidence grades, and
+  returns an "open" verdict when unsure. Luna never weakens a statement or
+  silently changes the target, and must not overstate a verification grade.
 
 ## Context-efficient handoffs
 
-Use the deterministic dispatcher first for supported desk tasks. Follow
+Use the deterministic dispatcher first for supported desk tasks. Luna performs
+the routing and repository checks, using Astra's initial opinion and later Sol
+reviews only when they address a distinct question. Follow
 [sat-search/workflow/AGENT_HANDOFF.md](sat-search/workflow/AGENT_HANDOFF.md)
-for routing and compact Luna reports. Sol chooses the scope; Luna retrieves
-the exact target, relevant checked evidence and outstanding obligation before
-escalating. Read handoff.json first, then the pinned target and only necessary
-artifacts. Keep full logs on disk. Do not delegate a task a script or a short
-direct read can complete more cheaply. Preserve evidence grades and Sol's
-submission approval; routing is advisory, not authorization.
+for compact handoffs and reports. Luna defines the scope and retrieves the exact
+target, relevant checked evidence and outstanding obligation before requesting
+advice. Read handoff.json first, then the pinned target and only necessary
+artifacts. Keep full logs on disk. Do not request an agent opinion when a script
+or short direct read can answer the question more cheaply. Preserve evidence
+grades; Sol's submission review does not replace official mechanical checks or
+user authorization.
 
 ## Modes
 
