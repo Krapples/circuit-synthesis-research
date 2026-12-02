@@ -31,7 +31,9 @@ struct MultiSynthesisResult {
   Result status = Result::Unknown;
   MultiWitness witness;
   int lower_bound = 0;
+  int initial_lower_bound = 0;
   int sat_calls = 0;
+  std::uint64_t conflicts = 0;
 };
 
 bool verify_multi(int inputs, const std::vector<MultiTarget>& targets,
@@ -39,6 +41,7 @@ bool verify_multi(int inputs, const std::vector<MultiTarget>& targets,
 
 MultiSynthesisResult synthesize_multi(int inputs, const std::vector<MultiTarget>& targets,
                                      MultiBasis basis, int max_gates,
-                                     std::uint64_t conflict_limit = 0);
+                                     std::uint64_t conflict_limit = 0,
+                                     bool component_support_bound = false);
 
 }  // namespace synsat

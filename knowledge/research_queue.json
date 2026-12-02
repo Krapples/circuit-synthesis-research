@@ -1,0 +1,1499 @@
+{
+  "schema": "circuit-synthesis-literature-queue/1",
+  "updated": "2026-12-01",
+  "coordinator": "Luna High",
+  "entries": [
+    {
+      "id": "circuit-complexity-foundations",
+      "topics": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        19,
+        20,
+        22
+      ],
+      "status": "partial",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/foundations.md",
+      "source_coverage": "Selected full-text primary-source review; read-k and portions of algebraic restrictions remain open. Luna follow-up derives B₂-size(f)≥deg_ANF(f)−1 by one-AND-plus-affine simulation of every full-B₂ gate and Schnorr multiplicative complexity; original proof source not retrieved, theorem corroborated in full-text thesis."
+    },
+    {
+      "id": "certificates-and-communication",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partial",
+      "owner": "Luna High / certificates review",
+      "artifact": "papers/certificates-communication.md; reviews/certificate-rank-alternative-formulations-luna-followup.md",
+      "source_coverage": "Foundational theorem full-text review and repository comparisons; broaden signed-rank/communication follow-up. Luna equivalent-formulation pass proves the global H matrix is a minterm/maxterm submatrix of the monotone-KW #exists−1 slack matrix. It does not imply ordinary rank-vs-excess or regional port results; full-text source review recorded."
+    },
+    {
+      "id": "synthesis-and-parameterization",
+      "topics": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "status": "partial",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/synthesis-fpt.md; reviews/excess-fpt-priorart-luna-followup.md; reviews/exact-synthesis-parameter-priorart-luna-followup.md",
+      "source_coverage": "Selected literature review; Luna follow-ups add Arpe–Manthey Min-AC FPT by output count and fixed-order partial OBDD results, but neither transfers to complete truth-table synthesis parameterized by local excess. Excess-FPT and model-transfer search remains open. Luna audit records the elementary complete-table FPT algorithm in total gate threshold k and why it does not imply FPT in growing-support excess; local excess runtime/completeness remains open."
+    },
+    {
+      "id": "sat-proof-and-formalization",
+      "topics": [
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md; papers/lean-formalization.md; papers/binary-encoded-3sat.md; papers/sat-encoding-pruning.md; reviews/sat-certificates-exact-synthesis-luna-third-pass.md",
+      "source_coverage": "Selected SAT encoding, pruning, CDCL, LRAT/GRAT, FRAT, VeriPB/CakePB, PBLean, and Lean papers/source reviews; local encoding-to-semantics and dependency-closure audits remain open. Luna review of Reichl 2024 dissertation records normal-target-only size preservation, SAT/QBF encodings, two-way exact-CNF adequacy, and one-way counterexample-miter UNSAT obligation; checker soundness remains separate."
+    },
+    {
+      "id": "cross-topic-novelty-and-coverage-audit",
+      "topics": [
+        "all"
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "depends_on": [
+        "circuit-complexity-foundations",
+        "certificates-and-communication",
+        "synthesis-and-parameterization",
+        "sat-proof-and-formalization"
+      ],
+      "artifact": "reviews/cross-topic-novelty-and-coverage-audit.md",
+      "source_coverage": "Cross-compared certificate rank/sharpness, distinction-deficit FPT, low-excess synthesis, regional ports, gate elimination, local SAT-string bounds, and SynSat pruning against linked literature. Novelty remains unresolved where exact model/proof/coverage gaps remain."
+    },
+    {
+      "id": "explicit-sat-lower-bounds-and-encoding",
+      "topics": [
+        21
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/explicit-sat-lower-bounds-and-encoding.md",
+      "source_coverage": "Focused source review of parity CNF encodings, existential CNF encoding complexity, SAT 2026 cardinality bounds, and BVA; these remain distinct from semantic circuit size and synthesis proof length. The binary-3SAT-to-PEqualNP semantic reduction is now recorded separately; other reduction/model bridges remain open."
+    },
+    {
+      "id": "encoding-symmetry-and-topology",
+      "topics": [
+        23
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/synthesis-encoding-symmetry-topology-audit.md",
+      "source_coverage": "Primary sources establish all-fence coverage under a specified leveling convention, warn against optional fanout/dependency restrictions for lower bounds, and give group-specific symmetry complexity results. Local fence filter and combined proof-mode compatibility remain open."
+    },
+    {
+      "id": "mathematical-pruning-propagation",
+      "topics": [
+        24
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/synthesis-pruning-propagation-prior-art.md",
+      "source_coverage": "Selected source review covers circuit encodings, CEGAR, contextual replacement and local mechanisms; full per-rule SynSat proof and interaction audit remain open."
+    },
+    {
+      "id": "cdcl-proof-systems",
+      "topics": [
+        25,
+        26
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md",
+      "source_coverage": "LRAT, GRAT, resolution size-width, and Beame et al. selected review; broaden CDCL and proof format coverage."
+    },
+    {
+      "id": "lean-circuit-formalization",
+      "topics": [
+        27
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "papers/lean-formalization.md; reviews/lean-reusable-circuit-infrastructure-luna-third-pass.md",
+      "source_coverage": "Wesonga paper/source audit, Empirical project source scan, LRAT-Catcher README/source scan, and Kaufmann–Saccomani paper reviewed; independent builds and incomplete metadata/theorem maps remain open. Luna pinned-source review adds a one-way conditionalGateComplexity-to-Boolean-Synthesis bridge, with no local build/axiom audit or PEqualNP cost transfer."
+    },
+    {
+      "id": "pequalnp-prior-art",
+      "topics": [
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md",
+      "source_coverage": "External helper provenance, local 6Q proof chain, and U2 equality bound reviewed. Encoding-specific novelty and build reproduction remain open."
+    },
+    {
+      "id": "distinction-deficit-fpt",
+      "topics": [
+        12,
+        16
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Dedicated parameter equivalence audit separates overhead s, derived cofactor diversity, and capped affine deficit. Complete-frontier code runtime and completeness now also have critical open audit obligations."
+    },
+    {
+      "id": "low-excess-and-regional-decomposition",
+      "topics": [
+        7,
+        11,
+        12,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Prior-art and local proof-obligation audits completed; cycle-rank/treewidth identities and remaining symbolic region/rank-tightness obligations recorded."
+    },
+    {
+      "id": "multi-output-and-functional-synthesis",
+      "topics": [
+        15,
+        16,
+        17
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "papers/synthesis-fpt.md; reviews/multioutput-sharing-luna-third-pass.md",
+      "source_coverage": "Selected sources reviewed; expand backward and forward citation search. Luna third pass full-text reviewed Boyar–Matthews–Peralta shared linear-SLP hardness and classified planar arithmetic/bounded-fanout boundaries; no transfer to arbitrary Boolean DAG excess."
+    },
+    {
+      "id": "sat-encodings-symmetry-proof-standards",
+      "topics": [
+        21,
+        23,
+        24,
+        25,
+        26
+      ],
+      "status": "partial",
+      "owner": "Luna High",
+      "artifact": "topics/sat-proof-formalization.md; reviews/sat-certificates-exact-synthesis-luna-third-pass.md",
+      "source_coverage": "Haaswijk et al., LRAT/GRAT and selected proof-complexity sources reviewed; broader propagation/pruning and proof-logging standards pending. Luna review of Reichl 2024 dissertation records normal-target-only size preservation, SAT/QBF encodings, two-way exact-CNF adequacy, and one-way counterexample-miter UNSAT obligation; checker soundness remains separate."
+    },
+    {
+      "id": "foundations-batch2-monotone-readk-algebraic-barriers",
+      "topics": [
+        4,
+        5,
+        19,
+        20,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/foundations.md; reviews/pich-localizability-fulltext-luna-followup.md",
+      "source_coverage": "Selected full-text sources through CCC 2025; Carmosino–Dang–Jackman preprint full-text reviewed. Read-k transfer, original Schnorr/Baker–Gill–Solovay and general DAG shrinkage remain open. Luna full-text follow-up covers Pich Definitions 1–6 and Theorems 2–5; publication remains preprint, and locality conclusions are method/model-specific."
+    },
+    {
+      "id": "certificates-batch2-signed-rank-readk",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / certificates review",
+      "artifact": "papers/certificates-communication.md",
+      "source_coverage": "Jukna read-k and Watts fractional biclique results full-text reviewed; Zhang's distinct quantum-query CI(f) parameter and Ambainis-method limitation now separately recorded. Luna signed-rank pass reviews Paturi–Simon UPP and AC⁰ sign-rank: none supplies local port rectangles or global excess aggregation. Further read-k/certificate-matrix citations remain open."
+    },
+    {
+      "id": "synthesis-batch2-deficit-low-excess",
+      "topics": [
+        11,
+        12,
+        15,
+        16,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/synthesis-fpt.md",
+      "source_coverage": "Dedicated follow-ups pin edge excess, residual-cofactor diversity, and affine certificate-space deficit as distinct; equivalent exact parameter tuple not found in reviewed OBDD literature."
+    },
+    {
+      "id": "binary-encoded-3sat-lower-bound",
+      "topics": [
+        1,
+        2,
+        3,
+        19,
+        21,
+        27,
+        28
+      ],
+      "status": "partial",
+      "owner": "Luna High / synthesis comparison",
+      "artifact": "papers/binary-encoded-3sat.md",
+      "source_coverage": "Primary full-text review plus independent critical source/archive review; paper-level controlled reduction to the PEqualNP marker language now recorded. Correctness/proof replay, Lean formalization of the reduction, and exact upstream semantic audit remain open."
+    },
+    {
+      "id": "binary-3sat-independent-prior-art-audit",
+      "topics": [
+        1,
+        2,
+        3,
+        21,
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / independent certificates review",
+      "artifact": "reviews/binary-encoded-3sat-review.md",
+      "source_coverage": "Full arXiv §§1–8.2 and Zenodo v5 archive metadata/source inspected; archive checksum matched. Paper-level PEqualNP marker-code reduction recorded at N=2n+14m with n+o(n) B2 overhead. No Lean build or complete proof audit; formalization and independent audit remain open."
+    },
+    {
+      "id": "sat-encoding-pruning-batch",
+      "topics": [
+        21,
+        23,
+        24,
+        25
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/sat-encoding-pruning.md",
+      "source_coverage": "Selected full-text reviews of Crawford et al. (1996), Devriendt et al. (2016), Anders et al. (2024), and Atserias et al. (2011); Yianni–Allahyar included with distinct scope. Soundness taxonomy recorded; broader local encoder audit/proof complexity remains open."
+    },
+    {
+      "id": "multioutput-dag-decomposition-batch",
+      "topics": [
+        16,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/multioutput-dag-decomposition.md; reviews/multioutput-sharing-luna-third-pass.md",
+      "source_coverage": "Full original Ashenhurst scan reviewed and Part I vol. 29 citation reconciled in reviews/ashenhurst-primary-source-audit.md; Curtis, BDD-cut, multi-output CDF, Wurth et al. expanded 1999 paper and fanout-free enumeration review. Some proceedings-source provenance and broader bounded-fanout citations remain open. Luna third pass full-text reviewed Boyar–Matthews–Peralta shared linear-SLP hardness and classified planar arithmetic/bounded-fanout boundaries; no transfer to arbitrary Boolean DAG excess."
+    },
+    {
+      "id": "pequalnp-structural-prior-art-expanded",
+      "topics": [
+        3,
+        11,
+        18,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/pequalnp-prior-art-audit.md",
+      "source_coverage": "Source-backed comparison completed; Wegener equality theorem identified for the local 4q−1 XNOR bound. SAT-string encoding transfer and independent proof rebuild remain open."
+    },
+    {
+      "id": "formalization-and-proof-replay-audit",
+      "topics": [
+        26,
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "proof_replay_formalization",
+      "artifact": "reviews/formalization-proof-replay-prior-art.md; reviews/sat-proof-formalization-luna-followup.md",
+      "source_coverage": "Full theorem/trust review of LRAT-Catcher, Lammich GRAT checking, Kaufmann–Saccomani SAT/algebraic Lean composition, and Wesonga PARITY provenance; Luna follow-up adds LeanSAT/BVDecide, Mathlib LRAT, Lean LSR/SR, and Isabelle LRUP checker boundaries. Exact-CNF theorem versus circuit encoding bridge remains separate; no builds/replays."
+    },
+    {
+      "id": "coverage-audit-all-28-topics",
+      "topics": [
+        "all"
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/coverage-audit-all-28-topics.md",
+      "source_coverage": "Audited every user topic against current source reviews and local audits; all 28 remain partial, with strongest evidence, exact gaps, and next actions mapped. No topic marked exhaustive."
+    },
+    {
+      "id": "barriers-batch",
+      "topics": [
+        1,
+        2,
+        13,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "papers/circuit-lower-bound-barriers.md; reviews/barriers-luna-followup.md",
+      "source_coverage": "Selected primary-source review complete; ECCC 2026 explicit lower-bound updates recorded. Luna follow-up adds Wilson's circuit-size oracle worlds, hardness-magnification locality, black-box constructivity, and PRF bootstrapping barriers with review levels separated; none directly blocks finite exact certificates."
+    },
+    {
+      "id": "circuit-parameterized-structure-batch",
+      "topics": [
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "papers/circuit-parameterized-structure.md; reviews/certificate-rank-alternative-formulations-luna-followup.md",
+      "source_coverage": "Selected full-text width and knowledge-compilation sources; no matching excess-FPT theorem found in bounded search. Luna equivalent-formulation pass proves the global H matrix is a minterm/maxterm submatrix of the monotone-KW #exists−1 slack matrix. It does not imply ordinary rank-vs-excess or regional port results; full-text source review recorded."
+    },
+    {
+      "id": "regional-port-bound-independent-prior-art-audit",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/regional-port-bound-prior-art.md; reviews/certificate-rank-alternative-formulations-luna-followup.md",
+      "source_coverage": "Read-once, KW, rank, fractional matrix, read-k sources reviewed; local projection-to-DAG-excess proof and guarded-family novelty remain open. Luna equivalent-formulation pass proves the global H matrix is a minterm/maxterm submatrix of the monotone-KW #exists−1 slack matrix. It does not imply ordinary rank-vs-excess or regional port results; full-text source review recorded."
+    },
+    {
+      "id": "exact-synthesis-reference-encodings",
+      "topics": [
+        15,
+        21,
+        23,
+        24
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "papers/exact-synthesis-reference-encodings.md",
+      "source_coverage": "KKY, Haaswijk, Soeken, and Krinkin references reviewed; encoding/topology completeness and model-specific limits recorded."
+    },
+    {
+      "id": "full-coverage-and-consolidation-audit",
+      "topics": [
+        "all"
+      ],
+      "status": "active",
+      "owner": "Luna High",
+      "artifact": "reviews/cross-topic-novelty-and-coverage-audit.md"
+    },
+    {
+      "id": "cdcl-proof-complexity",
+      "topics": [
+        21,
+        25,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/cdcl-proof-complexity.md",
+      "source_coverage": "Independent critical review confirmed key theorem scopes and made corrections; broader proof-system and source/build audit still open."
+    },
+    {
+      "id": "monotone-readk-literature",
+      "topics": [
+        4,
+        5,
+        6,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/monotone-readk-literature.md",
+      "source_coverage": "Read-once intersection, semantic shadow-degree read-k, readability hardness, and graph-class formula results compared; model transfers remain open."
+    },
+    {
+      "id": "recent-explicit-lower-bounds",
+      "topics": [
+        1,
+        2,
+        3,
+        4,
+        19,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / foundations review",
+      "artifact": "papers/recent-explicit-lower-bounds.md",
+      "source_coverage": "Current full-text ECCC TR26-260 Rev. 1 and TR26-354 reviewed; technical-report status kept distinct."
+    },
+    {
+      "id": "mcsp-variants-and-hardness",
+      "topics": [
+        12,
+        13,
+        14,
+        15,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / synthesis review",
+      "artifact": "papers/mcsp-variants-and-hardness.md",
+      "source_coverage": "FOCS 2020/2021/2025 and ECCC TR26-091 reviewed; variant and reduction boundaries recorded."
+    },
+    {
+      "id": "communication-matrix-decompositions",
+      "topics": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / certificates review",
+      "artifact": "papers/communication-matrix-decompositions.md",
+      "source_coverage": "Exact matrix partition, fractional/signed/nonnegative rank, and communication-transfer audit completed; broader coverage remains open."
+    },
+    {
+      "id": "algebraic-restrictions-formula-shrinkage",
+      "topics": [
+        19,
+        20,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "papers/algebraic-restrictions-and-formula-shrinkage.md",
+      "source_coverage": "Carlet et al., Håstad, Tal and Mishra–Santhanam full theorem text; Schnorr/Boyar–Peralta–Pochuev originals remain unavailable, with exact degree/count statements corroborated from later full-text sources in reviews/multiplicative-complexity-prior-art-audit.md."
+    },
+    {
+      "id": "shared-multioutput-decomposition-prior-art",
+      "topics": [
+        16,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "papers/shared-multioutput-decomposition-prior-art.md",
+      "source_coverage": "Curtis, Scholl–Molitor and Wurth full relevant sections reviewed; Ashenhurst original theorem now full-text reviewed in reviews/ashenhurst-primary-source-audit.md; fixed-partition interface results remain separate from shared gate cost."
+    },
+    {
+      "id": "communication-matrix-equivalent-formulation-search",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/rank-tight-family-equivalence-audit.md",
+      "source_coverage": "Reviewed monotone KW rectangle-DAG representation, exact biclique partition/FPT, local biclique parameters, and withdrawn AIG near-match; no exact local theorem/family match found."
+    },
+    {
+      "id": "rank-tight-family-equivalence-audit",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / certificates review",
+      "artifact": "reviews/rank-tight-family-equivalence-audit.md",
+      "source_coverage": "Reviewed monotone KW rectangle-DAG representation, exact biclique partition/FPT, local biclique parameters, and withdrawn AIG near-match; no exact local theorem/family match found."
+    },
+    {
+      "id": "gate-elimination-lineage",
+      "topics": [
+        1,
+        2,
+        3,
+        19
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "papers/gate-elimination-lineage.md; reviews/gate-elimination-luna-followup.md",
+      "source_coverage": "Selected full-text lineage reviewed from parity and symmetric-function bounds through ECCC TR26-260 Rev. 1; Luna adds GHKK substitution limits and constructive/confluent elimination methods. Original Schnorr article and exhaustive elimination literature remain open."
+    },
+    {
+      "id": "low-excess-synthesis-prior-art",
+      "topics": [
+        11,
+        12,
+        15,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/low-excess-synthesis-prior-art.md",
+      "source_coverage": "Graph identity and bounded prior-art search reviewed; no general excess-FPT synthesis found. e=3 quotient completeness remains prototype-level."
+    },
+    {
+      "id": "distinction-deficit-fpt-equivalence-audit",
+      "topics": [
+        12,
+        16
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/distinction-deficit-fpt-equivalence-audit.md",
+      "depends_on": [
+        "distinction-deficit-fpt"
+      ],
+      "source_coverage": "Four primary sources reviewed for ROBDD residual-state equivalence, ODD-width FPT minimization, and partial-table OBDD hardness; no matched arbitrary-DAG overhead/deficit theorem found."
+    },
+    {
+      "id": "sat-proof-formalization-critical-review",
+      "topics": [
+        21,
+        25,
+        26,
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/sat-proof-formalization-critical-review.md",
+      "depends_on": [
+        "cdcl-proof-systems",
+        "lean-circuit-formalization"
+      ],
+      "source_coverage": "Independent full-text critical review completed; corrected learning-scheme scope and additive initial width in active notes. Source builds, dependency closure, and broader pruning coverage remain open."
+    },
+    {
+      "id": "synthesis-pruning-propagation-prior-art",
+      "topics": [
+        23,
+        24,
+        25
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/synthesis-pruning-propagation-prior-art.md",
+      "depends_on": [
+        "sat-encodings-symmetry-proof-standards"
+      ],
+      "source_coverage": "Four primary works full-text reviewed (SAT exact-DAG encoding, Boolean-chain symmetry, bounded-DNF CEGAR, and contextual local replacement); local SynSat pruning flags mapped, but clause-by-clause soundness remains open."
+    },
+    {
+      "id": "synthesis-encoding-lower-bounds-prior-art",
+      "topics": [
+        2,
+        21,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/synthesis-encoding-lower-bounds-prior-art.md",
+      "depends_on": [
+        "explicit-sat-lower-bounds-and-encoding"
+      ],
+      "source_coverage": "Five source records reviewed, including binary 3-SAT semantic lower bounds, CNF encoding complexity, exact synthesis, MCSP bridge, and local PEqualNP; no controlled serialization equivalence found."
+    },
+    {
+      "id": "partial-function-synthesis-prior-art",
+      "topics": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/partial-function-synthesis-prior-art.md",
+      "depends_on": [
+        "distinction-deficit-fpt",
+        "mcsp-variants-and-hardness"
+      ],
+      "source_coverage": "Full-text review of Ilango FOCS 2020, Ilango–Loff–Oliveira CCC 2020, and Kristensen–Miltersen ECCC TR06-004; sparse versus complete input-size boundary recorded; local proof audit remains open."
+    },
+    {
+      "id": "readk-model-transfer-audit",
+      "topics": [
+        4,
+        5,
+        6,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/readk-model-transfer-audit.md",
+      "depends_on": [
+        "monotone-readk-literature"
+      ],
+      "source_coverage": "KLNSW and Jukna full text reviewed; Elbassioni–Makino–Rauf theorem sections reviewed; Golumbic–Mintz–Rotics abstract/citation only. No transfer to excess or regional certificate rank identified."
+    },
+    {
+      "id": "circuit-dag-parameter-equivalence-audit",
+      "topics": [
+        11,
+        12,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/circuit-dag-parameter-equivalence-audit.md",
+      "depends_on": [
+        "circuit-parameterized-structure-batch",
+        "low-excess-synthesis-prior-art"
+      ],
+      "source_coverage": "Exact incidence-multigraph excess identities and treewidth/fan-out consequences derived; fixed-circuit compilation sources full-text reviewed; unknown-topology transfer remains unsupported."
+    },
+    {
+      "id": "certificate-rank-local-proof-audit",
+      "topics": [
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/certificate-rank-local-proof-audit.md",
+      "depends_on": [
+        "regional-port-bound-independent-prior-art-audit",
+        "regional-port-bound-prior-art"
+      ],
+      "source_coverage": "Facts-only source/proof-obligation scan completed; statements, assumptions, artifacts and finite evidence recorded; no Lean theorem/build or all-parameter symbolic proof independently checked."
+    },
+    {
+      "id": "ashenhurst-primary-source-audit",
+      "topics": [
+        16,
+        17
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/ashenhurst-primary-source-audit.md",
+      "depends_on": [
+        "multioutput-dag-decomposition-batch"
+      ],
+      "source_coverage": "Original 1959 scan full-text definitions, fixed-partition multiplicity lemma and theorem proof reviewed; Part I vol. 29 citation reconciled with conflicting secondary records."
+    },
+    {
+      "id": "low-excess-local-proof-audit",
+      "topics": [
+        11,
+        12,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/low-excess-local-proof-audit.md",
+      "depends_on": [
+        "low-excess-synthesis-prior-art"
+      ],
+      "source_coverage": "Repository-only scan completed; exact model, contractions, provisional first-gate bounds, solve3 class sequence, finite corpus evidence and missing symbolic completeness obligations recorded."
+    },
+    {
+      "id": "complete-frontier-local-proof-audit",
+      "topics": [
+        12,
+        15,
+        16
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/complete-frontier-local-proof-audit.md",
+      "depends_on": [
+        "distinction-deficit-fpt",
+        "low-excess-and-regional-decomposition"
+      ],
+      "source_coverage": "Source implementation and proof-sketch audit identifies unresolved L^{O(s)} subset enumeration at repeated-provider stages; no Lean theorem or general circuit-to-state proof located. Does not refute a separate abstract FPT argument; status unchanged, runtime obligation critical."
+    },
+    {
+      "id": "proof-producing-sat-certificate-systems",
+      "topics": [
+        25,
+        26,
+        27
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/proof-producing-sat-certificate-systems.md",
+      "depends_on": [
+        "formalization-and-proof-replay-audit"
+      ],
+      "source_coverage": "Seven primary papers/official docs full-text reviewed across DRUP/DRAT-trim, RAT implementation completeness, FRAT elaboration, VeriPB/CakePB, and PBLean; no local build or proof log checked."
+    },
+    {
+      "id": "partial-monotone-zero-sharing-local-proof-audit",
+      "topics": [
+        12,
+        14,
+        15
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/partial-monotone-zero-sharing-local-proof-audit.md",
+      "depends_on": [
+        "partial-function-synthesis-prior-art"
+      ],
+      "source_coverage": "Repository-only trace completed for construction, labels, κ=M, M−1 gate budget and both directions; independent proof of hitting number and coloring/formula correspondence remains open."
+    },
+    {
+      "id": "pequalnp-upstream-provenance-audit",
+      "topics": [
+        3,
+        21,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/pequalnp-upstream-provenance-audit.md",
+      "depends_on": [
+        "pequalnp-prior-art",
+        "pequalnp-structural-prior-art-expanded"
+      ],
+      "source_coverage": "Resolved full external commit and exact helper/SAT theorem declarations; project note and Wegener equality theorem reviewed. No build/checker or desk acceptance metadata retrieved; local model equivalence remains open."
+    },
+    {
+      "id": "bounded-dag-random-restriction-research-question",
+      "topics": [
+        18,
+        19,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/bounded-dag-random-restriction-research.md",
+      "source_coverage": "Formula and random-projection shrinkage plus comparator-circuit wire shrinkage reviewed; arbitrary shared-DAG shrinkage parameterized by local excess remains open."
+    },
+    {
+      "id": "explicit-circuit-lower-bound-census-2024-2026",
+      "topics": [
+        1,
+        2,
+        4,
+        19,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis review",
+      "artifact": "reviews/2024-2026-explicit-circuit-lower-bound-census.md",
+      "source_coverage": "Focused 2024–2026 census: theorem-level full-text review for main candidates and metadata-only recheck for Kardeş; prominent B2, monotone, depth, threshold-wire and high-class results included. Not exhaustive across all restricted bases; independent proof audits remain open.",
+      "depends_on": [
+        "recent-explicit-lower-bounds",
+        "barriers-batch"
+      ]
+    },
+    {
+      "id": "pequalnp-local-sat-string-theorem-chain",
+      "topics": [
+        3,
+        21,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / local source audit",
+      "artifact": "reviews/pequalnp-local-sat-string-proof-audit.md",
+      "source_coverage": "Source trace only; no rebuild or external citation comparison."
+    },
+    {
+      "id": "lean-circuit-formalization-provenance-audit",
+      "topics": [
+        27
+      ],
+      "status": "partially reviewed",
+      "owner": "foundations review",
+      "artifact": "reviews/lean-circuit-formalization-provenance-audit.md",
+      "depends_on": [
+        "formalization-and-proof-replay-audit"
+      ],
+      "source_coverage": "Metadata/source provenance refreshed; Wesonga arXiv and SHA reachability checked; Empirical paper metadata and dependency impact of five reported sorry holes remain open; no builds."
+    },
+    {
+      "id": "synsat-no-reapplication-model-audit",
+      "topics": [
+        3,
+        15,
+        23,
+        24
+      ],
+      "status": "partially reviewed",
+      "owner": "certificates review",
+      "artifact": "reviews/synsat-no-reapplication-model-audit.md",
+      "depends_on": [
+        "synthesis-pruning-propagation-prior-art"
+      ],
+      "source_coverage": "Four-operation composition table supports a derived minimum-search rewrite/deletion argument; exact-budget API rejects flag; symvar compatibility and monotone-option path remain open; no tests/builds."
+    },
+    {
+      "id": "certificate-intersection-second-pass",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "partially reviewed",
+      "owner": "certificate second pass",
+      "artifact": "reviews/certificate-intersection-second-pass.md",
+      "depends_on": [
+        "regional-port-bound-independent-prior-art-audit"
+      ],
+      "source_coverage": "Full-text Sokolov Theorem 3.2 reviewed: dag-like Boolean-game size characterizes B2 circuit size and MonBit DAG-game size matches monotone circuit size. It does not supply local residual-D rank/port partition/excess aggregation."
+    },
+    {
+      "id": "distinction-deficit-second-pass",
+      "topics": [
+        12,
+        16,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "fpt_second_pass",
+      "artifact": "reviews/distinction-deficit-second-pass.md",
+      "depends_on": [
+        "distinction-deficit-fpt",
+        "circuit-parameterized-structure-batch"
+      ],
+      "source_coverage": "Full STACS 2026 text reviewed for Carmosino–Dang–Jackman simple-extension XOR theorem and full SAT 2026 text reviewed for Capelli et al. TDD compilation. Neither result equates local deficit, unrestricted complete-table excess-FPT, or unknown-topology synthesis; local runtime exponent/completeness remain open."
+    },
+    {
+      "id": "multioutput-synthesis-second-pass",
+      "topics": [
+        15,
+        16,
+        17
+      ],
+      "status": "partially reviewed",
+      "owner": "multioutput second pass",
+      "artifact": "reviews/multioutput-synthesis-second-pass.md",
+      "source_coverage": "Second pass reviews shared symmetric subset gate optimization, QBF multi-output Boolean-chain synthesis/resynthesis, and fixed-grid MINLP. Exact gate counts and model completeness are kept distinct from interface-width and mapped-area results."
+    },
+    {
+      "id": "readk-formula-second-pass",
+      "topics": [
+        5,
+        20,
+        24
+      ],
+      "status": "partially reviewed",
+      "owner": "readk/formula second pass",
+      "artifact": "reviews/readk-formula-second-pass.md",
+      "source_coverage": "Full text reviewed for Kozachinskiy Theorems 1.2–1.3/Corollary 1 and Elbassioni–Makino–Rauf Theorems 3–5; formula-occurrence versus DAG-gate boundaries retained."
+    },
+    {
+      "id": "sat-pruning-second-pass",
+      "topics": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "SAT pruning second pass",
+      "artifact": "reviews/sat-pruning-second-pass.md",
+      "source_coverage": "Full SAT 2026 text reviewed for Theorem 4 and Lemma 5; SAT 2023 symmetry-interface theorem and eSLIM boundary cross-checked. Circuit transfer conditions remain open."
+    },
+    {
+      "id": "monotone-lowerbounds-second-pass",
+      "topics": [
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "status": "partially reviewed",
+      "owner": "monotone lower-bound second pass",
+      "artifact": "reviews/monotone-lowerbounds-second-pass.md",
+      "source_coverage": "Full math text reviewed for Alon–Boppana, Cavalar–Kumar–Rossman, Błasiok–Meierhöfer, and Cavalar et al.; original Razborov texts indirect/not reviewed, de Rezende–Vinyals and Pich metadata/abstract only."
+    },
+    {
+      "id": "signed-rank-second-pass",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "signed-rank second pass",
+      "artifact": "reviews/signed-rank-second-pass.md; reviews/signed-matrix-decomposition-luna-followup.md",
+      "source_coverage": "Full theorem text reviewed for Hrubeš TR19-034 Rev.1 Theorems 3–4; Luna adds Paturi–Simon UPP characterization and AC0 sign-rank results. Signed rank does not supply local port rectangles; global excess relation remains open."
+    },
+    {
+      "id": "bounded-dag-literature-batch",
+      "topics": [
+        3,
+        11,
+        18,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/bounded-dag-literature-batch.md; reviews/bounded-dag-shrinkage-luna-followup.md",
+      "source_coverage": "Tal Theorem 1.2 full text reviewed; Luna also reviews comparator-specific wire shrinkage. Derived cycle-rank unfolding transfer gives explicit 2^e cost; native arbitrary-DAG excess shrinkage remains open."
+    },
+    {
+      "id": "proof-sat-verification-literature-batch",
+      "topics": [
+        21,
+        23,
+        25,
+        26,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/proof-sat-verification-literature-batch.md; reviews/sat-certificates-exact-synthesis-luna-third-pass.md",
+      "source_coverage": "FRAT and DRAT primary mathematical sections reviewed; one related EPiC source abstract/metadata only. No local certificate replay or checker build. Luna review of Reichl 2024 dissertation records normal-target-only size preservation, SAT/QBF encodings, two-way exact-CNF adequacy, and one-way counterexample-miter UNSAT obligation; checker soundness remains separate."
+    },
+    {
+      "id": "barriers-second-pass",
+      "topics": [
+        13,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/barriers-second-pass.md; reviews/pich-localizability-fulltext-luna-followup.md",
+      "source_coverage": "Ren–Santhanam and Mazor–Pass source-reviewed; relativized and cryptographic reduction scopes retained. Luna full-text follow-up covers Pich Definitions 1–6 and Theorems 2–5; publication remains preprint, and locality conclusions are method/model-specific."
+    },
+    {
+      "id": "multioutput-boundedfanout-second-pass",
+      "topics": [
+        11,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/multioutput-boundedfanout-second-pass.md",
+      "source_coverage": "Fan-out normalization and supplied-network optimization reviewed; exact numeric normalization convention unresolved."
+    },
+    {
+      "id": "unit-gap-withdrawal-audit",
+      "topics": [
+        3,
+        11,
+        18,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/unit-gap-withdrawal-and-local-consequences.md",
+      "source_coverage": "Withdrawal notice and AIG counterexample source-reviewed; Zenodo artifacts not independently checked."
+    },
+    {
+      "id": "constructive-gate-elimination-second-pass",
+      "topics": [
+        1,
+        2,
+        3,
+        9,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/constructive-gate-elimination-second-pass.md",
+      "source_coverage": "Full arXiv v1 sections reviewed for MUX refuter, B2 affine-subspace refuter and exact-size De Morgan parity checker; publication venue unverified; no local model transfer."
+    },
+    {
+      "id": "distinction-deficit-equivalent-formulations-batch",
+      "topics": [
+        5,
+        12,
+        15,
+        16,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/distinction-deficit-equivalent-formulations-batch.md",
+      "source_coverage": "Global subfunction count N(f) and fixed-order OBDD width reviewed as distinct; older Uhlig/Toom primary proofs unavailable; excess-FPT remains unaudited."
+    },
+    {
+      "id": "synthesis-encoding-lower-bounds-second-pass",
+      "topics": [
+        21,
+        23,
+        24,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High",
+      "artifact": "reviews/synthesis-encoding-lower-bounds-second-pass.md",
+      "source_coverage": "Full Exact-SAT sparsification/kernel lower-bound route reviewed; no transfer to synthesis-CNF size or proof length."
+    },
+    {
+      "id": "certificate-sharpness-priorart-batch",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "certificate sharpness prior-art review",
+      "artifact": "reviews/certificate-sharpness-prior-art-batch.md",
+      "source_coverage": "Jukna V7 Lemma 7.7 full theorem/proof and Pudlak ECCC text reviewed. Local rank-to-port appears subsumed conditional on projection match; 3e−1, regional aggregation, and all-e sharpness remain open. Gál-Pudlák erratum identified, contents unavailable."
+    },
+    {
+      "id": "synthesis-propagation-second-pass",
+      "topics": [
+        23,
+        24,
+        25
+      ],
+      "status": "partially reviewed",
+      "owner": "synthesis propagation prior-art review",
+      "artifact": "reviews/synthesis-propagation-second-pass.md",
+      "source_coverage": "Full text reviewed for 2019 PC AMO/EO clause lower bounds and SAT 2026 near-optimal AMO encoding; no local CNF runtime/model audit."
+    },
+    {
+      "id": "cdcl-synthesis-proof-complexity-second-pass",
+      "topics": [
+        21,
+        25,
+        26
+      ],
+      "status": "partially reviewed",
+      "owner": "CDCL proof-bounds review",
+      "artifact": "reviews/cdcl-synthesis-proof-complexity-second-pass.md",
+      "source_coverage": "Full mathematical sections reviewed for AAAI 2024 reordered parity Resolution/DRAT, CCC 2023 MCSP SoS, and SAT 2026 Res(+)/CDCL(+); no local CNF reduction identified."
+    },
+    {
+      "id": "lean-circuit-complexity-second-pass",
+      "topics": [
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Lean circuit-proof review",
+      "artifact": "reviews/lean-circuit-complexity-second-pass.md",
+      "source_coverage": "Full mathematical proof text reviewed for exact Mul4 XOR–AND complexity; author Lean/axiom and third-party replay reports not independently reproduced; local model transfer absent."
+    },
+    {
+      "id": "multioutput-sharing-literature-batch",
+      "topics": [
+        16,
+        17,
+        18
+      ],
+      "status": "partially reviewed",
+      "owner": "multi-output sharing review",
+      "artifact": "reviews/multioutput-sharing-literature-batch.md; reviews/shared-synthesis-luna-followup.md; reviews/multioutput-sharing-luna-third-pass.md",
+      "source_coverage": "Armbruster shared symmetric-subset gate minimization and Reichl–Slivovsky–Szeider exact Boolean-chain/QBF work were already reviewed; this pass full-text reviewed the expanded IWLS 2023 SAT care-relation/window method and Proposition 1. Luna follow-up adds fixed-partition decomposition, randomized multi-output MCSP hardness, bounded-fanout encoding scope, and XOR simple-extension FPT. Wider implementation/model-transfer search remains open; no excess-FPT theorem found. Luna third pass full-text reviewed Boyar–Matthews–Peralta shared linear-SLP hardness and classified planar arithmetic/bounded-fanout boundaries; no transfer to arbitrary Boolean DAG excess."
+    },
+    {
+      "id": "partial-synthesis-literature-batch",
+      "topics": [
+        13,
+        14,
+        15
+      ],
+      "status": "partially reviewed",
+      "owner": "partial synthesis review",
+      "artifact": "reviews/partial-synthesis-literature-batch.md; reviews/partial-synthesis-luna-followup.md",
+      "source_coverage": "Ilango 2020 partial-MCSP ETH hardness and sparse-list/input-model distinctions already reviewed; this pass full-text reviewed Ilango 2021 Lemma 9 exact partial-to-total formula-size identity and its leaf-weighting proof. Luna follow-up adds Sauerhoff–Wegener fixed-order partial-OBDD completion hardness and Oliveira et al.'s binate-cover formulation. Formula/BDD-to-DAG and exact local parameter transfers remain open."
+    },
+    {
+      "id": "readk-bounded-occurrence-third-pass",
+      "topics": [
+        4,
+        5,
+        20
+      ],
+      "status": "partially reviewed",
+      "owner": "read-k bounded-occurrence review",
+      "artifact": "reviews/readk-bounded-occurrence-third-pass.md; reviews/readk-bounded-occurrence-luna-followup.md",
+      "source_coverage": "Full Bafna–Lokam–Tavenas–Velingker MFCS 2016 theorem/proof sections and Huang Annals 2019 universal sensitivity theorem reviewed. Luna also full-text reviewed Golumbic–Mintz–Rotics 2006 §5: normal positive SOP functions with partial k-tree co-occurrence graphs (or k-orderable graphs) admit constructive read-2k formulas in O(n^(k+1)). Formula occurrences do not transfer to DAG fan-out/excess; broader read-k coverage remains open."
+    },
+    {
+      "id": "certificate-sharpness-lokam-equivalence-followup",
+      "topics": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / certificate equivalence audit",
+      "artifact": "reviews/certificate-sharpness-equivalence-luna-followup.md",
+      "source_coverage": "Lokam, Complexity Lower Bounds using Linear Algebra, full text reviewed at Lemma 6.7, Theorem 6.9, Lemma 7.3 and reverse matrix-to-monotone-function construction. Adjacent formula/span-program rectangle rank results do not supply the local port partition, global rank(H)≤3e−1, DAG-excess transfer, or guarded sharpness family. The equivalent-formulation search is bounded and no-hit is not novelty evidence."
+    },
+    {
+      "id": "sat-synthesis-equipropagation-followup",
+      "topics": [
+        23,
+        24,
+        25
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / SAT encoding propagation review",
+      "artifact": "reviews/sat-synthesis-pruning-luna-followup.md",
+      "source_coverage": "Metodi–Codish–Stuckey JAIR 2013 full text reviewed at Theorems 3, 8, 9, Proposition 2 and complete-propagator complexity discussion. Fragment-local entailed equality propagation is a possible synthesis preprocessor; complete propagation is NP-hard generally and does not itself prove topology/gate-count exclusion. Existing SynSat clauses were not audited or benchmarked in this pass."
+    },
+    {
+      "id": "gate-elimination-stable-gadget-scope-followup",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / gate-elimination literature review",
+      "artifact": "reviews/explicit-lower-bound-elimination-luna-followup.md",
+      "source_coverage": "Full MFCS 2016 text reviewed for GHKK Theorems 3 and 5, Lemma 1, Lemma 6, Corollary 7 and framework limits. Stable-gadget results limit specified substitution-invariant families/measures; no transfer to local SAT-string fix_many, free-NOT AIG, low excess, or certificate-port parameters is established."
+    },
+    {
+      "id": "lean-circuit-library-literature-followup",
+      "topics": [
+        27,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / Lean formalization literature review",
+      "artifact": "reviews/lean-circuit-literature-luna-followup.md; reviews/lean-reusable-circuit-infrastructure-luna-third-pass.md",
+      "source_coverage": "Source/API review covers Cslib Shannon and Boolean synthesis, current Complexitylib project status, and formalcs ACC[p] reading guide/endpoint; OpenAI depth-three item is note/abstract-level only. Source commits, builds, theorem axiom closures and several exact declaration bodies remain uninspected; no local model transfer or build claimed. Luna pinned-source review adds a one-way conditionalGateComplexity-to-Boolean-Synthesis bridge, with no local build/axiom audit or PEqualNP cost transfer."
+    },
+    {
+      "id": "distinction-deficit-parameter-equivalence-luna-followup",
+      "topics": [
+        11,
+        12,
+        13,
+        15,
+        18,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / parameter-equivalence review",
+      "artifact": "reviews/distinction-deficit-literature-luna-followup.md",
+      "source_coverage": "Cross-compares exact total-gate enumeration, fixed-order OBDD width/residual states, partial-table completion hardness, global subfunction aggregates, fixed-base simple extensions, and supplied-circuit treewidth-to-TDD compilation. No external source combines the local complete-table, unknown-topology, fan-in-two AND/OR and additive-excess parameters; this bounded no-hit is not an originality claim. Local runtime/completeness audit remains open."
+    },
+    {
+      "id": "mcsp-near-2n-unverified-manuscript-audit",
+      "topics": [
+        1,
+        2,
+        13,
+        22
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / high-priority manuscript provenance review",
+      "artifact": "reviews/wittcop-mcsp-manuscript-source-audit.md; reviews/wittcop-mcsp-critical-mathematical-audit.md; reviews/wittcop-mcsp-provenance-luna-followup.md; reviews/mcsp-near-2n-lower-bound-frontier-luna-followup.md; papers/mcsp-variants-and-hardness.md",
+      "source_coverage": "Full 13-page Academia-hosted text read and internally audited by Luna; separate provenance review found no author-controlled copy, independent scholarly identifier, or Lean project. A second MCSP frontier review found no matching published unrestricted B₂ predicate-bound in its bounded search, not a novelty proof. Chen–Li–Yang CCC 2022 states an unconditional 2n−o(n) MCSP lower bound was open; its parameter is not yet normalized against this manuscript’s N=2^n convention. Mathematical correctness, publication status, and novelty remain open; do not change established frontier."
+    },
+    {
+      "id": "pequalnp-sat-string-reduction-priorart-luna-followup",
+      "topics": [
+        21,
+        28
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / SAT-string reduction comparison",
+      "artifact": "reviews/sat-language-lower-bound-equivalence-luna-followup.md; reviews/ilango-sat-to-mcsp-fulltext-luna-followup.md",
+      "source_coverage": "Full-text review of Valiant Boolean projections, Murray–Williams MCSP barriers/encodings, Williams succinct 3-SAT, and Ilango ECCC TR23-165 Rev.1 Theorems 6–7/model/reduction sections. Ilango is a random-oracle promise-gap decision reduction with oracle-wire size; unrelativized hash maps remain heuristic. No reviewed source gives a size-controlled map to the local marker-string function; subtract explicit map cost."
+    },
+    {
+      "id": "monotone-kw-rectangle-dag-lifting-followup",
+      "topics": [
+        8,
+        9,
+        10
+      ],
+      "status": "partially reviewed",
+      "owner": "Luna High / rectangle-DAG prior-art audit",
+      "artifact": "reviews/monotone-rectangle-dag-luna-followup.md",
+      "source_coverage": "Full primary text reviewed for Sokolov CSR 2017 Theorem 3.2, Garg–Göös–Kamath–Sokolov ToC 2020 Theorem 1, and de Rezende–Vinyals CCC 2025 Theorem 11. These characterize/lower-bound DAG protocol size for monotone KW or lifted search relations; they do not derive the local projected port partition, rank(H)≤3e−1 or guarded family. Broader branching-program equivalence search remains open."
+    }
+  ],
+  "topic_names": {
+    "1": "General Boolean circuit complexity",
+    "2": "Explicit circuit lower bounds",
+    "3": "Gate-elimination methods and limitations",
+    "4": "Monotone circuit complexity",
+    "5": "Read-once, read-k and bounded-occurrence functions",
+    "6": "Minterm-maxterm intersection theory",
+    "7": "Certificate complexity and intersection matrices",
+    "8": "Rank-based lower bounds",
+    "9": "Communication complexity and Karchmer-Wigderson games",
+    "10": "Rectangle partitions, covers and signed matrix decompositions",
+    "11": "Circuit sharing, fan-out and structural excess",
+    "12": "Parameterized complexity of circuit synthesis",
+    "13": "Minimum Circuit Size Problem and variants",
+    "14": "Partial Boolean function synthesis",
+    "15": "Exact Boolean circuit synthesis",
+    "16": "Functional decomposition and cofactor methods",
+    "17": "Shared multi-output circuit synthesis",
+    "18": "Circuit graph structure and DAG decomposition",
+    "19": "Algebraic degree, rank and affine restrictions",
+    "20": "Formula complexity and shrinkage",
+    "21": "SAT encoding and explicit SAT circuit lower bounds",
+    "22": "Circuit complexity barriers",
+    "23": "SAT-based synthesis encodings and symmetry breaking",
+    "24": "Mathematical pruning and propagation",
+    "25": "CDCL algorithms relevant to synthesis",
+    "26": "Proof-producing SAT and certificate verification",
+    "27": "Lean formalization of circuit complexity",
+    "28": "Existing PEqualNP mathematics and reusable proof infrastructure"
+  },
+  "topic_status": {
+    "1": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/binary-encoded-3sat.md"
+      ]
+    },
+    "2": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/binary-encoded-3sat.md"
+      ]
+    },
+    "3": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md"
+      ]
+    },
+    "4": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/monotone-readk-literature.md",
+        "papers/recent-explicit-lower-bounds.md"
+      ]
+    },
+    "5": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/certificates-communication.md",
+        "papers/monotone-readk-literature.md"
+      ]
+    },
+    "6": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md",
+        "reviews/regional-port-bound-prior-art.md",
+        "papers/monotone-readk-literature.md"
+      ]
+    },
+    "7": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md",
+        "reviews/regional-port-bound-prior-art.md",
+        "papers/communication-matrix-decompositions.md"
+      ]
+    },
+    "8": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md",
+        "papers/communication-matrix-decompositions.md"
+      ]
+    },
+    "9": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md",
+        "papers/communication-matrix-decompositions.md",
+        "reviews/rank-tight-family-equivalence-audit.md"
+      ]
+    },
+    "10": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/certificates-communication.md",
+        "papers/communication-matrix-decompositions.md",
+        "reviews/rank-tight-family-equivalence-audit.md"
+      ]
+    },
+    "11": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "reviews/regional-port-bound-prior-art.md",
+        "papers/circuit-parameterized-structure.md",
+        "reviews/low-excess-synthesis-prior-art.md"
+      ]
+    },
+    "12": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/mcsp-variants-and-hardness.md",
+        "papers/circuit-parameterized-structure.md",
+        "reviews/low-excess-synthesis-prior-art.md"
+      ]
+    },
+    "13": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/mcsp-variants-and-hardness.md"
+      ]
+    },
+    "14": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/mcsp-variants-and-hardness.md"
+      ]
+    },
+    "15": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/mcsp-variants-and-hardness.md",
+        "papers/exact-synthesis-reference-encodings.md",
+        "reviews/low-excess-synthesis-prior-art.md"
+      ]
+    },
+    "16": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/multioutput-dag-decomposition.md",
+        "papers/circuit-parameterized-structure.md",
+        "papers/exact-synthesis-reference-encodings.md",
+        "papers/shared-multioutput-decomposition-prior-art.md"
+      ]
+    },
+    "17": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/multioutput-dag-decomposition.md",
+        "papers/exact-synthesis-reference-encodings.md",
+        "papers/shared-multioutput-decomposition-prior-art.md"
+      ]
+    },
+    "18": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/synthesis-fpt.md",
+        "papers/multioutput-dag-decomposition.md",
+        "papers/circuit-parameterized-structure.md",
+        "reviews/low-excess-synthesis-prior-art.md"
+      ]
+    },
+    "19": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/binary-encoded-3sat.md",
+        "papers/recent-explicit-lower-bounds.md",
+        "papers/algebraic-restrictions-and-formula-shrinkage.md"
+      ]
+    },
+    "20": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/monotone-readk-literature.md",
+        "papers/algebraic-restrictions-and-formula-shrinkage.md"
+      ]
+    },
+    "21": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/binary-encoded-3sat.md",
+        "topics/sat-proof-formalization.md",
+        "papers/sat-encoding-pruning.md",
+        "papers/cdcl-proof-complexity.md",
+        "papers/exact-synthesis-reference-encodings.md"
+      ]
+    },
+    "22": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/foundations.md",
+        "papers/recent-explicit-lower-bounds.md",
+        "papers/circuit-lower-bound-barriers.md"
+      ]
+    },
+    "23": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "topics/sat-proof-formalization.md",
+        "papers/sat-encoding-pruning.md",
+        "papers/exact-synthesis-reference-encodings.md"
+      ]
+    },
+    "24": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/sat-encoding-pruning.md"
+      ]
+    },
+    "25": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "topics/sat-proof-formalization.md",
+        "papers/sat-encoding-pruning.md",
+        "papers/cdcl-proof-complexity.md"
+      ]
+    },
+    "26": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/lean-formalization.md"
+      ]
+    },
+    "27": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "papers/lean-formalization.md",
+        "reviews/lean-circuit-literature-luna-followup.md"
+      ]
+    },
+    "28": {
+      "status": "partially reviewed",
+      "artifacts": [
+        "topics/sat-proof-formalization.md",
+        "papers/synthesis-fpt.md",
+        "papers/mcsp-variants-and-hardness.md",
+        "reviews/lean-circuit-literature-luna-followup.md"
+      ]
+    }
+  },
+  "open_obligations": [
+    "Independently audit and Lean-formalize the paper-level F_w-to-PEqualNP marker-code reduction; verify exact upstream SAT-string semantics and derive any useful gate-basis conversions.",
+    "Reproduce the Yianni–Allahyar Zenodo Lean build and inspect the full axiom closure; source archive checked but no build run.",
+    "Map Empirical Circuit Complexity sorry holes to all affected theorem declarations; no independent build run.",
+    "Broaden graph excess/fan-out FPT and multi-output functional decomposition source coverage.",
+    "Complete signed/fractional matrix, read-k, and cross-topic certificate-port prior-art audits.",
+    "Broaden exact synthesis symmetry, propagation, and proof-producing solver coverage.",
+    "Review a wider range of mathematically sound synthesis pruning and propagation methods; the current SAT-pruning survey is selected, not exhaustive.",
+    "Run the independent regional port/excess prior-art audit; rank and rectangle ingredients are established, while the region-to-global-excess conversion needs closest-equivalent formulation review.",
+    "Review proof barriers directly in primary sources and separate structural impossibility results from conditional meta-complexity implications.",
+    "Independently audit the local projected certificate-pair-to-port partition proof and guarded rank-tight family; prior-art review is not a proof audit.",
+    "Search for exact equivalence of the guarded rank-tight construction under branch-program, rectangle-partition, and read-once DAG terminology.",
+    "Review local PEqualNP/SAT-string claims against MCSP reductions with controlled explicit output length, gate basis, and threshold; none established.",
+    "Search and compare monotone rectangle-DAG formulations against the local residual-matrix proof; exact theorem correspondence remains open.",
+    "Continue seeking readable full mathematical text for Schnorr 1989 and Boyar–Peralta–Pochuev 2000; current theorem statements are carefully attributed to later full-text sources and the original-proof gap remains explicit.",
+    "Compare Håstad/Tal formula shrinkage to a proved fan-out/excess-sensitive restriction theorem; no direct shared-DAG transfer is established.",
+    "Independently prove exhaustive completeness of the local excess-three ordered-quotient classification; current status is prototype and finite oracle checks.",
+    "Verify the authorship/version and mathematical proof of the Academia-hosted MCSP[n−1] near-2N manuscript; retrieve its Lean archive, build it, and check axiom closure before updating any established explicit-lower-bound frontier.",
+    "Retrieve the theorem/proof pages for Ilango's random-oracle SAT-to-MCSP paper; current source review of its principal theorem is abstract-only and gives no exact local circuit-overhead conclusion."
+  ]
+}

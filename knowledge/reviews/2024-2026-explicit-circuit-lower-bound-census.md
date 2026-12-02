@@ -1,0 +1,106 @@
+# Explicit Boolean circuit lower bounds, 2024–2026 census
+
+**Search window:** 2024-01-01 through 2026-12-01. **Purpose:** identify new explicit lower-bound results and keep basis, depth, negation, gate/wire measure, constructivity and publication status distinct. Primary theorem sections were reviewed for the main candidates. This is a focused census of prominent and model-relevant work, not an exhaustive bibliography of every restricted circuit class.
+
+## Findings at a glance
+
+| Work | Lower bound / object | Model and status | Relevance |
+|---|---|---|---|
+| Mishra–Santhanam, ECCC TR26-260 rev. 1 (2026) | (4n-O(\log n)), explicit (F\in P) | Full (B_2), arbitrary depth/fan-out, binary gates; ECCC technical report, revision 1 dated 2026-11-03 | Directly raises the general (B_2) frontier; latest revision improves its own earlier (3.5n-O(\log n)) statement |
+| Kardeş, ECCC TR26-354 (2026) | (\log n-O(\log\log n)) counted-NOT lower bound for explicit monotone families in (P); additional NP-complete-family and near-Fischer-budget results | General Boolean circuits with NOT count as the parameter; ECCC report dated 2026-11-30 | Counted-negation result, not total gate-size lower bound; theorem review is in the parent’s earlier source audit |
+| Yianni–Allahyar, arXiv:2611.30887 v1 (2026) | ((17/7-o(1))n) for a specified binary-encoded 3-SAT function family | Full (B_2), unrestricted depth/sharing, specified encoding (F_w); preprint only, not a general arbitrary-explicit-function result | Exact encoding-specific lower bound; compare only after proving a reduction to any local target |
+| Bathie–Williams, ITCS 2024 | Conditional (>3\log n)-type De Morgan formula depth consequence; (3.603\log_2 n) uniform NAND depth for SAT | Free-negation De Morgan size/depth and uniform NAND circuits kept separate; published | Depth/algorithmic connection, not size lower bound for unrestricted (B_2) |
+| Grewal–Kumar, ECCC TR24-130 rev. 2 (2025) | Exponential-size bounds for MAJ in (GC^0[p]); exponential lower bound for (E^{NP}) in (GCC^0) | Unbounded fan-in, constant depth, “small Hamming ball” gates; ECCC report, revision 2 | Strong explicit/restricted-model progress; not bounded-fan-in general circuits |
+| Cavalar–Fabris–Mukhopadhyay–Srinivasan–Yehudayoff, arXiv:2512.19515 (2025) | (2^{n^{1/3-o(1)}}) monotone circuit lower bound for a monotone (NC^2) function | Monotone Boolean AND/OR circuits; upper witness in uniform general Boolean (NC^2); preprint | Explicit monotone lower bound and matroid-base example; no unrestricted Boolean size lower bound |
+| Nag, ECCC TR26-167 rev. 1 (2026) | Almost-everywhere near-cubic *wire* lower bounds for (SYM\circ THR), (THR\circ THR) | Depth two, arbitrary real weights; (E^{NP}) language family; ECCC report with revision and public provenance concern | Restricted threshold models only; not gate-count (B_2) lower bounds |
+| Chukhin–Kulikov–Mihajlin–Smirnova, STACS 2026 | Conditional (2^{\Omega(n/\log n)}) monotone size for some (coNP) family | Assumption on input-oblivious co-nondeterministic (k)-SAT time; published conditional result | Conditional monotone class theorem, not unconditional explicit lower bound |
+| Chen–Hirahara–Ren, STOC 2024; Ren–Williams, arXiv 2026 | Near-maximum (\Omega(2^n/n)) circuit complexity for S₂E/1, then smart-Eᵖʳᴹᴬ/1 | High complexity-class languages; STOC publication and arXiv preprint | Important class-level frontier, not an explicit P/NP truth-table construction |
+| Chukhin–Gajulapalli–Golovnev–Mihajlin, arXiv 2026 | Either NE ⊄ SIZE[2ⁿ/(2n)] or VP⁰ℤ ≠ VNP⁰ℤ | Unconditional disjunction via low-degree PIT; preprint | Do not report one branch as unconditional without resolving the other |
+
+## 1. Full binary basis (B_2): current frontier
+
+Here (B_2) means every Boolean function of at most two input bits is an allowed gate, with unrestricted depth and fan-out; size counts internal binary gates. This is the basis used by the local general-circuit discussions. Gate-basis transfers from (U_2), De Morgan, comparator, NAND, threshold or formula circuits must be justified separately.
+
+### Mishra–Santhanam: latest revision raises to (4n-O(\log n))
+
+Om Swostik Mishra and Rahul Santhanam, “An Explicit (4n-O(\log n)) Size Lower Bound against General Boolean Circuits,” ECCC TR26-260, revision 1 (accepted 2026-11-03). The prior report version was titled “An Explicit (3.5n-o(n)) Size Lower Bound…” and appeared 2026-10-19; revision 1 expressly improves that result to (4n-O(\log n)). [Revision 1 full text](https://eccc.weizmann.ac.il/report/2026/260/revision/1/download/). The introduction and theorem section were reviewed.
+
+The function (F\in P) is explicit in the paper’s usual polynomial-time constructible sense. Theorem 1.1 states (B_2(F_n)\ge4n-O(\log n)) (revision 1, theorem section; see also the ECCC abstract). The circuit model is the full binary basis (B_2), with no depth or fan-out restriction and gate count as size. The proof uses gate elimination and an independent-parameter reparameterization: substitutions act on a space specifying input values, allowing bottleneck steps without literally fixing an original input bit. This is a stronger numeric lower bound than the (3.5n-O(\log n)) earlier draft and (3.1n-o(n)) Li–Yang result, subject to the report’s stated model and theorem.
+
+This census records the status as **ECCC technical report, revision 1**, not peer-reviewed publication. It is a decisive update to any older frontier snapshot. The complete theorem proof and revisions are in the source; local claims must still keep this explicit family/model separate from the user’s own fixed encodings and internal circuit families.
+
+### Yianni–Allahyar: encoding-specific ((17/7-o(1))n)
+
+Theodoros Yianni and Sahibzada Allahyar, “A \((17/7-o(1))n\) Circuit Lower Bound for Binary-Encoded 3-SAT,” arXiv:2611.30887v1, 2026-11-23. [arXiv record and full text](https://arxiv.org/abs/2611.30887). This is a preprint; no venue or peer-reviewed publication was identified in this pass. Theorem 1.1 and the relevant proof sections were full-text reviewed by the research lead, with the exact statement that the hard function is a **specified binary encoding** (F_w), gates are arbitrary (B_2) binary gates, depth and sharing are unrestricted, and the sequence of input lengths is (n=3(2^w-1)(w+1)). The lower bound is ((17/7)n-O(n\log\log n/\log n)), with an alternate weaker-order remainder (O(n/\sqrt{\log n})) also stated in the paper. The argument uses weighted gate elimination, two levels of input credit and full algebraic degree; the Lean artifact is linked to Zenodo 23925452.
+
+The title’s phrasing must not be mistaken for an encoding-independent lower bound for all 3-SAT representations. The internal comparison to SatBridge/`NOTES_SAT_ENCODING_BOUNDS.md` must preserve the paper’s exact binary encoding and lengths; an equivalence or reduction to another CNF encoding is an additional proof obligation. Status: **preprint; theorem text reviewed; independent proof/Lean artifact audit not performed in this census**. See the research lead’s source record for detailed comparison.
+
+### Other full-(B_2) audit notes
+
+The ECCC revision 1 abstract says its (4n-O(\log n)) result improves the old (3.5n-o(n)) revision, and its references include prior Li–Yang (3.1n-o(n)), Find et al. disperser lower bounds and conditional pathways. Conditional depth-3 reductions such as Golovnev–Kulikov–Williams require a function with strong depth-3 (U_2) lower bounds and have no known polynomial-time construction of the needed witnesses; they do not directly strengthen an unconditional explicit (B_2) theorem.
+
+An online scan titled “An Explicit Lower Bound of (5n-o(n)) for Boolean Circuits” is a re-upload of Iwama–Lachish–Morizumi–Raz’s **2002** MFCS result. It is over (U_2) (all binary functions except XOR and its complement), counts AND/OR gates with NOT free, and applies to strongly-two-dependent functions. Its recent file timestamp/search appearance is not a 2024–2026 result; it is out of the new-results window and is not included as a current improvement over full (B_2).
+
+## 2. De Morgan and NAND depth
+
+Gabriel Bathie and R. Ryan Williams, “Towards Stronger Depth Lower Bounds,” ITCS 2024, LIPIcs 287, Article 10, pp. 10:1–10:24, DOI [10.4230/LIPIcs.ITCS.2024.10](https://doi.org/10.4230/LIPIcs.ITCS.2024.10); full version ECCC TR23-184. [Proceedings full text](https://drops.dagstuhl.de/storage/00lipics/lipics-vol287-itcs2024/LIPIcs.ITCS.2024.10/LIPIcs.ITCS.2024.10.pdf). The introduction and results were reviewed.
+
+Their nonuniform De Morgan basis has fan-in-two AND/OR with NOT free. One result is conditional: a sufficiently faster algorithm for #SAT on subcubic-size formulas would imply a supercubic formula lower bound and hence depth at least ((3+\epsilon)\log_2 n) for some explicit-in-the-complexity-class hard function. The paper also presents unconditional uniform-circuit depth lower bounds for SAT using NAND circuits: SAT requires polylogtime-uniform NAND circuits of depth at least (3.603\log_2 n) (abstract, pp. 1–2; theorem and proof in full version). This is a uniform lower bound against circuits deciding the SAT language, not a nonuniform circuit-size lower bound for an explicit truth table. NAND is a one-gate basis with counted gates, and it should not be identified with De Morgan depth or (B_2) gate count.
+
+## 3. Broader constant-depth classes
+
+Sabee Grewal and Vinayak Kumar, “Improved Circuit Lower Bounds With Applications to Exponential Separations Between Quantum and Classical Circuits,” ECCC TR24-130, original 2024-08-30, revision 1 2024-11-05, revision 2 2025-12-01. [ECCC record with revisions](https://eccc.weizmann.ac.il/report/2024/130/). Full report/primary theorem statements were reviewed. Revision 1’s title differed slightly; revision 2 restores the title above and updates the text.
+
+The model (GC^0) augments AC\(^0) with unbounded-fan-in gates that compute arbitrary functions inside a sufficiently small Hamming ball and are constant outside it; (GC^0[p]) also has MOD\(_p\) gates. They prove polynomial-method lower bounds for AC\(^0[p]) lift to (GC^0[p]) without parameter loss; in particular, MAJ requires depth-(d) (GC^0[p]) circuits of size (2^{\Omega(n^{1/(2(d-1))})}) (abstract; check exponent in the report formula). The combinatorial switching-lemma lower bounds for (GC^0) had been established by Kumar (CCC 2023), and are antecedent rather than this paper’s novelty. They also show E\(^NP\) requires exponential-size (GCC^0=\bigcup_m GC^0[m]) circuits through the algorithmic method and give quantum/classical separations.
+
+This is significant explicit lower-bound progress for expansive **constant-depth unbounded-fan-in** classes. Gate arity and model differ fundamentally from local bounded-fan-in synthesis. The threshold-like class is nonmonotone; there is no transfer to (B_2) minimum size without a depth-preserving simulation and a resulting size analysis.
+
+## 4. Monotone Boolean lower bounds from an NC\(^2) family
+
+Bruno Cavalar, Théo Borém Fabris, Partha Mukhopadhyay, Srikanth Srinivasan, and Amir Yehudayoff, “Negations are Powerful Even in Small Depth,” arXiv:2512.19515, v1 submitted 2025-12-22. [arXiv record and full text](https://arxiv.org/abs/2512.19515). Theorems 1.5 and 4.16 and their construction sections were reviewed; publication venue was not found, so mark **preprint only**.
+
+Theorem 1.5 states that for all sufficiently large (n), there is a monotone Boolean function (f:\{0,1\}^n\to\{0,1\}) computed by a uniform general Boolean circuit of polynomial size and depth (O(\log n)^2), while every monotone AND/OR circuit computing it has size at least (2^{n^{1/3-o(1)}}). The construction is derived from binary linear-algebra/rank functions associated with explicit well-behaved codes and yields a matroid-base monotone function. The lower bound is for monotone circuits (fan-in-two monotone basis under the paper’s size convention); the upper circuit is ordinary uniform NC\(^2), with negations. Thus this is an explicit monotone-vs-nonmonotone separation, not an exponential lower bound for general circuits.
+
+The title also covers algebraic results: a polynomial with a polynomial-size depth-three ΣΠΣ circuit can require exponential-size monotone arithmetic circuits. Do not transfer that arithmetic size theorem to Boolean gate count. Reuse the Boolean Theorem 1.5 only with the monotonicity and circuit-size assumptions intact.
+
+## 5. Depth-two threshold wire bounds (2026 report)
+
+Dev Nag, “Almost-Everywhere Near-Cubic Wire Lower Bounds for SYM\(\circ\)THR and THR\(\circ\)THR,” ECCC TR26-167 (first version 2026-09-06; revision 1 accepted 2026-09-25; revision 2 dated 2026-09-27). [ECCC record and comments/revisions](https://eccc.weizmann.ac.il/report/2026/167/). The report’s theorem abstract and revision history were checked; the published full-report theorem text was not independently audited in this pass, so details here are **report theorem statements, partial review**.
+
+For each fixed (c>0), the abstract states a language (F_c\in E^{NP}) such that no depth-two SYM\(\circ\)THR circuit with at most (b_{S,c}n^3/\log^{10}n) wires and no THR\(\circ\)THR circuit with at most (b_{T,c}n^3/\log^{12}n) wires has agreement at least (1/2+n^{-c}) with (F_{c,n}). The gates can have arbitrary real weights. At fixed positive advantage, the log exponents improve to 5 and 9. This is an average-case **wire** bound for depth-two threshold composites, not a worst-case arbitrary (B_2) gate lower bound.
+
+Provenance caveat: an ECCC comment questioned readability and failure to credit a Chen–Tal–Wang STOC 2026 restriction/CAPP framework; revision 2 acknowledges and incorporates that credit and adds a frontier section. The author reports Lean verification of Theorem 2.5 (a fixed-advantage bound) from nine quoted results; this does not mean the complete main theorem or all reductions were machine-verified. Keep publication status at report/preprint unless a venue is verified. This source was relevant but receives only partial theorem-level review here.
+
+## 6. Conditional monotone and related restricted-model results
+
+Nikolai Chukhin, Alexander S. Kulikov, Ivan Mihajlin, and Arina Smirnova, “Conditional Complexity Hardness: Monotone Circuit Size, Matrix Rigidity, and Tensor Rank,” STACS 2026, LIPIcs 364, Article 28, DOI [10.4230/LIPIcs.STACS.2026.28](https://doi.org/10.4230/LIPIcs.STACS.2026.28); full proceedings HTML [here](https://drops.dagstuhl.de/storage/00lipics/lipics-vol364-stacs2026/html/LIPIcs.STACS.2026.28/LIPIcs.STACS.2026.28.html), with ECCC full version TR25-038. Theorem 1, Corollaries 2–3 and circuit proof section were reviewed.
+
+Theorem 1: if for some fixed ε>0 and (k\ge3), (k)-SAT cannot be solved in **input-oblivious co-nondeterministic** time (O(2^{(1/2+\epsilon)n})), then some monotone Boolean function family in (coNP) has monotone circuit size (2^{\Omega(n/\log n)}). Under NSETH, Corollary 2 gives the same conclusion. Corollary 3 is a win-win: either (E^{NP}) requires superlinear series-parallel circuits or (coNP) has a monotone family of that size. These are conditional, nonuniform family lower bounds; they are not unconditional explicit (B_2) size results, and the first outcome is only series-parallel topology.
+
+Out of scope for direct synthesis comparisons: the same paper’s conditional rigidity/tensor-rank statements and canonical arithmetic circuits are not ordinary Boolean circuit gate lower bounds.
+
+## 7. Other recent leads and scope decisions
+
+- **Gülce Kardeş, “Nearly Optimal Negation Bounds for Monotone Boolean Functions,” ECCC TR26-354 (2026-11-30):** the ECCC record says an explicit single-output monotone family in (P) requires at least (\log n-O(\log\log n)) NOT gates in every polynomial-size circuit family; it also states related results for a monotone NP-complete family, CLIQUE, and the Fischer NOT budget. The parent’s earlier source audit covers the full theorem text; this census rechecked metadata/abstract only. Counted NOTs are not a total-size measure and the result must remain a separate model classification. [ECCC record](https://eccc.weizmann.ac.il/report/2026/354/).
+- **Carmosino–Dang–Jackman, “Constructive Separations from Gate Elimination,” arXiv:2604.23958 (2026):** relevant to making existing lower bounds constructive/refutable, including affine dispersers and XOR; it does not by itself report a new general size lower bound beyond the referenced theorems. Reviewed abstract/introduction; not added to the lower-bound source list.
+- **Arithmetic depth-3/4, polynomial-calculus, or quantum T-depth papers:** excluded unless they imply a Boolean circuit lower bound with a stated Boolean model and reduction. Polynomial circuit and proof-system size are not Boolean gate count.
+- **Iwama et al.’s (5n-o(n)) paper:** out of the date window (MFCS 2002) and (U_2), not full (B_2). A recent file upload/indexing date does not make it recent literature.
+
+## Search coverage and local implications
+
+## 8. Near-maximum lower bounds for high complexity classes
+
+These developments sharpen the class-level circuit frontier and form part of the 2024–2026 citation context, but they do not provide a new small-description explicit family in P or a lower bound for an arbitrary fixed truth table. They concern nonuniform Boolean circuit size for hard languages in high uniform complexity classes; they must not be confused with local finite-instance gate-elimination bounds.
+
+Lijie Chen, Shuichi Hirahara and Hanlin Ren, “Symmetric Exponential Time Requires Near-Maximum Circuit Size,” STOC 2024, pp. 1990–1999, DOI 10.1145/3618260.3649624 (arXiv:2309.12912; ECCC TR23-144). The full paper gives a language in S₂E/1 with circuit complexity at least 2ⁿ/n; consequences include Σ₂E, (Σ₂E ∩ Π₂E)/1, and ZPEᴺᴾ/1. The construction proceeds through an infinitely-often zero-error pseudodeterministic FZPPᴺᴾ/1 algorithm for Range Avoidance. The paper states that its proof relativizes. This is a published antecedent, but the hard family lies in a high exponential-time class and includes one advice bit.
+
+Hanlin Ren and Ryan Williams, “Near-Maximum Circuit Lower Bounds for Exponential Time with Merlin-Arthur Queries,” arXiv:2607.09963v1 (submitted 2026-07-10). Theorem 1.1 states that a function in Eᵖʳᴹᴬ/1 requires Ω(2ⁿ/n) circuits; moreover, the construction is in smart-Eᵖʳᴹᴬ/1, with all oracle queries satisfying the promise on the correct advice bit (arXiv HTML, §§1.1, 2.1, 4.2). Theorem 1.2 gives a deterministic polynomial-time Range Avoidance algorithm with a promise-MA oracle and one advice bit, for infinitely many lengths. The proof combines iterative win-win, Jeřábek–Korten Range Avoidance reductions, PCP verification and uniform reconstruction. Main theorem, definitions and proof architecture reviewed in the full arXiv text; no peer-reviewed venue was verified. This extends the class-level frontier beyond STOC 2024’s S₂E result, but has no direct implication for an individually specified Boolean function without a reduction placing it in the class and preserving the target model.
+
+Nikolai Chukhin, Karthik Gajulapalli, Alexander Golovnev and Ivan Mihajlin, “A Little Derandomization Goes a Long Way: Unconditional Circuit Lower Bounds using Low-Degree PIT,” arXiv:2611.07972v1 (submitted 2026-11-05). Theorem 1 states the **disjunction**: either NE ⊄ SIZE[2ⁿ/(2n)], or constant-free VP⁰ℤ ≠ VNP⁰ℤ (HTML lines 193–209; proof lines 1186–1188). The first branch is a near-maximum nonuniform Boolean circuit lower bound for some NE language; this theorem does not establish that branch unconditionally unless the arithmetic alternative is separately resolved. The proof relates low-degree PIT and Boolean circuit UNSAT algorithms to near-maximal lower bounds (Sections 6–8). Full theorem and proof sections reviewed; preprint only, no peer-reviewed venue identified, and no independent proof audit performed.
+
+The only unconditional 2026 advances in this census that directly concern full unrestricted B₂ size for specific explicit families remain Mishra–Santhanam’s general explicit P-function theorem and Yianni–Allahyar’s encoding-specific preprint. Chukhin et al. give an unconditional disjunction, while the near-maximum STOC/arXiv results concern high complexity classes.
+
+Queries covered 2024–2026 explicit general Boolean circuit lower bounds; exact (B_2), De Morgan/NAND depth, monotone Boolean circuits; (GC^0), (AC^0[p]), threshold circuits/wires; and ECCC revisions, arXiv, Dagstuhl proceedings and primary publisher records. Citation chains followed from Mishra–Santhanam, Bathie–Williams, Grewal–Kumar, the 2025 monotone result and TR26-167 to the closest stated prior art. This does not claim exhaustive coverage of all special bases, quantum circuit metrics or arithmetic circuit literature.
+
+For repository comparisons, preserve four axes: (i) basis and whether NOT costs; (ii) depth/fan-in/fan-out restrictions; (iii) gate versus wire objective; (iv) explicitness/constructivity and complete function encoding. Other listed results strengthen restricted or conditional models; none alone invalidates a local theorem unless that theorem makes a claim in the same model and on the same function family.
+

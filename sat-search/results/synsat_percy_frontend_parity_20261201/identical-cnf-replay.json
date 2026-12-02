@@ -1,0 +1,93 @@
+{
+  "schema": "synsat-identical-cnf-replay/1",
+  "backend": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\native\\experimental_cdcl\\build\\Release\\synsat_cli.exe",
+  "repetitions": 3,
+  "timeout_seconds": 60.0,
+  "schedule": "serial, Percy formula then SynSat formula in each repetition",
+  "results": [
+    {
+      "formula": "Percy-CEGAR",
+      "cnf": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_frontend_parity_20261201\\percy-replay.k7.cnf",
+      "sha256": "11d894b59f52934331f2d70f143797644edb5d2396fd2b62e3f29fb3f4e9f358",
+      "variables": 467,
+      "clauses": 16020,
+      "repetition": 1,
+      "verdict": "UNSAT",
+      "exit_code": 20,
+      "process_seconds": 0.9089973000009195,
+      "conflicts": 37731,
+      "decisions": 55199,
+      "propagations": 1576831
+    },
+    {
+      "formula": "SynSat-matched-rows",
+      "cnf": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_frontend_parity_20261201\\synsat-matched.k7.round0011.row24.cnf",
+      "sha256": "9e2866b6b48090120d14aeada7cbcb46252adcb47571365d907f776be0bc87e5",
+      "variables": 529,
+      "clauses": 12553,
+      "repetition": 1,
+      "verdict": "UNSAT",
+      "exit_code": 20,
+      "process_seconds": 1.220409000001382,
+      "conflicts": 44046,
+      "decisions": 61387,
+      "propagations": 2479698
+    },
+    {
+      "formula": "Percy-CEGAR",
+      "cnf": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_frontend_parity_20261201\\percy-replay.k7.cnf",
+      "sha256": "11d894b59f52934331f2d70f143797644edb5d2396fd2b62e3f29fb3f4e9f358",
+      "variables": 467,
+      "clauses": 16020,
+      "repetition": 2,
+      "verdict": "UNSAT",
+      "exit_code": 20,
+      "process_seconds": 0.8955757999974594,
+      "conflicts": 37731,
+      "decisions": 55199,
+      "propagations": 1576831
+    },
+    {
+      "formula": "SynSat-matched-rows",
+      "cnf": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_frontend_parity_20261201\\synsat-matched.k7.round0011.row24.cnf",
+      "sha256": "9e2866b6b48090120d14aeada7cbcb46252adcb47571365d907f776be0bc87e5",
+      "variables": 529,
+      "clauses": 12553,
+      "repetition": 2,
+      "verdict": "UNSAT",
+      "exit_code": 20,
+      "process_seconds": 1.189020599998912,
+      "conflicts": 44046,
+      "decisions": 61387,
+      "propagations": 2479698
+    },
+    {
+      "formula": "Percy-CEGAR",
+      "cnf": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_frontend_parity_20261201\\percy-replay.k7.cnf",
+      "sha256": "11d894b59f52934331f2d70f143797644edb5d2396fd2b62e3f29fb3f4e9f358",
+      "variables": 467,
+      "clauses": 16020,
+      "repetition": 3,
+      "verdict": "UNSAT",
+      "exit_code": 20,
+      "process_seconds": 0.902034899998398,
+      "conflicts": 37731,
+      "decisions": 55199,
+      "propagations": 1576831
+    },
+    {
+      "formula": "SynSat-matched-rows",
+      "cnf": "C:\\Users\\Carson\\Documents\\PNP\\circuit-synthesis-research\\sat-search\\results\\synsat_percy_frontend_parity_20261201\\synsat-matched.k7.round0011.row24.cnf",
+      "sha256": "9e2866b6b48090120d14aeada7cbcb46252adcb47571365d907f776be0bc87e5",
+      "variables": 529,
+      "clauses": 12553,
+      "repetition": 3,
+      "verdict": "UNSAT",
+      "exit_code": 20,
+      "process_seconds": 1.1628675000029034,
+      "conflicts": 44046,
+      "decisions": 61387,
+      "propagations": 2479698
+    }
+  ]
+}

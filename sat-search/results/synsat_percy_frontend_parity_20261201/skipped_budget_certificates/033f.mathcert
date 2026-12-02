@@ -1,0 +1,6 @@
+SYNSAT-AIG-BOUND-1
+3 23 255 small 4
+3 63 255 small 1
+3 3 255 npn 1 0 1 2 6 1
+4 831 65535 fanout 9 11 1 2
+root 3

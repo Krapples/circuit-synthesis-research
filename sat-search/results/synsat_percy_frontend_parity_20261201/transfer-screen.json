@@ -1,0 +1,534 @@
+{
+  "schema": "synsat-percy-transfer-screen/1",
+  "question": "Does the Percy-like SynSat frontend control transfer beyond comparator-07?",
+  "corpus_status": "Cross-family transfer check; targets are new to this step's tuning, but come from the pre-existing corpus.",
+  "basis": "Complete truth tables; free-NOT two-input AND AIG",
+  "target_order": "serial, Percy CEGAR+Satoko then SynSat Percy-like control per target",
+  "percy_revision": "3931696479a01d0065c84b3089b4fce52b7731fc",
+  "synsat_profile": [
+    "truth-table operators",
+    "Percy operator rank",
+    "colex fanins",
+    "all steps used",
+    "symvar",
+    "no basic no-reapplication",
+    "sequential exactly-one",
+    "dynamic row variables",
+    "single-row CEGAR",
+    "single solver; cubes off"
+  ],
+  "cap_seconds": 30.0,
+  "arms": [
+    {
+      "target": {
+        "name": "read-once-07",
+        "family": "read-once",
+        "n": 5,
+        "tt": "ffffeaaa",
+        "start": 4,
+        "max": 4
+      },
+      "percy": {
+        "process_seconds": 0.010127500001544831,
+        "exit_code": 0,
+        "budgets": [
+          {
+            "k": 4,
+            "status": "SAT",
+            "seconds": 0.00299,
+            "rows": 10,
+            "variables": 220,
+            "clauses": 2491,
+            "conflicts": 97,
+            "decisions": 1411,
+            "propagations": 3759
+          }
+        ],
+        "final": {
+          "final": "SAT",
+          "reason": "sat",
+          "last_k": 4,
+          "steps": 4,
+          "seconds": 0.00302,
+          "target_constraints_seconds": 2e-06,
+          "distinction_clauses": 0,
+          "aig": true,
+          "verified": true,
+          "chain": [
+            [
+              8,
+              1,
+              2
+            ],
+            [
+              8,
+              3,
+              5
+            ],
+            [
+              14,
+              0,
+              6
+            ],
+            [
+              14,
+              4,
+              7
+            ]
+          ],
+          "out": [
+            9,
+            0
+          ]
+        },
+        "stderr": ""
+      },
+      "synsat_control": {
+        "process_seconds": 0.013085200000205077,
+        "exit_code": 0,
+        "budgets": [
+          {
+            "k": 4,
+            "status": "SAT",
+            "seconds": 0.0037509,
+            "rows": 10,
+            "variables": 205,
+            "clauses": 3044,
+            "conflicts": 414,
+            "decisions": 853,
+            "propagations": 13988
+          }
+        ],
+        "final": {
+          "final": "SAT",
+          "steps": 4,
+          "out": [
+            8,
+            0
+          ],
+          "gates": [
+            [
+              8,
+              1,
+              2
+            ],
+            [
+              14,
+              0,
+              4
+            ],
+            [
+              8,
+              3,
+              5
+            ],
+            [
+              14,
+              6,
+              7
+            ]
+          ]
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "target": {
+        "name": "hypergraph-07",
+        "family": "hypergraph",
+        "n": 5,
+        "tt": "ecc0e000",
+        "start": 4,
+        "max": 7
+      },
+      "percy": {
+        "process_seconds": 2.8460228000003553,
+        "exit_code": 0,
+        "budgets": [
+          {
+            "k": 4,
+            "status": "UNSAT",
+            "seconds": 0.012091,
+            "rows": 12,
+            "variables": 220,
+            "clauses": 2758,
+            "conflicts": 897,
+            "decisions": 2854,
+            "propagations": 20304
+          },
+          {
+            "k": 5,
+            "status": "UNSAT",
+            "seconds": 0.106391,
+            "rows": 15,
+            "variables": 293,
+            "clauses": 4747,
+            "conflicts": 4923,
+            "decisions": 9449,
+            "propagations": 136510
+          },
+          {
+            "k": 6,
+            "status": "UNSAT",
+            "seconds": 1.306125,
+            "rows": 16,
+            "variables": 375,
+            "clauses": 7866,
+            "conflicts": 33006,
+            "decisions": 46948,
+            "propagations": 1142771
+          },
+          {
+            "k": 7,
+            "status": "SAT",
+            "seconds": 1.414212,
+            "rows": 19,
+            "variables": 467,
+            "clauses": 16605,
+            "conflicts": 33301,
+            "decisions": 57106,
+            "propagations": 1166663
+          }
+        ],
+        "final": {
+          "final": "SAT",
+          "reason": "sat",
+          "last_k": 7,
+          "steps": 7,
+          "seconds": 2.838912,
+          "target_constraints_seconds": 2e-06,
+          "distinction_clauses": 0,
+          "aig": true,
+          "verified": true,
+          "chain": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              8,
+              2,
+              3
+            ],
+            [
+              14,
+              2,
+              3
+            ],
+            [
+              8,
+              1,
+              4
+            ],
+            [
+              8,
+              7,
+              8
+            ],
+            [
+              14,
+              6,
+              9
+            ],
+            [
+              8,
+              5,
+              10
+            ]
+          ],
+          "out": [
+            12,
+            0
+          ]
+        },
+        "stderr": ""
+      },
+      "synsat_control": {
+        "process_seconds": 5.108817600001203,
+        "exit_code": 0,
+        "budgets": [
+          {
+            "k": 4,
+            "status": "UNSAT",
+            "seconds": 0.0077149,
+            "rows": 11,
+            "variables": 203,
+            "clauses": 3293,
+            "conflicts": 1067,
+            "decisions": 1841,
+            "propagations": 29376
+          },
+          {
+            "k": 5,
+            "status": "UNSAT",
+            "seconds": 0.0559172,
+            "rows": 17,
+            "variables": 319,
+            "clauses": 7423,
+            "conflicts": 5591,
+            "decisions": 8766,
+            "propagations": 206777
+          },
+          {
+            "k": 6,
+            "status": "UNSAT",
+            "seconds": 0.6612754,
+            "rows": 16,
+            "variables": 423,
+            "clauses": 10953,
+            "conflicts": 34255,
+            "decisions": 48113,
+            "propagations": 1945185
+          },
+          {
+            "k": 7,
+            "status": "SAT",
+            "seconds": 4.3738902,
+            "rows": 19,
+            "variables": 573,
+            "clauses": 18457,
+            "conflicts": 158303,
+            "decisions": 223319,
+            "propagations": 9690370
+          }
+        ],
+        "final": {
+          "final": "SAT",
+          "steps": 7,
+          "out": [
+            11,
+            0
+          ],
+          "gates": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              8,
+              2,
+              5
+            ],
+            [
+              8,
+              3,
+              6
+            ],
+            [
+              14,
+              3,
+              6
+            ],
+            [
+              8,
+              4,
+              8
+            ],
+            [
+              8,
+              1,
+              9
+            ],
+            [
+              14,
+              7,
+              10
+            ]
+          ]
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "target": {
+        "name": "graph-01",
+        "family": "graph",
+        "n": 5,
+        "tt": "ffecfea0",
+        "start": 4,
+        "max": 8
+      },
+      "percy": {
+        "process_seconds": 27.00508770000306,
+        "exit_code": 0,
+        "budgets": [
+          {
+            "k": 4,
+            "status": "UNSAT",
+            "seconds": 0.010185,
+            "rows": 10,
+            "variables": 220,
+            "clauses": 627,
+            "conflicts": 707,
+            "decisions": 2445,
+            "propagations": 15719
+          },
+          {
+            "k": 5,
+            "status": "UNSAT",
+            "seconds": 0.061042,
+            "rows": 12,
+            "variables": 293,
+            "clauses": 3530,
+            "conflicts": 3495,
+            "decisions": 7423,
+            "propagations": 84882
+          },
+          {
+            "k": 6,
+            "status": "UNSAT",
+            "seconds": 0.805112,
+            "rows": 13,
+            "variables": 375,
+            "clauses": 7459,
+            "conflicts": 24176,
+            "decisions": 35291,
+            "propagations": 773147
+          },
+          {
+            "k": 7,
+            "status": "UNSAT",
+            "seconds": 25.23707,
+            "rows": 16,
+            "variables": 467,
+            "clauses": 5278,
+            "conflicts": 241085,
+            "decisions": 299845,
+            "propagations": 9776916
+          },
+          {
+            "k": 8,
+            "status": "SAT",
+            "seconds": 0.882892,
+            "rows": 16,
+            "variables": 570,
+            "clauses": 22359,
+            "conflicts": 21598,
+            "decisions": 41238,
+            "propagations": 787292
+          }
+        ],
+        "final": {
+          "final": "SAT",
+          "reason": "sat",
+          "last_k": 8,
+          "steps": 8,
+          "seconds": 26.99642,
+          "target_constraints_seconds": 2e-06,
+          "distinction_clauses": 0,
+          "aig": true,
+          "verified": true,
+          "chain": [
+            [
+              8,
+              0,
+              2
+            ],
+            [
+              14,
+              0,
+              2
+            ],
+            [
+              8,
+              1,
+              4
+            ],
+            [
+              14,
+              1,
+              4
+            ],
+            [
+              14,
+              3,
+              5
+            ],
+            [
+              14,
+              6,
+              8
+            ],
+            [
+              8,
+              9,
+              10
+            ],
+            [
+              14,
+              7,
+              11
+            ]
+          ],
+          "out": [
+            13,
+            0
+          ]
+        },
+        "stderr": ""
+      },
+      "synsat_control": {
+        "process_seconds": 7.58130799999708,
+        "exit_code": 1,
+        "budgets": [
+          {
+            "k": 4,
+            "status": "UNSAT",
+            "seconds": 0.0048648,
+            "rows": 9,
+            "variables": 198,
+            "clauses": 2860,
+            "conflicts": 644,
+            "decisions": 1210,
+            "propagations": 17872
+          },
+          {
+            "k": 5,
+            "status": "UNSAT",
+            "seconds": 0.0300829,
+            "rows": 11,
+            "variables": 293,
+            "clauses": 5406,
+            "conflicts": 3388,
+            "decisions": 5141,
+            "propagations": 117269
+          },
+          {
+            "k": 6,
+            "status": "UNSAT",
+            "seconds": 0.4267893,
+            "rows": 11,
+            "variables": 398,
+            "clauses": 8366,
+            "conflicts": 26464,
+            "decisions": 36030,
+            "propagations": 1356870
+          },
+          {
+            "k": 7,
+            "status": "UNSAT",
+            "seconds": 7.1095667,
+            "rows": 15,
+            "variables": 551,
+            "clauses": 15379,
+            "conflicts": 240648,
+            "decisions": 318031,
+            "propagations": 14424813
+          }
+        ],
+        "final": {
+          "final": "UNKNOWN",
+          "reason": "predicted_time_limit"
+        },
+        "stderr": ""
+      }
+    }
+  ],
+  "limitations": [
+    "one run per arm and target",
+    "not a newly collected held-out corpus",
+    "cardinality and variable layouts still differ from Percy"
+  ]
+}

@@ -1,0 +1,36 @@
+# Second-pass audit: meta-complexity barriers and local reduction boundaries
+
+**Review date:** 2026-12-01. **Scope:** follow-up literature on relativization barriers for MCSP variants and cryptographic barriers to Levin hardness of GapMCSP. Read the full STACS 2022 paper by Ren–Santhanam (with ECCC version for detailed theorem scope) and the full CCC 2024 paper by Mazor–Pass, including definitions and proofs around their main theorems. This supplements [`../papers/circuit-lower-bound-barriers.md`](../papers/circuit-lower-bound-barriers.md) and [`../papers/mcsp-variants-and-hardness.md`](../papers/mcsp-variants-and-hardness.md); it does not attempt an exhaustive meta-complexity survey.
+
+## Results that sharpen the existing barrier map
+
+### Relativization can separate nearby MCSP questions
+
+Hanlin Ren and Rahul Santhanam, “A Relativization Perspective on Meta-Complexity,” ECCC TR21-089 (25 June 2021), later STACS 2022, LIPIcs 219, Article 54, pp. 54:1–54:13, DOI 10.4230/LIPIcs.STACS.2022.54. Full STACS text and ECCC report were reviewed, especially §3 / Theorem 3.1 and §5.2–5.4 (informal Theorems 1.16–1.18).
+
+The paper defines natural oracle-relative meta-computational problems by giving oracle access both to the algorithm solving the problem and to the algorithms that define the problem. Theorem 3.1 constructs relativized worlds in which (i) decision MCSP is linear-time but search-MCSP requires \(2^{\Omega(N/\log N)}\) time for truth-table input length \(N\); (ii) for constants \(0<\delta_1<\delta_2<1\) with \(1/\delta_1-1/\delta_2>1\), MCSP[\(2^{\delta_2 n}\)] is linear-time but MCSP[\(2^{\delta_1 n}\)] requires \(2^{N^{\delta_1}}/N^{\omega(1)}\); and (iii) the corresponding errorless-average-case complexities also separate (ECCC §3, pp. 14–21). Other relativized worlds separate average-case hardness of GapMCSP from existence of auxiliary-input one-way functions and separate nonexistence of P/poly-natural properties useful against SIZE[\(2^{\delta n}\)] from one-way functions (ECCC §5, Theorems 1.16–1.18).
+
+These are oracle-world constructions, not claims about the actual unrelativized world. Their use here is methodological: representation, decision versus search, threshold function, worst versus average case, and reduction robustness materially change the problem. They do not imply anything directly about a local finite exact-synthesis certificate. They also show that a relativizing proof of a positive MCSP relation can coexist with relativized counterexamples to nearby variants; the exact oracle definition must travel with the theorem.
+
+### Cryptographic non-hardness applies to witness-preserving reductions and a gap
+
+Noam Mazor and Rafael Pass, “Gap MCSP Is Not (Levin) NP-Complete in Obfustopia,” CCC 2024, LIPIcs 300, Article 36, pp. 36:1–36:31, DOI 10.4230/LIPIcs.CCC.2024.36; full version Cryptology ePrint 2024/420. Full proceedings text was reviewed: introduction and reduction definitions (§1), GapMCSP Definition 18, Theorems 1–2, and the randomized-reduction proof in §3.2 (Theorem 24 and its lemmas).
+
+For strings \(x\) interpreted as truth tables, GapMCSP[\(s_0,s_1\)] is the promise problem with YES if some Boolean circuit of size at most \(s_0(|x|)\) computes \(x\), and NO if no circuit of size \(s_1(|x|)\) computes \(x\) (Definition 18). A Levin reduction is witness-preserving in both directions: it maps source witnesses forward and target witnesses back efficiently. Their Theorem 1 states that, assuming indistinguishability obfuscation (iO) and subexponentially secure one-way functions, there is a polynomial \(p\) such that any efficiently computable \(s_0,s_1\) with \(s_1(n)>p(s_0(n))\) yields a GapMCSP promise problem that is not NP-complete under Levin reductions. The proof also treats randomized Levin reductions; when the cryptographic primitives are secure against subexponential adversaries, the exclusion extends to subexponential-time randomized Levin reductions. Their Theorem 2 weakens the OWF assumption to polynomial security for **honest** Levin reductions, assuming iO and NP \(\not\subseteq\) ioBPP, and requires \(s_0(n)>n^\epsilon\) for every fixed \(\epsilon>0\) (proceedings pp. 4–5; randomized argument §3.2).
+
+The scope is explicitly limited to Levin reductions for a gapped promise version. The authors discuss that weaker Karp or Turing reductions may still establish NP-hardness. Kabanets–Cai’s natural-reduction implications and Murray–Williams’ local-projection barriers constrain other particular reduction classes; none is a general theorem that MCSP is not NP-hard. The cryptographic assumption, circuit-size overhead, gap, truth-table string convention, honesty condition, and witness recovery requirement are part of the statement.
+
+## Comparison with local research
+
+- **Finite exact synthesis and checked certificates:** these barriers do not constrain whether a particular truth table has a circuit below a fixed gate budget, nor the validity of an UNSAT certificate for a complete encoding. The object would need an additional reduction to a forbidden asymptotic problem.
+- **PEqualNP:** the repository studies a specific language of encoded SAT/CNF strings and linear semantic circuit lower bounds. It is not automatically standard GapMCSP: one would need a length-controlled map, matching circuit basis/cost, and the exact Levin/Karp/Turing witness behavior. Current local lower bounds do not imply NP \(\not\subseteq\) P/poly, so the natural-proofs barrier is not triggered by the recorded statement.
+- **Complete-table excess-FPT:** Ren–Santhanam’s oracles warn against silently identifying MCSP decision, search, thresholds, or input models. Mazor–Pass do not rule out an algorithm parameterized by local excess, and their result is not a conditional lower bound on that parameterized running time.
+- **Explicit B₂ lower bounds:** a linear lower bound for a specific explicit family is not a superpolynomial circuit-class separation. Natural-proof status still depends on a property’s constructivity, largeness, and usefulness; algebrization status requires the proof to extend to the specified low-degree oracle model. Neither classification follows from “uses algebra” or “has a certificate.”
+
+## Actionable screen for future reductions
+
+Before citing an MCSP barrier for a repository result, record: (1) explicit total truth table versus sparse/partial table or sampler; (2) one output versus multiple outputs; (3) Boolean circuit basis and size; (4) exact threshold or gap; (5) reduction class (Karp, Turing, local projection, or Levin); (6) honesty/target-length behavior; and (7) whether source and target witnesses map both ways. If any item differs, supply a reduction preserving it or leave the comparison open. This matters especially if a proof about the PEqualNP string language is later advertised as general MCSP hardness.
+
+## Evidence status
+
+Both papers are peer-reviewed proceedings publications with ECCC/ePrint full versions. The theorem and definition text was read, but the long oracle and cryptographic reductions were not independently reconstructed. The review therefore classifies them as **paper-proved / source-reviewed**, not independently verified. No claim of contradiction, invalidation, or novelty for the repository’s local theorems follows from this bounded audit.

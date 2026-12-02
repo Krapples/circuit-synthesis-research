@@ -4,6 +4,7 @@
 //
 // usage: percy_run --n N --tt HEX [--dc HEX] [--solver bsat|satoko|bmcg] [--method std|cegar]
 //                  [--start K] [--budget K] [--max K] [--conflicts C] [--nosym]
+//                  [--dump-final-cnf PATH] [--capture-cegar-rows PATH]
 //   --tt   truth table, hex, most significant nibble first (kitty::create_from_hex_string convention)
 //   --dc   don't-care mask, same format (1 = don't care)
 //   --budget K : decide only "exactly K steps" (Percy's fixed-step semantics, all steps used)
@@ -24,6 +25,8 @@
 //   --restriction-burst M : with cut/all, after M consecutive certificate cuts also simulate the next model
 //                    and add its CEGAR row (0, the default, never does)
 //   --capture-models PATH : write every CEGAR candidate model (chain) as JSON lines to a new file
+//   --dump-final-cnf PATH : write the permanent final SAT-wrapper clause stream as DIMACS after the run
+//   --capture-cegar-rows PATH : write the ordered one-based truth-table assignments added by CEGAR
 //   --restriction-counters zero|const|anchor : eager constant-only restriction counters in the CNF. For each
 //                    constant restriction pi (x_i := 0 for zero; both constants for const; per input the constant
 //                    with the larger restricted cost for anchor) the gates with a provably constant operand
@@ -63,6 +66,7 @@
 #include <condition_variable>
 #include <cstdio>
 #include <cstring>
+#include <fstream>
 #include <memory>
 #include <mutex>
 #include <new>
@@ -1167,11 +1171,55 @@ struct TightResidual {
 static int g_current_k = -1;
 static clk::time_point g_run_start = clk::now();
 
+// Records the permanent clause stream before the backend's internal simplification.
+// This is an experimental replay artifact, not a solver proof or a Percy encoding change.
+class cnf_capture_wrapper final : public solver_wrapper {
+public:
+    explicit cnf_capture_wrapper(std::unique_ptr<solver_wrapper> inner)
+        : inner_(std::move(inner)) {}
+
+    void restart() override { clauses_.clear(); inner_->restart(); }
+    void set_nr_vars(int n) override { inner_->set_nr_vars(n); }
+    int nr_vars() override { return inner_->nr_vars(); }
+    int nr_clauses() override { return inner_->nr_clauses(); }
+    int nr_conflicts() override { return inner_->nr_conflicts(); }
+    void add_var() override { inner_->add_var(); }
+    int add_clause(pabc::lit* begin, pabc::lit* end) override {
+        clauses_.emplace_back(begin, end);
+        return inner_->add_clause(begin, end);
+    }
+    int var_value(int v) override { return inner_->var_value(v); }
+    synth_result solve(int limit = 0) override { return inner_->solve(limit); }
+    synth_result solve(pabc::lit* begin, pabc::lit* end, int limit = 0) override {
+        return inner_->solve(begin, end, limit);
+    }
+
+    bool write_dimacs(const std::string& path) const {
+        std::ofstream out(path, std::ios::out | std::ios::trunc);
+        if (!out) return false;
+        out << "p cnf " << inner_->nr_vars() << " " << clauses_.size() << "\n";
+        for (const auto& clause : clauses_) {
+            for (pabc::lit lit : clause) {
+                const int var = static_cast<int>(lit >> 1) + 1;
+                out << ((lit & 1) ? -var : var) << " ";
+            }
+            out << "0\n";
+        }
+        return static_cast<bool>(out);
+    }
+
+private:
+    std::unique_ptr<solver_wrapper> inner_;
+    std::vector<std::vector<pabc::lit>> clauses_;
+};
+
 static int run_main(int argc, char** argv) {
     int n = 0, start = 1, budget = -1, maxk = 64, conflicts = 0;
     double wall_seconds = 0;          // 0 = no driver deadline (the harness may still kill the run)
     bool budget_conflicts = false;    // false: --conflicts limits each SAT call (Percy's own meaning)
     std::string tt_hex, dc_hex, solver_name = "bsat", method = "std";
+    std::string dump_final_cnf;
+    std::string capture_cegar_rows;
     std::string upper_witness_spec;  // --upper-witness: external chain giving a verified upper bound
     bool nosym = false;
     Extra ex;
@@ -1188,6 +1236,8 @@ static int run_main(int argc, char** argv) {
         else if (a == "--max") maxk = std::stoi(next());
         else if (a == "--conflicts") conflicts = std::stoi(next());
         else if (a == "--seconds") wall_seconds = std::stod(next());
+        else if (a == "--dump-final-cnf") dump_final_cnf = next();
+        else if (a == "--capture-cegar-rows") capture_cegar_rows = next();
         else if (a == "--conflict-scope") {
             const auto scope = next();
             if (scope == "call") budget_conflicts = false;
@@ -1557,6 +1607,13 @@ static int run_main(int argc, char** argv) {
 #endif
     else if (solver_name == "bmcg") solver.reset(new bmcg_wrapper);
     else { fprintf(stderr, "unknown solver %s\n", solver_name.c_str()); return 2; }
+    auto* satoko_for_control = dynamic_cast<satoko_wrapper*>(solver.get());
+    cnf_capture_wrapper* capture = nullptr;
+    if (!dump_final_cnf.empty()) {
+        auto wrapped = std::make_unique<cnf_capture_wrapper>(std::move(solver));
+        capture = wrapped.get();
+        solver = std::move(wrapped);
+    }
     // Wall-clock deadline for the whole run (all budgets): a watcher thread raises Satoko's stop
     // flag, so the running SAT call returns unknown and the budget is reported as wall_deadline.
     int stop_flag = 0;
@@ -1569,7 +1626,7 @@ static int run_main(int argc, char** argv) {
         : clk::time_point::max();
     if (wall_seconds > 0) {
 #ifdef USE_SATOKO
-        const auto backend = dynamic_cast<satoko_wrapper*>(solver.get());
+        const auto backend = satoko_for_control;
         if (!backend) { fprintf(stderr, "--seconds needs --solver satoko\n"); return 2; }
         satoko::satoko_set_stop(backend->solver, &stop_flag);
         watcher = std::thread([&] {
@@ -1658,7 +1715,7 @@ static int run_main(int argc, char** argv) {
             const int conflicts_before = solver->nr_conflicts();
             long decisions = 0, propagations_before = 0;
 #ifdef USE_SATOKO
-            const auto satoko_backend = dynamic_cast<satoko_wrapper*>(solver.get());
+            const auto satoko_backend = satoko_for_control;
             if (satoko_backend)
                 propagations_before = satoko::satoko_stats(satoko_backend->solver)->n_propagations_all;
 #endif
@@ -1712,6 +1769,7 @@ static int run_main(int argc, char** argv) {
             int extra_clauses = 0;
             double encoding_seconds = 0;
             int cegar_rows = 0;
+            std::vector<int> cegar_row_sequence;
             RestrictionStats rstats;
             unsigned restriction_run = 0;  // consecutive certificate cuts since the last CEGAR row
             std::vector<int> layer_features;
@@ -1746,6 +1804,7 @@ static int run_main(int argc, char** argv) {
                             const auto row_start = clk::now();
                             ++cegar_rows;
                             const bool row_encoded = enc.create_tt_clauses(sp, iMint - 1);
+                            cegar_row_sequence.push_back(iMint);
                             encoding_seconds += since(row_start);
                             if (!row_encoded) { st = "UNSAT"; break; }
                         }
@@ -1864,6 +1923,17 @@ static int run_main(int argc, char** argv) {
             if (st == "SAT") reason = "sat";
             else if (st == "UNSAT") reason = "unsat";
             else if (reason.empty()) reason = "unknown";
+            if (!capture_cegar_rows.empty() && cegar) {
+                std::ofstream rows_out(capture_cegar_rows, std::ios::out | std::ios::trunc);
+                if (!rows_out) {
+                    fprintf(stderr, "cannot write CEGAR rows %s\n", capture_cegar_rows.c_str());
+                    return 2;
+                }
+                rows_out << "{\"k\":" << k << ",\"rows\":[";
+                for (size_t ri = 0; ri < cegar_row_sequence.size(); ++ri)
+                    rows_out << (ri ? "," : "") << cegar_row_sequence[ri];
+                rows_out << "]}\n";
+            }
             printf("{\"k\":%d,\"status\":\"%s\",\"reason\":\"%s\",\"elapsed\":%.6f,\"sat_calls\":%d,"
                    "\"conflict_limit\":%d,\"conflict_scope\":\"%s\",\"wall_limit\":%.3f,",
                    k, st.c_str(), reason.c_str(), since(g_run_start), sat_calls, sp.conflict_limit,
@@ -2019,6 +2089,10 @@ static int run_main(int argc, char** argv) {
     }
     double total = since(t0);
     if (found == 0) final_reason = "sat";
+    if (capture && !capture->write_dimacs(dump_final_cnf)) {
+        fprintf(stderr, "cannot write final CNF %s\n", dump_final_cnf.c_str());
+        return 2;
+    }
     printf("{\"final\":\"%s\",\"reason\":\"%s\",\"last_k\":%d,\"steps\":%d,\"seconds\":%.6f,"
            "\"target_constraints_seconds\":%.6f,\"distinction_clauses\":%zu", final_status.c_str(),
            final_reason.c_str(), g_current_k, found, total, target_constraints_seconds, layer.clauses.size());

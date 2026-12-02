@@ -1,0 +1,86 @@
+{
+  "schema": "signed-solver-option-ablation/1",
+  "objective": "Isolate one solver control at a time on hard signed-rule cases and a held-out control.",
+  "baseline": "signed-noreapply-minimum",
+  "baseline_flags": [
+    "--signed-reconvergence-noreapply"
+  ],
+  "treatments": {
+    "signed-blocking-literals": [
+      "--signed-reconvergence-noreapply",
+      "--blocking-literals"
+    ],
+    "signed-dynamic-lbd": [
+      "--signed-reconvergence-noreapply",
+      "--restart",
+      "dynamic-lbd"
+    ],
+    "signed-tiered-lbd": [
+      "--signed-reconvergence-noreapply",
+      "--reduce",
+      "tiered-lbd",
+      "--reduce-increment",
+      "300"
+    ],
+    "signed-factored-mux": [
+      "--signed-reconvergence-noreapply",
+      "--factored-mux"
+    ]
+  },
+  "profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars",
+    "--cubes",
+    "0"
+  ],
+  "targets": [
+    {
+      "name": "hypergraph-14",
+      "n": 7,
+      "interest_budget": 6,
+      "truth_table": "fcf8ccc8fcf0ccc08888888880808080",
+      "family": "hypergraph"
+    },
+    {
+      "name": "comparator-10",
+      "n": 8,
+      "interest_budget": 7,
+      "truth_table": "fffffffffffffffffffffffffffefffafffffffffffefffafffffffffffafffa",
+      "family": "comparator"
+    },
+    {
+      "name": "read-once-02",
+      "n": 5,
+      "interest_budget": 4,
+      "truth_table": "fefaeeaa",
+      "family": "read-once"
+    }
+  ],
+  "seeds": [
+    1,
+    2
+  ],
+  "per_process_hard_cap_seconds": 30.0,
+  "workers": 1,
+  "pair_order": "alternates baseline-first and treatment-first by pair index",
+  "witness_check": "bench.one independently checks each SAT witness against all rows",
+  "unsat_grade": "solver verdict only; no proof certificate emitted",
+  "files_sha256": {
+    "synsat": "b7c7645e678a026ad61be3cbb3887ce9d81b1265997e4b226dd75f6fb7caa2e1",
+    "percy_reference": "5c5f0009077c509b7819f8d47b80346b39052137b321964cb41dcd420ac7b142"
+  },
+  "started_unix_seconds": 1796171082.539608
+}

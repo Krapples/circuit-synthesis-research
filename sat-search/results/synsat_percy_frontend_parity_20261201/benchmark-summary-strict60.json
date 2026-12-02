@@ -1,0 +1,546 @@
+{
+  "schema": "percy-like-benchmark-summary/1",
+  "cap_policy": "Percy internal 60 s with 5 s cleanup grace; SynSat strict external 60 s",
+  "baseline": "SynSat Percy-like v1, exact profile in each run manifest",
+  "npn4_unsat_budget_call_difference_vs_baseline": 534,
+  "runs": {
+    "npn4-baseline": {
+      "file": "paired-npn4-baseline-strict60.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 165,
+          "final_statuses": {
+            "SAT": 160,
+            "UNKNOWN": 5
+          },
+          "aggregate_process_seconds": 940.383065,
+          "independently_verified_witnesses": 160,
+          "budget_statuses": {
+            "SAT": 160,
+            "UNSAT": 595
+          },
+          "budget_solver_seconds": {
+            "SAT": 263.262123,
+            "UNSAT": 435.94932
+          },
+          "conflicts": {
+            "SAT": 8364627,
+            "UNSAT": 13261952
+          },
+          "propagations": {
+            "SAT": 482437096,
+            "UNSAT": 739279771
+          }
+        },
+        "percy": {
+          "targets": 165,
+          "final_statuses": {
+            "SAT": 149,
+            "TIMEOUT": 16
+          },
+          "aggregate_process_seconds": 1439.162598,
+          "independently_verified_witnesses": 149,
+          "budget_statuses": {
+            "SAT": 149,
+            "TIMEOUT": 16,
+            "UNSAT": 905
+          },
+          "budget_solver_seconds": {
+            "SAT": 197.20213,
+            "TIMEOUT": 768.400295,
+            "UNSAT": 472.135667
+          },
+          "conflicts": {
+            "SAT": 3131144,
+            "TIMEOUT": 6553028,
+            "UNSAT": 7123029
+          },
+          "propagations": {
+            "SAT": 107026653,
+            "TIMEOUT": 259513346,
+            "UNSAT": 232479344
+          }
+        }
+      }
+    },
+    "npn4-complexity-bounds": {
+      "file": "paired-npn4-complexity-bounds-strict60.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 165,
+          "final_statuses": {
+            "SAT": 159,
+            "UNKNOWN": 6
+          },
+          "aggregate_process_seconds": 971.372868,
+          "independently_verified_witnesses": 159,
+          "budget_statuses": {
+            "SAT": 159,
+            "UNSAT": 61
+          },
+          "budget_solver_seconds": {
+            "SAT": 274.784435,
+            "UNSAT": 457.964868
+          },
+          "conflicts": {
+            "SAT": 8156192,
+            "UNSAT": 11709827
+          },
+          "propagations": {
+            "SAT": 469147405,
+            "UNSAT": 677776059
+          }
+        }
+      }
+    },
+    "npn4-constructive": {
+      "file": "paired-npn4-constructive-strict60.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 165,
+          "final_statuses": {
+            "SAT": 160,
+            "UNKNOWN": 5
+          },
+          "aggregate_process_seconds": 808.833704,
+          "independently_verified_witnesses": 160,
+          "budget_statuses": {
+            "SAT": 160,
+            "UNSAT": 61
+          },
+          "budget_solver_seconds": {
+            "SAT": 179.840729,
+            "UNSAT": 442.519219
+          },
+          "conflicts": {
+            "SAT": 4554053,
+            "UNSAT": 11709827
+          },
+          "propagations": {
+            "SAT": 280300193,
+            "UNSAT": 677776059
+          }
+        }
+      }
+    },
+    "n5n6-baseline": {
+      "file": "paired-n5n6-baseline.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 10,
+          "final_statuses": {
+            "SAT": 5,
+            "UNKNOWN": 5
+          },
+          "aggregate_process_seconds": 335.224119,
+          "independently_verified_witnesses": 5,
+          "budget_statuses": {
+            "SAT": 5,
+            "UNSAT": 34
+          },
+          "budget_solver_seconds": {
+            "SAT": 16.66793,
+            "UNSAT": 105.163337
+          },
+          "conflicts": {
+            "SAT": 510473,
+            "UNSAT": 3102112
+          },
+          "propagations": {
+            "SAT": 34233994,
+            "UNSAT": 213690784
+          }
+        },
+        "percy": {
+          "targets": 10,
+          "final_statuses": {
+            "SAT": 5,
+            "TIMEOUT": 5
+          },
+          "aggregate_process_seconds": 373.499515,
+          "independently_verified_witnesses": 5,
+          "budget_statuses": {
+            "SAT": 5,
+            "TIMEOUT": 5,
+            "UNSAT": 67
+          },
+          "budget_solver_seconds": {
+            "SAT": 7.074545,
+            "TIMEOUT": 194.637233,
+            "UNSAT": 171.685443
+          },
+          "conflicts": {
+            "SAT": 145951,
+            "TIMEOUT": 1679130,
+            "UNSAT": 2037569
+          },
+          "propagations": {
+            "SAT": 5316647,
+            "TIMEOUT": 79015015,
+            "UNSAT": 87716972
+          }
+        }
+      }
+    },
+    "n5n6-complexity-bounds": {
+      "file": "paired-n5n6-complexity-bounds.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 10,
+          "final_statuses": {
+            "SAT": 5,
+            "UNKNOWN": 5
+          },
+          "aggregate_process_seconds": 324.883987,
+          "independently_verified_witnesses": 5,
+          "budget_statuses": {
+            "SAT": 5,
+            "UNSAT": 2
+          },
+          "budget_solver_seconds": {
+            "SAT": 16.466313,
+            "UNSAT": 8.267444
+          },
+          "conflicts": {
+            "SAT": 510473,
+            "UNSAT": 267112
+          },
+          "propagations": {
+            "SAT": 34233994,
+            "UNSAT": 15781683
+          }
+        }
+      }
+    },
+    "n5n6-constructive": {
+      "file": "paired-n5n6-constructive.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 10,
+          "final_statuses": {
+            "SAT": 5,
+            "UNKNOWN": 5
+          },
+          "aggregate_process_seconds": 320.102678,
+          "independently_verified_witnesses": 5,
+          "budget_statuses": {
+            "SAT": 5,
+            "UNSAT": 2
+          },
+          "budget_solver_seconds": {
+            "SAT": 11.385833,
+            "UNSAT": 8.590627
+          },
+          "conflicts": {
+            "SAT": 300288,
+            "UNSAT": 267112
+          },
+          "propagations": {
+            "SAT": 21500278,
+            "UNSAT": 15781683
+          }
+        }
+      }
+    },
+    "n5n6-recursive-constructive-hard": {
+      "file": "paired-n5n6-recursive-hard-strict60.jsonl",
+      "arm_summaries": {
+        "synsat": {
+          "targets": 6,
+          "final_statuses": {
+            "SAT": 2,
+            "UNKNOWN": 4
+          },
+          "aggregate_process_seconds": 240.095601,
+          "independently_verified_witnesses": 2,
+          "budget_statuses": {
+            "SAT": 2
+          },
+          "budget_solver_seconds": {
+            "SAT": 3e-06
+          },
+          "conflicts": {
+            "SAT": 0
+          },
+          "propagations": {
+            "SAT": 0
+          }
+        }
+      }
+    }
+  },
+  "n5n6_target_outcomes": {
+    "comparator-07": {
+      "n": 5,
+      "baseline": {
+        "status": "SAT",
+        "steps": 8,
+        "method": null,
+        "process_seconds": 2.10299490000034,
+        "witness_independently_verified": true
+      },
+      "percy": {
+        "status": "SAT",
+        "steps": 8,
+        "process_seconds": 3.543475500002387,
+        "witness_independently_verified": true
+      },
+      "constructive": {
+        "status": "SAT",
+        "steps": 8,
+        "method": "cofactor-insertion",
+        "process_seconds": 0.012989700000616722,
+        "witness_independently_verified": true
+      }
+    },
+    "exactly-3-of-6": {
+      "n": 6,
+      "baseline": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.014589099999284,
+        "witness_independently_verified": null
+      },
+      "percy": {
+        "status": "TIMEOUT",
+        "steps": -1,
+        "process_seconds": 60.02156059999834,
+        "witness_independently_verified": null
+      },
+      "constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.00857720000204,
+        "witness_independently_verified": null
+      },
+      "recursive_constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.01941380000062,
+        "witness_independently_verified": null
+      }
+    },
+    "graph-01": {
+      "n": 5,
+      "baseline": {
+        "status": "SAT",
+        "steps": 8,
+        "method": null,
+        "process_seconds": 8.518678000000364,
+        "witness_independently_verified": true
+      },
+      "percy": {
+        "status": "SAT",
+        "steps": 8,
+        "process_seconds": 29.469184900000982,
+        "witness_independently_verified": true
+      },
+      "constructive": {
+        "status": "SAT",
+        "steps": 8,
+        "method": null,
+        "process_seconds": 9.216877700004261,
+        "witness_independently_verified": true
+      }
+    },
+    "graph-02": {
+      "n": 6,
+      "baseline": {
+        "status": "SAT",
+        "steps": 8,
+        "method": null,
+        "process_seconds": 19.189332999994804,
+        "witness_independently_verified": true
+      },
+      "percy": {
+        "status": "SAT",
+        "steps": 8,
+        "process_seconds": 37.29928220000147,
+        "witness_independently_verified": true
+      },
+      "constructive": {
+        "status": "SAT",
+        "steps": 8,
+        "method": null,
+        "process_seconds": 10.790167699997255,
+        "witness_independently_verified": true
+      }
+    },
+    "hypergraph-03": {
+      "n": 6,
+      "baseline": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.01839060000202,
+        "witness_independently_verified": null
+      },
+      "percy": {
+        "status": "TIMEOUT",
+        "steps": -1,
+        "process_seconds": 60.013220900000306,
+        "witness_independently_verified": null
+      },
+      "constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.01357690000441,
+        "witness_independently_verified": null
+      },
+      "recursive_constructive": {
+        "status": "SAT",
+        "steps": 9,
+        "method": "recursive-cofactor-implication",
+        "process_seconds": 0.012413099997502286,
+        "witness_independently_verified": true
+      }
+    },
+    "hypergraph-07": {
+      "n": 5,
+      "baseline": {
+        "status": "SAT",
+        "steps": 7,
+        "method": null,
+        "process_seconds": 5.332027600001311,
+        "witness_independently_verified": true
+      },
+      "percy": {
+        "status": "SAT",
+        "steps": 7,
+        "process_seconds": 3.0854521000001114,
+        "witness_independently_verified": true
+      },
+      "constructive": {
+        "status": "SAT",
+        "steps": 7,
+        "method": "cofactor-suffix",
+        "process_seconds": 0.011157799999637064,
+        "witness_independently_verified": true
+      },
+      "recursive_constructive": {
+        "status": "SAT",
+        "steps": 7,
+        "method": "recursive-cofactor-implication",
+        "process_seconds": 0.01210220000211848,
+        "witness_independently_verified": true
+      }
+    },
+    "hypergraph-08": {
+      "n": 6,
+      "baseline": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.0171865999946,
+        "witness_independently_verified": null
+      },
+      "percy": {
+        "status": "TIMEOUT",
+        "steps": -1,
+        "process_seconds": 60.02035579999938,
+        "witness_independently_verified": null
+      },
+      "constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.00945520000096,
+        "witness_independently_verified": null
+      },
+      "recursive_constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.011405999997805,
+        "witness_independently_verified": null
+      }
+    },
+    "parity-5": {
+      "n": 5,
+      "baseline": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.00815619999776,
+        "witness_independently_verified": null
+      },
+      "percy": {
+        "status": "TIMEOUT",
+        "steps": -1,
+        "process_seconds": 60.02062950000254,
+        "witness_independently_verified": null
+      },
+      "constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.01813469999615,
+        "witness_independently_verified": null
+      },
+      "recursive_constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.02004440000019,
+        "witness_independently_verified": null
+      }
+    },
+    "read-once-07": {
+      "n": 5,
+      "baseline": {
+        "status": "SAT",
+        "steps": 4,
+        "method": null,
+        "process_seconds": 0.013497799998731352,
+        "witness_independently_verified": true
+      },
+      "percy": {
+        "status": "SAT",
+        "steps": 4,
+        "process_seconds": 0.012959399995452259,
+        "witness_independently_verified": true
+      },
+      "constructive": {
+        "status": "SAT",
+        "steps": 4,
+        "method": "pair-decomposition",
+        "process_seconds": 0.011119100003270432,
+        "witness_independently_verified": true
+      }
+    },
+    "threshold-6-4": {
+      "n": 6,
+      "baseline": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.00926540000364,
+        "witness_independently_verified": null
+      },
+      "percy": {
+        "status": "TIMEOUT",
+        "steps": -1,
+        "process_seconds": 60.013393900000665,
+        "witness_independently_verified": null
+      },
+      "constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.01062169999932,
+        "witness_independently_verified": null
+      },
+      "recursive_constructive": {
+        "status": "UNKNOWN",
+        "steps": null,
+        "method": null,
+        "process_seconds": 60.020221600003424,
+        "witness_independently_verified": null
+      }
+    }
+  }
+}

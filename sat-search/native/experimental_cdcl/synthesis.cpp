@@ -304,6 +304,9 @@ public:
       : n_(n), budget_(budget), truth_(truth), care_(care), options_(options),
         topology_fence_(topology_fence), rng_(options.seed) {
     if (budget_ <= 0) throw std::invalid_argument("positive gate budget required");
+    if (options_.signed_reconvergence_no_reapplication && has_topology_fence())
+      throw std::invalid_argument(
+          "signed reconvergence no-reapplication is incompatible with topology-fence search");
     if (options_.first_gate_bounds &&
         (n_ > 6 || !options_.all_steps_used || options_.produce_proof || options_.monotone))
       throw std::invalid_argument(
@@ -1029,6 +1032,8 @@ private:
     } else if (options_.basic_no_reapplication) {
       add_basic_no_reapplication();
     }
+    if (options_.signed_reconvergence_no_reapplication)
+      add_signed_reconvergence_no_reapplication();
     const bool symvar_on = options_.symmetric_input_order > 0 ||
         (options_.symmetric_input_order < 0 && symvar_proved_compatible());
     if (symvar_on) add_symmetric_input_order();
@@ -1602,6 +1607,142 @@ private:
             for (const PairSelector& next : later_pairs) {
               if (next.first == lo && next.second == hi) {
                 add_clause({-current.variable, -next.variable});
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  void add_signed_reconvergence_no_reapplication() {
+    // Normalized operators are signed products: 0=(+,+), 1=(+,-),
+    // 2=(-,+), 3=NOT((-,-)). The consumer's code gives the effective
+    // literal phases on its two selected inputs; a producer coded 3 adds
+    // one more phase flip to every read of its output.
+    constexpr std::array<std::array<int, 2>, 4> phase{{
+        {{0, 0}}, {{0, 1}}, {{1, 0}}, {{1, 1}}}};
+    // truth_table_operators stores (row 1, row 2, row 3), i.e. low, high,
+    // and their equality bit. These are the exact codewords for ops 0..3.
+    constexpr std::array<std::array<int, 3>, 4> truth_code{{
+        {{0, 0, 1}}, {{1, 0, 0}}, {{0, 1, 0}}, {{1, 1, 1}}}};
+    const auto add_operator_mismatch = [&](std::vector<int>& clause,
+                                           int gate, int op) {
+      const auto& vars = operations_[static_cast<std::size_t>(gate)];
+      if (options_.truth_table_operators) {
+        for (int bit = 0; bit < 3; ++bit) {
+          const int variable = vars[static_cast<std::size_t>(bit)];
+          clause.push_back(truth_code[static_cast<std::size_t>(op)]
+                                      [static_cast<std::size_t>(bit)]
+                               ? -variable : variable);
+        }
+      } else {
+        clause.push_back(-vars[static_cast<std::size_t>(op)]);
+      }
+    };
+
+    for (int first_gate = 0; first_gate < budget_; ++first_gate) {
+      const int first_node = n_ + first_gate;
+      for (int second_gate = first_gate + 1; second_gate < budget_; ++second_gate) {
+        const int second_node = n_ + second_gate;
+        for (int consumer_gate = second_gate + 1; consumer_gate < budget_; ++consumer_gate) {
+          const auto& first_pairs = pairs_[static_cast<std::size_t>(first_gate)];
+          const auto& second_pairs = pairs_[static_cast<std::size_t>(second_gate)];
+          const auto& consumer_pairs = pairs_[static_cast<std::size_t>(consumer_gate)];
+          for (const PairSelector& a : first_pairs) {
+            for (const PairSelector& b : second_pairs) {
+              int shared = -1;
+              int other_a = -1, other_b = -1;
+              for (int x : {a.first, a.second}) {
+                for (int y : {b.first, b.second}) {
+                  if (x == y) {
+                    if (shared != -1) { shared = -2; break; }
+                    shared = x;
+                  }
+                }
+                if (shared == -2) break;
+              }
+              if (shared < 0) continue;
+              other_a = a.first == shared ? a.second : a.first;
+              other_b = b.first == shared ? b.second : b.first;
+              if (other_a == other_b) continue;
+              const int lo = std::min(first_node, second_node);
+              const int hi = std::max(first_node, second_node);
+              for (const PairSelector& c : consumer_pairs) {
+                if (c.first != lo || c.second != hi) continue;
+                for (int op_a = 0; op_a < 4; ++op_a) {
+                  for (int op_b = 0; op_b < 4; ++op_b) {
+                    // Sign of the shared literal in each producer's product.
+                    const int shared_a = (a.first == shared ? phase[op_a][0] : phase[op_a][1]);
+                    const int shared_b = (b.first == shared ? phase[op_b][0] : phase[op_b][1]);
+                    const bool same_shared_literal = shared_a == shared_b;
+                    if (!same_shared_literal && options_.truth_table_operators) {
+                      // Opposite producer phases allow only the consumer
+                      // operator whose two effective reads are both negative.
+                      // The truth-table encoding's parity constraints make
+                      // the third operator bit a function of the first two,
+                      // so two implications select that one codeword instead
+                      // of excluding the other three codewords individually.
+                      int allowed_op = -1;
+                      for (int op_c = 0; op_c < 4; ++op_c) {
+                        int read_a = (c.first == first_node ? phase[op_c][0] : phase[op_c][1]);
+                        int read_b = (c.first == second_node ? phase[op_c][0] : phase[op_c][1]);
+                        read_a ^= (op_a == 3);
+                        read_b ^= (op_b == 3);
+                        if (read_a == 1 && read_b == 1) {
+                          allowed_op = op_c;
+                          break;
+                        }
+                      }
+                      if (allowed_op < 0)
+                        throw std::logic_error("no allowed signed reconvergence consumer operator");
+                      std::vector<int> common{-a.variable, -b.variable, -c.variable};
+                      add_operator_mismatch(common, first_gate, op_a);
+                      add_operator_mismatch(common, second_gate, op_b);
+                      const auto& consumer_ops = operations_[static_cast<std::size_t>(consumer_gate)];
+                      for (int bit = 0; bit < 2; ++bit) {
+                        std::vector<int> clause = common;
+                        const int variable = consumer_ops[static_cast<std::size_t>(bit)];
+                        clause.push_back(truth_code[static_cast<std::size_t>(allowed_op)]
+                                                    [static_cast<std::size_t>(bit)]
+                                             ? variable : -variable);
+                        add_clause(std::move(clause));
+                      }
+                      continue;
+                    }
+                    for (int op_c = 0; op_c < 4; ++op_c) {
+                      // op 3 physically complements its product output.
+                      int read_a = (c.first == first_node ? phase[op_c][0] : phase[op_c][1]);
+                      int read_b = (c.first == second_node ? phase[op_c][0] : phase[op_c][1]);
+                      read_a ^= (op_a == 3);
+                      read_b ^= (op_b == 3);
+                      // Each of the six Sol-reviewed rewrites strictly
+                      // reduces unfolded formula gate occurrences.
+                      if (same_shared_literal ? (read_a == 0 && read_b == 0)
+                                              : (read_a == 0 || read_b == 0)) {
+                        std::vector<int> clause{-a.variable, -b.variable, -c.variable};
+                        add_operator_mismatch(clause, first_gate, op_a);
+                        add_operator_mismatch(clause, second_gate, op_b);
+                        if (same_shared_literal && options_.truth_table_operators) {
+                          // Forbid this one consumer codeword with its first
+                          // two bits; the odd-parity encoding makes that
+                          // prefix unique among all four legal operators.
+                          const auto& consumer_ops =
+                              operations_[static_cast<std::size_t>(consumer_gate)];
+                          for (int bit = 0; bit < 2; ++bit) {
+                            const int variable = consumer_ops[static_cast<std::size_t>(bit)];
+                            clause.push_back(truth_code[static_cast<std::size_t>(op_c)]
+                                                        [static_cast<std::size_t>(bit)]
+                                                 ? -variable : variable);
+                          }
+                        } else {
+                          add_operator_mismatch(clause, consumer_gate, op_c);
+                        }
+                        add_clause(std::move(clause));
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -2411,6 +2552,10 @@ AigBudgetResult solve_aig_minimum_budget(
     throw std::invalid_argument(
         "full no-reapplication is valid only in increasing minimum_aig search");
   }
+  if (options.signed_reconvergence_no_reapplication) {
+    throw std::invalid_argument(
+        "signed reconvergence no-reapplication is valid only in increasing minimum_aig search");
+  }
   return solve_budget_internal(n, truth, care, budget, options, {});
 }
 
@@ -2560,6 +2705,9 @@ AigMinimumResult minimum_aig_topology_fences(
     int n, const std::vector<std::uint8_t>& truth,
     const std::vector<std::uint8_t>& care, int start, int max_budget,
     const AigOptions& options, const AigBudgetCallback& on_fence) {
+  if (options.signed_reconvergence_no_reapplication)
+    throw std::invalid_argument(
+        "signed reconvergence no-reapplication is incompatible with topology-fence search");
   validate_tables(n, truth, care);
   require_certified_symmetry_scope(options);
   if (options.monotone) {

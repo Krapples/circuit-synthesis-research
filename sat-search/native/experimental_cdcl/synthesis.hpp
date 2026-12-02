@@ -78,6 +78,8 @@ struct AigOptions {
   bool basic_and_absorption = true;
   bool basic_or_absorption = true;
   bool full_no_reapplication = false;
+  // Minimum-search-only phase-aware reconvergence rewrites. Disabled by default.
+  bool signed_reconvergence_no_reapplication = false;
   // Symmetric-input order (Percy's symvar): when swapping inputs i < j leaves
   // the specification unchanged, the first gate reading i comes no later than
   // the first gate reading j. Proved compatible with the default breaks above

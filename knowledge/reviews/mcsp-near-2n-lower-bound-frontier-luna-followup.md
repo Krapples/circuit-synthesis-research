@@ -1,0 +1,42 @@
+# MCSP near-`2N` deterministic circuit lower-bound frontier
+
+**Luna follow-up, 2026-12-01.** This is a bounded bibliographic frontier audit, not a proof review of the hosted Wittcop manuscript. Its full text and claimed theorem are covered in the separate [source audit](wittcop-mcsp-manuscript-source-audit.md). Sources.jsonl records the sources and review depth for deterministic retrieval.
+
+## Finding
+
+The closest historical benchmark located is the open problem stated by Chen, Li, and Yang: prove an unconditional `2n−o(n)` circuit-size lower bound for MCSP, even against deterministic circuits. The sentence's parameter is not reconciled here with the upload's `N=2^n` notation, so this audit does not treat it as a proved same-scale comparison. The statement appears in the full ECCC revision, §1.2.1, PDF p. 8, and the CCC 2022 version. It concerns circuit complexity of the *MCSP predicate*, not the complexity of a function represented by a truth table.
+
+The only source surfaced in this search that claims an unrestricted deterministic full-`B₂` lower bound at that scale for MCSP itself is the November 2026 Academia-hosted upload attributed to J. A. Wittcop: `C(MCSP[n−1]) ≥ (2−o(1))N`. The separate source audit reviewed its full 13-page extracted text. I found no author-controlled copy, arXiv/ECCC record, DBLP entry, proceedings/journal publication, DOI, associated Lean source archive, correction, or follow-up. The host-attributed claim must therefore be recorded as unverified, potentially important prior art, not as an established theorem. Search absence does not establish originality or that no other result exists.
+
+## Closest results and scope checks
+
+| Source | Result and exact comparison | Review / status |
+|---|---|---|
+| Chen–Li–Yang, “Better Magnification Results for Meta-Complexity Problems,” CCC 2022, DOI `10.4230/LIPIcs.CCC.2022.23`; ECCC TR22-086 Rev. 1 | Explicitly leaves unconditional `2n−o(n)` MCSP circuit lower bounds open, even for deterministic circuits (ECCC full text §1.2.1, p. 8). Elsewhere the paper proves conditional magnification consequences for *probabilistic* circuits of size `2N+O(N/log log N)` at specified thresholds; that conditional theorem is not a deterministic lower bound and does not close the open problem. | Full text reviewed for the open-problem statement and relevant theorem context. Published proceedings plus ECCC full version. |
+| Hirahara–Lu–Ren, “Bounded Relativization,” CCC 2023, DOI `10.4230/LIPIcs.CCC.2023.6`, full version ECCC TR23-070 | Theorem 4 / full-version Theorem 29: for every constant `ε>0`, `BPE^MCSP / 2^{εn} ⊄ SIZE[2^n/n]` (CCC pp. 6:5–6:6; full text §3.2). This is a near-maximum lower bound for a *complexity class with MCSP oracle and subexponential advice*, on its own `n`-bit language inputs. It is not a `2N−o(N)` lower bound for the MCSP Boolean predicate, and not an MCSP[n−1] result. | Full proceedings theorem and proof section inspected. Established published result; model/quantity differ. |
+| Kabanets et al., “Circuit Lower Bounds for MCSP from Local Pseudorandom Generators,” ICALP 2019, DOI `10.4230/LIPIcs.ICALP.2019.39` | Strong lower bounds for restricted models (including formulas, general branching programs, and constant-depth circuits, with model-specific bounds). Not an unrestricted full-`B₂` deterministic lower bound near `2N`. | Author research page and proceedings metadata/abstract reviewed; this audit did not re-read the paper’s full proof. |
+| Cheraghchi–Hirahara–Myrisiotis–Yoshida, “One-Tape Turing Machine and Branching Program Lower Bounds for MCSP,” STACS 2021, DOI `10.4230/LIPIcs.STACS.2021.23`; later Theory Comput. Syst. (2024) | Lower bounds concern one-tape time and branching-program models for exponential thresholds, not unrestricted Boolean circuit size of the MCSP predicate. | Proceedings metadata and abstract-level description reviewed; not a near-`2N` B₂ competitor. |
+| Austrin–Risse, “Sum-of-Squares Lower Bounds for the Minimum Circuit Size Problem,” CCC 2023, LIPIcs 264, article 31 | Degree lower bounds for SoS proofs *certifying* circuit-size lower bounds for Boolean functions, plus monotone variants. This is proof-system complexity, not circuit complexity of MCSP. | Proceedings abstract and theorem summary reviewed; not a circuit lower-bound competitor. |
+| Chen–Hirahara–Ren and later exponential-time near-maximum lower-bound papers (including STOC 2024/2025 follow-ups) | These establish near-maximum circuit complexity for languages in strong uniform classes, sometimes with MCSP oracle/advice. They do not show that the MCSP predicate itself needs near-`2N` circuits. | Search/citation-trail metadata and abstracts reviewed for scope; not exhaustively full-text audited. |
+
+## Variants checked
+
+- **Thresholds:** Wittcop’s claim is for `MCSP[n−1]` with neighboring claims at `n` and `n+1`; it does not cover the usual hardness-magnification regime `s=N^ε` or `2^{μn}`. The CCC 2022 open problem is stated for MCSP broadly and is not resolved merely by a theorem at one tiny threshold unless that theorem indeed proves the stated unconditional predicate lower bound.
+- **Circuit class/basis:** Wittcop specifies the full binary basis (`B₂`). Restricted AC⁰/AC⁰[p], formula, branching-program, one-tape, monotone, and proof-system bounds cannot be silently promoted to unrestricted `B₂`. Shannon/Lupanov maximum circuit-size statements for languages likewise concern a different function/class and do not imply a bound for MCSP itself.
+- **Deterministic versus probabilistic:** CCC 2022’s `2N+O(N/log log N)` result is a conditional upper-bound implication for probabilistic circuits. It is not evidence of an unconditional lower bound. The CCC 2023 BPE^MCSP statement lower-bounds a class even against ordinary circuits, but uses an oracle/advice class and has near-maximum size scale `2^n/n` in a different input length.
+- **Explicit versus sparse:** Results on sparse languages or on hard functions represented by truth tables are not bounds on the circuit complexity of the total MCSP decision function. The Wittcop upload purports to address the total predicate at a specific threshold.
+
+## Source / citation-chain outcome
+
+Exact-title, exact-author, theorem-phrase, and model-variant searches were run against web-indexed ECCC, arXiv, DBLP/proceedings, author/institution pages, and broad search results; backward and forward leads from the CCC 2022 open-problem paper and adjacent MCSP lower-bound papers were checked. Searches included `MCSP[n−1]`, `2N−o(N)`, `2n−o(n)`, deterministic circuits, full binary basis, and post-2022 date filters. These are logged at summary level in the JSONL sidecar. No independent author version or later paper claiming the same predicate/model/scale surfaced. Academia itself currently indexes and presents the claimed theorem; that is not independent corroboration.
+
+This is not a complete Google Scholar citation census: Scholar access was not available as a verifiable, exportable primary record in this pass. Search-engine indexing is incomplete, new uploads may appear, and claims could be described under another title or terminology. Consequently write “no other such source surfaced in this bounded search,” not “Wittcop is the only result” or “the result is original.”
+
+## Research implication
+
+Keep two frontier labels separate:
+
+1. **Established literature:** CCC 2022 records an unconditional deterministic `2n−o(n)` MCSP-predicate lower bound as open. Normalize its `n` against each source’s input-length and truth-table notation before comparing constants; established neighboring lower bounds use materially different oracle/advice, restricted-model, proof-system, or conditional assumptions.
+2. **Potentially relevant unverified claim:** the Academia upload states a full-`B₂`, deterministic `(2−o(1))N` lower bound for `MCSP[n−1]`, which would address that scale of open problem if the theorem and model conventions are correct. Provenance and independent mathematical verification remain open.
+
+Nothing found here directly bears on the repository’s certificate-intersection rank theorem, distinction-deficit FPT, low-excess synthesis, or regional certificate decomposition: these use different objects/parameters, and no reduction is supplied by the sources reviewed. The immediate useful action remains source authentication and independent proof/Lean replay of the hosted claim, while preserving the published open problem as the established baseline.

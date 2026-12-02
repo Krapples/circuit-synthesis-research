@@ -193,7 +193,7 @@ python sat-search/experiments/certify_synthesis.py --verify <cnf.gz> <drup.gz>
 
 The read-once intersection property is classical. The rank, fooling-set and biclique-partition
 tools also have established antecedents. [Karchmer et al.](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/KLNSW93/paper.pdf) ·
-[Schneider et al.](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SEA.2025.18)
+[Ghosal and Karrenbauer, SEA 2025](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SEA.2025.18)
 
 ## Provider-compatible certificate bounds
 

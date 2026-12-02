@@ -1,0 +1,6520 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "n5n8",
+  "baseline": "SynSat Percy-like v1 (frozen flags in PROFILE)",
+  "synsat_variant": "signed-noreapply-minimum",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "percy_rerun": false,
+  "target_count": 72,
+  "targets": [
+    {
+      "name": "hypergraph-02",
+      "family": "hypergraph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "e0c0e000",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 7,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            8,
+            9
+          ],
+          [
+            1,
+            6,
+            10
+          ]
+        ],
+        "output": 11
+      }
+    },
+    {
+      "name": "hypergraph-03",
+      "family": "hypergraph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "eeeaecc0a880a880",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 16,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            5,
+            10
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            12
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            14
+          ],
+          [
+            0,
+            3,
+            14
+          ],
+          [
+            1,
+            15,
+            16
+          ],
+          [
+            1,
+            13,
+            17
+          ],
+          [
+            1,
+            11,
+            18
+          ],
+          [
+            1,
+            9,
+            19
+          ],
+          [
+            1,
+            7,
+            20
+          ]
+        ],
+        "output": 21
+      }
+    },
+    {
+      "name": "hypergraph-04",
+      "family": "hypergraph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffff8a8ffe8a8a8fcccf000c8c80000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 22,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            6,
+            11
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            13
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            5,
+            15
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            5,
+            17
+          ],
+          [
+            0,
+            4,
+            13
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            4,
+            20
+          ],
+          [
+            1,
+            19,
+            21
+          ],
+          [
+            1,
+            18,
+            22
+          ],
+          [
+            1,
+            16,
+            23
+          ],
+          [
+            1,
+            14,
+            24
+          ],
+          [
+            1,
+            12,
+            25
+          ],
+          [
+            1,
+            10,
+            26
+          ],
+          [
+            1,
+            8,
+            27
+          ]
+        ],
+        "output": 28
+      }
+    },
+    {
+      "name": "hypergraph-05",
+      "family": "hypergraph",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffeeffaaffccff00feeeeaaafcccc800f8a0e8a0f800c800f8a0e8a0f800c800",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 20,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            7,
+            10
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            7,
+            12
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            5,
+            14
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            16
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            18
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            20
+          ],
+          [
+            1,
+            19,
+            21
+          ],
+          [
+            1,
+            17,
+            22
+          ],
+          [
+            1,
+            15,
+            23
+          ],
+          [
+            1,
+            13,
+            24
+          ],
+          [
+            1,
+            11,
+            25
+          ],
+          [
+            1,
+            9,
+            26
+          ]
+        ],
+        "output": 27
+      }
+    },
+    {
+      "name": "hypergraph-07",
+      "family": "hypergraph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "ecc0e000",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 10,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            10,
+            11
+          ],
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            1,
+            6,
+            13
+          ]
+        ],
+        "output": 14
+      }
+    },
+    {
+      "name": "hypergraph-08",
+      "family": "hypergraph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "ffa0e0a0fc00c000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 14,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            10
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            12
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            14
+          ],
+          [
+            1,
+            13,
+            15
+          ],
+          [
+            1,
+            11,
+            16
+          ],
+          [
+            1,
+            9,
+            17
+          ],
+          [
+            1,
+            7,
+            18
+          ]
+        ],
+        "output": 19
+      }
+    },
+    {
+      "name": "hypergraph-09",
+      "family": "hypergraph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffffea0fa00fa00feaafca0c000c000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 22,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            6,
+            11
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            5,
+            13
+          ],
+          [
+            0,
+            5,
+            9
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            5,
+            16
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            18
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            5,
+            20
+          ],
+          [
+            1,
+            19,
+            21
+          ],
+          [
+            1,
+            17,
+            22
+          ],
+          [
+            1,
+            15,
+            23
+          ],
+          [
+            1,
+            14,
+            24
+          ],
+          [
+            1,
+            12,
+            25
+          ],
+          [
+            1,
+            10,
+            26
+          ],
+          [
+            1,
+            8,
+            27
+          ]
+        ],
+        "output": 28
+      }
+    },
+    {
+      "name": "hypergraph-10",
+      "family": "hypergraph",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffe8fee8ffe8f8e8eea0eea0eca0a0a0ffc8fec8ffc8f8c8ee00ee00cc000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 22,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            6,
+            10
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            6,
+            12
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            6,
+            14
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            16
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            5,
+            18
+          ],
+          [
+            0,
+            4,
+            18
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            5,
+            21
+          ],
+          [
+            1,
+            20,
+            22
+          ],
+          [
+            1,
+            19,
+            23
+          ],
+          [
+            1,
+            17,
+            24
+          ],
+          [
+            1,
+            15,
+            25
+          ],
+          [
+            1,
+            13,
+            26
+          ],
+          [
+            1,
+            11,
+            27
+          ],
+          [
+            1,
+            9,
+            28
+          ]
+        ],
+        "output": 29
+      }
+    },
+    {
+      "name": "hypergraph-12",
+      "family": "hypergraph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "f880e880",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            11
+          ],
+          [
+            0,
+            3,
+            11
+          ],
+          [
+            1,
+            12,
+            13
+          ],
+          [
+            1,
+            10,
+            14
+          ],
+          [
+            1,
+            8,
+            15
+          ],
+          [
+            1,
+            6,
+            16
+          ]
+        ],
+        "output": 17
+      }
+    },
+    {
+      "name": "hypergraph-13",
+      "family": "hypergraph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fe00f000fe000000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 10,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            11
+          ],
+          [
+            1,
+            10,
+            12
+          ],
+          [
+            1,
+            8,
+            13
+          ],
+          [
+            1,
+            7,
+            14
+          ]
+        ],
+        "output": 15
+      }
+    },
+    {
+      "name": "hypergraph-14",
+      "family": "hypergraph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fcf8ccc8fcf0ccc08888888880808080",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            6,
+            11
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            13
+          ],
+          [
+            0,
+            5,
+            13
+          ],
+          [
+            1,
+            14,
+            15
+          ],
+          [
+            1,
+            12,
+            16
+          ],
+          [
+            1,
+            10,
+            17
+          ],
+          [
+            1,
+            8,
+            18
+          ]
+        ],
+        "output": 19
+      }
+    },
+    {
+      "name": "hypergraph-15",
+      "family": "hypergraph",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffeaffc0ffeaffc0ffeaeec0eeeaeec0ffc0eac0eac0eac0ff00aa0000000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 23,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            7,
+            10
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            7,
+            12
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            7,
+            14
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            7,
+            16
+          ],
+          [
+            0,
+            6,
+            14
+          ],
+          [
+            0,
+            6,
+            16
+          ],
+          [
+            0,
+            5,
+            14
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            5,
+            21
+          ],
+          [
+            1,
+            20,
+            22
+          ],
+          [
+            1,
+            19,
+            23
+          ],
+          [
+            1,
+            18,
+            24
+          ],
+          [
+            1,
+            17,
+            25
+          ],
+          [
+            1,
+            15,
+            26
+          ],
+          [
+            1,
+            13,
+            27
+          ],
+          [
+            1,
+            11,
+            28
+          ],
+          [
+            1,
+            9,
+            29
+          ]
+        ],
+        "output": 30
+      }
+    },
+    {
+      "name": "hypergraph-17",
+      "family": "hypergraph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fe808080",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 11,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            9
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            11
+          ],
+          [
+            1,
+            10,
+            12
+          ],
+          [
+            1,
+            8,
+            13
+          ],
+          [
+            1,
+            6,
+            14
+          ]
+        ],
+        "output": 15
+      }
+    },
+    {
+      "name": "hypergraph-18",
+      "family": "hypergraph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "f0f0e0c0e080e080",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            0,
+            3,
+            8
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            11
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            13
+          ],
+          [
+            1,
+            12,
+            14
+          ],
+          [
+            1,
+            10,
+            15
+          ],
+          [
+            1,
+            9,
+            16
+          ],
+          [
+            1,
+            7,
+            17
+          ]
+        ],
+        "output": 18
+      }
+    },
+    {
+      "name": "hypergraph-19",
+      "family": "hypergraph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "feaacc88faaac888feaacc00f800c800",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 18,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            5,
+            7
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            5,
+            12
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            14
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            17
+          ],
+          [
+            1,
+            16,
+            18
+          ],
+          [
+            1,
+            15,
+            19
+          ],
+          [
+            1,
+            13,
+            20
+          ],
+          [
+            1,
+            11,
+            21
+          ],
+          [
+            1,
+            10,
+            22
+          ],
+          [
+            1,
+            8,
+            23
+          ]
+        ],
+        "output": 24
+      }
+    },
+    {
+      "name": "hypergraph-20",
+      "family": "hypergraph",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffffffeeff88fa88ffffffeaff888888feccfeccfa00fa00c0c0c0c000000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 26,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            7,
+            10
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            7,
+            12
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            7,
+            14
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            7,
+            16
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            6,
+            18
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            6,
+            20
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            5,
+            22
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            6,
+            24
+          ],
+          [
+            1,
+            23,
+            25
+          ],
+          [
+            1,
+            21,
+            26
+          ],
+          [
+            1,
+            19,
+            27
+          ],
+          [
+            1,
+            17,
+            28
+          ],
+          [
+            1,
+            15,
+            29
+          ],
+          [
+            1,
+            13,
+            30
+          ],
+          [
+            1,
+            11,
+            31
+          ],
+          [
+            1,
+            9,
+            32
+          ]
+        ],
+        "output": 33
+      }
+    },
+    {
+      "name": "hypergraph-21",
+      "family": "hypergraph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fae0a800",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 16,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            4,
+            11
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            13
+          ],
+          [
+            0,
+            3,
+            11
+          ],
+          [
+            1,
+            14,
+            15
+          ],
+          [
+            1,
+            12,
+            16
+          ],
+          [
+            1,
+            10,
+            17
+          ],
+          [
+            1,
+            8,
+            18
+          ],
+          [
+            1,
+            6,
+            19
+          ]
+        ],
+        "output": 20
+      }
+    },
+    {
+      "name": "hypergraph-22",
+      "family": "hypergraph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "eac0e0c0aa80a080",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 11,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            8
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            10
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            12
+          ],
+          [
+            1,
+            11,
+            13
+          ],
+          [
+            1,
+            9,
+            14
+          ],
+          [
+            1,
+            7,
+            15
+          ]
+        ],
+        "output": 16
+      }
+    },
+    {
+      "name": "hypergraph-23",
+      "family": "hypergraph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "ffffa0a0eca8a0a0fcf80000cc880000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 14,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            5,
+            11
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            13
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            15
+          ],
+          [
+            1,
+            14,
+            16
+          ],
+          [
+            1,
+            12,
+            17
+          ],
+          [
+            1,
+            10,
+            18
+          ],
+          [
+            1,
+            8,
+            19
+          ]
+        ],
+        "output": 20
+      }
+    },
+    {
+      "name": "hypergraph-24",
+      "family": "hypergraph",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffffffcc80808080ffffff8080808080cccccccc808080808080808080808080",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 11,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            7,
+            10
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            12
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            6,
+            14
+          ],
+          [
+            1,
+            13,
+            15
+          ],
+          [
+            1,
+            11,
+            16
+          ],
+          [
+            1,
+            9,
+            17
+          ]
+        ],
+        "output": 18
+      }
+    },
+    {
+      "name": "threshold-5-3",
+      "family": "threshold",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fee8e880",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 12,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            1,
+            6,
+            10
+          ],
+          [
+            1,
+            2,
+            7
+          ],
+          [
+            0,
+            3,
+            12
+          ],
+          [
+            1,
+            9,
+            13
+          ],
+          [
+            0,
+            4,
+            14
+          ],
+          [
+            1,
+            11,
+            15
+          ]
+        ],
+        "output": 16
+      }
+    },
+    {
+      "name": "threshold-5-5",
+      "family": "threshold",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "80000000",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 4,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            4,
+            7
+          ]
+        ],
+        "output": 8
+      }
+    },
+    {
+      "name": "threshold-6-4",
+      "family": "threshold",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fee8e880e8808000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 17,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            9
+          ],
+          [
+            1,
+            6,
+            10
+          ],
+          [
+            0,
+            3,
+            11
+          ],
+          [
+            1,
+            7,
+            12
+          ],
+          [
+            0,
+            4,
+            13
+          ],
+          [
+            1,
+            8,
+            14
+          ],
+          [
+            1,
+            2,
+            9
+          ],
+          [
+            0,
+            3,
+            16
+          ],
+          [
+            1,
+            11,
+            17
+          ],
+          [
+            0,
+            4,
+            18
+          ],
+          [
+            1,
+            13,
+            19
+          ],
+          [
+            0,
+            5,
+            20
+          ],
+          [
+            1,
+            15,
+            21
+          ]
+        ],
+        "output": 22
+      }
+    },
+    {
+      "name": "threshold-6-6",
+      "family": "threshold",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "8000000000000000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 5,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            4,
+            8
+          ],
+          [
+            0,
+            5,
+            9
+          ]
+        ],
+        "output": 10
+      }
+    },
+    {
+      "name": "threshold-7-4",
+      "family": "threshold",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffefee8fee8e880fee8e880e8808000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 24,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            0,
+            3,
+            8
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            10
+          ],
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            0,
+            3,
+            12
+          ],
+          [
+            1,
+            8,
+            13
+          ],
+          [
+            0,
+            4,
+            14
+          ],
+          [
+            1,
+            9,
+            15
+          ],
+          [
+            1,
+            2,
+            10
+          ],
+          [
+            0,
+            3,
+            17
+          ],
+          [
+            1,
+            12,
+            18
+          ],
+          [
+            0,
+            4,
+            19
+          ],
+          [
+            1,
+            14,
+            20
+          ],
+          [
+            0,
+            5,
+            21
+          ],
+          [
+            1,
+            16,
+            22
+          ],
+          [
+            1,
+            3,
+            17
+          ],
+          [
+            0,
+            4,
+            24
+          ],
+          [
+            1,
+            19,
+            25
+          ],
+          [
+            0,
+            5,
+            26
+          ],
+          [
+            1,
+            21,
+            27
+          ],
+          [
+            0,
+            6,
+            28
+          ],
+          [
+            1,
+            23,
+            29
+          ]
+        ],
+        "output": 30
+      }
+    },
+    {
+      "name": "threshold-7-7",
+      "family": "threshold",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "80000000000000000000000000000000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 6,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            0,
+            3,
+            8
+          ],
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            0,
+            5,
+            10
+          ],
+          [
+            0,
+            6,
+            11
+          ]
+        ],
+        "output": 12
+      }
+    },
+    {
+      "name": "threshold-8-5",
+      "family": "threshold",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "fffefee8fee8e880fee8e880e8808000fee8e880e8808000e880800080000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 31,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            4,
+            10
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            12
+          ],
+          [
+            1,
+            8,
+            13
+          ],
+          [
+            0,
+            3,
+            14
+          ],
+          [
+            1,
+            9,
+            15
+          ],
+          [
+            0,
+            4,
+            16
+          ],
+          [
+            1,
+            10,
+            17
+          ],
+          [
+            0,
+            5,
+            18
+          ],
+          [
+            1,
+            11,
+            19
+          ],
+          [
+            1,
+            2,
+            12
+          ],
+          [
+            0,
+            3,
+            21
+          ],
+          [
+            1,
+            14,
+            22
+          ],
+          [
+            0,
+            4,
+            23
+          ],
+          [
+            1,
+            16,
+            24
+          ],
+          [
+            0,
+            5,
+            25
+          ],
+          [
+            1,
+            18,
+            26
+          ],
+          [
+            0,
+            6,
+            27
+          ],
+          [
+            1,
+            20,
+            28
+          ],
+          [
+            1,
+            3,
+            21
+          ],
+          [
+            0,
+            4,
+            30
+          ],
+          [
+            1,
+            23,
+            31
+          ],
+          [
+            0,
+            5,
+            32
+          ],
+          [
+            1,
+            25,
+            33
+          ],
+          [
+            0,
+            6,
+            34
+          ],
+          [
+            1,
+            27,
+            35
+          ],
+          [
+            0,
+            7,
+            36
+          ],
+          [
+            1,
+            29,
+            37
+          ]
+        ],
+        "output": 38
+      }
+    },
+    {
+      "name": "threshold-8-8",
+      "family": "threshold",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "8000000000000000000000000000000000000000000000000000000000000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 7,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            4,
+            10
+          ],
+          [
+            0,
+            5,
+            11
+          ],
+          [
+            0,
+            6,
+            12
+          ],
+          [
+            0,
+            7,
+            13
+          ]
+        ],
+        "output": 14
+      }
+    },
+    {
+      "name": "complete-5",
+      "family": "graph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fffefee8",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 10,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            1,
+            5,
+            7
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            1,
+            8,
+            10
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            0,
+            4,
+            12
+          ],
+          [
+            1,
+            11,
+            13
+          ]
+        ],
+        "output": 14
+      }
+    },
+    {
+      "name": "complete-6",
+      "family": "graph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fffffffefffefee8",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            1,
+            6,
+            8
+          ],
+          [
+            1,
+            2,
+            7
+          ],
+          [
+            0,
+            3,
+            10
+          ],
+          [
+            1,
+            9,
+            11
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            0,
+            4,
+            13
+          ],
+          [
+            1,
+            12,
+            14
+          ],
+          [
+            1,
+            4,
+            13
+          ],
+          [
+            0,
+            5,
+            16
+          ],
+          [
+            1,
+            15,
+            17
+          ]
+        ],
+        "output": 18
+      }
+    },
+    {
+      "name": "complete-7",
+      "family": "graph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffffffffffffffefffffffefffefee8",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 16,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            7,
+            9
+          ],
+          [
+            1,
+            2,
+            8
+          ],
+          [
+            0,
+            3,
+            11
+          ],
+          [
+            1,
+            10,
+            12
+          ],
+          [
+            1,
+            3,
+            11
+          ],
+          [
+            0,
+            4,
+            14
+          ],
+          [
+            1,
+            13,
+            15
+          ],
+          [
+            1,
+            4,
+            14
+          ],
+          [
+            0,
+            5,
+            17
+          ],
+          [
+            1,
+            16,
+            18
+          ],
+          [
+            1,
+            5,
+            17
+          ],
+          [
+            0,
+            6,
+            20
+          ],
+          [
+            1,
+            19,
+            21
+          ]
+        ],
+        "output": 22
+      }
+    },
+    {
+      "name": "bipartite-2-3",
+      "family": "graph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "eeeeeee0",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 4,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            0,
+            5,
+            7
+          ]
+        ],
+        "output": 8
+      }
+    },
+    {
+      "name": "bipartite-3-3",
+      "family": "graph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fefefefefefefe00",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 5,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            0,
+            7,
+            9
+          ]
+        ],
+        "output": 10
+      }
+    },
+    {
+      "name": "bipartite-4-4",
+      "family": "graph",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "fffefffefffefffefffefffefffefffefffefffefffefffefffefffefffe0000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 7,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            8
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            1,
+            6,
+            11
+          ],
+          [
+            1,
+            7,
+            12
+          ],
+          [
+            0,
+            10,
+            13
+          ]
+        ],
+        "output": 14
+      }
+    },
+    {
+      "name": "graph-01",
+      "family": "graph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "ffecfea0",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 11,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            1,
+            8,
+            11
+          ],
+          [
+            1,
+            7,
+            12
+          ],
+          [
+            1,
+            6,
+            13
+          ],
+          [
+            1,
+            5,
+            14
+          ]
+        ],
+        "output": 15
+      }
+    },
+    {
+      "name": "graph-02",
+      "family": "graph",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fffefffcffeaf0c0",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            11,
+            12
+          ],
+          [
+            1,
+            10,
+            13
+          ],
+          [
+            1,
+            9,
+            14
+          ],
+          [
+            1,
+            8,
+            15
+          ],
+          [
+            1,
+            7,
+            16
+          ],
+          [
+            1,
+            6,
+            17
+          ]
+        ],
+        "output": 18
+      }
+    },
+    {
+      "name": "graph-03",
+      "family": "graph",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffefffefffafffaffecffecffa0eca0",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 15,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            13,
+            14
+          ],
+          [
+            1,
+            12,
+            15
+          ],
+          [
+            1,
+            11,
+            16
+          ],
+          [
+            1,
+            10,
+            17
+          ],
+          [
+            1,
+            9,
+            18
+          ],
+          [
+            1,
+            8,
+            19
+          ],
+          [
+            1,
+            7,
+            20
+          ]
+        ],
+        "output": 21
+      }
+    },
+    {
+      "name": "cycle-5",
+      "family": "graph",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "ffeaf8c8",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 9,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            8,
+            9
+          ],
+          [
+            1,
+            7,
+            10
+          ],
+          [
+            1,
+            6,
+            11
+          ],
+          [
+            1,
+            5,
+            12
+          ]
+        ],
+        "output": 13
+      }
+    },
+    {
+      "name": "random-monotone-02",
+      "family": "random-monotone",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "ffa8cc00",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 9,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            1,
+            8,
+            10
+          ],
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            5,
+            12
+          ]
+        ],
+        "output": 13
+      }
+    },
+    {
+      "name": "random-monotone-03",
+      "family": "random-monotone",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "ec00800000000000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            10
+          ],
+          [
+            0,
+            3,
+            11
+          ],
+          [
+            0,
+            5,
+            12
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            14
+          ],
+          [
+            0,
+            5,
+            15
+          ],
+          [
+            1,
+            13,
+            16
+          ],
+          [
+            1,
+            9,
+            17
+          ]
+        ],
+        "output": 18
+      }
+    },
+    {
+      "name": "random-monotone-04",
+      "family": "random-monotone",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "feccf000eecc0000fc00f000cc000000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 12,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            6,
+            8
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            6,
+            10
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            12
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            5,
+            14
+          ],
+          [
+            1,
+            13,
+            15
+          ],
+          [
+            1,
+            11,
+            16
+          ],
+          [
+            1,
+            9,
+            17
+          ]
+        ],
+        "output": 18
+      }
+    },
+    {
+      "name": "random-monotone-05",
+      "family": "random-monotone",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "fcf0c080cc80c080f000c000c000c000fc808080cc000000f000000000000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 24,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            7,
+            10
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            12
+          ],
+          [
+            0,
+            6,
+            13
+          ],
+          [
+            0,
+            7,
+            14
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            16
+          ],
+          [
+            0,
+            7,
+            17
+          ],
+          [
+            0,
+            5,
+            13
+          ],
+          [
+            0,
+            6,
+            19
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            21
+          ],
+          [
+            0,
+            5,
+            22
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            24
+          ],
+          [
+            0,
+            6,
+            25
+          ],
+          [
+            1,
+            23,
+            26
+          ],
+          [
+            1,
+            20,
+            27
+          ],
+          [
+            1,
+            18,
+            28
+          ],
+          [
+            1,
+            15,
+            29
+          ],
+          [
+            1,
+            11,
+            30
+          ]
+        ],
+        "output": 31
+      }
+    },
+    {
+      "name": "random-monotone-07",
+      "family": "random-monotone",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "ff888000",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 7,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            8,
+            9
+          ],
+          [
+            1,
+            5,
+            10
+          ]
+        ],
+        "output": 11
+      }
+    },
+    {
+      "name": "random-monotone-08",
+      "family": "random-monotone",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "ffffe880ffff8080",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 14,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            5,
+            7
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            5,
+            10
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            12
+          ],
+          [
+            0,
+            5,
+            13
+          ],
+          [
+            0,
+            2,
+            12
+          ],
+          [
+            1,
+            4,
+            15
+          ],
+          [
+            1,
+            14,
+            16
+          ],
+          [
+            1,
+            11,
+            17
+          ],
+          [
+            1,
+            8,
+            18
+          ]
+        ],
+        "output": 19
+      }
+    },
+    {
+      "name": "random-monotone-09",
+      "family": "random-monotone",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffaff00fcf0fc00ffaaff0000000000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 13,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            6,
+            11
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            5,
+            14
+          ],
+          [
+            1,
+            13,
+            15
+          ],
+          [
+            1,
+            12,
+            16
+          ],
+          [
+            1,
+            10,
+            17
+          ],
+          [
+            1,
+            8,
+            18
+          ]
+        ],
+        "output": 19
+      }
+    },
+    {
+      "name": "random-monotone-10",
+      "family": "random-monotone",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffccff00ffccff00ee00cc00ee00c000cc00cc00cc00c000cc00cc00cc00c000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 18,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            6,
+            8
+          ],
+          [
+            0,
+            7,
+            9
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            7,
+            11
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            13
+          ],
+          [
+            0,
+            7,
+            14
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            5,
+            16
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            18
+          ],
+          [
+            0,
+            4,
+            16
+          ],
+          [
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            17,
+            21
+          ],
+          [
+            1,
+            15,
+            22
+          ],
+          [
+            1,
+            12,
+            23
+          ],
+          [
+            1,
+            10,
+            24
+          ]
+        ],
+        "output": 25
+      }
+    },
+    {
+      "name": "read-once-02",
+      "family": "read-once",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fefaeeaa",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 4,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            6
+          ],
+          [
+            1,
+            5,
+            7
+          ]
+        ],
+        "output": 8
+      }
+    },
+    {
+      "name": "read-once-03",
+      "family": "read-once",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "ffffffffeeeaaaaa",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 5,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            1,
+            0,
+            9
+          ]
+        ],
+        "output": 10
+      }
+    },
+    {
+      "name": "read-once-04",
+      "family": "read-once",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "ff00ff0000000000ff00fe0000000000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 6,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            1,
+            2,
+            8
+          ],
+          [
+            1,
+            0,
+            9
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            0,
+            7,
+            11
+          ]
+        ],
+        "output": 12
+      }
+    },
+    {
+      "name": "read-once-05",
+      "family": "read-once",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffffffffffffffffffffffffe0e00000ffffffffffffffffffffffffe0000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 7,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            9,
+            10
+          ],
+          [
+            0,
+            8,
+            11
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            1,
+            12,
+            13
+          ]
+        ],
+        "output": 14
+      }
+    },
+    {
+      "name": "read-once-07",
+      "family": "read-once",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "ffffeaaa",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 4,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            1,
+            0,
+            7
+          ]
+        ],
+        "output": 8
+      }
+    },
+    {
+      "name": "read-once-08",
+      "family": "read-once",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "8800000080000000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 5,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            6,
+            8
+          ],
+          [
+            0,
+            3,
+            9
+          ]
+        ],
+        "output": 10
+      }
+    },
+    {
+      "name": "read-once-09",
+      "family": "read-once",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "ffffffffffffffffffffffffffffffec",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 6,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            1,
+            6,
+            10
+          ],
+          [
+            1,
+            8,
+            11
+          ]
+        ],
+        "output": 12
+      }
+    },
+    {
+      "name": "read-once-10",
+      "family": "read-once",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "ffffffffffffffff888000000000000088800000000000008880000000000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 7,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            8,
+            11
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            1,
+            12,
+            13
+          ]
+        ],
+        "output": 14
+      }
+    },
+    {
+      "name": "generated-02",
+      "family": "generated",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "aa808880",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 16,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            1,
+            4,
+            9
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            0,
+            1,
+            9
+          ],
+          [
+            0,
+            11,
+            12
+          ],
+          [
+            0,
+            9,
+            13
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            1,
+            14,
+            15
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            0,
+            16,
+            17
+          ],
+          [
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            18,
+            19
+          ]
+        ],
+        "output": 20
+      }
+    },
+    {
+      "name": "generated-03",
+      "family": "generated",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "ff00ff00fe000000",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 18,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            0,
+            3,
+            8
+          ],
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            0,
+            9,
+            10
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            11,
+            12
+          ],
+          [
+            0,
+            4,
+            11
+          ],
+          [
+            0,
+            13,
+            14
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            15,
+            16
+          ],
+          [
+            1,
+            9,
+            15
+          ],
+          [
+            1,
+            17,
+            18
+          ],
+          [
+            1,
+            5,
+            16
+          ],
+          [
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            12,
+            15
+          ],
+          [
+            0,
+            21,
+            22
+          ]
+        ],
+        "output": 23
+      }
+    },
+    {
+      "name": "generated-04",
+      "family": "generated",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "fffffff8fffffff0fffffff0fffffff0",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 21,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            7,
+            8
+          ],
+          [
+            1,
+            3,
+            8
+          ],
+          [
+            0,
+            9,
+            10
+          ],
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            0,
+            11,
+            12
+          ],
+          [
+            1,
+            5,
+            12
+          ],
+          [
+            1,
+            13,
+            14
+          ],
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            15,
+            16
+          ],
+          [
+            0,
+            10,
+            13
+          ],
+          [
+            0,
+            17,
+            18
+          ],
+          [
+            1,
+            11,
+            16
+          ],
+          [
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            12,
+            20
+          ],
+          [
+            0,
+            21,
+            22
+          ],
+          [
+            0,
+            9,
+            17
+          ],
+          [
+            0,
+            23,
+            24
+          ],
+          [
+            1,
+            2,
+            10
+          ],
+          [
+            1,
+            25,
+            26
+          ]
+        ],
+        "output": 27
+      }
+    },
+    {
+      "name": "generated-05",
+      "family": "generated",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "fffffffffffffffffffffffffffffffffffffcfcfffffcfcfffff8f8fffff8f0",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 23,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            8,
+            9
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            10,
+            11
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            12,
+            13
+          ],
+          [
+            1,
+            5,
+            13
+          ],
+          [
+            1,
+            14,
+            15
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            1,
+            16,
+            17
+          ],
+          [
+            1,
+            7,
+            9
+          ],
+          [
+            1,
+            18,
+            19
+          ],
+          [
+            1,
+            6,
+            14
+          ],
+          [
+            1,
+            20,
+            21
+          ],
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            22,
+            23
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            1,
+            24,
+            25
+          ],
+          [
+            0,
+            12,
+            20
+          ],
+          [
+            1,
+            26,
+            27
+          ],
+          [
+            1,
+            19,
+            24
+          ],
+          [
+            1,
+            28,
+            29
+          ]
+        ],
+        "output": 30
+      }
+    },
+    {
+      "name": "generated-07",
+      "family": "generated",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fffefefe",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 17,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            7,
+            8
+          ],
+          [
+            1,
+            4,
+            8
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            1,
+            11,
+            12
+          ],
+          [
+            0,
+            2,
+            10
+          ],
+          [
+            0,
+            13,
+            14
+          ],
+          [
+            1,
+            5,
+            7
+          ],
+          [
+            1,
+            15,
+            16
+          ],
+          [
+            0,
+            4,
+            16
+          ],
+          [
+            1,
+            17,
+            18
+          ],
+          [
+            1,
+            2,
+            9
+          ],
+          [
+            1,
+            19,
+            20
+          ]
+        ],
+        "output": 21
+      }
+    },
+    {
+      "name": "generated-08",
+      "family": "generated",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "ece0ec00ec00ec00",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 16,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            8,
+            9
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            0,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            12,
+            13
+          ],
+          [
+            0,
+            12,
+            14
+          ],
+          [
+            0,
+            7,
+            12
+          ],
+          [
+            1,
+            15,
+            16
+          ],
+          [
+            1,
+            3,
+            15
+          ],
+          [
+            0,
+            17,
+            18
+          ],
+          [
+            1,
+            1,
+            19
+          ],
+          [
+            0,
+            19,
+            20
+          ]
+        ],
+        "output": 21
+      }
+    },
+    {
+      "name": "generated-09",
+      "family": "generated",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "aaaa8800888088008888880088808800",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 19,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            9,
+            12
+          ],
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            1,
+            13,
+            14
+          ],
+          [
+            1,
+            11,
+            15
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            0,
+            16,
+            17
+          ],
+          [
+            1,
+            10,
+            18
+          ],
+          [
+            1,
+            11,
+            19
+          ],
+          [
+            0,
+            10,
+            20
+          ],
+          [
+            0,
+            10,
+            13
+          ],
+          [
+            0,
+            21,
+            22
+          ],
+          [
+            0,
+            0,
+            18
+          ],
+          [
+            1,
+            23,
+            24
+          ]
+        ],
+        "output": 25
+      }
+    },
+    {
+      "name": "generated-10",
+      "family": "generated",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "aaaaaaaaaa800000aaaaaaaa00000000aaaaaaaa00000000aaaaaaaa00000000",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 22,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            11,
+            12
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            13,
+            14
+          ],
+          [
+            1,
+            6,
+            14
+          ],
+          [
+            0,
+            15,
+            16
+          ],
+          [
+            0,
+            7,
+            17
+          ],
+          [
+            0,
+            17,
+            18
+          ],
+          [
+            0,
+            13,
+            14
+          ],
+          [
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            8,
+            17
+          ],
+          [
+            0,
+            21,
+            22
+          ],
+          [
+            1,
+            6,
+            23
+          ],
+          [
+            0,
+            23,
+            24
+          ],
+          [
+            1,
+            5,
+            22
+          ],
+          [
+            0,
+            25,
+            26
+          ],
+          [
+            0,
+            14,
+            16
+          ],
+          [
+            1,
+            27,
+            28
+          ]
+        ],
+        "output": 29
+      }
+    },
+    {
+      "name": "generated-11",
+      "family": "generated",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "e0e0e000",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 15,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            7,
+            8
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            0,
+            11,
+            12
+          ],
+          [
+            0,
+            12,
+            13
+          ],
+          [
+            1,
+            13,
+            14
+          ],
+          [
+            1,
+            6,
+            9
+          ],
+          [
+            0,
+            15,
+            16
+          ],
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            17,
+            18
+          ]
+        ],
+        "output": 19
+      }
+    },
+    {
+      "name": "generated-12",
+      "family": "generated",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fffffffeffffffee",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 19,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            8,
+            9
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            12,
+            13
+          ],
+          [
+            0,
+            13,
+            14
+          ],
+          [
+            0,
+            14,
+            15
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            1,
+            16,
+            17
+          ],
+          [
+            1,
+            3,
+            13
+          ],
+          [
+            1,
+            18,
+            19
+          ],
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            1,
+            20,
+            21
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            1,
+            22,
+            23
+          ]
+        ],
+        "output": 24
+      }
+    },
+    {
+      "name": "comparator-02",
+      "family": "comparator",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "e8a0a080",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 18,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            1,
+            6,
+            8
+          ],
+          [
+            0,
+            5,
+            9
+          ],
+          [
+            1,
+            5,
+            9
+          ],
+          [
+            1,
+            10,
+            11
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            10,
+            11
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            6,
+            8
+          ],
+          [
+            0,
+            15,
+            16
+          ],
+          [
+            0,
+            14,
+            17
+          ],
+          [
+            1,
+            14,
+            17
+          ],
+          [
+            1,
+            18,
+            19
+          ],
+          [
+            0,
+            13,
+            20
+          ],
+          [
+            0,
+            12,
+            21
+          ]
+        ],
+        "output": 22
+      }
+    },
+    {
+      "name": "comparator-03",
+      "family": "comparator",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fffffffffffffffe",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 23,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            9,
+            10
+          ],
+          [
+            1,
+            12,
+            13
+          ],
+          [
+            1,
+            11,
+            14
+          ],
+          [
+            1,
+            7,
+            15
+          ],
+          [
+            0,
+            2,
+            16
+          ],
+          [
+            0,
+            7,
+            15
+          ],
+          [
+            0,
+            1,
+            18
+          ],
+          [
+            0,
+            12,
+            13
+          ],
+          [
+            1,
+            1,
+            18
+          ],
+          [
+            1,
+            20,
+            21
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            1,
+            22,
+            23
+          ],
+          [
+            1,
+            19,
+            24
+          ],
+          [
+            0,
+            17,
+            25
+          ],
+          [
+            1,
+            17,
+            25
+          ],
+          [
+            1,
+            26,
+            27
+          ]
+        ],
+        "output": 28
+      }
+    },
+    {
+      "name": "comparator-04",
+      "family": "comparator",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "e8008000800000000000000000000000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 30,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            6,
+            11
+          ],
+          [
+            1,
+            10,
+            12
+          ],
+          [
+            1,
+            9,
+            13
+          ],
+          [
+            1,
+            7,
+            14
+          ],
+          [
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            9,
+            13
+          ],
+          [
+            0,
+            7,
+            14
+          ],
+          [
+            0,
+            17,
+            18
+          ],
+          [
+            0,
+            16,
+            19
+          ],
+          [
+            1,
+            15,
+            20
+          ],
+          [
+            0,
+            15,
+            20
+          ],
+          [
+            1,
+            6,
+            11
+          ],
+          [
+            0,
+            10,
+            12
+          ],
+          [
+            1,
+            23,
+            24
+          ],
+          [
+            1,
+            22,
+            25
+          ],
+          [
+            1,
+            16,
+            19
+          ],
+          [
+            0,
+            3,
+            27
+          ],
+          [
+            0,
+            23,
+            24
+          ],
+          [
+            1,
+            17,
+            18
+          ],
+          [
+            1,
+            3,
+            27
+          ],
+          [
+            0,
+            30,
+            31
+          ],
+          [
+            0,
+            29,
+            32
+          ],
+          [
+            0,
+            28,
+            33
+          ],
+          [
+            0,
+            26,
+            34
+          ],
+          [
+            0,
+            21,
+            35
+          ]
+        ],
+        "output": 36
+      }
+    },
+    {
+      "name": "comparator-05",
+      "family": "comparator",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "fffffffffffeeeeafffeeee8eee8ccc0fffeeee8fffcccc0ecc0ccc0ccc0ccc0",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 31,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            8
+          ],
+          [
+            1,
+            1,
+            8
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            4,
+            10
+          ],
+          [
+            0,
+            12,
+            13
+          ],
+          [
+            1,
+            11,
+            14
+          ],
+          [
+            1,
+            12,
+            13
+          ],
+          [
+            0,
+            11,
+            14
+          ],
+          [
+            1,
+            16,
+            17
+          ],
+          [
+            0,
+            15,
+            18
+          ],
+          [
+            1,
+            15,
+            18
+          ],
+          [
+            1,
+            19,
+            20
+          ],
+          [
+            0,
+            9,
+            21
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            16,
+            17
+          ],
+          [
+            0,
+            23,
+            24
+          ],
+          [
+            1,
+            6,
+            25
+          ],
+          [
+            0,
+            19,
+            20
+          ],
+          [
+            1,
+            26,
+            27
+          ],
+          [
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            7,
+            29
+          ],
+          [
+            0,
+            26,
+            27
+          ],
+          [
+            1,
+            30,
+            31
+          ],
+          [
+            0,
+            28,
+            32
+          ],
+          [
+            1,
+            23,
+            24
+          ],
+          [
+            1,
+            28,
+            32
+          ],
+          [
+            1,
+            34,
+            35
+          ],
+          [
+            0,
+            33,
+            36
+          ],
+          [
+            1,
+            22,
+            37
+          ]
+        ],
+        "output": 38
+      }
+    },
+    {
+      "name": "comparator-07",
+      "family": "comparator",
+      "n": 5,
+      "essential_inputs": 5,
+      "tt": "fffefef8",
+      "known": "ffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 16,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            1,
+            7,
+            8
+          ],
+          [
+            0,
+            9,
+            10
+          ],
+          [
+            1,
+            6,
+            11
+          ],
+          [
+            1,
+            9,
+            10
+          ],
+          [
+            0,
+            6,
+            11
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            0,
+            15,
+            16
+          ],
+          [
+            1,
+            14,
+            17
+          ],
+          [
+            1,
+            13,
+            18
+          ],
+          [
+            1,
+            12,
+            19
+          ]
+        ],
+        "output": 20
+      }
+    },
+    {
+      "name": "comparator-08",
+      "family": "comparator",
+      "n": 6,
+      "essential_inputs": 6,
+      "tt": "fffefffefeecfee8",
+      "known": "ffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 29,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            3,
+            10
+          ],
+          [
+            1,
+            8,
+            11
+          ],
+          [
+            1,
+            0,
+            9
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            0,
+            13,
+            14
+          ],
+          [
+            1,
+            1,
+            15
+          ],
+          [
+            0,
+            12,
+            16
+          ],
+          [
+            1,
+            12,
+            16
+          ],
+          [
+            1,
+            17,
+            18
+          ],
+          [
+            0,
+            8,
+            11
+          ],
+          [
+            1,
+            13,
+            14
+          ],
+          [
+            1,
+            4,
+            21
+          ],
+          [
+            0,
+            20,
+            22
+          ],
+          [
+            0,
+            4,
+            21
+          ],
+          [
+            0,
+            1,
+            15
+          ],
+          [
+            1,
+            24,
+            25
+          ],
+          [
+            1,
+            20,
+            22
+          ],
+          [
+            1,
+            26,
+            27
+          ],
+          [
+            1,
+            23,
+            28
+          ],
+          [
+            0,
+            24,
+            25
+          ],
+          [
+            0,
+            17,
+            18
+          ],
+          [
+            1,
+            30,
+            31
+          ],
+          [
+            1,
+            29,
+            32
+          ],
+          [
+            0,
+            19,
+            33
+          ]
+        ],
+        "output": 34
+      }
+    },
+    {
+      "name": "comparator-09",
+      "family": "comparator",
+      "n": 7,
+      "essential_inputs": 7,
+      "tt": "feeefaa8faa8a000eccca000a000a000",
+      "known": "ffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 30,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            8
+          ],
+          [
+            1,
+            6,
+            9
+          ],
+          [
+            1,
+            7,
+            10
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            14,
+            15
+          ],
+          [
+            1,
+            13,
+            16
+          ],
+          [
+            0,
+            11,
+            17
+          ],
+          [
+            0,
+            14,
+            15
+          ],
+          [
+            0,
+            1,
+            12
+          ],
+          [
+            0,
+            6,
+            9
+          ],
+          [
+            0,
+            7,
+            10
+          ],
+          [
+            0,
+            21,
+            22
+          ],
+          [
+            1,
+            20,
+            23
+          ],
+          [
+            1,
+            19,
+            24
+          ],
+          [
+            0,
+            13,
+            16
+          ],
+          [
+            0,
+            19,
+            24
+          ],
+          [
+            0,
+            26,
+            27
+          ],
+          [
+            1,
+            21,
+            22
+          ],
+          [
+            0,
+            20,
+            23
+          ],
+          [
+            0,
+            29,
+            30
+          ],
+          [
+            1,
+            28,
+            31
+          ],
+          [
+            1,
+            25,
+            32
+          ],
+          [
+            0,
+            18,
+            33
+          ],
+          [
+            1,
+            18,
+            33
+          ],
+          [
+            0,
+            34,
+            35
+          ]
+        ],
+        "output": 36
+      }
+    },
+    {
+      "name": "comparator-10",
+      "family": "comparator",
+      "n": 8,
+      "essential_inputs": 8,
+      "tt": "fffffffffffffffffffffffffffefffafffffffffffefffafffffffffffafffa",
+      "known": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source": "synthesis_cases.json",
+      "source_witness_gates": 25,
+      "source_witness_verified": true,
+      "source_witness": {
+        "gates": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            0,
+            5,
+            10
+          ],
+          [
+            1,
+            9,
+            11
+          ],
+          [
+            0,
+            8,
+            12
+          ],
+          [
+            1,
+            5,
+            10
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            14,
+            15
+          ],
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            2,
+            17
+          ],
+          [
+            1,
+            16,
+            18
+          ],
+          [
+            1,
+            13,
+            19
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            1,
+            21,
+            22
+          ],
+          [
+            0,
+            14,
+            15
+          ],
+          [
+            0,
+            23,
+            24
+          ],
+          [
+            0,
+            2,
+            17
+          ],
+          [
+            0,
+            21,
+            22
+          ],
+          [
+            1,
+            23,
+            24
+          ],
+          [
+            1,
+            27,
+            28
+          ],
+          [
+            1,
+            26,
+            29
+          ],
+          [
+            0,
+            25,
+            30
+          ],
+          [
+            1,
+            20,
+            31
+          ]
+        ],
+        "output": 32
+      }
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "per_arm_wall_cap_seconds": 30.0,
+  "percy_internal_cap_seconds": 30.0,
+  "percy_outer_cleanup_grace_seconds": 5,
+  "synsat_strict_outer_hard_cap_seconds": 30.0,
+  "workers": 8,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "synsat_input_encoding": "--tt HEX for n<=6; complete --table-file rows for n>=7",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars",
+    "--cubes",
+    "0"
+  ],
+  "max_gates_by_input_count": {
+    "4": 12,
+    "5": 16,
+    "6": 24,
+    "7": 32,
+    "8": 40
+  },
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "5c5f0009077c509b7819f8d47b80346b39052137b321964cb41dcd420ac7b142",
+    "synsat": "b7c7645e678a026ad61be3cbb3887ce9d81b1265997e4b226dd75f6fb7caa2e1"
+  }
+}

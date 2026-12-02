@@ -1,0 +1,59 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "npn4",
+  "baseline": "SynSat Percy-like v1 (frozen flags in PROFILE)",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "target_count": 2,
+  "targets": [
+    {
+      "name": "npn4-0001",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "0001",
+      "known_minimum": 3,
+      "source": "screen_npn4_clean.jsonl"
+    },
+    {
+      "name": "npn4-016a",
+      "family": "npn4",
+      "n": 4,
+      "essential_inputs": 4,
+      "tt": "016a",
+      "known_minimum": 8,
+      "source": "screen_npn4_clean.jsonl"
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "per_arm_wall_cap_seconds": 10.0,
+  "outer_kill_grace_seconds": 5,
+  "workers": 2,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars",
+    "--cubes",
+    "0"
+  ],
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "2a6f204071eb24bff4e2ae4433a50e95f3be690600a7b39d4bba2011c8622504",
+    "synsat": "d141ab813e14a865a094b3cc9754f3ddaa43f3f4bf9859dbec08c2ad71ada9fb"
+  }
+}

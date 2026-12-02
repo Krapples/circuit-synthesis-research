@@ -103,7 +103,9 @@ void print_usage() {
          "[--all-steps-used|--no-all-steps-used] [--colex-fanins|--no-colex-fanins] "
          "[--operator-order native|percy|none] [--no-basic-noreapply] "
          "[--no-basic-and-absorption] [--no-basic-or-absorption] [--full-noreapply] "
+         "[--signed-reconvergence-noreapply] "
          "[--cegar-replay ROW,ROW,...] [--trace-cnf PREFIX] "
+         "[--component-support-bound true] "
          "[--preallocate-simulation-vars|--dynamic-simulation-vars] "
          "[--clause-order original|short-first|long-first|lexicographic] "
          "[--initial-variable-order creation|reverse|role] [--initial-polarity positive|negative] "
@@ -120,6 +122,7 @@ int run_multi_output(int argc, char** argv) {
   int inputs = -1;
   int budget = -1;
   std::uint64_t conflict_limit = 0;
+  bool component_support_bound = false;
   auto basis = synsat::MultiBasis::FreeComplement;
   std::vector<std::string> target_strings;
   for (int i = 2; i < argc; ++i) {
@@ -131,6 +134,8 @@ int run_multi_output(int argc, char** argv) {
     else if (arg == "--target") target_strings.push_back(value);
     else if (arg == "--conflict-limit" && !value.empty() && value.front() != '-')
       conflict_limit = parse_u64(value);
+    else if (arg == "--component-support-bound" && value == "true")
+      component_support_bound = true;
     else if (arg == "--basis" && value == "free-complement")
       basis = synsat::MultiBasis::FreeComplement;
     else if (arg == "--basis" && value == "counted-not")
@@ -145,13 +150,18 @@ int run_multi_output(int argc, char** argv) {
     targets.push_back({parse_hex_u64(target.substr(0, slash)),
         slash == std::string::npos ? full : parse_hex_u64(target.substr(slash + 1))});
   }
-  const auto result = synsat::synthesize_multi(inputs, targets, basis, budget, conflict_limit);
+  const auto result = synsat::synthesize_multi(inputs, targets, basis, budget, conflict_limit,
+                                               component_support_bound);
   const char* status = result.status == synsat::Result::Sat ? "SAT" :
                        result.status == synsat::Result::Unsat ? "UNSAT_WITHIN_RANGE" : "UNKNOWN";
   std::cout << "{\"final\":\"" << status << "\",\"n\":" << inputs
             << ",\"basis\":\"" << (basis == synsat::MultiBasis::CountedNot ?
                                       "counted-not" : "free-complement")
-            << "\",\"lower_bound\":" << result.lower_bound << ",\"sat_calls\":" << result.sat_calls;
+            << "\",\"lower_bound\":" << result.lower_bound
+            << ",\"initial_lower_bound\":" << result.initial_lower_bound
+            << ",\"sat_calls\":" << result.sat_calls
+            << ",\"conflicts\":" << result.conflicts
+            << ",\"component_support_bound\":" << (component_support_bound ? "true" : "false");
   if (result.status == synsat::Result::Sat) {
     std::cout << ",\"steps\":" << result.witness.gates.size() << ",\"gates\":[";
     bool comma = false;
@@ -428,6 +438,8 @@ int main(int argc, char** argv) {
         options.cube_reuse = false;
       } else if (arg == "--full-noreapply") {
         options.full_no_reapplication = true;
+      } else if (arg == "--signed-reconvergence-noreapply") {
+        options.signed_reconvergence_no_reapplication = true;
       } else if (arg == "--initial-variable-order") {
         const std::string order = take_value("--initial-variable-order");
         if (order == "creation") options.initial_variable_order = synsat::InitialVariableOrder::Creation;

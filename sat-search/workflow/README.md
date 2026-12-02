@@ -1,5 +1,8 @@
 # Research workflow
 
+Use [the SynSat solver experiment and default-promotion policy](SOLVER_OPTIMIZATION_POLICY.md)
+when evaluating solver suggestions, planning ablations, or proposing a default change.
+
 ## PEqualNP dispatcher
 
 `dispatch.py` is a bounded solving backend for a configured PEqualNP checkout.

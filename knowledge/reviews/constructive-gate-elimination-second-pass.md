@@ -1,0 +1,28 @@
+# Constructive gate elimination: refuters and exact-size checking
+
+**Review date:** 2026-12-01. **Review level:** full arXiv v1 HTML mathematical text reviewed, including §§1.1–1.3, §3, §4.1–4.2, and Appendix A. No independent proof reconstruction or implementation was performed. The preprint's arXiv abstract record gives authors/date; its HTML front matter contains conspicuous placeholder conference metadata, which is not treated as a publication venue.
+
+## Source and exact claims
+
+Marco Carmosino, Ngu Dang, and Tim Jackman, “Constructive Separations from Gate Elimination,” arXiv:2604.23958v1, submitted 2026-04-27. No peer-reviewed venue was verified in this review. Persistent source: <https://doi.org/10.48550/arXiv.2604.23958>.
+
+The paper distinguishes De Morgan circuits (binary AND/OR and unary NOT, with size charged only for binary gates) from B₂ circuits (all sixteen Boolean binary operations, again charged by binary gates), with unrestricted depth and fan-out (§2.2). Its claims are algorithmic refuters: on input a circuit below a theorem's bound, return an input where it disagrees with the target, or in the affine version return a large affine subspace where the circuit is constant.
+
+- **Theorem 3 / Theorem 13, §4.1:** for `N=2^n`, MUX_n has De Morgan size at least `2N+log N-2`, and a polynomial-in-(N) algorithm finds a counterexample for any circuit strictly below this bound. The proof recursively fixes data and address bits, either extracting a local disagreement or preserving the smaller MUX instance. The paper notes this lower bound is not tight; cited upper bounds are `2N+O(sqrt N)`.
+- **Theorem 5 / Lemma 15, §4.2:** for any dimension parameter `d(n)`, a polynomial-time algorithm given a B₂ circuit with `sigma(C)+eta(C) < 4(n-d(n))` outputs an affine subspace of dimension at least `d(n)` on which (C) is constant. Here (sigma) is binary gate count and (eta) is the number of input variables read at least once. This constructive form mirrors the Demenkov–Kulikov `3n-o(n)` affine-disperser argument, whose measure is gates+inputs and whose full lower bound is Theorem 16 as quoted in the preprint.
+- **Corollary 6, §1.1:** for an explicit affine disperser `f in P` of dimension `o(n)`, combining the affine refuter with NP-oracle search for a point where (f) varies yields a `P^NP`-constructive separation from B₂ circuits of size `3n-o(n)`. Do not call this a P refuter for arbitrary affine dispersers; the algorithm outputs a constant subspace, while locating a witness value of (f) uses the promise that the target is explicit/evaluable.
+- **Theorems 7, 17, 18, Appendix A:** every suboptimal De Morgan circuit for parity has a deterministic polynomial-time counterexample finder; moreover, for an incorrectly claimed *optimal-size* circuit with exactly `3(n-1)` gates, the paper gives a polynomial-time checker/refuter (Theorem 17). The extension beyond the strict lower-bound case uses a characterization of optimal parity circuits as binary trees of XOR/XNOR widgets and an algorithm to detect this structure (Appendix A.2–A.3). This is special to the rigid optimal parity class, not a generic ability to refute arbitrary circuits at their minimum size.
+
+## Method and boundaries
+
+The proofs translate each gate-elimination case analysis into an algorithm. A step either reduces the circuit/potential while preserving the restricted target, or exposes a structural property contradicted by the target; then a witness is obtained locally or by brute force on the final constant-size restriction. The affine refuter follows a B₂ proof using `mu(C)=sigma(C)+eta(C)`, affine substitutions that fix XOR-type gates, and a subspace dimension invariant. The exact-size parity checker needs a separate recognition theorem for optimum circuits, since a minimal-loss substitution may leave a correct restricted circuit.
+
+This is constructive methodology for selected total-function lower bounds. It does not establish a stronger asymptotic circuit-size lower bound than the source theorems it makes constructive. Its models are also not the repository's free-NOT AIG, counted-NOT model, partial sample labels, or arbitrary local SAT-string function. In particular, the `P^NP` affine result cannot be transferred to the SAT target without an explicit target-evaluation/reduction analysis; local finite UNSAT certificates and solver runtime do not themselves provide the refuter.
+
+## Relation to the repository
+
+This source complements Carmosino–Dang–Jackman's February 2026 “Convergent Gate Elimination and Constructive Circuit Lower Bounds” (already separately indexed): the February paper studies convergent term-graph rewriting and gives a constructive Schnorr parity refuter; the April paper develops refuters for MUX and affine dispersers and a checker at exact optimal parity size. Keep them as separate works, despite shared authors and overlap.
+
+No reviewed theorem subsumes the repository's certificate-intersection rank bound, distinction-deficit frontier, complete-table excess FPT, regional port decomposition, or PEqualNP gate-elimination results. Potential transfer is procedural: turn local elimination proofs into refuters by tracking a concrete counterexample witness through each restriction, and identify whether the target can be evaluated within the claimed algorithm class. This is a research lead, not a verified transfer.
+
+**Classifications:** theorem statements and algorithms are full-text source-reviewed; publication status is arXiv-only/unverified venue; no local theorem contradiction or subsumption found; novelty of the local structural results remains unresolved. No code or tests were run.

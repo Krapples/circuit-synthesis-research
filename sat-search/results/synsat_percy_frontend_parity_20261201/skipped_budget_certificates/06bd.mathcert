@@ -1,0 +1,11 @@
+SYNSAT-AIG-BOUND-1
+3 39 255 small 3
+3 30 255 small 4
+3 45 255 npn 1 0 1 2 1 0
+3 27 255 npn 0 0 1 2 1 0
+3 109 255 small 6
+3 11 255 small 2
+3 189 255 small 5
+3 6 255 small 4
+4 1725 65535 eliminate 10 14 4 5
+root 8

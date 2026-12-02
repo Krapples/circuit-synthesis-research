@@ -1,0 +1,35 @@
+# Partial synthesis and completion: Luna follow-up
+
+**Reviewer:** Luna
+**Date:** 2026-12-01
+**Scope:** one bounded literature pass on completion of partial Boolean specifications. The existing repository reviews already cover Ilango’s partial-MCSP ETH bound, sparse Partial-MCSP, Kristensen–Miltersen, and Ilango’s formula-only partial-to-total lift. This follow-up records two additional primary sources found through citation-chain search. Neither transfers directly to the repository’s fan-in-two shared AND/OR(/NOT) excess model.
+
+## Findings
+
+### Sauerhoff–Wegener (1996): compact OBDD covers are NP-complete and hard to approximate
+
+Martin Sauerhoff and Ingo Wegener, “On the complexity of minimizing the OBDD size for incompletely specified functions,” *IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems* 15(11), 1435–1437 (1996), DOI [10.1109/43.543775](https://doi.org/10.1109/43.543775). The full two-page journal paper was retrieved through a publicly indexed copy; definitions, Proposition 1, Theorems 1–2, and the reduction pages were read. This is a published journal article, not an abstract-only result.
+
+The input is a partial OBDD `D` whose sinks are `0`, `1`, or `*`, together with a size bound. A **cover** is a total Boolean function agreeing with the specified sinks, represented by an OBDD respecting the same variable order. The paper defines the equivalent EBM/MBC formulations (p. 1435 / paper pp. 2–3 in the indexed copy): EBM receives OBDDs for a function and its care set; MBC receives the partial OBDD directly. Proposition 1 gives polynomial reductions preserving the size bound. Theorem 1 proves both problems NP-complete by reducing graph `k`-colorability to partial-OBDD completion. The construction has a polynomial-size partial OBDD and threshold `k(m+n)+n−1` for the graph gadget (`m=n²+n` in the paper’s notation; pp. 1436–1437). Theorem 2 proves that, unless `P=NP`, no polynomial-time approximation can guarantee a constant or logarithmic factor; more precisely, an approximation ratio `α(s)` would yield a coloring approximation with ratio `(α(n³+2n²+n−1)+1)(1+O(1/n))` (p. 1437).
+
+**Exact limit:** this is an OBDD/branching-program node measure with a fixed variable ordering and a compact OBDD input, not arbitrary Boolean DAG gate count. It therefore does not establish hardness for the local sparse-list monotone problem or for complete-table excess. Its useful contribution is a clean completion warning in a *succinct structured representation*: even when the partial specification and care set are supplied as OBDDs, optimizing over completions can encode coloring and has strong inapproximability. The reduction’s polynomial threshold in the number of essential variables is particularly relevant when comparing “partial completion” with algorithms whose cost is polynomial in explicit full-table length.
+
+**Actionable relation:** if the local project considers replacing a sparse partial label set by a symbolic care-set representation, it must specify whether the care set is a list, a ternary table, an OBDD, or a succinct circuit. Sauerhoff–Wegener shows those encodings are not interchangeable. A possible transfer target is only a restricted decision-diagram analogue: prove whether bounded repeated-provider/excess structure yields an FPT completion algorithm under a fixed order, or use their color-class merging gadget as a stress test. No reduction to shared AND/OR gate excess was found.
+
+### Oliveira–Carloni–Villa–Sangiovanni-Vincentelli (1998): exact fixed-order completion via binate covering
+
+Arlindo L. Oliveira, Luca P. Carloni, Tiziano Villa, and Alberto L. Sangiovanni-Vincentelli, “Exact Minimization of Binary Decision Diagrams Using Implicit Techniques,” *IEEE Transactions on Computers* 47(11), 1282–1296 (1998), DOI [10.1109/12.736442](https://doi.org/10.1109/12.736442). The author/UC Berkeley technical-report full text (UCB/ERL M96/16, 17 April 1996) and journal metadata/abstract were retrieved; the technical report contains the mathematical formulation and algorithm description, while the journal publication is the peer-reviewed version. Full technical-report text was read; journal full text was not separately accessed.
+
+For a partial Boolean function `g` and a fixed variable ordering, a total function `f` is a cover when it agrees with `g` on every specified input. The abstract and introduction state the exact objective: choose a cover whose reduced BDD has the minimum number of nodes (complemented edges excluded). The paper formulates this as a binate covering problem with additional closure conditions, analogous to exact minimization of incompletely specified finite-state machines; implicit enumeration avoids enumerating every assignment to the don’t-care set. The paper also states NP-completeness of the fixed-order problem and reports exact experiments on benchmark instances (technical-report abstract and §1, pp. 1–2; journal pp. 1282–1284 by the published pagination).
+
+**Exact limit:** the algorithm exploits the canonical reduced BDD for a *fixed ordering*. It is not an algorithm for arbitrary shared circuit topology, and its NP-completeness is for BDD completion, not for fan-in-two AND/OR gate minimization. The binate-cover encoding is nonetheless a concrete completion/lifting pattern: completion choices become compatibility/closure constraints over symbolic states rather than an explicit enumeration of all stars.
+
+**Actionable relation:** the repository’s complete-frontier proof relies on merging equal complete cofactors and rejects unequal residual obligations. This paper suggests a bounded symbolic-completion experiment: represent partial care/ON/OFF information by a decision diagram and test whether the frontier state can carry a closure relation over unresolved cofactors. Any such experiment must be marked exploratory unless it proves a translation from BDD nodes and closure constraints to the local gate/excess model. In particular, BDD node count is not a proxy for shared AND/OR gate count.
+
+## Boundary statement
+
+These sources strengthen the encoding/model boundary, not the local theorem. They provide no new source-level result showing an FPT algorithm for partial shared-circuit synthesis, nor a gate-count-preserving partial-to-total lift for arbitrary DAGs. The strongest local comparison remains: sparse monotone synthesis is hard at the repository’s zero-sharing endpoint, while complete-frontier FPT is stated only for explicit total truth tables. A future bridge must specify the partial-domain representation and prove both (i) completion equivalence and (ii) preservation or controlled change of the exact gate measure/excess.
+
+## Search status
+
+Found: two additional primary sources above, with DOI/venue metadata and theorem-level statements from full or author-hosted text. Open: no matching published theorem was found for arbitrary fan-in-two shared AND/OR(/NOT) DAG completion parameterized by `B−m+1`; no source-level completion transform preserving that parameter was found.

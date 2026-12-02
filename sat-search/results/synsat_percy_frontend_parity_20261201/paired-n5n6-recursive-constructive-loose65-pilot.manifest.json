@@ -1,0 +1,113 @@
+{
+  "schema": "percy-like-paired-benchmark/1",
+  "kind": "n5n6",
+  "baseline": "SynSat Percy-like v1 (frozen flags in PROFILE)",
+  "synsat_variant": "recursive-constructive",
+  "percy": "Satoko CEGAR, default symmetry settings, pinned local build",
+  "percy_rerun": false,
+  "target_count": 10,
+  "targets": [
+    {
+      "name": "comparator-07",
+      "family": "comparator",
+      "n": 5,
+      "tt": "fffefef8",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "graph-01",
+      "family": "graph",
+      "n": 5,
+      "tt": "ffecfea0",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "hypergraph-07",
+      "family": "hypergraph",
+      "n": 5,
+      "tt": "ecc0e000",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "parity-5",
+      "family": "parity",
+      "n": 5,
+      "tt": "96696996",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "read-once-07",
+      "family": "read-once",
+      "n": 5,
+      "tt": "ffffeaaa",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "exactly-3-of-6",
+      "family": "exactly",
+      "n": 6,
+      "tt": "116166816686880",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "graph-02",
+      "family": "graph",
+      "n": 6,
+      "tt": "fffefffcffeaf0c0",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "hypergraph-03",
+      "family": "hypergraph",
+      "n": 6,
+      "tt": "eeeaecc0a880a880",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "hypergraph-08",
+      "family": "hypergraph",
+      "n": 6,
+      "tt": "ffa0e0a0fc00c000",
+      "source": "corpus_sample.jsonl"
+    },
+    {
+      "name": "threshold-6-4",
+      "family": "threshold",
+      "n": 6,
+      "tt": "fee8e880e8808000",
+      "source": "corpus_sample.jsonl"
+    }
+  ],
+  "synsat_seeds": [
+    1
+  ],
+  "per_arm_wall_cap_seconds": 60.0,
+  "outer_kill_grace_seconds": 5,
+  "workers": 4,
+  "max_workers_policy": "<=16 and <=logical CPU count",
+  "predictive_stop": "disabled; SynSat receives no --time-limit",
+  "synsat_profile": [
+    "--cegar-order",
+    "first",
+    "--initial-rows",
+    "1",
+    "--cegar-refine",
+    "single",
+    "--cardinality",
+    "sequential",
+    "--operator-order",
+    "percy",
+    "--truth-table-ops",
+    "--colex-fanins",
+    "--no-basic-noreapply",
+    "--symvar",
+    "--dynamic-simulation-vars",
+    "--cubes",
+    "0"
+  ],
+  "witness_validation": "all returned witnesses re-simulated independently over all 2^n rows",
+  "files_sha256": {
+    "percy": "2a6f204071eb24bff4e2ae4433a50e95f3be690600a7b39d4bba2011c8622504",
+    "synsat": "d141ab813e14a865a094b3cc9754f3ddaa43f3f4bf9859dbec08c2ad71ada9fb"
+  }
+}

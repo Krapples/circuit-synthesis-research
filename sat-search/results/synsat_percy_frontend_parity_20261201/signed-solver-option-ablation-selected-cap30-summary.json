@@ -1,0 +1,377 @@
+{
+  "pairs": 24,
+  "process_time_note": "sum of per-process times, not elapsed experiment wall time",
+  "schema": "signed-solver-option-ablation-summary/1",
+  "single_seed_blocks": [
+    1,
+    2
+  ],
+  "target_names": [
+    "comparator-10",
+    "hypergraph-14",
+    "read-once-02"
+  ],
+  "treatments": {
+    "signed-blocking-literals": {
+      "full_process_seconds_sum_not_wall_time": {
+        "baseline": 120.107209,
+        "treated": 120.137316
+      },
+      "full_search_final_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        }
+      },
+      "interest_budget_metric_totals": {
+        "baseline": {
+          "blocker_hits": 0,
+          "clauses": 1654044,
+          "conflicts": 200406,
+          "garbage_collections": 0,
+          "propagations": 15808484,
+          "restarts": 48,
+          "watcher_clause_fetches": 2341731690
+        },
+        "treated": {
+          "blocker_hits": 2267269524,
+          "clauses": 1653036,
+          "conflicts": 197178,
+          "garbage_collections": 0,
+          "propagations": 15221438,
+          "restarts": 50,
+          "watcher_clause_fetches": 105844440
+        }
+      },
+      "interest_budget_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNSAT": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNSAT": 4
+        }
+      },
+      "interest_budget_time_ratio_treated_over_baseline": {
+        "geometric_mean": 0.653413,
+        "median": 0.553287,
+        "n": 6
+      },
+      "interest_budget_times_by_target": {
+        "comparator-10": {
+          "baseline": {
+            "mean_budget_seconds": 8.224139,
+            "median_budget_seconds": 8.224139,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 3.524656,
+            "median_budget_seconds": 3.524656,
+            "n": 2
+          }
+        },
+        "hypergraph-14": {
+          "baseline": {
+            "mean_budget_seconds": 3.19861,
+            "median_budget_seconds": 3.19861,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 1.769075,
+            "median_budget_seconds": 1.769075,
+            "n": 2
+          }
+        },
+        "read-once-02": {
+          "baseline": {
+            "mean_budget_seconds": 0.00844,
+            "median_budget_seconds": 0.00844,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 0.009859,
+            "median_budget_seconds": 0.009859,
+            "n": 2
+          }
+        }
+      },
+      "pairs": 6
+    },
+    "signed-dynamic-lbd": {
+      "full_process_seconds_sum_not_wall_time": {
+        "baseline": 120.124514,
+        "treated": 120.119917
+      },
+      "full_search_final_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        }
+      },
+      "interest_budget_metric_totals": {
+        "baseline": {
+          "blocker_hits": 0,
+          "clauses": 1654044,
+          "conflicts": 200406,
+          "garbage_collections": 0,
+          "propagations": 15808484,
+          "restarts": 48,
+          "watcher_clause_fetches": 2341731690
+        },
+        "treated": {
+          "blocker_hits": 0,
+          "clauses": 1658836,
+          "conflicts": 201192,
+          "garbage_collections": 0,
+          "propagations": 16548324,
+          "restarts": 200,
+          "watcher_clause_fetches": 2223066226
+        }
+      },
+      "interest_budget_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNSAT": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNSAT": 4
+        }
+      },
+      "interest_budget_time_ratio_treated_over_baseline": {
+        "geometric_mean": 1.012536,
+        "median": 0.98179,
+        "n": 6
+      },
+      "interest_budget_times_by_target": {
+        "comparator-10": {
+          "baseline": {
+            "mean_budget_seconds": 7.97413,
+            "median_budget_seconds": 7.97413,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 7.021598,
+            "median_budget_seconds": 7.021598,
+            "n": 2
+          }
+        },
+        "hypergraph-14": {
+          "baseline": {
+            "mean_budget_seconds": 3.306674,
+            "median_budget_seconds": 3.306674,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 3.992723,
+            "median_budget_seconds": 3.992723,
+            "n": 2
+          }
+        },
+        "read-once-02": {
+          "baseline": {
+            "mean_budget_seconds": 0.008181,
+            "median_budget_seconds": 0.008181,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 0.008016,
+            "median_budget_seconds": 0.008016,
+            "n": 2
+          }
+        }
+      },
+      "pairs": 6
+    },
+    "signed-factored-mux": {
+      "full_process_seconds_sum_not_wall_time": {
+        "baseline": 120.134752,
+        "treated": 120.138518
+      },
+      "full_search_final_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        }
+      },
+      "interest_budget_metric_totals": {
+        "baseline": {
+          "blocker_hits": 0,
+          "clauses": 1654044,
+          "conflicts": 200406,
+          "garbage_collections": 0,
+          "propagations": 15808484,
+          "restarts": 48,
+          "watcher_clause_fetches": 2341731690
+        },
+        "treated": {
+          "blocker_hits": 0,
+          "clauses": 1650578,
+          "conflicts": 253424,
+          "garbage_collections": 0,
+          "propagations": 33578698,
+          "restarts": 56,
+          "watcher_clause_fetches": 2719839664
+        }
+      },
+      "interest_budget_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNSAT": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNSAT": 4
+        }
+      },
+      "interest_budget_time_ratio_treated_over_baseline": {
+        "geometric_mean": 1.309961,
+        "median": 1.298296,
+        "n": 6
+      },
+      "interest_budget_times_by_target": {
+        "comparator-10": {
+          "baseline": {
+            "mean_budget_seconds": 8.791583,
+            "median_budget_seconds": 8.791583,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 12.025412,
+            "median_budget_seconds": 12.025412,
+            "n": 2
+          }
+        },
+        "hypergraph-14": {
+          "baseline": {
+            "mean_budget_seconds": 4.015038,
+            "median_budget_seconds": 4.015038,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 5.128133,
+            "median_budget_seconds": 5.128133,
+            "n": 2
+          }
+        },
+        "read-once-02": {
+          "baseline": {
+            "mean_budget_seconds": 0.008348,
+            "median_budget_seconds": 0.008348,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 0.010766,
+            "median_budget_seconds": 0.010766,
+            "n": 2
+          }
+        }
+      },
+      "pairs": 6
+    },
+    "signed-tiered-lbd": {
+      "full_process_seconds_sum_not_wall_time": {
+        "baseline": 120.132657,
+        "treated": 120.144436
+      },
+      "full_search_final_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNKNOWN": 4
+        }
+      },
+      "interest_budget_metric_totals": {
+        "baseline": {
+          "blocker_hits": 0,
+          "clauses": 1654044,
+          "conflicts": 200406,
+          "garbage_collections": 0,
+          "propagations": 15808484,
+          "restarts": 48,
+          "watcher_clause_fetches": 2341731690
+        },
+        "treated": {
+          "blocker_hits": 0,
+          "clauses": 1656202,
+          "conflicts": 169168,
+          "garbage_collections": 0,
+          "propagations": 14327168,
+          "restarts": 48,
+          "watcher_clause_fetches": 2113636428
+        }
+      },
+      "interest_budget_statuses": {
+        "baseline": {
+          "SAT": 2,
+          "UNSAT": 4
+        },
+        "treated": {
+          "SAT": 2,
+          "UNSAT": 4
+        }
+      },
+      "interest_budget_time_ratio_treated_over_baseline": {
+        "geometric_mean": 0.910479,
+        "median": 0.919997,
+        "n": 6
+      },
+      "interest_budget_times_by_target": {
+        "comparator-10": {
+          "baseline": {
+            "mean_budget_seconds": 7.343879,
+            "median_budget_seconds": 7.343879,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 6.576757,
+            "median_budget_seconds": 6.576757,
+            "n": 2
+          }
+        },
+        "hypergraph-14": {
+          "baseline": {
+            "mean_budget_seconds": 3.353412,
+            "median_budget_seconds": 3.353412,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 3.301719,
+            "median_budget_seconds": 3.301719,
+            "n": 2
+          }
+        },
+        "read-once-02": {
+          "baseline": {
+            "mean_budget_seconds": 0.009988,
+            "median_budget_seconds": 0.009988,
+            "n": 2
+          },
+          "treated": {
+            "mean_budget_seconds": 0.008511,
+            "median_budget_seconds": 0.008511,
+            "n": 2
+          }
+        }
+      },
+      "pairs": 6
+    }
+  },
+  "unsat_evidence": "solver verdict only; these UNSAT rows have no DRUP certificate"
+}
