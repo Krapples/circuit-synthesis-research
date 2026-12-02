@@ -26,6 +26,10 @@ with model names.
   same or closely related question. Use a fresh Sol when the question is
   materially different or when an independent adversarial review is needed.
   Sol does not edit repository files, run experiments, or implement results.
+- **Keep subagent replies concise.** Astra and Sol lead with a verdict or main
+  recommendation, then give only the evidence, open issue, and next action
+  needed. Avoid long explorations and repository dumps; Luna requests detail
+  when it is needed for implementation or verification.
 - **Luna performs the work.** Luna pins the target after considering the
   available advice, scans repositories and records, edits code and proofs, runs
   and diagnoses experiments, verifies results, updates records, stages and
